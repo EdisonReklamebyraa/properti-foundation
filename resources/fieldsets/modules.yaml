@@ -1,0 +1,16 @@
+title: Modules
+fields:
+  -
+    handle: modules
+    field:
+      type: replicator
+      display: Modules
+      sets:
+        new_set_group:
+          display: 'New Set Group'
+          sets:
+            hero:
+              display: Hero
+              fields:
+                -
+                  import: hero

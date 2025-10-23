@@ -1,0 +1,50 @@
+<section id="{{ type }}-{{ id }}" class="text-biq-blue w-screen lg:mb-24 mb-12 lg:container lg:px-0">
+  <div
+    class="{{if layout == "one"}}
+         lg:ml-[calc(((100vw-var(--container))/2*-1)+1rem)]
+         lg:mr-[calc(((100vw-var(--container))/2*-1)+1rem)]
+         pb-16 lg:pb-0
+         {{elseif layout == "two"}}
+                  lg:ml-[calc(((100vw-var(--container))/2*-1)+1rem)]
+         lg:mr-[calc(((100vw-var(--container))/2*-1)+1rem)]
+         lg:rounded-sm lg:pb-20 pb-16 
+         {{/if}} {{if background_color == white}} text-properti-black {{elseif background_color == "gray"}} {{if layout == "two"}} lg:bg-linear-to-t lg:from-properti-gray lg:from-70% lg:to-30% lg:to-properti-white {{/if}} text-properti-black bg-properti-gray {{elseif background_color == "green"}} {{if layout == "two"}} lg:bg-linear-to-t lg:from-properti-green lg:from-70% to-30% lg:to-properti-white {{/if}} bg-properti-green text-properti-white {{/if}} grid h-full w-full grid-cols-4 px-4 lg:w-auto lg:grid-cols-12 lg:px-0">
+    <div
+      class="{{if layout == "one"}} lg:aspect-square col-start-1 col-end-5 lg:col-end-8 {{elseif layout == "two"}} aspect-2/1 col-start-1 col-end-13 lg:container {{elseif layout == "three"}} aspect-video  {{/if}} h-full pt-1 lg:pt-0">
+      {{ if layout == "one" }}
+        <picture>
+          <source media="(max-width: 740px)" srcset="{{ glide:asset height="290" width="385" fit="crop_focal" }}" />
+          <img class="h-full w-full rounded-sm object-cover lg:rounded-none"
+            src="{{ glide:asset height="950" width="864" fit="crop_focal" }}" alt="" />
+        </picture>
+      {{ else }}
+        <picture>
+          <source media="(max-width: 740px)" srcset="{{ glide:asset height="253" width="364" fit="crop_focal" }}" />
+          <img class="h-full w-full rounded-sm object-cover"
+            src="{{ glide:asset height="675" width="1400" fit="crop_focal" }}" alt="" />
+        </picture>
+      {{ /if }}
+    </div>
+    <div
+      class="{{if layout == "one"}} lg:col-start-9 lg:col-end-12 {{elseif layout == "two"}} lg:col-start-1 lg:col-end-13 lg:grid lg:grid-cols-12 container {{/if}} col-start-1 col-end-4 mt-8 content-center lg:mt-0 lg:py-4">
+      <h1
+        class="{{if layout == "one"}} pt-8 lg:pt-12 {{elseif layout == "two"}} pt-8 lg:pt-12  lg:col-start-1 lg:col-end-5 {{/if}} text-3xl font-bold lg:text-4xl">
+        {{ heading }}
+      </h1>
+      {{ if summary }}
+        <div
+          class="bard text-base-large {{if layout == "one"}} pt-8 lg:pt-12 {{elseif layout == "two"}} lg:pt-12 lg:col-start-6 lg:col-end-10 {{/if}} font-light">
+          {{ summary }}
+        </div>
+      {{ /if }}
+      {{ if buttons }}
+        <div
+          class="{{if layout == "one"}} pt-8 lg:pt-12 {{elseif layout == "two"}} lg:pt-12 lg:col-start-11 lg:col-end-13 {{/if}} flex flex-col gap-4">
+          {{ buttons }}
+            {{ partial:button :label="button_label" :link="button_link" }}
+          {{ /buttons }}
+        </div>
+      {{ /if }}
+    </div>
+  </div>
+</section>
