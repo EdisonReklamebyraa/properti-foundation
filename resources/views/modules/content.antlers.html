@@ -1,5 +1,5 @@
 <section id="{{ type }}-{{ id }}"
-  class="text-biq-blue w-screen lg:mb-24 mb-12 lg:container lg:px-0 grid grid-cols-4 lg:grid-cols-12">
+  class="text-biq-blue w-screen lg:mb-24 mb-12 lg:container lg:px-0 grid grid-cols-4 lg:grid-cols-12 gap-5">
   <div class="col-start-1 col-end-5 lg:col-end-6">
     <h1 class="text-3xl">{{ heading }}</h1>
   </div>
@@ -11,7 +11,7 @@
   <div class="bard pt-8 col-start-1 col-end-5 lg:col-start-8 lg:col-end-13">
     {{ text }}
     {{ if buttons }}
-      <div class="mt-8 flex flex-col  gap-4   ">
+      <div class="mt-8 flex flex-col  gap-4">
         {{ buttons }}
           {{ partial:button :label="button_label" :link="button_link" :detail="detail_color" }}
         {{ /buttons }}
@@ -19,16 +19,30 @@
     {{ /if }}
   </div>
   {{ if media }}
-    <div class="mt-16 col-start-1 col-end-5 lg:col-end-13 grid-cols-4 grid lg:grid-cols-12 ">
+    <div class="mt-16 col-start-1 col-end-5 lg:col-end-13 [&>img]:rounded-sm grid-cols-4 grid lg:grid-cols-12 gap-5 ">
       {{ media }}
-        {{ assets }}
-          {{ if assets | count == 1 }}
+        {{ if assets | count == 1 }}
+          {{ assets }}
             <div class="col-start-1 col-end-5  lg:col-end-13">
               <img class="w-full" src="{{ url }}
             " alt="">
             </div>
-          {{ /if }}
-        {{ /assets }}
+          {{ /assets }}
+        {{ elseif assets | count == 2 }}
+          {{ assets[0] }}
+            <div class="col-start-1 col-end-5  lg:col-end-8">
+              <img class="w-full h-full" src="{{ url }}
+            " alt="">
+            </div>
+          {{ /assets[0] }}
+          {{ assets[1] }}
+            <div class="col-start-1 col-end-5 lg:col-start-8 lg:col-end-13">
+              <img class="w-full h-full" src="{{ url }}
+            " alt="">
+            </div>
+          {{ /assets[1] }}
+        {{ elseif assets | count >= 3 }}
+        {{ /if }}
         <figcaption class="col-start-1 col-end-5 lg:col-end-5 pt-4 ">{{ caption }}</figcaption>
       {{ /media }}
     </div>
