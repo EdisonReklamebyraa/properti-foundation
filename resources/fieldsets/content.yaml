@@ -1,0 +1,78 @@
+title: Content
+fields:
+  -
+    handle: background_color
+    field:
+      options:
+        -
+          key: white
+          value: White
+        -
+          key: green
+          value: Green
+        -
+          key: gray
+          value: Gray
+      type: select
+      display: 'Background Color'
+  -
+    handle: heading
+    field:
+      type: text
+      display: Heading
+  -
+    handle: lead
+    field:
+      type: textarea
+      display: Lead
+  -
+    handle: text
+    field:
+      remove_empty_nodes: false
+      type: bard
+      display: Text
+  -
+    handle: buttons
+    field:
+      type: replicator
+      display: Buttons
+      sets:
+        new_set_group:
+          display: 'New Set Group'
+          sets:
+            button:
+              display: Button
+              fields:
+                -
+                  import: button
+  -
+    handle: media
+    field:
+      type: group
+      display: Media
+      fields:
+        -
+          handle: assets
+          field:
+            container: assets
+            type: assets
+            display: Assets
+        -
+          handle: caption
+          field:
+            type: textarea
+            display: Caption
+        -
+          handle: width
+          field:
+            options:
+              -
+                key: full_width
+                value: 'Full Width'
+              -
+                key: text_width
+                value: 'Text Width'
+            type: select
+            display: Width
+            if:
+              assets: '< 2'

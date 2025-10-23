@@ -14,3 +14,8 @@ fields:
               fields:
                 -
                   import: hero
+            content:
+              display: Content
+              fields:
+                -
+                  import: content
