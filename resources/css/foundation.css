@@ -4,59 +4,60 @@
 @source "../../content";
 
 @theme {
-    --color-properti-black: #21221f;
-    --color-properti-gray: #edeee5;
-    --color-properti-green: #24302f;
-    --color-properti-white: #fff;
+  --color-properti-black: #21221f;
+  --color-properti-gray: #edeee5;
+  --color-properti-green: #24302f;
+  --color-properti-white: #fff;
 
-    --text-4xl: 42px;
-    --text-base-large: 19px;
+  --text-4xl: 42px;
+  --text-3xl: 35px;
+  --text-base-large: 19px;
 }
 
 :root {
-    --container: 100%;
-    @media (min-width: 40rem) {
-        --container: 40rem;
-    }
-    @media (min-width: 40rem) {
-        --container: 40rem;
-    }
-    @media (min-width: 48rem) {
-        --container: 48rem;
-    }
-    @media (min-width: 64rem) {
-        --container: 64rem;
-    }
-    @media (min-width: 80rem) {
-        --container: 80rem;
-    }
-    @media (min-width: 96rem) {
-        --container: 96rem;
-    }
+  --container: 100%;
+  @media (min-width: 40rem) {
+    --container: 40rem;
+  }
+  @media (min-width: 40rem) {
+    --container: 40rem;
+  }
+  @media (min-width: 48rem) {
+    --container: 48rem;
+  }
+  @media (min-width: 64rem) {
+    --container: 64rem;
+  }
+  @media (min-width: 80rem) {
+    --container: 80rem;
+  }
+  @media (min-width: 96rem) {
+    --container: 96rem;
+  }
 }
 
 @utility container {
-    margin-inline: auto;
+  margin-inline: auto;
 }
 
 .skip-to-main {
-    display: inline-block;
-    background: black;
-    color: white;
+  display: inline-block;
+  background: black;
+  color: white;
 
-    padding: 0.5rem 1.5rem;
-    position: absolute;
-    left: 0.5rem;
-    top: 0.5rem;
-    transform: translateY(-150%);
-    transition: transform 325ms ease;
-    z-index: 999;
-    @media (prefers-reduced-motion: reduce) {
-        transition: opacity 500ms;
-        opacity: 0;
-    }
-    &:focus {
-        opacity: 1;
-        transform: translateY(0);
-    }
+  padding: 0.5rem 1.5rem;
+  position: absolute;
+  left: 0.5rem;
+  top: 0.5rem;
+  transform: translateY(-150%);
+  transition: transform 325ms ease;
+  z-index: 999;
+  @media (prefers-reduced-motion: reduce) {
+    transition: opacity 500ms;
+    opacity: 0;
+  }
+  &:focus {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
