@@ -26,9 +26,9 @@
                 {{/if}} h-full pt-1 lg:pt-0">
       {{ if layout == "one" }}
         <picture>
-          <source media="(max-width: 1024px)" srcset="{{ glide:asset height="290" width="385" fit="crop_focal" }}" />
+          <source media="(max-width: 768px)" srcset="{{ glide:asset height="290" width="385" fit="crop_focal" }}" />
           <img class="h-full w-full rounded-sm object-cover lg:rounded-none" height="950" width="864"
-            src="{{ glide:asset height="1055" width="970" fit="crop_focal" }}" alt="" />
+            src="{{ glide:asset height="1080" width="990" fit="crop_focal" }} " alt="" />
         </picture>
       {{ elseif layout == "three" }}
         <div class="absolute inset-0 h-full lg:hidden"
@@ -36,10 +36,12 @@
         </div>
 
         <div class="absolute inset-0 hidden lg:block"
-          style="background-image:url('{{ glide:asset height="675" width="1400" fit="crop_focal" }}');background-size:cover;background-position:center;">
+          style="background-image:url('{{ glide:asset height="1000" width="1500" fit="crop_focal" }}');background-size:cover;background-position:center;">
         </div>
 
-        <div class="absolute inset-0 bg-properti-black opacity-50 z-0"></div>
+        <div class="absolute inset-0 z-0" style="background-color: rgb(0 0 0 / {{ darkness_level }}%);"></div>
+
+
 
         <div class="absolute inset-0 z-10 flex items-center  px-4 lg:px-0">
           <div class="grid grid-cols-4 lg:grid-cols-12 text-properti-white lg:container">
@@ -64,7 +66,7 @@
         </div>
       {{ else }}
         <picture>
-          <source media="(max-width: 1024px)" srcset="{{ glide:asset height="253" width="364" fit="crop_focal" }}" />
+          <source media="(max-width: 768px)" srcset="{{ glide:asset height="253" width="364" fit="crop_focal" }}" />
           <img class="h-full w-full rounded-sm object-cover" height="675" width="1400"
             src="{{ glide:asset height="675" width="1400" fit="crop_focal" }}" alt="" />
         </picture>
@@ -88,10 +90,13 @@
         {{ /if }}
         {{ if buttons }}
           <div
-            class="{{if layout == "one"}} pt-8 lg:pt-12 flex flex-col gap-4 lg:items-start {{elseif layout == "two"}} flex flex-col gap-4 lg:items-start pt-8 lg:pt-12 lg:col-start-11 lg:col-end-13 {{/if}}">
-            {{ buttons }}
-              {{ partial:button :label="button_label" :link="button_link" }}
-            {{ /buttons }}
+            class="{{if layout == "one"}} pt-8 lg:pt-12 flex flex-col lg:items-start {{elseif layout == "two"}} flex flex-col lg:items-end pt-8 lg:pt-12 lg:col-start-11 lg:col-end-13 {{/if}}">
+            <div
+              class="{{if layout == "one"}}  flex flex-col gap-4 lg:items-start {{elseif layout == "two"}} flex flex-col gap-4 lg:items-start {{/if}}">
+              {{ buttons }}
+                {{ partial:button :label="button_label" :link="button_link" }}
+              {{ /buttons }}
+            </div>
           </div>
         {{ /if }}
       </div>

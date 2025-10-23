@@ -16,6 +16,17 @@ fields:
       type: select
       display: Layout
       default: one
+      width: 75
+  -
+    handle: darkness_level
+    field:
+      step: 5
+      default: 50
+      type: range
+      display: 'Darkness Level'
+      width: 25
+      if:
+        layout: 'equals three'
   -
     handle: background_color
     field:
