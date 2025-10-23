@@ -82,12 +82,4 @@ fields:
               display: Button
               fields:
                 -
-                  handle: button_label
-                  field:
-                    type: text
-                    display: 'Button Label'
-                -
-                  handle: button_link
-                  field:
-                    type: link
-                    display: 'Button Link'
+                  import: button

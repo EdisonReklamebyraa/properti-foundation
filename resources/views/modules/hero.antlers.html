@@ -45,20 +45,21 @@
 
         <div class="absolute inset-0 z-10 flex items-center  px-4 lg:px-0">
           <div class="grid grid-cols-4 lg:grid-cols-12 text-properti-white lg:container">
-            <h1 class="text-3xl font-bold lg:text-4xl col-start-1 col-end-5 lg:col-start-5 lg:col-end-9 text-center">
+            <h1
+              class="text-3xl font-bold lg:text-4xl col-start-1 col-end-5 lg:col-start-4 lg:col-end-10 xl:col-start-5 xl:col-end-9 text-center">
               {{ heading }}
             </h1>
             {{ if summary }}
               <div
-                class="bard text-base-large font-light mt-6 col-start-1 col-end-5 lg:col-start-4 lg:col-end-10 text-center">
+                class="bard text-base-large font-light mt-6 col-start-1 col-end-5 lg:col-start-3 lg:col-end-11 xl:col-start-4 xl:col-end-10 text-center">
                 {{ summary }}
               </div>
             {{ /if }}
             {{ if buttons }}
               <div
-                class="mt-8 flex flex-col items-center lg:flex-row gap-4 lg:gap-2 justify-center col-start-1 col-end-5 lg:col-start-5 lg:col-end-9">
+                class="mt-8 flex flex-col items-center lg:flex-row gap-4 lg:gap-2 justify-center col-start-1 col-end-5 lg:col-start-4 lg:col-end-10 xl:col-start-5 xl:col-end-9">
                 {{ buttons }}
-                  {{ partial:button :label="button_label" :link="button_link" size="small" }}
+                  {{ partial:button :label="button_label" :link="button_link" size="small" :detail="detail_color" }}
                 {{ /buttons }}
               </div>
             {{ /if }}
@@ -94,7 +95,7 @@
             <div
               class="{{if layout == "one"}}  flex flex-col gap-4 lg:items-start {{elseif layout == "two"}} flex flex-col gap-4 lg:items-start {{/if}}">
               {{ buttons }}
-                {{ partial:button :label="button_label" :link="button_link" }}
+                {{ partial:button :label="button_label" :link="button_link" :detail="detail_color" }}
               {{ /buttons }}
             </div>
           </div>
