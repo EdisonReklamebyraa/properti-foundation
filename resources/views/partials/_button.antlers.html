@@ -1,4 +1,5 @@
-<a class="relative border border-properti-black w-fit px-3.75 py-2.5 {{if size == "small"}} lg:py-1.5 px-2.75 {{/if}} rounded-4xl overflow-hidden group cursor-pointer  {{if background_color == "green"}} border-properti-white {{/if}} "
+<a {{if button_link | is_external_url}} target="_blank" {{/if}}
+  class="relative border border-properti-black w-fit px-3.75 py-2.5 {{if size == "small"}} lg:py-1.5 px-2.75 {{/if}} rounded-4xl overflow-hidden group cursor-pointer  {{if background_color == "green"}} border-properti-white {{/if}} "
   href="{{ button_link }}">
   <span
     class="absolute inset-0 {{if background_color == "gray"}} bg-properti-green {{else}} bg-properti-gray {{/if}} translate-y-full group-hover:translate-y-0 transition-transform-colors duration-300 z-0"></span>
