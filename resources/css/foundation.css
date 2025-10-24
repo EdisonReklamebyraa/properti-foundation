@@ -63,3 +63,163 @@
     transform: translateY(0);
   }
 }
+
+.content-section + .content-section {
+  margin-bottom: 0rem;
+}
+
+.bard {
+  font-family: var(--font-seasonsans);
+  h2 {
+    font-size: 22px;
+  }
+  .quote-bard + .quote-bard {
+    padding-top: 0rem;
+    padding-bottom: 4rem;
+  }
+  p + h2 {
+    margin-top: 4.5rem;
+  }
+
+  h2 + p {
+    margin-top: 1.625rem;
+  }
+  h2 + h2 {
+    margin-top: 1.625rem;
+  }
+
+  h2 + h3 {
+    margin-top: 1.625rem;
+  }
+  h4 + p {
+    margin-top: 1.625rem;
+  }
+  h2 + h4 {
+    margin-top: 1.625rem;
+  }
+  h2 + h5 {
+    margin-top: 1.625rem;
+  }
+  h2 + h6 {
+    margin-top: 1.625rem;
+  }
+
+  img + div > h2 {
+    margin-top: 2rem;
+  }
+
+  article + article {
+    margin-top: 0rem;
+  }
+
+  h3 + p {
+    margin-top: 1.625rem;
+  }
+  p + h3 {
+    margin-top: 4.5rem;
+  }
+
+  ul + p {
+    margin-top: 1.625rem;
+  }
+
+  h2 + h3 {
+    margin-top: 2.25rem;
+  }
+
+  h3 {
+    font-size: 22px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 120%;
+  }
+  h4 {
+    font-size: 18px;
+  }
+
+  h5 + p {
+    margin-top: 32px;
+  }
+
+  p {
+    font-size: 17px;
+    font-family: var(--font-seasonsans);
+    font-weight: 400;
+  }
+
+  h5 {
+    font-size: 16px;
+    line-height: 140%;
+    letter-spacing: -0.32%;
+
+    @media (min-width: 71rem) {
+      font-size: 22px;
+      line-height: 140%;
+      letter-spacing: -0.45px;
+    }
+  }
+
+  & p + p {
+    padding-top: 1rem;
+    @media (min-width: 64rem) {
+      padding-top: 2rem;
+    }
+  }
+  & > p:last-child {
+    margin-bottom: 0rem;
+  }
+  & p + p:last-child:empty {
+    display: none;
+  }
+
+  & p > strong {
+    font-weight: 650;
+    font-size: 18px;
+  }
+  & a {
+    text-decoration-color: var(--color-);
+    color: var(--color-);
+  }
+  & a[href=""],
+  & a:not([href]) {
+    text-decoration: unset;
+  }
+  & li + li {
+    margin-top: 1.5em;
+  }
+  & u {
+    text-decoration: underline;
+  }
+  & b,
+  strong {
+    font-weight: 650;
+  }
+  & ul {
+    margin-top: 1rem;
+    padding-block: 1rem;
+    list-style: none;
+  }
+  & li {
+    list-style-position: outside;
+    list-style: inside;
+  }
+  & li > p {
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 400;
+    letter-spacing: -0.32px;
+    display: inline;
+    margin: 0;
+  }
+  & ol {
+    list-style: decimal;
+    padding-left: 2rem;
+    margin-top: 0.5rem;
+  }
+  & a {
+    color: currentColor;
+    &:hover {
+      opacity: 70%;
+    }
+  }
+}

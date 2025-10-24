@@ -31,6 +31,15 @@ fields:
       remove_empty_nodes: false
       type: bard
       display: Text
+      buttons:
+        - h3
+        - bold
+        - italic
+        - unorderedlist
+        - orderedlist
+        - removeformat
+        - quote
+        - anchor
   -
     handle: buttons
     field:
@@ -63,7 +72,7 @@ fields:
             type: textarea
             display: Caption
         -
-          handle: width
+          handle: image_width
           field:
             options:
               -
@@ -72,7 +81,6 @@ fields:
               -
                 key: text_width
                 value: 'Text Width'
+            default: 'Full Width'
             type: select
-            display: Width
-            if:
-              assets: '< 2'
+            display: 'Image Width'

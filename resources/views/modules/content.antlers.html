@@ -1,50 +1,102 @@
 <section id="{{ type }}-{{ id }}"
-  class="text-biq-blue w-screen lg:mb-24 mb-12 lg:container lg:px-0 grid grid-cols-4 lg:grid-cols-12 gap-5">
-  <div class="col-start-1 col-end-5 lg:col-end-6">
-    <h1 class="text-3xl">{{ heading }}</h1>
-  </div>
-  {{ if lead }}
-    <div class="pt-8 col-start-1 col-end-5 lg:col-end-6">
-      {{ lead }}
+  class="content-section text-biq-blue w-screen lg:mb-16 mb-12  lg:px-0  {{if first and background_color == 'white'}} border-t border-properti-black  {{elseif background_color == "green"}} bg-properti-green text-properti-white {{elseif background_color == "gray"}} bg-properti-gray  {{/if}}">
+  <div class="lg:container grid grid-cols-4 lg:grid-cols-12 gap-5">
+    <div class="col-start-1 col-end-5 lg:col-end-6 {{if background_color == "white"}} mt-4 lg:mt-8 {{/if}}">
+      {{ if lead }}
+        <h1 class="text-3xl">{{ heading }}</h1>
+      {{ /if }}
     </div>
-  {{ /if }}
-  <div class="bard pt-8 col-start-1 col-end-5 lg:col-start-8 lg:col-end-13">
-    {{ text }}
-    {{ if buttons }}
-      <div class="mt-8 flex flex-col  gap-4">
-        {{ buttons }}
-          {{ partial:button :label="button_label" :link="button_link" :detail="detail_color" }}
-        {{ /buttons }}
+    {{ if lead }}
+      <div class="pt-8 col-start-1 col-end-5 lg:col-end-6">
+        {{ lead }}
+      </div>
+    {{ else }}
+      <div class="pt-8 col-start-1 col-end-5 lg:col-end-6">
+        <h1 class="text-3xl">{{ heading }}</h1>
+      </div>
+    {{ /if }}
+    <div class="bard pt-8 col-start-1 col-end-5 lg:col-start-8 lg:col-end-13">
+      {{ text }}
+      {{ if buttons }}
+        <div class="mt-8 flex flex-col  gap-4">
+          {{ buttons }}
+            {{ partial:button :label="button_label" :link="button_link" :detail="detail_color" }}
+          {{ /buttons }}
+        </div>
+      {{ /if }}
+    </div>
+    {{ if media }}
+      <div class="mt-16 col-start-1 col-end-5 lg:col-end-13 [&>img]:rounded-sm grid-cols-4 grid lg:grid-cols-12 gap-5 ">
+        {{ media }}
+          {{ if assets | count == 1 }}
+            {{ assets }}
+              <div
+                class="col-start-1  {{if image_width == "full_width"}} lg:col-start-1 col-end-5  lg:col-end-13 {{elseif image_width == "text_width" }} lg:col-end-13 lg:col-start-8 {{/if}} [&>img]:rounded-sm">
+                <img class="w-full h-full " src="{{ url }}
+            " alt="">
+              </div>
+            {{ /assets }}
+          {{ elseif assets | count == 2 }}
+            {{ assets[0] }}
+              <div class="col-start-1 col-end-5  lg:col-end-8 [&>img]:rounded-sm ">
+                <img class="w-full h-full" src="{{ url }}
+            " alt="">
+              </div>
+            {{ /assets[0] }}
+            {{ assets[1] }}
+              <div class="col-start-1 col-end-5 lg:col-start-8 lg:col-end-13 [&>img]:rounded-sm">
+                <img class="w-full h-full" src="{{ url }}
+            " alt="">
+              </div>
+            {{ /assets[1] }}
+          {{ elseif assets | count >= 3 }}
+            <div class="w-full col-start-1 col-end-5 lg:col-end-13 relative">
+              <div class="swiper contentSwiper h-[500px]">
+                <div class="swiper-wrapper">
+                  {{ assets }}
+                    <div class="swiper-slide !w-auto cursor-pointer">
+                      {{ if is_image }}
+                        <img class="block h-full w-auto max-w-none object-cover rounded-sm" src="{{ url }}" alt="">
+                      {{ elseif is_video }}
+                        <video class="block h-full w-auto max-w-none rounded-sm" controls src="{{ url }}"></video>
+                      {{ /if }}
+                    </div>
+                  {{ /assets }}
+                </div>
+              </div>
+            </div>
+            <div class="w-full flex justify-between items-center col-start-1 lg:col-end-13">
+              <figcaption
+                class="col-start-1 col-end-5 flex gap-4 items-baseline pt-4
+         {{ if image_width == 'full_width' }} {{ elseif image_width == 'text_width' }} lg:col-end-13 lg:col-start-8 {{ /if }}">
+                <span class="shrink-0">
+                  {{ svg:arrow-right class=" w-2.5 h-auto inline-block" }}
+                </span>
+                {{ caption }}
+              </figcaption>
+
+              <div class="hidden justify-end gap-4 w-full col-start-1 col-end-5 lg:col-end-13 lg:flex">
+                <button class="group content-button-prev cursor-pointer rounded-full border px-4 py-4 ">
+                  {{ svg:arrow-left class="" }}
+                </button>
+                <button class="group content-button-next cursor-pointer rounded-full border px-4 py-4 ">
+                  {{ svg:arrow-next class="" }}
+                </button>
+              </div>
+            </div>
+          {{ /if }}
+          {{ if assets | count < 3 }}
+            <figcaption
+              class="col-start-1 col-end-5 flex gap-4 items-baseline pt-4
+         {{ if image_width == 'full_width' }} {{ elseif image_width == 'text_width' }} lg:col-end-13 lg:col-start-8 {{ /if }}">
+              <span class="shrink-0">
+                {{ svg:arrow-right class=" w-2.5 h-auto inline-block" }}
+              </span>
+              {{ caption }}
+            </figcaption>
+          {{ /if }}
+        {{ /media }}
       </div>
     {{ /if }}
   </div>
-  {{ if media }}
-    <div class="mt-16 col-start-1 col-end-5 lg:col-end-13 [&>img]:rounded-sm grid-cols-4 grid lg:grid-cols-12 gap-5 ">
-      {{ media }}
-        {{ if assets | count == 1 }}
-          {{ assets }}
-            <div class="col-start-1 col-end-5  lg:col-end-13">
-              <img class="w-full" src="{{ url }}
-            " alt="">
-            </div>
-          {{ /assets }}
-        {{ elseif assets | count == 2 }}
-          {{ assets[0] }}
-            <div class="col-start-1 col-end-5  lg:col-end-8">
-              <img class="w-full h-full" src="{{ url }}
-            " alt="">
-            </div>
-          {{ /assets[0] }}
-          {{ assets[1] }}
-            <div class="col-start-1 col-end-5 lg:col-start-8 lg:col-end-13">
-              <img class="w-full h-full" src="{{ url }}
-            " alt="">
-            </div>
-          {{ /assets[1] }}
-        {{ elseif assets | count >= 3 }}
-        {{ /if }}
-        <figcaption class="col-start-1 col-end-5 lg:col-end-5 pt-4 ">{{ caption }}</figcaption>
-      {{ /media }}
-    </div>
-  {{ /if }}
 </section>
