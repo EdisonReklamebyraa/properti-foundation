@@ -64,9 +64,9 @@
   }
 }
 
-.content-section + .content-section {
+/* .content-section + .content-section {
   margin-bottom: 0rem;
-}
+} */
 
 .bard {
   font-family: var(--font-seasonsans);
