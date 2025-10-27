@@ -10,16 +10,3 @@ fields:
     field:
       type: link
       display: 'Button Link'
-  -
-    handle: detail_color
-    field:
-      options:
-        -
-          key: detail_1
-          value: 'Detail 1'
-        -
-          key: detail_2
-          value: 'Detail 2'
-      type: select
-      display: 'Detail Color'
-      default: detail_1

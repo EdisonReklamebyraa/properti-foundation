@@ -28,6 +28,8 @@ fields:
       if:
         layout: 'equals three'
   -
+    import: detail_color
+  -
     handle: background_color
     field:
       options:

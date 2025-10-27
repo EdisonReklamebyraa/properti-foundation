@@ -14,6 +14,8 @@
   --text-4xl: 42px;
   --text-3xl: 35px;
   --text-base-large: 19px;
+
+  --font-inter: "Inter", sans-serif;
 }
 
 :root {
@@ -64,9 +66,9 @@
   }
 }
 
-/* .content-section + .content-section {
-  margin-bottom: 0rem;
-} */
+.content-section[data-bg]:not([data-bg="white"]):has(+ .content-section[data-bg]:not([data-bg="white"])) {
+  margin-bottom: 0 !important;
+}
 
 .bard {
   font-family: var(--font-seasonsans);
@@ -143,7 +145,7 @@
 
   p {
     font-size: 17px;
-    font-family: var(--font-seasonsans);
+    font-family: var(--font-inter);
     font-weight: 400;
   }
 
@@ -177,8 +179,8 @@
     font-size: 18px;
   }
   & a {
-    text-decoration-color: var(--color-);
-    color: var(--color-);
+    text-decoration-color: var(--color-properti-green);
+    color: var(--color-properti-green);
   }
   & a[href=""],
   & a:not([href]) {
@@ -216,10 +218,10 @@
     padding-left: 2rem;
     margin-top: 0.5rem;
   }
-  & a {
+  /* & a {
     color: currentColor;
     &:hover {
       opacity: 70%;
     }
-  }
+  } */
 }

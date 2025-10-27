@@ -1,26 +1,33 @@
-<section id="{{ type }}-{{ id }}"
-  class="content-section text-biq-blue w-screen lg:mb-16 mb-12  lg:px-0  {{if first and background_color == 'white'}} border-t border-properti-black  {{elseif background_color == "green"}} bg-properti-green text-properti-white {{elseif background_color == "gray"}} bg-properti-gray  {{/if}}">
-  <div class="lg:container grid grid-cols-4 lg:grid-cols-12 gap-5">
-    <div class="col-start-1 col-end-5 lg:col-end-6 {{if background_color == "white"}} mt-4 lg:mt-8 {{/if}}">
-      {{ if lead }}
-        <h1 class="text-3xl">{{ heading }}</h1>
-      {{ /if }}
-    </div>
+<section id="{{ type }}-{{ id }}" data-bg="{{ background_color }}"
+  class="content-section font-inter mb-12 lg:mb-16 px-4 lg:px-0
+  {{ if background_color == 'green' }} py-8 bg-properti-green text-properti-white {{ elseif background_color == 'gray' }} py-8 bg-properti-gray {{ /if }}">
+  <div
+    class="lg:container grid grid-cols-4 lg:grid-cols-12 gap-5 {{if border_top == true }} border-t border-properti-black {{/if}}">
+    {{ if heading }}
+      <div class="col-start-1 col-end-5 lg:col-end-6 {{if background_color == "white"}} mt-4 lg:mt-8 {{/if}}">
+        {{ if lead }}
+          <h1 class="text-3xl ">{{ heading }}</h1>
+        {{ /if }}
+      </div>
+    {{ /if }}
     {{ if lead }}
-      <div class="pt-8 col-start-1 col-end-5 lg:col-end-6">
+      <div class="pt-8 font-inter col-start-1 col-end-5 lg:col-end-6 text-2xl font-light">
         {{ lead }}
       </div>
     {{ else }}
-      <div class="pt-8 col-start-1 col-end-5 lg:col-end-6">
-        <h1 class="text-3xl">{{ heading }}</h1>
-      </div>
+      {{ if heading }}
+        <div class="pt-8 col-start-1 col-end-5 lg:col-end-6">
+          <h1 class="text-3xl">{{ heading }}</h1>
+        </div>
+      {{ /if }}
     {{ /if }}
-    <div class="bard pt-8 col-start-1 col-end-5 lg:col-start-8 lg:col-end-13">
+    <div
+      class="bard font-inter {{if lead and heading}} pt-8 {{else}} {{/if}} col-start-1 col-end-5 lg:col-start-8 lg:col-end-13">
       {{ text }}
       {{ if buttons }}
         <div class="mt-8 flex flex-col  gap-4">
           {{ buttons }}
-            {{ partial:button :label="button_label" :link="button_link" :detail="detail_color" }}
+            {{ partial:button :label="button_label" :link="button_link" :detail="detail" }}
           {{ /buttons }}
         </div>
       {{ /if }}
@@ -67,9 +74,10 @@
             </div>
             <div class="w-full flex justify-between items-center col-start-1 lg:col-end-13">
               <figcaption
-                class="col-start-1 col-end-5 flex gap-4 items-baseline 
+                class="col-start-1 col-end-5 flex gap-4 w-full items-baseline 
          {{ if image_width == 'full_width' }} {{ elseif image_width == 'text_width' }} lg:col-end-13 lg:col-start-8 {{ /if }}">
-                <span class="shrink-0">
+                <span
+                  class="shrink-0 {{if detail == "green"}} text-properti-detail-green {{elseif detail == "brown"}} text-properti-detail-brown {{/if}}">
                   {{ svg:arrow-right class=" w-2.5 h-auto inline-block" }}
                 </span>
                 {{ caption }}
@@ -87,10 +95,11 @@
           {{ /if }}
           {{ if assets | count < 3 }}
             <figcaption
-              class="col-start-1 col-end-5 flex gap-4 items-baseline pt-4
+              class="col-start-1 col-end-8 flex gap-4 items-baseline pt-4
          {{ if image_width == 'full_width' }} {{ elseif image_width == 'text_width' }} lg:col-end-13 lg:col-start-8 {{ /if }}">
-              <span class="shrink-0">
-                {{ svg:arrow-right class=" w-2.5 h-auto inline-block" }}
+              <span
+                class="shrink-0 {{if detail == "green"}} text-properti-detail-green {{elseif detail == "brown"}} text-properti-detail-brown {{/if}}">
+                {{ svg:arrow-right class=" w-2.5 h-auto inline-block  " }}
               </span>
               {{ caption }}
             </figcaption>

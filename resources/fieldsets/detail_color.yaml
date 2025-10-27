@@ -1,0 +1,15 @@
+title: 'Detail color'
+fields:
+  -
+    handle: detail
+    field:
+      options:
+        -
+          key: green
+          value: Green
+        -
+          key: brown
+          value: Brown
+      default: Green
+      type: select
+      display: Detail

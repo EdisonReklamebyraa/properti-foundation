@@ -1,6 +1,8 @@
 title: Content
 fields:
   -
+    import: detail_color
+  -
     handle: background_color
     field:
       options:
@@ -15,6 +17,13 @@ fields:
           value: Gray
       type: select
       display: 'Background Color'
+  -
+    handle: border_top
+    field:
+      type: toggle
+      display: 'Border Top?'
+      if:
+        background_color: 'equals white'
   -
     handle: heading
     field:

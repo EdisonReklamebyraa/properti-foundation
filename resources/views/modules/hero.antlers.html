@@ -1,4 +1,4 @@
-<section id="{{ type }}-{{ id }}" class="text-biq-blue w-screen lg:mb-24 mb-12 lg:container lg:px-0">
+<section id="{{ type }}-{{ id }}" class="text-biq-blue w-screen lg:mb-24 mb-12 font-inter lg:container lg:px-0">
   <div class="{{if layout == "one"}}
          lg:ml-[calc(((100vw-var(--container))/2*-1)+1rem)]
          lg:mr-[calc(((100vw-var(--container))/2*-1)+1rem)]
@@ -56,7 +56,7 @@
               <div
                 class="mt-8 flex flex-col items-center lg:flex-row gap-4 lg:gap-2 justify-center col-start-1 col-end-5 lg:col-start-4 lg:col-end-10 xl:col-start-5 xl:col-end-9">
                 {{ buttons }}
-                  {{ partial:button :label="button_label" :link="button_link" size="small" :detail="detail_color" }}
+                  {{ partial:button :label="button_label" :link="button_link" size="small" :detail="detail" }}
                 {{ /buttons }}
               </div>
             {{ /if }}
