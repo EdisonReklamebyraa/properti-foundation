@@ -13,3 +13,4 @@ fields:
       default: Green
       type: select
       display: Detail
+      width: 25

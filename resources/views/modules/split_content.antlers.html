@@ -1,0 +1,30 @@
+<section id="{{ type }}-{{ id }}" data-bg="{{ background_color }}"
+  class="content-section font-inter mb-12 lg:mb-16 px-4 lg:px-0
+  {{ if background_color == 'green' }} py-8 bg-properti-green text-properti-white {{ elseif background_color == 'gray' }} py-8 bg-properti-gray {{ /if }}">
+  <div class="lg:container px-4 lg:px-0 grid grid-cols-4 lg:grid-cols-12">
+    {{ content }}
+      <div class="col-start-1 col-end-5 lg:col-en-6">
+        {{ if heading }}
+          <h2>{{ heading }}</h2>
+        {{ /if }}
+        {{ if text_content }}
+          <div class="bard mt-4 lg:mt-7.5 ">
+            {{ text_content }}
+          </div>
+        {{ /if }}
+        {{ if buttons }}
+          <div class="mt-8 flex flex-col  gap-4">
+            {{ buttons }}
+              {{ partial:button :label="button_label" :link="button_link" :detail="detail" }}
+            {{ /buttons }}
+          </div>
+        {{ /if }}
+      </div>
+      <div class="lg:col-start-7 lg:col-end-13 col-start-1 col-end-5">
+        <img class="w-full " src="{{ asset }}" alt="">
+      </div>
+    {{ /content }}
+  </div>
+
+
+</section>

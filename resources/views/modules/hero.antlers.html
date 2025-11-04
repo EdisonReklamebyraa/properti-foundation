@@ -7,21 +7,31 @@
          lg:ml-[calc(((100vw-var(--container))/2*-1)+1rem)]
          lg:mr-[calc(((100vw-var(--container))/2*-1)+1rem)]
          lg:rounded-sm lg:pb-20 pb-16 
-          px-4 3xl:px-0
+         px-4 3xl:px-0 relative overflow-hidden
          {{elseif layout == "three"}}
          lg:ml-[calc(((100vw-var(--container))/2*-1)+1rem)]
          lg:mr-[calc(((100vw-var(--container))/2*-1)+1rem)]
          lg:rounded-sm relative h-screen w-screen
          {{/if}}
          {{if background_color == white}} text-properti-black
-         {{elseif background_color == "gray"}} {{if layout == "two"}} bg-linear-to-t from-properti-gray from-80% to-20% lg:from-70% lg:to-30% to-properti-white {{elseif layout == "three"}} bg-transparent {{/if}} text-properti-black bg-properti-gray
-         {{elseif background_color == "green"}} {{if layout == "two"}} bg-linear-to-t from-properti-green from-80% to-20% lg:from-70% lg:to-30% to-properti-white {{elseif layout == "three"}} bg-transparent {{/if}} bg-properti-green text-properti-white
+         {{elseif background_color == "gray"}} {{if layout == "two"}} bg-properti-white {{elseif layout == "three"}} bg-transparent {{/if}} text-properti-black bg-properti-gray
+         {{elseif background_color == "green"}} {{if layout == "two"}} bg-properti-white {{elseif layout == "three"}} bg-transparent {{/if}} bg-properti-green text-properti-white
          {{/if}}
          grid h-full w-full grid-cols-4 lg:w-auto lg:grid-cols-12">
-
+    {{ if layout == "two" }}
+      {{ if background_color == "green" }}
+        <div aria-hidden="true" class="pointer-events-none absolute inset-x-0 bottom-0
+                  h-[80%] lg:h-[70%] rounded-t-[5px] bg-properti-green z-0">
+        </div>
+      {{ elseif background_color == "gray" }}
+        <div aria-hidden="true" class="pointer-events-none absolute inset-x-0 bottom-0
+                    h-[80%] lg:h-[70%] rounded-t-[5px] bg-properti-gray z-0">
+        </div>
+      {{ /if }}
+    {{ /if }}
     <div
       class="{{if layout == "one"}} col-start-1 col-end-5 lg:col-end-7 xl:col-end-8 bg-red-500/10
-                {{elseif layout == "two"}} lg:aspect-2/1 col-start-1 col-end-13 lg:container
+                {{elseif layout == "two"}} lg:aspect-2/1 col-start-1 col-end-13 lg:container relative z-10
                 {{elseif layout == "three"}}  col-start-1 col-end-13 relative
                 {{/if}} h-full pt-1 lg:pt-0">
       {{ if layout == "one" }}
@@ -31,15 +41,16 @@
             src="{{ glide:asset height="1080" width="990" fit="crop_focal" }} " alt="" />
         </picture>
       {{ elseif layout == "three" }}
-        <div class="absolute inset-0 h-full lg:hidden"
+        <div class="absolute inset-0 h-full lg:hidden rounded-sm"
           style="background-image:url('{{ glide:asset height="700" width="385" fit="crop_focal" }}');background-size:cover;background-position:center;">
         </div>
 
-        <div class="absolute inset-0 hidden lg:block"
+        <div class="absolute inset-0 hidden lg:block rounded-sm"
           style="background-image:url('{{ glide:asset height="1000" width="1500" fit="crop_focal" }}');background-size:cover;background-position:center;">
         </div>
 
-        <div class="absolute inset-0 z-0" style="background-color: rgb(0 0 0 / {{ darkness_level }}%);"></div>
+        <div class="absolute inset-0 z-0 rounded-sm" style="background-color: rgb(0 0 0 / {{ darkness_level }}%);">
+        </div>
         <div class="absolute inset-0 z-10 flex items-center  px-4 lg:px-0">
           <div class="grid grid-cols-4 lg:grid-cols-12 text-properti-white lg:container">
             <h1
@@ -48,7 +59,7 @@
             </h1>
             {{ if summary }}
               <div
-                class="bard text-base-large font-light mt-6 col-start-1 col-end-5 lg:col-start-3 lg:col-end-11 xl:col-start-4 xl:col-end-10 text-center">
+                class="bard text-base-large font-light mt-6 col-start-1 col-end-5 lg:col-start-3 lg:col-end-11 xl:col-start-4 xl:col-end-10 text-center ">
                 {{ summary }}
               </div>
             {{ /if }}
@@ -72,17 +83,19 @@
     </div>
     {{ if layout != "three" }}
       <div class="{{if layout == "one"}} lg:col-start-8 lg:col-end-12 xl:col-start-9 xl:col-end-12
-                   {{elseif layout == "two"}} lg:col-start-1 lg:col-end-13 lg:grid lg:grid-cols-12 container {{/if}}
-                   col-start-1 col-end-4 mt-8 content-center lg:mt-0 lg:py-4">
-        <h1
-          class="{{if layout == "one"}} pt-8 lg:pt-12
+                   {{elseif layout == "two"}} lg:col-start-1 lg:col-end-13 lg:grid lg:grid-cols-12 container relative z-10 {{/if}}
+                   col-start-1 col-end-5  content-center lg:mt-0 ">
+        {{ if heading }}
+          <h1
+            class="{{if layout == "one"}} pt-8 lg:pt-12
                    {{elseif layout == "two"}} pt-8 lg:pt-12 lg:col-start-1 lg:col-end-5
                    {{/if}} text-3xl font-bold lg:text-4xl">
-          {{ heading }}
-        </h1>
+            {{ heading }}
+          </h1>
+        {{ /if }}
         {{ if summary }}
           <div
-            class="bard text-base-large {{if layout == "one"}} pt-8 lg:pt-12 {{elseif layout == "two"}} pt-8 lg:pt-12 lg:col-start-6 lg:col-end-10 {{/if}} font-light">
+            class="bard text-base-large {{if layout == "one"}} pt-8 lg:pt-12 {{elseif layout == "two"}} {{if heading}} pt-8 lg:pt-12 lg:col-start-6 lg:col-end-10 {{else}} pt-8 lg:pt-12 lg:col-start-1 lg:col-end-5 {{/if}} {{/if}} font-light">
             {{ summary }}
           </div>
         {{ /if }}
@@ -90,7 +103,7 @@
           <div
             class="{{if layout == "one"}} pt-8 lg:pt-12 flex flex-col lg:items-start {{elseif layout == "two"}} flex flex-col lg:items-end pt-8 lg:pt-12 lg:col-start-11 lg:col-end-13 {{/if}}">
             <div
-              class="{{if layout == "one"}}  flex flex-col gap-4 lg:items-start {{elseif layout == "two"}} flex flex-col gap-4 lg:items-start {{/if}}">
+              class="{{if layout == "one"}}  flex flex-col gap-2 lg:gap-4 lg:items-start {{elseif layout == "two"}} flex flex-col gap-2 lg:gap-4 lg:items-start {{/if}}">
               {{ buttons }}
                 {{ partial:button :label="button_label" :link="button_link" :detail="detail_color" }}
               {{ /buttons }}

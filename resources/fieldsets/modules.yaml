@@ -19,3 +19,8 @@ fields:
               fields:
                 -
                   import: content
+            split_content:
+              display: 'Split Content'
+              fields:
+                -
+                  import: split_content

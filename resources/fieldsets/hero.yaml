@@ -1,35 +1,6 @@
 title: Hero
 fields:
   -
-    handle: layout
-    field:
-      options:
-        -
-          key: one
-          value: One
-        -
-          key: two
-          value: Two
-        -
-          key: three
-          value: Three
-      type: select
-      display: Layout
-      default: one
-      width: 75
-  -
-    handle: darkness_level
-    field:
-      step: 5
-      default: 50
-      type: range
-      display: 'Darkness Level'
-      width: 25
-      if:
-        layout: 'equals three'
-  -
-    import: detail_color
-  -
     handle: background_color
     field:
       options:
@@ -45,13 +16,43 @@ fields:
       default: white
       type: select
       display: 'Background Color'
+      width: 25
+  -
+    import: detail_color
+  -
+    handle: layout
+    field:
+      options:
+        -
+          key: one
+          value: One
+        -
+          key: two
+          value: Two
+        -
+          key: three
+          value: Three
+      type: select
+      display: Layout
+      default: one
+      width: 25
+  -
+    handle: darkness_level
+    field:
+      step: 5
+      default: 50
+      type: range
+      display: 'Darkness Level'
+      width: 25
+      if:
+        layout: 'equals three'
   -
     handle: asset
     field:
       max_files: 1
       container: assets
       type: assets
-      display: Asset
+      display: Image/Video
   -
     handle: heading
     field:
@@ -65,8 +66,6 @@ fields:
         - italic
         - unorderedlist
         - orderedlist
-        - removeformat
-        - quote
         - anchor
       remove_empty_nodes: false
       type: bard

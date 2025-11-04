@@ -5,8 +5,10 @@ fields:
     field:
       type: text
       display: 'Button Label'
+      width: 50
   -
     handle: button_link
     field:
       type: link
       display: 'Button Link'
+      width: 50

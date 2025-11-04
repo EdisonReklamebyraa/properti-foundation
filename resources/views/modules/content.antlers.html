@@ -38,7 +38,7 @@
           {{ if assets | count == 1 }}
             {{ assets }}
               <div
-                class="col-start-1  {{if image_width == "full_width"}} lg:col-start-1 col-end-5  lg:col-end-13 {{elseif image_width == "text_width" }} lg:col-end-13 lg:col-start-8 {{/if}} [&>img]:rounded-sm">
+                class="col-start-1  {{if image_width == "full_width"}} lg:col-start-1 col-end-5  lg:col-end-13 {{elseif image_width == "text_width" }} col-end-5  lg:col-end-13 lg:col-start-8 {{/if}} [&>img]:rounded-sm">
                 <img class="w-full h-full " src="{{ url }}
             " alt="">
               </div>
@@ -72,7 +72,7 @@
                 </div>
               </div>
             </div>
-            <div class="w-full flex justify-between items-center col-start-1 lg:col-end-13">
+            <div class="w-full flex justify-between items-center col-start-1 col-end-5 lg:col-end-13">
               <figcaption
                 class="col-start-1 col-end-5 flex gap-4 w-full items-baseline 
          {{ if image_width == 'full_width' }} {{ elseif image_width == 'text_width' }} lg:col-end-13 lg:col-start-8 {{ /if }}">
@@ -95,7 +95,7 @@
           {{ /if }}
           {{ if assets | count < 3 }}
             <figcaption
-              class="col-start-1 col-end-8 flex gap-4 items-baseline pt-4
+              class="col-start-1 col-end-5 lg:col-end-8 flex gap-4 items-baseline pt-4
          {{ if image_width == 'full_width' }} {{ elseif image_width == 'text_width' }} lg:col-end-13 lg:col-start-8 {{ /if }}">
               <span
                 class="shrink-0 {{if detail == "green"}} text-properti-detail-green {{elseif detail == "brown"}} text-properti-detail-brown {{/if}}">
