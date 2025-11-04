@@ -16,16 +16,16 @@
       </div>
     {{ else }}
       {{ if heading }}
-        <div class="pt-8 col-start-1 col-end-5 lg:col-end-6">
+        <div class=" col-start-1 col-end-5 lg:col-end-6">
           <h1 class="text-3xl">{{ heading }}</h1>
         </div>
       {{ /if }}
     {{ /if }}
     <div
-      class="bard font-inter {{if lead and heading}} pt-8 {{else}} {{/if}} col-start-1 col-end-5 lg:col-start-8 lg:col-end-13">
+      class="bard font-inter text-base-normal {{if lead and heading}} pt-8 {{else}} {{/if}} col-start-1 col-end-5 lg:col-start-8 lg:col-end-13">
       {{ text }}
       {{ if buttons }}
-        <div class="mt-8 flex flex-col  gap-4">
+        <div class="buttons mt-8 flex flex-col gap-4">
           {{ buttons }}
             {{ partial:button :label="button_label" :link="button_link" :detail="detail" }}
           {{ /buttons }}
@@ -61,7 +61,7 @@
               <div class="swiper contentSwiper h-[500px]">
                 <div class="swiper-wrapper">
                   {{ assets }}
-                    <div class="swiper-slide !w-auto cursor-pointer">
+                    <div class="swiper-slide lg:!w-auto cursor-pointer">
                       {{ if is_image }}
                         <img class="block h-full w-auto max-w-none object-cover rounded-sm" src="{{ url }}" alt="">
                       {{ elseif is_video }}
@@ -74,7 +74,7 @@
             </div>
             <div class="w-full flex justify-between items-center col-start-1 col-end-5 lg:col-end-13">
               <figcaption
-                class="col-start-1 col-end-5 flex gap-4 w-full items-baseline 
+                class="col-start-1 col-end-5 lg:col-end-8 flex gap-4 w-full items-baseline 
          {{ if image_width == 'full_width' }} {{ elseif image_width == 'text_width' }} lg:col-end-13 lg:col-start-8 {{ /if }}">
                 <span
                   class="shrink-0 {{if detail == "green"}} text-properti-detail-green {{elseif detail == "brown"}} text-properti-detail-brown {{/if}}">
@@ -95,7 +95,7 @@
           {{ /if }}
           {{ if assets | count < 3 }}
             <figcaption
-              class="col-start-1 col-end-5 lg:col-end-8 flex gap-4 items-baseline pt-4
+              class="col-start-1 col-end-5 lg:col-end-5 flex gap-4 items-baseline pt-4
          {{ if image_width == 'full_width' }} {{ elseif image_width == 'text_width' }} lg:col-end-13 lg:col-start-8 {{ /if }}">
               <span
                 class="shrink-0 {{if detail == "green"}} text-properti-detail-green {{elseif detail == "brown"}} text-properti-detail-brown {{/if}}">

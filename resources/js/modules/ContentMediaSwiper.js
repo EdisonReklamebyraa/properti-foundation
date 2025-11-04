@@ -1,4 +1,3 @@
-// modules/ContentMediaSwiper.js
 import Swiper from "swiper";
 import { Pagination, Navigation } from "swiper/modules";
 import "swiper/css";

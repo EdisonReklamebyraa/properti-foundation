@@ -14,6 +14,7 @@
   --text-4xl: 42px;
   --text-3xl: 34px;
   --text-base-large: 19px;
+  --text-base-normal: 17px;
 
   --font-inter: "Inter", sans-serif;
 }
@@ -76,6 +77,16 @@ h2 {
 
 .content-section[data-bg]:not([data-bg="white"]):has(+ .content-section[data-bg]:not([data-bg="white"])) {
   margin-bottom: 0 !important;
+}
+
+.bard a {
+  text-decoration: underline;
+}
+.bard .buttons a {
+  text-decoration: none;
+}
+.bard .buttons a:hover {
+  text-decoration: none;
 }
 
 .bard {
