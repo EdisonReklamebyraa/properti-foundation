@@ -25,71 +25,26 @@ fields:
       if:
         background_color: 'equals white'
   -
-    handle: heading
-    field:
-      type: text
-      display: Heading
-  -
-    handle: lead
-    field:
-      type: textarea
-      display: Lead
-  -
-    handle: text
-    field:
-      remove_empty_nodes: false
-      type: bard
-      display: Text
-      buttons:
-        - h3
-        - bold
-        - italic
-        - unorderedlist
-        - orderedlist
-        - removeformat
-        - quote
-        - anchor
-  -
-    handle: buttons
+    handle: content
     field:
       type: replicator
-      display: Buttons
+      display: Content
       sets:
-        new_set_group:
-          display: 'New Set Group'
+        items:
+          display: Items
           sets:
-            button:
-              display: Button
+            header:
+              display: Header
               fields:
                 -
-                  import: button
-  -
-    handle: media
-    field:
-      type: group
-      display: Media
-      fields:
-        -
-          handle: assets
-          field:
-            container: assets
-            type: assets
-            display: Assets
-        -
-          handle: caption
-          field:
-            type: textarea
-            display: Caption
-        -
-          handle: image_width
-          field:
-            options:
-              -
-                key: full_width
-                value: 'Full Width'
-              -
-                key: text_width
-                value: 'Text Width'
-            default: 'Full Width'
-            type: select
-            display: 'Image Width'
+                  import: content_header
+            text_content:
+              display: 'Text Content'
+              fields:
+                -
+                  import: content_text
+            media:
+              display: Media
+              fields:
+                -
+                  import: content_media

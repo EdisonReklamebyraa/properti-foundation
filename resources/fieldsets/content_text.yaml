@@ -1,0 +1,53 @@
+title: Text
+fields:
+  -
+    handle: lead
+    field:
+      buttons:
+        - bold
+        - italic
+        - removeformat
+        - anchor
+      remove_empty_nodes: false
+      type: bard
+      display: Lead
+  -
+    handle: block_content
+    field:
+      buttons:
+        - h2
+        - bold
+        - italic
+        - unorderedlist
+        - orderedlist
+        - removeformat
+        - anchor
+      remove_empty_nodes: false
+      type: bard
+      display: Content
+      sets:
+        items:
+          display: Items
+          sets:
+            buttons:
+              display: Buttons
+              fields:
+                -
+                  handle: buttons
+                  field:
+                    type: replicator
+                    display: Buttons
+                    sets:
+                      items:
+                        display: Items
+                        sets:
+                          button:
+                            display: Button
+                            fields:
+                              -
+                                import: button
+            media:
+              display: Media
+              fields:
+                -
+                  import: content_media

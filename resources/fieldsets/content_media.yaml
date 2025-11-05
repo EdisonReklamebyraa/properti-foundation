@@ -1,0 +1,26 @@
+title: Media
+fields:
+  -
+    handle: media_source
+    field:
+      container: assets
+      type: assets
+      display: Media
+  -
+    handle: caption
+    field:
+      type: textarea
+      display: Caption
+  -
+    handle: media_width
+    field:
+      options:
+        -
+          key: full_width
+          value: 'Full Width'
+        -
+          key: text_width
+          value: 'Text Width'
+      default: 'Full Width'
+      type: select
+      display: 'Media Width'
