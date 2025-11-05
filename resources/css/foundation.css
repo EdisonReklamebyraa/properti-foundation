@@ -241,7 +241,6 @@ h2 {
     margin-top: 0.5rem;
   }
   & a {
-    /* color: red; */
     text-decoration: underline;
     &:hover {
       text-decoration: underline;
@@ -256,7 +255,3 @@ h2 {
 .block-content:has(+ .text-width-media) {
   margin-bottom: 32px;
 }
-
-/* .text-width-media + .block-content {
-  margin-bottom: 32px;
-} */
