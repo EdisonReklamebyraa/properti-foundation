@@ -1,8 +1,9 @@
-<div class="mb-16 col-start-1 col-end-5 lg:col-end-13 [&>img]:rounded-sm grid-cols-4 grid lg:grid-cols-12 gap-5 ">
+<div
+  class="mb-16 col-start-1 col-end-5 lg:col-end-13 [&>img]:rounded-sm grid-cols-4 grid lg:grid-cols-12 gap-5 {{if media_width == "text_width"}} text-width-media {{/if}}">
   {{ if media_source | count == 1 }}
     {{ media_source }}
       <div
-        class="col-start-1  {{if media_width == "full_width"}} lg:col-start-1 col-end-5  lg:col-end-13 {{elseif media_width == "text_width" }} col-end-5  lg:col-end-13 lg:col-start-8 {{/if}} [&>img]:rounded-sm">
+        class="col-start-1  {{if media_width == "full_width"}} lg:col-start-1 col-end-5  lg:col-end-13 {{elseif media_width == "text_width" }}  col-end-5  lg:col-end-13 lg:col-start-8 {{/if}} [&>img]:rounded-sm">
         <img class="w-full h-full " src="{{ glide:url height="500" width="560" }}
             " alt="">
       </div>
