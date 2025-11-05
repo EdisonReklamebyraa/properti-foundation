@@ -1,6 +1,9 @@
 title: 'Split Content'
 fields:
   -
+    handle: background_color
+    field: content.background_color
+  -
     handle: content
     field:
       type: replicator
@@ -56,6 +59,3 @@ fields:
                             fields:
                               -
                                 import: button
-  -
-    handle: background_color
-    field: content.background_color
