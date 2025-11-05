@@ -106,7 +106,7 @@ h2 {
     padding-bottom: 4rem;
   }
   p + h2 {
-    margin-top: 4.5rem;
+    margin-top: 2.5rem;
   }
 
   h2 + p {
@@ -219,16 +219,20 @@ h2 {
     font-weight: 650;
   }
   & ul {
-    margin-top: 1rem;
-    padding-block: 1rem;
+    padding-block: 1.5rem;
     list-style: none;
   }
   & li {
     list-style-position: outside;
-    list-style: inside;
+    /* list-style: inside; */
+  }
+  & ul li {
+    list-style: disc inside;
+  }
+  & ol li {
+    list-style: decimal inside;
   }
   & li > p {
-    font-size: 16px;
     font-style: normal;
     font-weight: 400;
     letter-spacing: -0.32px;
@@ -236,9 +240,9 @@ h2 {
     margin: 0;
   }
   & ol {
-    list-style: decimal;
+    /* list-style: decimal;
     padding-left: 2rem;
-    margin-top: 0.5rem;
+    margin-top: 0.5rem; */
   }
   & a {
     text-decoration: underline;
