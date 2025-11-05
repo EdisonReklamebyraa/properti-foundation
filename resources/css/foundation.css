@@ -89,6 +89,13 @@ h2 {
   text-decoration: none;
 }
 
+.lead-bard {
+  p {
+    font-size: 24px;
+    font-weight: 300;
+  }
+}
+
 .bard {
   font-family: var(--font-seasonsans);
   h2 {
