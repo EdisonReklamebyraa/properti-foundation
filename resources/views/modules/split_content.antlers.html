@@ -1,30 +1,38 @@
 <section id="{{ type }}-{{ id }}" data-bg="{{ background_color }}"
-  class="content-section font-inter mb-12 lg:mb-16 px-4 lg:px-0
-  {{ if background_color == 'green' }} py-8 bg-properti-green text-properti-white {{ elseif background_color == 'gray' }} py-8 bg-properti-gray {{ /if }}">
-  <div class="lg:container px-4 lg:px-0 grid grid-cols-4 lg:grid-cols-12">
+  class="split-content font-inter mb-12 lg:mb-24 px-4 lg:px-0 rounded-sm
+  {{ if background_color == 'green' }} py-8 bg-properti-green text-properti-white {{ elseif background_color == 'gray' }} py-8 bg-properti-gray {{ else }} border-t {{ /if }}">
+  <div class="lg:container px-4 lg:px-0 grid grid-cols-4 lg:grid-cols-12 grid-flow-dense pt-8 h-auto items-stretch">
     {{ content }}
-      <div class="col-start-1 col-end-5 lg:col-en-6">
+      <div
+        class="splitContent flex flex-col mb-8 lg:m-0
+             {{ if not text_content }} self-stretch h-full justify-between  {{ else }} self-start {{ /if }}
+             {{if flip_content}} lg:col-start-8 lg:col-end-13 col-start-1 col-end-5
+             {{else}} col-start-1 col-end-5 lg:col-end-6 {{/if}}">
         {{ if heading }}
-          <h2>{{ heading }}</h2>
+          <h2 class="mb-4 lg:mb-7.5 font-medium font-inter">{{ heading }}</h2>
         {{ /if }}
         {{ if text_content }}
-          <div class="bard mt-4 lg:mt-7.5 ">
+          <div class="bard">
             {{ text_content }}
           </div>
         {{ /if }}
         {{ if buttons }}
-          <div class="mt-8 flex flex-col  gap-4">
+          <div class="{{ if text_content }} mt-8 {{ else }} mt-0 mb-8 lg:mb-0 {{ /if }} flex flex-col gap-4">
             {{ buttons }}
               {{ partial:button :label="button_label" :link="button_link" :detail="detail" }}
             {{ /buttons }}
           </div>
         {{ /if }}
       </div>
-      <div class="lg:col-start-7 lg:col-end-13 col-start-1 col-end-5">
-        <img class="w-full " src="{{ asset }}" alt="">
+
+      <div
+        class="splitContentImage self-stretch h-full min-h-[450px] max-h-[815px]
+             {{if flip_content}} col-start-1 col-end-5 lg:col-end-7
+             {{else}} lg:col-start-7 lg:col-end-13 col-start-1 col-end-5 {{/if}}">
+        <img class="w-full h-full object-cover rounded-sm" src="{{ glide:asset width='768' fit='crop_focal' }}"
+          alt="{{ asset.alt }}">
       </div>
     {{ /content }}
   </div>
-
 
 </section>

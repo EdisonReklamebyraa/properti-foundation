@@ -1,6 +1,9 @@
 title: 'Split Content'
 fields:
   -
+    handle: background_color
+    field: content.background_color
+  -
     handle: content
     field:
       type: replicator
@@ -36,13 +39,6 @@ fields:
                     type: bard
                     display: 'Text Content'
                 -
-                  handle: asset
-                  field:
-                    max_files: 1
-                    container: assets
-                    type: assets
-                    display: Asset
-                -
                   handle: buttons
                   field:
                     type: replicator
@@ -56,6 +52,10 @@ fields:
                             fields:
                               -
                                 import: button
-  -
-    handle: background_color
-    field: content.background_color
+                -
+                  handle: asset
+                  field:
+                    max_files: 1
+                    container: assets
+                    type: assets
+                    display: Asset

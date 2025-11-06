@@ -15,6 +15,7 @@
   --text-3xl: 34px;
   --text-base-large: 19px;
   --text-base-normal: 17px;
+  --radius-sm: 5px;
 
   --font-inter: "Inter", sans-serif;
 }
@@ -77,6 +78,9 @@ h2 {
 
 .content-section[data-bg]:not([data-bg="white"]):has(+ .content-section[data-bg]:not([data-bg="white"])) {
   margin-bottom: 0 !important;
+}
+.split-content[data-bg]:not([data-bg="white"]):has(+ .split-content[data-bg]:not([data-bg="white"])) {
+  margin-bottom: 16px !important;
 }
 
 .bard a {
@@ -173,6 +177,7 @@ h2 {
     font-size: 17px;
     font-family: var(--font-inter);
     font-weight: 300;
+    /* line-height: 140%; */
   }
 
   h5 {
