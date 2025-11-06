@@ -15,6 +15,7 @@
   --text-3xl: 34px;
   --text-base-large: 19px;
   --text-base-normal: 17px;
+  --radius-sm: 5px;
 
   --font-inter: "Inter", sans-serif;
 }

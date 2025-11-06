@@ -39,13 +39,6 @@ fields:
                     type: bard
                     display: 'Text Content'
                 -
-                  handle: asset
-                  field:
-                    max_files: 1
-                    container: assets
-                    type: assets
-                    display: Asset
-                -
                   handle: buttons
                   field:
                     type: replicator
@@ -59,3 +52,10 @@ fields:
                             fields:
                               -
                                 import: button
+                -
+                  handle: asset
+                  field:
+                    max_files: 1
+                    container: assets
+                    type: assets
+                    display: Asset
