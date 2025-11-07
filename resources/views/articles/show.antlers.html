@@ -1,0 +1,30 @@
+<section id="{{ type }}-{{ id }}"
+  class="w-screen mb-12 pt-12 font-inter {{ if background_color == 'green' }} py-8 bg-properti-green text-properti-white {{ elseif background_color == 'gray' }} py-8 bg-properti-gray {{ /if }}">
+  <div class="lg:container  ">
+    <div class="lg:px-0 grid-cols-12 grid mb-16">
+      {{ if border_top }}
+        <hr class=" col-start-1 col-end-5 lg:col-end-13 mb-14">
+      {{ /if }}
+      <h2 class="mb-8 px-4 col-start-1 col-end-5 lg:col-end-8 ">{{ title }}</h2>
+      {{ if main_image }}
+        <div class="col-start-1 lg:col-end-13">
+          <img class="w-full" src="{{ glide:main_image height="750" width="1372" }}" alt="">
+        </div>
+      {{ /if }}
+      {{ if main_image_caption }}
+        <figcaption class="col-start-1 col-end-5  flex gap-4 w-full items-baseline pt-4">
+          <span
+            class="shrink-0 {{if detail == "green"}} text-properti-detail-green {{elseif detail == "brown"}} text-properti-detail-brown {{/if}}">
+            {{ svg:arrow-right class=" w-2.5 h-auto inline-block" }}
+          </span>
+          {{ main_image_caption }}
+        </figcaption>
+      {{ /if }}
+    </div>
+    {{ if content }}
+      {{# <div class="col-start-1 col-end-5 lg:col-end-13"> #}}
+      {{ partial:modules/content :border_top="false" }}
+      {{# </div> #}}
+    {{ /if }}
+  </div>
+</section>

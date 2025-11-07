@@ -85,6 +85,7 @@ h2 {
 
 .bard a {
   text-decoration: underline;
+  text-underline-offset: 2px;
 }
 .bard .buttons a {
   text-decoration: none;
@@ -120,22 +121,6 @@ h2 {
     margin-top: 1.625rem;
   }
 
-  h2 + h3 {
-    margin-top: 1.625rem;
-  }
-  h4 + p {
-    margin-top: 1.625rem;
-  }
-  h2 + h4 {
-    margin-top: 1.625rem;
-  }
-  h2 + h5 {
-    margin-top: 1.625rem;
-  }
-  h2 + h6 {
-    margin-top: 1.625rem;
-  }
-
   img + div > h2 {
     margin-top: 2rem;
   }
@@ -144,52 +129,19 @@ h2 {
     margin-top: 0rem;
   }
 
-  h3 + p {
-    margin-top: 1.625rem;
-  }
-  p + h3 {
-    margin-top: 4.5rem;
-  }
-
   ul + p {
     margin-top: 1.625rem;
   }
 
-  h2 + h3 {
-    margin-top: 2.25rem;
-  }
-
-  h3 {
-    font-size: 22px;
-    font-style: normal;
-    font-weight: 500;
-    line-height: 120%;
-  }
-  h4 {
-    font-size: 18px;
-  }
-
-  h5 + p {
-    margin-top: 32px;
+  .buttons + h2 {
+    margin-top: 1.625rem;
   }
 
   p {
     font-size: 17px;
     font-family: var(--font-inter);
     font-weight: 300;
-    /* line-height: 140%; */
-  }
-
-  h5 {
-    font-size: 16px;
-    line-height: 140%;
-    letter-spacing: -0.32%;
-
-    @media (min-width: 71rem) {
-      font-size: 22px;
-      line-height: 140%;
-      letter-spacing: -0.45px;
-    }
+    -webkit-font-smoothing: antialiased;
   }
 
   & p + p {
@@ -207,7 +159,7 @@ h2 {
 
   & p > strong {
     font-weight: 650;
-    font-size: 18px;
+    font-size: 17px;
   }
   & a[href=""],
   & a:not([href]) {
@@ -223,31 +175,19 @@ h2 {
   strong {
     font-weight: 650;
   }
-  & ul {
-    padding-block: 1.5rem;
-    list-style: none;
-  }
   & li {
-    list-style-position: outside;
-    /* list-style: inside; */
   }
   & ul li {
     list-style: disc inside;
   }
-  & ol li {
-    list-style: decimal inside;
-  }
   & li > p {
     font-style: normal;
-    font-weight: 400;
-    letter-spacing: -0.32px;
+    font-weight: 300;
     display: inline;
     margin: 0;
   }
-  & ol {
-    /* list-style: decimal;
-    padding-left: 2rem;
-    margin-top: 0.5rem; */
+  & ol li {
+    list-style: decimal inside;
   }
   & a {
     text-decoration: underline;

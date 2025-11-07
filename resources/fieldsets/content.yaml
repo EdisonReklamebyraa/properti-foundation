@@ -48,3 +48,13 @@ fields:
               fields:
                 -
                   import: content_media
+            fact_box:
+              display: 'Fact Box'
+              fields:
+                -
+                  import: fact_box
+            quote_block:
+              display: 'Quote Block'
+              fields:
+                -
+                  import: quote_block

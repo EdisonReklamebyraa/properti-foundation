@@ -46,8 +46,3 @@ fields:
                             fields:
                               -
                                 import: button
-            media:
-              display: Media
-              fields:
-                -
-                  import: content_media
