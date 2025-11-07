@@ -1,8 +1,8 @@
 <section id="{{ type }}-{{ id }}" data-bg="{{ background_color }}"
-  class="content-section font-inter mb-12 lg:mb-16 px-4 lg:px-0
+  class="content-section font-inter mb-8 lg:mb-16 px-4 lg:px-0
   {{ if background_color == 'green' }} py-8 bg-properti-green text-properti-white {{ elseif background_color == 'gray' }} py-8 bg-properti-gray {{ /if }}">
   <div
-    class="lg:container grid grid-cols-4 lg:grid-cols-12  {{if border_top == true }} border-t border-properti-black {{/if}}">
+    class="lg:container grid grid-cols-4 gap-x-5 lg:grid-cols-12  {{if border_top == true }} border-t border-properti-black {{/if}}">
     {{ content }}
       {{ if heading }}
         <div class="col-start-1 col-end-5 lg:col-end-6 {{if background_color == "white"}} mt-4 lg:mt-8 {{/if}}">
@@ -11,22 +11,38 @@
           {{ /if }}
         </div>
       {{ /if }}
-      {{ if lead }}
-        <div class="lead-bard mb-8 lg:mb-0 font-inter col-start-1 col-end-5 lg:col-end-6 ">
+    {{ /content }}
+    {{ if summary }}
+      <div class="lead-bard mb-8 lg:mb-0 font-inter col-start-1 col-end-5 lg:col-end-6 antialiased ">
+        {{ summary }}
+      </div>
+    {{ elseif lead }}
+      {{ content }}
+        <div class="lead-bard mb-8 lg:mb-0 font-inter col-start-1 col-end-5 lg:col-end-6 antialiased">
           {{ lead }}
         </div>
-      {{ else }}
+      {{ /content }}
+    {{ else }}
+      {{ content }}
         {{ if heading }}
           <div class=" col-start-1 col-end-5 lg:col-end-6">
             <h1 class="text-3xl mb-8">{{ heading }}</h1>
           </div>
         {{ /if }}
-      {{ /if }}
+      {{ /content }}
+    {{ /if }}
+    {{ content }}
       {{ if block_content }}
         {{ partial:block_content }}
       {{ /if }}
       {{ if media_source }}
         {{ partial:content_media }}
+      {{ /if }}
+      {{ if fact_content }}
+        {{ partial:fact_box }}
+      {{ /if }}
+      {{ if quote }}
+        {{ partial:quote_block }}
       {{ /if }}
     {{ /content }}
   </div>

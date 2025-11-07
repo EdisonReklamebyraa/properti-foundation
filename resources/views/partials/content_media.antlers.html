@@ -1,5 +1,5 @@
 <div
-  class="mb-16 col-start-1 col-end-5 lg:col-end-13 [&>img]:rounded-sm grid-cols-4 grid lg:grid-cols-12 gap-5 {{if media_width == "text_width"}} text-width-media {{/if}}">
+  class="lg:mb-16 mb-8 col-start-1 col-end-5 lg:col-end-13 [&>img]:rounded-sm grid-cols-4 grid lg:grid-cols-12 gap-x-5 {{if media_width == "text_width"}} text-width-media {{/if}}">
   {{ if media_source | count == 1 }}
     {{ media_source }}
       <div
@@ -8,7 +8,7 @@
           <img class="w-full h-full " src="{{ glide:url height="500" width="560" }}
             " alt="">
         {{ elseif media_width == "full_width" }}
-          <img class="w-full h-full " src="{{ glide:url height="750" width="1370" }}
+          <img class="w-full h-full " src="{{ glide:url height="750" width="1372" }}
             " alt="">
         {{ /if }}
       </div>
@@ -44,7 +44,7 @@
     </div>
     <div class="w-full flex justify-between items-center col-start-1 col-end-5 lg:col-end-13">
       <figcaption
-        class="col-start-1 col-end-5 lg:col-end-8 flex gap-4 w-full items-baseline 
+        class="col-start-1 col-end-5 lg:col-end-8 flex gap-4 w-full items-baseline pt-4
          {{ if media_width == 'full_width' }} {{ elseif media_width == 'text_width' }} lg:col-end-13 lg:col-start-8 {{ /if }}">
         <span
           class="shrink-0 {{if detail == "green"}} text-properti-detail-green {{elseif detail == "brown"}} text-properti-detail-brown {{/if}}">
