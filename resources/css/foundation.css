@@ -111,11 +111,11 @@ h2 {
     padding-bottom: 4rem;
   }
   p + h2 {
-    margin-top: 2.5rem;
+    margin-top: 2rem;
   }
 
   h2 + p {
-    margin-top: 1.625rem;
+    margin-top: 1rem;
   }
   h2 + h2 {
     margin-top: 1.625rem;
@@ -134,7 +134,7 @@ h2 {
   }
 
   .buttons + h2 {
-    margin-top: 1.625rem;
+    margin-top: 4rem;
   }
 
   p {
@@ -178,7 +178,8 @@ h2 {
   & li {
   }
   & ul li {
-    list-style: disc inside;
+    list-style: disc;
+    margin-left: 1rem;
   }
   & li > p {
     font-style: normal;
