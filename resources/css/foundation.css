@@ -205,3 +205,11 @@ h2 {
 .block-content:has(+ .text-width-media) {
   margin-bottom: 32px;
 }
+
+.block-content + .full-width-media {
+  margin-bottom: 32px;
+}
+
+.block-content:has(+ .full-width-media) {
+  margin-bottom: 32px;
+}

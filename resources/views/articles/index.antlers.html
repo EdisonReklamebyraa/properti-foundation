@@ -3,7 +3,10 @@
   <div class="lg:container px-4 grid grid-cols-4 grid-flow-dense lg:grid-cols-12 gap-x-5 items-center relative ">
     {{ collection:articles limit="1" }}
       <div class="lg:col-start-2 lg:col-end-5">
-        <h2 class=" mb-4 "> <a class="before:absolute before:inset-0" href="{{ url }}">{{ title }}</a></h2>
+        <div class="shrink-0 mb-8 ">
+          {{ svg:arrow-wide class="w-5 h-auto inline-block text-properti-detail-green" }}
+        </div>
+        <h2 class="mb-4 "> <a class="before:absolute before:inset-0" href="{{ url }}">{{ title }}</a></h2>
         <div class="antialiased mb-4 text-base-large">{{ summary }}</div>
       </div>
       <picture class="lg:col-start-6 lg:col-end-13 col-start-1 col-end-5">

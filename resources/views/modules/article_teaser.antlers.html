@@ -1,0 +1,37 @@
+<section id="{{ type }}-{{ id }}" data-bg="{{ background_color }}"
+  class=" font-inter mb-8 lg:mb-16 px-4 lg:px-0 rounded-sm
+  {{ if background_color == 'green' }} pt-8 pb-8 lg:pt-16 lg:pb-22 bg-properti-green text-properti-white {{ elseif background_color == 'gray' }} pt-8 pb-8 lg:pt-16 lg:pb-22  bg-properti-gray {{ /if }}">
+  <div class="lg:container px-4 lg:px-0">
+    <div class="grid grid-cols-4 lg:grid-cols-12 gap-x-5 ">
+      <div class="col-start-1 col-end-5 lg:col-end-13 mb-8">
+        <div class="flex items-center justify-between w-full">
+          <h2 class="">{{ heading }}</h2>
+          <div class=" justify-end gap-4 w-full flex">
+            <button class="group article-button-prev cursor-pointer rounded-full border px-4 py-4 ">
+              {{ svg:arrow-left class="" }}
+            </button>
+            <button class="group article-button-next cursor-pointer rounded-full border px-4 py-4 ">
+              {{ svg:arrow-next class="" }}
+            </button>
+          </div>
+        </div>
+      </div>
+      <hr
+        class="col-start-1 col-end-5 lg:col-end-13 mb-8 lg:mb-12 {{if background_color == "gray"}} bg-properti-black {{elseif background_color == "green"}} bg-properti-white {{else}} bg-properti-black {{/if}}">
+      <div class="col-start-1 col-end-5 lg:col-end-3 buttons mb-8 lg:mb-0">
+        {{ partial:button :label="button_label" :link="button_link" }}
+      </div>
+      <div class="col-start-1 col-end-5 lg:col-start-4 lg:col-end-13">
+        <div class="swiper articleSwiper w-full">
+          <div class="swiper-wrapper">
+            {{ collection:articles }}
+              <div class="swiper-slide">
+                {{ partial:partials/teaser tall_image="true" }}
+              </div>
+            {{ /collection:articles }}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

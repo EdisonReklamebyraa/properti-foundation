@@ -1,0 +1,19 @@
+title: 'Article Teaser'
+fields:
+  -
+    handle: background_color
+    field: content.background_color
+  -
+    handle: heading
+    field:
+      type: text
+      display: Heading
+  -
+    import: button
+  -
+    handle: articles
+    field:
+      collections:
+        - articles
+      type: entries
+      display: Articles

@@ -1,5 +1,5 @@
 <div
-  class="lg:mb-16 mb-8 col-start-1 col-end-5 lg:col-end-13 [&>img]:rounded-sm grid-cols-4 grid lg:grid-cols-12 gap-x-5 {{if media_width == "text_width"}} text-width-media {{/if}}">
+  class="lg:mb-16 mb-8 col-start-1 col-end-5 lg:col-end-13 [&>img]:rounded-sm grid-cols-4 grid lg:grid-cols-12 gap-x-5 {{if media_width == "text_width"}} text-width-media {{else}} full-width-media {{/if}}">
   {{ if media_source | count == 1 }}
     {{ media_source }}
       <div
@@ -15,7 +15,7 @@
     {{ /media_source }}
   {{ elseif media_source | count == 2 }}
     {{ media_source[0] }}
-      <div class="col-start-1 col-end-5  lg:col-end-8 [&>img]:rounded-sm ">
+      <div class="col-start-1 col-end-5 mb-4 lg:mb-0 lg:col-end-8 [&>img]:rounded-sm ">
         <img class="w-full h-full" src="{{ url }}
             " alt="">
       </div>

@@ -1,15 +1,25 @@
 <div class="relative">
-  {{ if main_image }}
-    <img class="mb-6 rounded-sm" src="{{ glide:main_image width='445' height='280' fit='crop_focal' }}" width="480"
-      height="350" alt="{{ main_image.alt }}" loading="lazy">
-  {{ elseif seo_image }}
-    <img class="mb-6 rounded-sm" src="{{ glide:seo_image width='445' height='280' fit='crop_focal' }}" width="480"
-      height="350" alt="{{ main_image.alt }}" loading="lazy">
+  {{ if tall_image == "true" }}
+    {{ if main_image }}
+      <img class="mb-6 rounded-sm w-full" src="{{ glide:main_image width='328' height='373' fit='crop_focal' }}"
+        width="328" height="373" alt="{{ main_image.alt }}" loading="lazy">
+    {{ elseif seo_image }}
+      <img class="mb-6 rounded-sm w-full" src="{{ glide:seo_image width='328' height='373' fit='crop_focal' }}"
+        width="328" height="373" alt="{{ main_image.alt }}" loading="lazy">
+    {{ /if }}
+  {{ else }}
+    {{ if main_image }}
+      <img class="mb-6 rounded-sm w-full" src="{{ glide:main_image width='445' height='280' fit='crop_focal' }}"
+        width="445" height="280" alt="{{ main_image.alt }}" loading="lazy">
+    {{ elseif seo_image }}
+      <img class="mb-6 rounded-sm w-full" src="{{ glide:seo_image width='445' height='280' fit='crop_focal' }}"
+        width="445" height="280" alt="{{ main_image.alt }}" loading="lazy">
+    {{ /if }}
   {{ /if }}
   <h3 class="teaser-heading text-xl font-medium mb-4"> <a class="before:absolute before:inset-0" href="{{ url }}">
       {{ title }}
     </a></h3>
   {{ if summary }}
-    <p class="mb-4 antialiased">{{ summary }}</p>
+    <div class="mb-4 antialiased">{{ summary }}</div>
   {{ /if }}
 </div>

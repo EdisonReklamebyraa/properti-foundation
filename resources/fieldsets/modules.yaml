@@ -24,3 +24,8 @@ fields:
               fields:
                 -
                   import: split_content
+            article_teaser:
+              display: 'Article Teaser'
+              fields:
+                -
+                  import: article_teaser

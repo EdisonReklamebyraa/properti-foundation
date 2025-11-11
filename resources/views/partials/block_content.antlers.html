@@ -1,8 +1,9 @@
-<div class="bard font-inter text-base-normal lg:mb-16 col-start-1 col-end-5 lg:col-start-8 lg:col-end-13 block-content">
+<div
+  class="bard font-inter text-base-normal lg:mb-16 col-start-1 col-end-5 lg:col-start-8 lg:col-end-13 block-content ">
   {{ block_content }}
     {{ text }}
     {{ if buttons }}
-      <div class="buttons mt-8 flex flex-col gap-4">
+      <div class="buttons my-8 flex flex-col gap-4">
         {{ buttons }}
           {{ partial:button :label="button_label" :link="button_link" :detail="detail" }}
         {{ /buttons }}
