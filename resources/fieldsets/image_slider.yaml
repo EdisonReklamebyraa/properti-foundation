@@ -1,6 +1,11 @@
 title: 'Image Slider'
 fields:
   -
+    handle: background_color
+    field: content.background_color
+    config:
+      default: white
+  -
     handle: heading
     field:
       type: text
