@@ -15,7 +15,7 @@ fields:
     handle: block_content
     field:
       buttons:
-        - h2
+        - h3
         - bold
         - italic
         - unorderedlist
