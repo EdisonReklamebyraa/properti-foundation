@@ -1,39 +1,39 @@
 <div
-  class="lg:mb-16 mb-8 col-start-1 col-end-5 lg:col-end-13 [&>img]:rounded-sm grid-cols-4 grid lg:grid-cols-12 gap-x-5 {{if media_width == "text_width"}} text-width-media {{else}} full-width-media {{/if}}">
+  class="{{if media_width == "text_width"}} text-width-media {{else}} full-width-media {{/if}} col-start-1 col-end-5 mb-8 grid grid-cols-4 gap-x-5 lg:col-end-13 lg:mb-16 lg:grid-cols-12 [&>img]:rounded-sm">
   {{ if media_source | count == 1 }}
     {{ media_source }}
       <div
-        class="col-start-1  {{if media_width == "full_width"}} lg:col-start-1 col-end-5  lg:col-end-13 {{elseif media_width == "text_width" }}  col-end-5  lg:col-end-13 lg:col-start-8 {{/if}} [&>img]:rounded-sm">
+        class="{{if media_width == "full_width"}} lg:col-start-1 col-end-5  lg:col-end-13 {{elseif media_width == "text_width" }}  col-end-5  lg:col-end-13 lg:col-start-8 {{/if}} col-start-1 [&>img]:rounded-sm">
         {{ if media_width == "text_width" }}
-          <img class="w-full h-full " src="{{ glide:url height="500" width="560" }}
-            " alt="">
+          <img class="h-full w-full" src="{{ glide:url height="500" width="560" }}
+            " alt="" />
         {{ elseif media_width == "full_width" }}
-          <img class="w-full h-full " src="{{ glide:url height="750" width="1372" }}
-            " alt="">
+          <img class="h-full w-full" src="{{ glide:url height="750" width="1372" }}
+            " alt="" />
         {{ /if }}
       </div>
     {{ /media_source }}
   {{ elseif media_source | count == 2 }}
     {{ media_source[0] }}
-      <div class="col-start-1 col-end-5 mb-4 lg:mb-0 lg:col-end-8 [&>img]:rounded-sm ">
-        <img class="w-full h-full" src="{{ url }}
-            " alt="">
+      <div class="col-start-1 col-end-5 mb-4 lg:col-end-8 lg:mb-0 [&>img]:rounded-sm">
+        <img class="h-full w-full" src="{{ url }}
+            " alt="" />
       </div>
     {{ /media_source[0] }}
     {{ media_source[1] }}
       <div class="col-start-1 col-end-5 lg:col-start-8 lg:col-end-13 [&>img]:rounded-sm">
-        <img class="w-full h-full" src="{{ url }}
-            " alt="">
+        <img class="h-full w-full" src="{{ url }}
+            " alt="" />
       </div>
     {{ /media_source[1] }}
   {{ elseif media_source | count >= 3 }}
-    <div class="w-full col-start-1 col-end-5 lg:col-end-13 relative">
+    <div class="relative col-start-1 col-end-5 w-full lg:col-end-13">
       <div class="swiper contentSwiper h-[500px]">
         <div class="swiper-wrapper">
           {{ media_source }}
-            <div class="swiper-slide lg:!w-auto cursor-pointer">
+            <div class="swiper-slide cursor-pointer lg:!w-auto">
               {{ if is_image }}
-                <img class="block h-full w-auto max-w-none object-cover rounded-sm" src="{{ url }}" alt="">
+                <img class="block h-full w-auto max-w-none rounded-sm object-cover" src="{{ url }}" alt="" />
               {{ elseif is_video }}
                 <video class="block h-full w-auto max-w-none rounded-sm" autoplay loop src="{{ url }}"></video>
               {{ /if }}
@@ -42,22 +42,21 @@
         </div>
       </div>
     </div>
-    <div class="w-full flex justify-between items-center col-start-1 col-end-5 lg:col-end-13">
+    <div class="col-start-1 col-end-5 flex w-full items-center justify-between lg:col-end-13">
       <figcaption
-        class="col-start-1 col-end-5 lg:col-end-8 flex gap-4 w-full items-baseline pt-4
-         {{ if media_width == 'full_width' }} {{ elseif media_width == 'text_width' }} lg:col-end-13 lg:col-start-8 {{ /if }}">
+        class="{{ if media_width == 'full_width' }} {{ elseif media_width == 'text_width' }} lg:col-end-13 lg:col-start-8 {{ /if }} col-start-1 col-end-5 flex w-full items-baseline gap-4 pt-4 lg:col-end-8">
         <span
-          class="shrink-0 {{if detail == "green"}} text-properti-detail-green {{elseif detail == "brown"}} text-properti-detail-brown {{/if}}">
+          class="{{if detail == "green"}} text-properti-detail-green {{elseif detail == "brown"}} text-properti-detail-brown {{/if}} shrink-0">
           {{ svg:arrow-right class=" w-2.5 h-auto inline-block" }}
         </span>
         {{ caption }}
       </figcaption>
 
-      <div class="hidden justify-end gap-4 w-full col-start-1 col-end-5 lg:col-end-13 lg:flex">
-        <button class="group content-button-prev cursor-pointer rounded-full border px-4 py-4 ">
+      <div class="col-start-1 col-end-5 hidden w-full justify-end gap-4 lg:col-end-13 lg:flex">
+        <button class="group content-button-prev cursor-pointer rounded-full border px-4 py-4">
           {{ svg:arrow-left class="" }}
         </button>
-        <button class="group content-button-next cursor-pointer rounded-full border px-4 py-4 ">
+        <button class="group content-button-next cursor-pointer rounded-full border px-4 py-4">
           {{ svg:arrow-next class="" }}
         </button>
       </div>
@@ -65,10 +64,9 @@
   {{ /if }}
   {{ if media_source | count < 3 }}
     <figcaption
-      class="col-start-1 col-end-5 lg:col-end-5 flex gap-4 items-baseline pt-4
-         {{ if media_width == 'full_width' }} {{ elseif media_width == 'text_width' }} lg:col-end-13 lg:col-start-8 {{ /if }}">
+      class="{{ if media_width == 'full_width' }} {{ elseif media_width == 'text_width' }} lg:col-end-13 lg:col-start-8 {{ /if }} col-start-1 col-end-5 flex items-baseline gap-4 pt-4 lg:col-end-5">
       <span
-        class="shrink-0 {{if detail == "green"}} text-properti-detail-green {{elseif detail == "brown"}} text-properti-detail-brown {{/if}}">
+        class="{{if detail == "green"}} text-properti-detail-green {{elseif detail == "brown"}} text-properti-detail-brown {{/if}} shrink-0">
         {{ svg:arrow-right class=" w-2.5 h-auto inline-block  " }}
       </span>
       {{ caption }}

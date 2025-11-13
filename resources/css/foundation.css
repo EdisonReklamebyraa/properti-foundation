@@ -90,7 +90,8 @@ h2 {
   @apply text-h2;
 }
 
-h3 {
+h3,
+summary {
   @apply text-h3;
 }
 
@@ -182,6 +183,11 @@ h4 {
     margin-top: 4rem;
   }
 
+  div > p + img {
+    background-color: red;
+    margin-top: 2rem;
+  }
+
   p {
     @apply text-body;
     -webkit-font-smoothing: antialiased;
@@ -255,4 +261,23 @@ h4 {
 
 .full-width-media:has(+ .fact-box) {
   margin-bottom: 64px;
+}
+
+details .accordion-content {
+  max-height: 0;
+  overflow: hidden;
+  transition:
+    max-height 0.3s ease,
+    opacity 0.3s ease;
+  opacity: 0;
+}
+
+details[open] .accordion-content {
+  max-height: 2000px;
+  opacity: 1;
+}
+
+details .plus-icon,
+details .minus-icon {
+  transition: transform 0.3s ease;
 }

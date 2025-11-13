@@ -29,3 +29,8 @@ fields:
               fields:
                 -
                   import: article_teaser
+            accordion:
+              display: Accordion
+              fields:
+                -
+                  import: accordion
