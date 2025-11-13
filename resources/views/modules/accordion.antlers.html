@@ -1,0 +1,32 @@
+<section id="{{ type }}-{{ id }}" data-bg="{{ background_color }}"
+  class="content-section font-inter mb-8 lg:mb-16 px-4 lg:px-0
+  {{ if background_color == 'green' }} rounded py-8 lg:py-24 bg-properti-green text-properti-white {{ elseif background_color == 'gray' }} rounded py-8 lg:py-24 bg-properti-gray {{ /if }}">
+  <div class="grid grid-cols-4 lg:grid-cols-12  lg:container">
+    <h2 class="mb-8 col-start-1 col-end-5 lg:col-end-13">{{ heading }}</h2>
+    <hr class="mb-8 col-start-1 col-end-5 lg:col-end-13">
+    <div class="col-start-1 col-end-5 lg:col-start-4 lg:col-end-13 flex flex-col gap-8 bard">
+      {{ accordion_content }}
+        <details>
+          <summary class="flex w-full cursor-pointer items-center justify-between gap-8">
+            <h3>{{ item_heading }}</h3>
+            <span
+              class="plus-icon border p-2.5 rounded-full transition-transform duration-300">{{ svg:plus-icon }}</span>
+            <span
+              class="minus-icon hidden border p-2.5 rounded-full transition-transform duration-300">{{ svg:minus-icon }}</span>
+          </summary>
+          <div class="accordion-content mt-4">
+            {{ content }}
+              {{ if type == "text" }}
+                {{ text }}
+              {{ /if }}
+              {{ if type == "image" }}
+                <img class="w-full" src="{{ glide:image height="576" width="1025" }}" alt="">
+              {{ /if }}
+            {{ /content }}
+          </div>
+        </details>
+        <hr>
+      {{ /accordion_content }}
+    </div>
+  </div>
+</section>
