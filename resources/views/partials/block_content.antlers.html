@@ -3,7 +3,7 @@
   {{ block_content }}
     {{ text }}
     {{ if buttons }}
-      <div class="buttons my-8 flex flex-col gap-4">
+      <div class="buttons {{if not last}} my-8 {{else}} mt-8 {{/if}} flex flex-col gap-4">
         {{ buttons }}
           {{ partial:button :label="button_label" :link="button_link" :detail="detail" }}
         {{ /buttons }}

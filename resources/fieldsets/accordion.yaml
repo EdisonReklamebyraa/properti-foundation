@@ -2,7 +2,7 @@ title: Accordion
 fields:
   -
     handle: background_color
-    field: article_teaser.background_color
+    field: background_color.background_color
   -
     handle: heading
     field:
