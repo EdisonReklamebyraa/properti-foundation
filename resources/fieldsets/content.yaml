@@ -4,19 +4,7 @@ fields:
     import: detail_color
   -
     handle: background_color
-    field:
-      options:
-        -
-          key: white
-          value: White
-        -
-          key: green
-          value: Green
-        -
-          key: gray
-          value: Gray
-      type: select
-      display: 'Background Color'
+    field: background_color.background_color
   -
     handle: border_top
     field:

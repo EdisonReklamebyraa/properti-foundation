@@ -35,6 +35,10 @@
   --text-body--line-height: 1.4;
   --text-body--font-weight: 300;
 
+  --text-caption: clamp(1rem, 1.13vw, 1.063rem);
+  --text-caption--line-height: 1.2;
+  --text-caption--font-weight: 300;
+
   --text-detail: clamp(0.75rem, 0.93vw, 0.875rem);
   --text-detail--line-height: 1.2;
   --text-detail--font-weight: 500;
@@ -80,6 +84,10 @@
 
 html {
   font-family: Inter;
+  -webkit-font-smoothing: antialiased;
+}
+figcaption {
+  @apply text-caption;
 }
 
 h1 {
@@ -161,7 +169,7 @@ h4 {
   }
 
   h3 + p {
-    margin-top: 1rem;
+    margin-top: 0.5rem;
   }
   h3 + h3 {
     margin-top: 1.625rem;
@@ -215,7 +223,7 @@ h4 {
     text-decoration: unset;
   }
   & li + li {
-    margin-top: 0.5rem;
+    margin-top: 0.15rem;
   }
   & u {
     text-decoration: underline;
@@ -239,6 +247,11 @@ h4 {
   & ol li {
     list-style: decimal inside;
   }
+  ul,
+  ol {
+    padding-block: 1rem;
+  }
+
   & a {
     text-decoration: underline;
     &:hover {

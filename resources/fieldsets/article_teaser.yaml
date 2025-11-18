@@ -2,7 +2,7 @@ title: 'Article Teaser'
 fields:
   -
     handle: background_color
-    field: content.background_color
+    field: background_color.background_color
   -
     handle: heading
     field:

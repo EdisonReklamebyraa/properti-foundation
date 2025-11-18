@@ -2,60 +2,48 @@ title: 'Split Content'
 fields:
   -
     handle: background_color
-    field: content.background_color
+    field: background_color.background_color
   -
-    handle: content
+    handle: flip_content
+    field:
+      type: toggle
+      display: 'Flip Content'
+  -
+    handle: heading
+    field:
+      type: text
+      display: Heading
+  -
+    handle: text_content
+    field:
+      buttons:
+        - h3
+        - bold
+        - italic
+        - unorderedlist
+        - orderedlist
+        - anchor
+      remove_empty_nodes: false
+      type: bard
+      display: 'Text Content'
+  -
+    handle: buttons
     field:
       type: replicator
-      display: Content
+      display: Buttons
       sets:
-        new_set_group:
-          display: 'New Set Group'
+        item:
+          display: Item
           sets:
-            content:
-              display: Content
+            item:
+              display: Item
               fields:
                 -
-                  handle: flip_content
-                  field:
-                    type: toggle
-                    display: 'Flip Content'
-                -
-                  handle: heading
-                  field:
-                    type: text
-                    display: Heading
-                -
-                  handle: text_content
-                  field:
-                    buttons:
-                      - h3
-                      - bold
-                      - italic
-                      - unorderedlist
-                      - orderedlist
-                      - anchor
-                    remove_empty_nodes: false
-                    type: bard
-                    display: 'Text Content'
-                -
-                  handle: buttons
-                  field:
-                    type: replicator
-                    display: Buttons
-                    sets:
-                      new_set_group:
-                        display: 'New Set Group'
-                        sets:
-                          button:
-                            display: Button
-                            fields:
-                              -
-                                import: button
-                -
-                  handle: asset
-                  field:
-                    max_files: 1
-                    container: assets
-                    type: assets
-                    display: Asset
+                  import: button
+  -
+    handle: asset
+    field:
+      max_files: 1
+      container: assets
+      type: assets
+      display: Asset
