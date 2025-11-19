@@ -33,9 +33,9 @@
           {{ media_source }}
             <div class="swiper-slide cursor-pointer lg:!w-auto">
               {{ if is_image }}
-                <img class="block h-full w-auto max-w-none rounded-sm object-cover" src="{{ url }}" alt="" />
+                <img class="block h-full w-auto max-w-full rounded-sm object-cover" src="{{ url }}" alt="" />
               {{ elseif is_video }}
-                <video class="block h-full w-auto max-w-none rounded-sm" autoplay loop src="{{ url }}"></video>
+                <video class="block h-full w-auto max-w-full rounded-sm" autoplay loop muted src="{{ url }}"></video>
               {{ /if }}
             </div>
           {{ /media_source }}
