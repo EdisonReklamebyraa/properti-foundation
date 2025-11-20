@@ -7,7 +7,7 @@
           {{ svg:arrow-wide class="w-5 h-auto inline-block text-properti-detail-green" }}
         </div>
         <h2 class="mb-4 "> <a class="before:absolute before:inset-0" href="{{ url }}">{{ title }}</a></h2>
-        <div class="antialiased mb-4 text-base-large">{{ summary }}</div>
+        <div class="mb-4 article-summary">{{ summary }}</div>
       </div>
       <picture class="lg:col-start-6 lg:col-end-13 col-start-1 col-end-5">
         <source media="(max-width: 576px)" srcset="{{ glide:main_image width='480' height='350' fit='crop_focal' }}">
@@ -18,7 +18,7 @@
   </div>
 </section>
 
-<div class="container px-4 grid grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12 mb-24">
+<div class="container px-4 grid grid-cols-2 lg:grid-cols-3 gap-x-5 gap-y-12 mb-24">
   {{ collection:articles }}
     {{ if index > 0 }}
       {{ partial:partials/teaser showall="true" }}
