@@ -3,7 +3,6 @@
   {{ if background_color == 'green' }} py-8 lg:py-24 bg-properti-green text-properti-white {{ elseif background_color == 'gray' }} lg:py-24 py-8 bg-properti-gray {{ else }}  lg:container {{ /if }}">
   <hr class="{{if background_color == "white"}} bg-properti-black mb-8 {{else}} hidden {{/if}} ">
   <div class="lg:container px-4 lg:px-0 grid grid-cols-4 lg:grid-cols-12 grid-flow-dense  h-auto items-stretch">
-    {{# {{ content }} #}}
     <div
       class="splitContent flex flex-col mb-8 lg:m-0
              {{ if not text_content }} self-stretch h-full justify-between  {{ else }} self-start {{ /if }}
@@ -28,11 +27,16 @@
 
     <div
       class="splitContentImage self-stretch h-full min-h-[450px] max-h-[815px]
-             {{if flip_content}} col-start-1 col-end-5 lg:col-end-7
-             {{else}} lg:col-start-7 lg:col-end-13 col-start-1 col-end-5 {{/if}}">
+         {{ if flip_content }} col-start-1 col-end-5 lg:col-end-7
+         {{ else }} lg:col-start-7 lg:col-end-13 col-start-1 col-end-5 {{ /if }}">
+      {{#
+        <a class="w-full h-full" data-fslightbox="split-gallery" href="{{ asset:url }}">
+          <img class="w-full h-full object-cover rounded-sm" src="{{ glide:asset width='768' height='1000' fit='crop_focal' }}"
+            alt="{{ asset:alt }}">
+        </a>
+      #}}
       <img class="w-full h-full object-cover rounded-sm"
-        src="{{ glide:asset width='768' height="1000" fit='crop_focal' }}" alt="{{ asset.alt }}">
+        src="{{ glide:asset width='768' height='1000' fit='crop_focal' }}" alt="{{ asset:alt }}">
     </div>
-    {{# {{ /content }} #}}
   </div>
 </section>
