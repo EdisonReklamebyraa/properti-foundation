@@ -29,6 +29,11 @@ fields:
               fields:
                 -
                   import: article_teaser
+            image_slider:
+              display: 'Image Slider'
+              fields:
+                -
+                  import: image_slider
             accordion:
               display: Accordion
               fields:

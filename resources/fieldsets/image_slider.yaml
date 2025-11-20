@@ -1,0 +1,29 @@
+title: 'Image Slider'
+fields:
+  -
+    handle: background_color
+    field: content.background_color
+    config:
+      default: white
+  -
+    handle: heading
+    field:
+      type: text
+      display: Heading
+  -
+    handle: summary
+    field:
+      remove_empty_nodes: false
+      type: bard
+      display: Summary
+  -
+    handle: media
+    field:
+      container: assets
+      type: assets
+      display: Media
+  -
+    handle: caption
+    field:
+      type: text
+      display: Caption
