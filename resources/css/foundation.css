@@ -293,10 +293,10 @@ details .accordion-content {
   opacity: 0;
 }
 
-details[open] .accordion-content {
+/* details[open] .accordion-content {
   max-height: 2000px;
   opacity: 1;
-}
+} */
 
 details .plus-icon,
 details .minus-icon {
