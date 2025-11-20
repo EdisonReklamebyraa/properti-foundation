@@ -34,3 +34,8 @@ fields:
               fields:
                 -
                   import: image_slider
+            accordion:
+              display: Accordion
+              fields:
+                -
+                  import: accordion

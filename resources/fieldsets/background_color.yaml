@@ -1,0 +1,18 @@
+title: 'Background Color'
+fields:
+  -
+    handle: background_color
+    field:
+      options:
+        -
+          key: white
+          value: White
+        -
+          key: gray
+          value: Gray
+        -
+          key: green
+          value: Green
+      default: white
+      type: select
+      display: 'Background Color'

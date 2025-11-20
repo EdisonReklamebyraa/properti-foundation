@@ -6,9 +6,6 @@ fields:
       type: text
       display: Heading
   -
-    handle: background_color
-    field: content.background_color
-  -
     handle: fact_content
     field:
       buttons:
@@ -20,3 +17,6 @@ fields:
       remove_empty_nodes: false
       type: bard
       display: 'Fact Content'
+  -
+    handle: background_color
+    field: background_color.background_color
