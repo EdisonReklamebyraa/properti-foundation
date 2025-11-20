@@ -1,0 +1,19 @@
+title: 'Contact Block'
+fields:
+  -
+    handle: background_color
+    field: background_color.background_color
+  -
+    handle: heading
+    field:
+      type: text
+      display: Heading
+      instructions: Optional
+  -
+    handle: contacts
+    field:
+      mode: select
+      type: entries
+      display: Contacts
+      collections:
+        - contacts

@@ -294,3 +294,22 @@ details .plus-icon,
 details .minus-icon {
   transition: transform 0.3s ease;
 }
+
+.direction-rtl { direction: rtl; }
+.direction-ltr { direction: ltr; }
+
+/* Component-specific */
+.contacts-wrapper {
+  direction: ltr; /* mobile + tablet */
+}
+
+.contacts-item,
+.contacts-heading {
+  direction: ltr; /* always keep content LTR */
+}
+
+@media (min-width: 1024px) {
+  .contacts-wrapper {
+    direction: rtl; /* only desktop flips grid flow */
+  }
+}

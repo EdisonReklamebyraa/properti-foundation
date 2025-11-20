@@ -1,0 +1,92 @@
+<section
+  class="container {{ if background_color == "white" }} {{ elseif background_color == "gray" }} bg-properti-gray {{ elseif background_color == "green" }} bg-properti-green text-white {{ /if }}">
+  {{ if {contacts | count} > 2 }}
+    {{ if heading }}
+      <h2 class="text-2xl font-light">{{ heading }}</h2>
+    {{ /if }}
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 mt-12 direction-rtl">
+      {{ contacts }}
+        <div class="direction-ltr">
+          <img src="{{ image }}" alt="{{ image.alt }}" class="aspect-4/5 h-auto w-auto" />
+          <div class="mt-4">
+            <div class="flex flex-col gap-1">
+              <p class="font-bold">{{ title }}</p>
+              <p class="font-light">{{ position }}</p>
+            </div>
+            <div class="my-4 w-full h-px bg-properti-detail-green"></div>
+            <div class="flex flex-col gap-1">
+              <a href="mailto:{{ email }}" class="inline-flex items-center gap-1 font-light">
+                {{ svg:arrow-right class="text-properti-detail-green" }}
+                {{ email }}
+              </a>
+              <a href="tel:{{ phone_number }}" class="inline-flex items-center gap-1 font-light">
+                {{ svg:arrow-right class="text-properti-detail-green" }}
+                {{ phone_number }}
+              </a>
+            </div>
+          </div>
+        </div>
+      {{ /contacts }}
+    </div>
+  {{ elseif {contacts | count} == 2 }}
+    <div class="flex flex-col-reverse md:grid md:grid-cols-2 lg:grid-cols-4 gap-5 mt-12 contacts-wrapper">
+      {{ contacts }}
+        <div class="contacts-item">
+          <img src="{{ image }}" alt="{{ image.alt }}" class="aspect-4/5 h-auto w-auto" />
+          <div class="mt-4">
+            <div class="flex flex-col gap-1">
+              <p class="font-bold">{{ title }}</p>
+              <p class="font-light">{{ position }}</p>
+            </div>
+            <div class="my-4 w-full h-px bg-properti-detail-green"></div>
+            <div class="flex flex-col gap-1">
+              <a href="mailto:{{ email }}" class="inline-flex items-center gap-1 font-light">
+                {{ svg:arrow-right class="text-properti-detail-green" }}
+                {{ email }}
+              </a>
+              <a href="tel:{{ phone_number }}" class="inline-flex items-center gap-1 font-light">
+                {{ svg:arrow-right class="text-properti-detail-green" }}
+                {{ phone_number }}
+              </a>
+            </div>
+          </div>
+        </div>
+      {{ /contacts }}
+      {{ if heading }}
+        <h2 class="text-2xl font-light col-start-1 md:col-span-2 lg:col-start-3 lg:col-end-5 contacts-heading mr-12">
+          {{ heading }}
+        </h2>
+      {{ /if }}
+    </div>
+  {{ elseif {contacts | count} == 1 }}
+    <div class="flex flex-col-reverse md:grid md:grid-cols-12 gap-5 mt-12 direction-rtl">
+      {{ contacts }}
+        <div class="col-span-3 direction-ltr my-auto">
+          <div class="flex flex-col gap-1">
+            <p class="font-bold">{{ title }}</p>
+            <p class="font-light">{{ position }}</p>
+          </div>
+          <div class="my-4 w-full h-px bg-properti-detail-green"></div>
+          <div class="flex flex-col gap-1">
+            <a href="mailto:{{ email }}" class="inline-flex items-center gap-1 font-light">
+              {{ svg:arrow-right class="text-properti-detail-green" }}
+              {{ email }}
+            </a>
+            <a href="tel:{{ phone_number }}" class="inline-flex items-center gap-1 font-light">
+              {{ svg:arrow-right class="text-properti-detail-green" }}
+              {{ phone_number }}
+            </a>
+          </div>
+        </div>
+        <div class="col-span-3 col-start-5">
+          <img src="{{ image }}" alt="{{ image.alt }}" class="aspect-4/5 h-auto w-auto" />
+        </div>
+        {{ if heading }}
+          <h2 class="col-span-4 col-start-9 text-2xl font-light direction-ltr text-balance">
+            {{ heading }}
+          </h2>
+        {{ /if }}
+      {{ /contacts }}
+    </div>
+  {{ /if }}
+</section>
