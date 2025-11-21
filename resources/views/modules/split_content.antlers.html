@@ -29,14 +29,13 @@
       class="splitContentImage self-stretch h-full min-h-[450px] max-h-[815px]
          {{ if flip_content }} col-start-1 col-end-5 lg:col-end-7
          {{ else }} lg:col-start-7 lg:col-end-13 col-start-1 col-end-5 {{ /if }}">
-      {{#
-        <a class="w-full h-full" data-fslightbox="split-gallery" href="{{ asset:url }}">
-          <img class="w-full h-full object-cover rounded-sm" src="{{ glide:asset width='768' height='1000' fit='crop_focal' }}"
-            alt="{{ asset:alt }}">
-        </a>
-      #}}
-      <img class="w-full h-full object-cover rounded-sm"
-        src="{{ glide:asset width='768' height='1000' fit='crop_focal' }}" alt="{{ asset:alt }}">
+
+      <a class="w-full h-full {{if enable_lightbox }} cursor-zoom-in {{/if}}"
+        {{if enable_lightbox }} data-caption="{{ caption }}" data-fslightbox="gallery"
+          href="{{ asset }} {{/if}}">
+        <img class="w-full h-full object-cover rounded-sm"
+          src="{{ glide:asset width='768' height='1000' fit='crop_focal' }}" alt="{{ asset:alt }}">
+      </a>
     </div>
   </div>
 </section>

@@ -41,6 +41,8 @@ fields:
                 -
                   import: button
   -
+    import: toggle_lightbox
+  -
     handle: asset
     field:
       max_files: 1

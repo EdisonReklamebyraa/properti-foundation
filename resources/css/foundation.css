@@ -293,12 +293,57 @@ details .accordion-content {
   opacity: 0;
 }
 
-/* details[open] .accordion-content {
-  max-height: 2000px;
-  opacity: 1;
-} */
-
 details .plus-icon,
 details .minus-icon {
   transition: transform 0.3s ease;
+}
+
+.fslightbox-container {
+  background: #000000 !important;
+}
+
+.fslightboxci {
+  font-size: 18px !important;
+}
+
+.fslightbox-slide-btn-container-previous {
+  left: 4rem !important;
+}
+
+.fslightbox-slide-btn-container-next {
+  right: 4rem !important;
+}
+
+.fslightbox-slide-btn {
+  width: 65px;
+  height: 65px;
+  border-radius: 50%;
+  background-color: #fff !important;
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  padding: 0 !important;
+  background-repeat: no-repeat !important;
+  background-position: center !important;
+  background-size: 18px 18px;
+}
+
+.fslightbox-slide-btn svg {
+  display: none !important;
+}
+
+.fslightbox-slide-btn-container-next .fslightbox-slide-btn {
+  background-image: url("../svg/lightbox-arrow-right.svg");
+}
+
+.fslightbox-slide-btn-container-previous .fslightbox-slide-btn {
+  background-image: url("../svg/lightbox-arrow-left.svg");
+}
+
+/* .fslightbox-toolbar {
+  display: none !important;
+} */
+
+.fslightboxc:after {
+  background: unset !important;
 }
