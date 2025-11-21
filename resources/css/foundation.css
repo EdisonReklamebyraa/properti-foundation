@@ -340,10 +340,30 @@ details .minus-icon {
   background-image: url("../svg/lightbox-arrow-left.svg");
 }
 
+.content-button-prev.swiper-button-disabled,
+.content-button-next.swiper-button-disabled {
+  opacity: 0.3;
+  pointer-events: none;
+  cursor: default;
+}
+
 /* .fslightbox-toolbar {
   display: none !important;
 } */
 
 .fslightboxc:after {
   background: unset !important;
+}
+
+.fslightbox-toolbar-button:nth-child(1) {
+  display: none !important;
+}
+.fslightbox-toolbar-button:nth-child(2) {
+  display: none !important;
+}
+.fslightbox-toolbar-button:nth-child(3) {
+  display: none !important;
+}
+.fslightbox-toolbar-button:nth-child(4) {
+  display: none !important;
 }
