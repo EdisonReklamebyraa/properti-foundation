@@ -13,6 +13,8 @@ fields:
       if:
         background_color: 'equals white'
   -
+    import: toggle_lightbox
+  -
     handle: content
     field:
       type: replicator

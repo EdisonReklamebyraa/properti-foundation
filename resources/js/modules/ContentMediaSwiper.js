@@ -29,8 +29,8 @@ export default function ContentMediaSwiper() {
       modules: [Pagination, Navigation],
       slidesPerView: "auto",
       spaceBetween: 20,
-      loop: true,
-      loopAdditionalSlides: 1,
+      loop: false,
+      // loopAdditionalSlides: 1,
       slideToClickedSlide: true,
       slidesPerGroup: 1,
 

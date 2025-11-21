@@ -5,7 +5,7 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{{ title ?? site:name }}</title>
-    {{ vite src="resources/js/site.js|resources/css/site.css" }}
+    {{ vite src="resources/js/site.js|resources/js/fslightbox.js|resources/css/site.css" }}
     {{# {{ partial:seo }} #}}
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -25,6 +25,6 @@
     {{ template_content }}
     {{# {{ partial:footer }} #}}
     {{ scripts:before_body_end }}
-    <script src="/js/fslightbox.js"></script>
+    {{# <script src="../js/fslightbox.js"></script> #}}
 </body>
 </html>

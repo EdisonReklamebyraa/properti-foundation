@@ -5,25 +5,42 @@
       <div
         class="{{if media_width == "full_width"}} lg:col-start-1 col-end-5  lg:col-end-13 {{elseif media_width == "text_width" }}  col-end-5  lg:col-end-13 lg:col-start-8 {{/if}} col-start-1 [&>img]:rounded-sm">
         {{ if media_width == "text_width" }}
-          <img class="h-full w-full" src="{{ glide:url height="500" width="560" fit="crop_focal" }}
-            " alt="" />
+          <a class="w-full h-full {{if enable_lightbox }} cursor-zoom-in {{/if}}"
+            {{if enable_lightbox }} data-caption="{{ caption }}" data-fslightbox="gallery"
+          href="{{ url }} {{/if}}">
+            <img class="h-full w-full" src="{{ glide:url height="500" width="560" fit="crop_focal" }}
+                " alt="" />
+          </a>
         {{ elseif media_width == "full_width" }}
-          <img class="h-full w-full" src="{{ glide:url height="750" width="1372" fit="crop_focal" }}
-            " alt="" />
+          <a class="w-full h-full {{if enable_lightbox }} cursor-zoom-in {{/if}}"
+            {{if enable_lightbox }} data-caption="{{ caption }}" data-fslightbox="gallery"
+          href="{{ url }} {{/if}}">
+
+            <img class="h-full w-full" src="{{ glide:url height="750" width="1372" fit="crop_focal" }}
+                " alt="" />
+          </a>
         {{ /if }}
       </div>
     {{ /media_source }}
   {{ elseif media_source | count == 2 }}
     {{ media_source[0] }}
       <div class="col-start-1 col-end-5 mb-4 lg:col-end-8 lg:mb-0 [&>img]:rounded-sm">
-        <img class="h-full w-full" src="{{ url }}
-            " alt="" />
+        <a class="w-full h-full {{if enable_lightbox }} cursor-zoom-in {{/if}}"
+          {{if enable_lightbox }} data-caption="{{ caption }}" data-fslightbox="gallery"
+          href="{{ url }} {{/if}}">
+          <img class="h-full w-full" src="{{ url }}
+                " alt="" />
+        </a>
       </div>
     {{ /media_source[0] }}
     {{ media_source[1] }}
       <div class="col-start-1 col-end-5 lg:col-start-8 lg:col-end-13 [&>img]:rounded-sm">
-        <img class="h-full w-full" src="{{ glide:url fit="crop_focal" }}
-            " alt="" />
+        <a class="w-full h-full {{if enable_lightbox }} cursor-zoom-in {{/if}}"
+          {{if enable_lightbox }} data-caption="{{ caption }}" data-fslightbox="gallery"
+          href="{{ url }} {{/if}}">
+          <img class="h-full w-full" src="{{ glide:url fit="crop_focal" }}
+                " alt="" />
+        </a>
       </div>
     {{ /media_source[1] }}
   {{ elseif media_source | count >= 3 }}
@@ -33,9 +50,18 @@
           {{ media_source }}
             <div class="swiper-slide cursor-pointer !w-auto">
               {{ if is_image }}
-                <img class="block h-full w-auto max-w-full rounded-sm object-cover" src="{{ url }}" alt="" />
+                <a class="w-full h-full {{if enable_lightbox }} cursor-zoom-in {{/if}}"
+                  {{if enable_lightbox }} data-caption="{{ caption }}" data-fslightbox="gallery" draggable="false"
+          href="{{ url }} {{/if}}">
+                  <img width="{{ width }}" height="{{ height }}" draggable="false"
+                    class="block h-full w-auto max-w-full rounded-sm object-cover" src="{{ url }}" alt="" />
+                </a>
               {{ elseif is_video }}
-                <video class="block h-full w-auto max-w-full rounded-sm" autoplay loop muted src="{{ url }}"></video>
+                <a class="w-full h-full {{if enable_lightbox }} cursor-zoom-in {{/if}}" draggable="false"
+                  {{if enable_lightbox }} data-caption="{{ caption }}" data-fslightbox="gallery"
+          href="{{ url }} {{/if}}">
+                  <video class="block h-full w-auto max-w-full rounded-sm" autoplay loop muted src="{{ url }}"></video>
+                </a>
               {{ /if }}
             </div>
           {{ /media_source }}
