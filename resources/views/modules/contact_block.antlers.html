@@ -1,10 +1,10 @@
 <section
-  class="container {{ if background_color == "white" }} {{ elseif background_color == "gray" }} bg-properti-gray {{ elseif background_color == "green" }} bg-properti-green text-white {{ /if }}">
+  class="container {{ if background_color == "white" }} {{ elseif background_color == "gray" }} bg-properti-gray py-4 px-4 md:py-12 md:px-12 {{ elseif background_color == "green" }} bg-properti-green text-white py-4 px-4 md:py-12 md:px-12 {{ /if }}">
   {{ if {contacts | count} > 2 }}
     {{ if heading }}
       <h2 class="text-2xl font-light">{{ heading }}</h2>
     {{ /if }}
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 mt-12 direction-rtl">
+    <div class="flex flex-col md:grid md:grid-cols-2 lg:grid-cols-4 gap-5 mt-12 direction-rtl">
       {{ contacts }}
         <div class="direction-ltr">
           <img src="{{ image }}" alt="{{ image.alt }}" class="aspect-4/5 h-auto w-auto" />
@@ -53,7 +53,7 @@
         </div>
       {{ /contacts }}
       {{ if heading }}
-        <h2 class="text-2xl font-light col-start-1 md:col-span-2 lg:col-start-3 lg:col-end-5 contacts-heading mr-12">
+        <h2 class="text-2xl font-light col-start-1 md:col-span-2 lg:col-start-3 lg:col-end-5 contacts-heading">
           {{ heading }}
         </h2>
       {{ /if }}
