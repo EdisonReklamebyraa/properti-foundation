@@ -119,6 +119,12 @@ h4 {
 
 .article-summary {
   @apply text-large-body;
+  & p + p {
+    padding-top: 1rem;
+    @media (min-width: 64rem) {
+      padding-top: 2rem;
+    }
+  }
 }
 
 .quote-body {
