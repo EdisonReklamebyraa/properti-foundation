@@ -24,21 +24,21 @@
     {{ /media_source }}
   {{ elseif media_source | count == 2 }}
     {{ media_source[0] }}
-      <div class="col-start-1 col-end-5 mb-4 lg:col-end-8 lg:mb-0 [&>img]:rounded-sm">
+      <div class="col-start-1 col-end-5 mb-4 lg:col-end-8 lg:mb-0 ">
         <a class="w-full h-full {{if enable_lightbox }} cursor-zoom-in {{/if}}"
           {{if enable_lightbox }} data-caption="{{ caption }}" data-fslightbox="gallery"
           href="{{ url }} {{/if}}">
-          <img class="h-full w-full" src="{{ url }}
+          <img class="h-full w-full rounded-sm" src="{{ url }}
                 " alt="" />
         </a>
       </div>
     {{ /media_source[0] }}
     {{ media_source[1] }}
-      <div class="col-start-1 col-end-5 lg:col-start-8 lg:col-end-13 [&>img]:rounded-sm">
+      <div class="col-start-1 col-end-5 lg:col-start-8 lg:col-end-13">
         <a class="w-full h-full {{if enable_lightbox }} cursor-zoom-in {{/if}}"
           {{if enable_lightbox }} data-caption="{{ caption }}" data-fslightbox="gallery"
           href="{{ url }} {{/if}}">
-          <img class="h-full w-full" src="{{ glide:url fit="crop_focal" }}
+          <img class="h-full w-full rounded-sm" src="{{ glide:url fit="crop_focal" }}
                 " alt="" />
         </a>
       </div>
