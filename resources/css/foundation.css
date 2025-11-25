@@ -153,10 +153,10 @@ h4 {
   }
 }
 
-.content-section[data-bg]:not([data-bg="white"]):has(+ .content-section[data-bg]:not([data-bg="white"])) {
+.content-section[data-bg]:not([data-bg="default"]):has(+ .content-section[data-bg]:not([data-bg="default"])) {
   margin-bottom: 0 !important;
 }
-.split-content[data-bg]:not([data-bg="white"]):has(+ .split-content[data-bg]:not([data-bg="white"])) {
+.split-content[data-bg]:not([data-bg="default"]):has(+ .split-content[data-bg]:not([data-bg="default"])) {
   margin-bottom: 16px !important;
 }
 

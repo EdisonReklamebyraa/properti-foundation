@@ -39,3 +39,8 @@ fields:
               fields:
                 -
                   import: accordion
+            usp_icons:
+              display: 'USP Icons'
+              fields:
+                -
+                  import: usp_icons

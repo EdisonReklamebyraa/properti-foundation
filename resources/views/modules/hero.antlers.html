@@ -13,16 +13,16 @@
          lg:ml-[calc(((100vw-var(--container))/2*-1)+1rem)]
          lg:mr-[calc(((100vw-var(--container))/2*-1)+1rem)]
          lg:rounded-sm relative h-screen w-screen
-         {{/if}} {{if background_color == white}} text-properti-black
-         {{elseif background_color == "gray"}} {{if layout == "two"}} bg-properti-white {{elseif layout == "three"}} bg-transparent {{/if}} text-properti-black bg-properti-gray
-         {{elseif background_color == "green"}} {{if layout == "two"}} bg-properti-white {{elseif layout == "three"}} bg-transparent {{/if}} bg-properti-green text-properti-white
+         {{/if}} {{if background_color == default}} text-properti-black
+         {{elseif background_color == "light_mode"}} {{if layout == "two"}} bg-properti-white {{elseif layout == "three"}} bg-transparent {{/if}} text-properti-black bg-properti-gray
+         {{elseif background_color == "dark_mode"}} {{if layout == "two"}} bg-properti-white {{elseif layout == "three"}} bg-transparent {{/if}} bg-properti-green text-properti-white
          {{/if}} grid h-full w-full grid-cols-4 lg:w-auto lg:grid-cols-12">
     {{ if layout == "two" }}
-      {{ if background_color == "green" }}
+      {{ if background_color == "dark_mode" }}
         <div aria-hidden="true"
           class="bg-properti-green pointer-events-none absolute inset-x-0 bottom-0 z-0 h-[80%] rounded-t-[5px] lg:h-[70%]">
         </div>
-      {{ elseif background_color == "gray" }}
+      {{ elseif background_color == "light_mode" }}
         <div aria-hidden="true"
           class="bg-properti-gray pointer-events-none absolute inset-x-0 bottom-0 z-0 h-[80%] rounded-t-[5px] lg:h-[70%]">
         </div>

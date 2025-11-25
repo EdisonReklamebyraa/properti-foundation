@@ -1,0 +1,40 @@
+<section id="{{ type }}-{{ id }}" data-bg="{{ background_color }}"
+  class=" font-inter mb-8 lg:mb-16 px-4 lg:px-0 rounded-sm 
+  {{ if background_color == 'dark_mode' }} pt-8 pb-8 lg:pt-24 lg:pb-24 bg-properti-green text-properti-white {{ elseif background_color == 'light_mode' }} pt-8 pb-8 lg:pt-24 lg:pb-24  bg-properti-gray {{ /if }}">
+  <div
+    class="grid grid-cols-4 lg:grid-cols-12 lg:container {{if icon_items | count == 1 }} grid-rows-1 {{else}}  gap-y-12  {{/if}}">
+    <div
+      class="col-start-1 col-end-5 h-fit  {{if icon_items | count >= 3 }} lg:grid lg:grid-cols-12 lg:col-end-13 {{elseif icon_items | count == 2}}  lg:flex lg:flex-col lg:justify-center lg:col-end-6 {{else}} lg:flex lg:flex-col h-full lg:justify-center lg:col-end-6 {{/if}} ">
+      <div class="lead-bard mb-8 {{if icon_items | count >= 3 }} lg:col-start-1 lg:col-end-4 {{/if}}">
+        <p class="">{{ heading }}</p>
+      </div>
+      <div class="bard {{if icon_items | count >= 3 }} lg:col-start-8 lg:col-end-13 {{/if}}">
+        {{ lead_text }}
+      </div>
+    </div>
+    <div
+      class="col-start-1 col-end-5  {{if icon_items | count > 1 }} lg:col-start-1 lg:col-end-13 row-start-2 w-full lg:flex lg:justify-end flex-wrap  gap-5  {{else}} lg:grid lg:col-start-10 lg:col-end-13 row-start-1 {{/if}}">
+      {{ icon_items }}
+        <div class="py-8 px-6 rounded-sm {{if icon_items | count > 1 }} lg:w-[calc(25%_-_1rem)] {{else}} w-full {{/if}}
+          {{ if background_color == "dark_mode" }}
+            bg-black/20
+          {{ elseif background_color == "light_mode" }}
+            bg-white/40
+          {{ else }}
+            bg-black/2
+          {{ /if }}
+        ">
+
+          <div class="flex items-center justify-center">
+            <img class="mb-12" src="{{ icon }}" alt="">
+          </div>
+          <p class="font-bold bard mb-2">{{ name }}</p>
+          <div class="bard">
+            {{ summary }}
+          </div>
+        </div>
+      {{ /icon_items }}
+    </div>
+
+  </div>
+</section>
