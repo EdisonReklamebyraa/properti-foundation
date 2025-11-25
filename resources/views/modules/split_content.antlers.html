@@ -1,7 +1,7 @@
 <section id="{{ type }}-{{ id }}" data-bg="{{ background_color }}"
   class="split-content font-inter mb-12 lg:mb-24 px-4 lg:px-0 rounded-sm
-  {{ if background_color == 'green' }} py-8 lg:py-24 bg-properti-green text-properti-white {{ elseif background_color == 'gray' }} lg:py-24 py-8 bg-properti-gray {{ else }}  lg:container {{ /if }}">
-  <hr class="{{if background_color == "white"}} bg-properti-black mb-8 {{else}} hidden {{/if}} ">
+  {{ if background_color == 'dark_mode' }} py-8 lg:py-24 bg-properti-green text-properti-white {{ elseif background_color == 'light_mode' }} lg:py-24 py-8 bg-properti-gray {{ else }}  lg:container {{ /if }}">
+  <hr class="{{if background_color == "default"}} bg-properti-black mb-8 {{else}} hidden {{/if}} ">
   <div class="lg:container px-4 lg:px-0 grid grid-cols-4 lg:grid-cols-12 grid-flow-dense  h-auto items-stretch">
     <div
       class="splitContent flex flex-col mb-8 lg:m-0

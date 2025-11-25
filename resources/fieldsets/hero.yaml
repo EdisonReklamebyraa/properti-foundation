@@ -1,24 +1,9 @@
 title: Hero
 fields:
   -
-    handle: background_color
-    field:
-      options:
-        -
-          key: white
-          value: White
-        -
-          key: gray
-          value: Gray
-        -
-          key: green
-          value: Green
-      default: white
-      type: select
-      display: 'Background Color'
-      width: 25
-  -
     import: detail_color
+  -
+    import: background_color
   -
     handle: layout
     field:

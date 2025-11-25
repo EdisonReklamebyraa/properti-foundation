@@ -1,0 +1,56 @@
+title: 'USP Icons'
+fields:
+  -
+    import: background_color
+  -
+    handle: heading
+    field:
+      type: text
+      display: Heading
+  -
+    handle: lead_text
+    field:
+      buttons:
+        - bold
+        - italic
+        - unorderedlist
+        - orderedlist
+        - anchor
+      remove_empty_nodes: false
+      type: bard
+      display: 'Lead Text'
+  -
+    handle: icon_items
+    field:
+      type: replicator
+      display: 'Icon Items'
+      max_sets: 4
+      sets:
+        new_set_group:
+          display: 'New Set Group'
+          sets:
+            item:
+              display: Item
+              fields:
+                -
+                  handle: icon
+                  field:
+                    max_files: 1
+                    container: assets
+                    type: assets
+                    display: Icon
+                -
+                  handle: name
+                  field:
+                    type: text
+                    display: Name
+                -
+                  handle: summary
+                  field:
+                    buttons:
+                      - bold
+                      - italic
+                      - anchor
+                    remove_empty_nodes: false
+                    type: bard
+                    display: Summary
