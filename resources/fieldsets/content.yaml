@@ -11,7 +11,7 @@ fields:
       type: toggle
       display: 'Border Top?'
       if:
-        background_color: 'equals white'
+        background_color: 'equals default'
   -
     import: toggle_lightbox
   -

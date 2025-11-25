@@ -24,6 +24,7 @@ fields:
     field:
       type: replicator
       display: 'Icon Items'
+      max_sets: 4
       sets:
         new_set_group:
           display: 'New Set Group'
