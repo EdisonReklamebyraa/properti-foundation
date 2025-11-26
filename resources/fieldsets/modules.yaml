@@ -50,3 +50,8 @@ fields:
               fields:
                 -
                   import: logo_list
+            image_gallery:
+              display: 'Image Gallery'
+              fields:
+                -
+                  import: image_gallery
