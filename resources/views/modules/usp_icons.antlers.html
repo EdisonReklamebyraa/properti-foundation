@@ -1,6 +1,6 @@
 <section id="{{ type }}-{{ id }}" data-bg="{{ background_color }}"
   class=" font-inter mb-8 lg:mb-16 rounded-sm px-4 lg:px-0
-  {{ if background_color == 'dark_mode' }} pt-8 pb-8 lg:pt-24 lg:pb-24 bg-properti-green text-properti-white {{ elseif background_color == 'light_mode' }} pt-8 pb-8 lg:pt-24 lg:pb-24  bg-properti-gray {{ /if }}">
+  {{ if background_color == 'dark_mode' }} pt-8 pb-8 lg:pt-24 lg:pb-24 bg-properti-dark-background text-properti-dark-text {{ elseif background_color == 'light_mode' }} pt-8 pb-8 lg:pt-24 lg:pb-24  bg-properti-light-background text-properti-light-text {{else}} bg-properti-default-background text-properti-default-text {{ /if }}">
   <div
     class="grid grid-cols-4 lg:grid-cols-12  lg:container {{if icon_items | count == 1 }} lg:grid-rows-1 {{else}}  gap-y-12  {{/if}}">
     <div

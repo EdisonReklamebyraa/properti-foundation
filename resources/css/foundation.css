@@ -5,8 +5,18 @@
 
 @theme {
   --color-properti-black: #21221f;
-  --color-properti-gray: #edeee5;
-  --color-properti-green: #24302f;
+  --color-properti-default-text: var(--properti-default-text);
+  --color-properti-default-background: var(--properti-default-background);
+  --color-properti-default-detail: var(--properti-default-detail);
+
+  --color-properti-light-text: var(--properti-light-text);
+  --color-properti-light-background: var(--properti-light-background);
+  --color-properti-light-detail: var(--properti-light-detail);
+
+  --color-properti-dark-text: var(--properti-dark-text);
+  --color-properti-dark-background: var(--properti-dark-background);
+  --color-properti-dark-detail: var(--properti-dark-detail);
+
   --color-properti-white: #fff;
   --color-properti-detail-green: #888e51;
   --color-properti-detail-brown: #a49079;

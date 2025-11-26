@@ -1,7 +1,7 @@
 <div
   class="fact-box col-start-1 col-end-5 mb-8 grid grid-cols-4 gap-x-5 lg:col-end-13 lg:mb-12 lg:grid-cols-12 [&>img]:rounded-sm">
   <div
-    class="{{ if background_color == 'dark_mode' }} p-12 bg-properti-green text-properti-white {{ elseif background_color == 'light_mode' }} py-8 bg-properti-gray {{ /if }} col-start-1 col-end-5 rounded-sm lg:col-start-8 lg:col-end-13">
+    class="{{ if background_color == 'default' }} p-12 bg-properti-dark-background text-properti-dark-text {{ else}} p-12 bg-properti-default-background text-properti-default-text {{ /if }} col-start-1 col-end-5 rounded-sm lg:col-start-8 lg:col-end-13">
     <h2 class="mb-4">{{ fact_heading }}</h2>
     <div class="bard">
       {{ fact_content }}

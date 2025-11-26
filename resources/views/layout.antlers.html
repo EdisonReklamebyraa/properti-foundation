@@ -17,6 +17,21 @@
         href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
         rel="stylesheet">
     {{ scripts:head_scripts }}
+    <style>
+        :root {
+            --properti-default-background: {{ settings:default_background }};
+            --properti-default-text: {{ settings:default_textcolor }};
+            --properti-default-detail: {{ settings:default_detail }};
+
+            --properti-light-background: {{ settings:light_background }};
+            --properti-light-text: {{ settings:light_textcolor }};
+            --properti-light-detail: {{ settings:light_detail }};
+
+            --properti-dark-background: {{ settings:dark_background }};
+            --properti-dark-text: {{ settings:dark_textcolor }};
+            --properti-dark-detail: {{ settings:dark_detail }};
+        }
+    </style>
 </head>
 <body class=" lg:m-4">
     {{ scripts:after_body_start }}

@@ -82,9 +82,9 @@
         <button
           class="group content-button-prev cursor-pointer rounded-full border px-4 py-4 relative  overflow-hidden inline-flex">
           <span
-            class="absolute inset-0 {{if background_color == "gray"}} bg-properti-green {{else}} bg-properti-gray {{/if}} translate-y-full group-hover:translate-y-0 transition-transform duration-300 z-0"></span>
+            class="absolute inset-0 {{if background_color == "light_mode"}} bg-properti-dark-background {{else}} bg-properti-light-background {{/if}} translate-y-full group-hover:translate-y-0 transition-transform duration-300 z-0"></span>
           <span
-            class="flex gap-2.5 items-center relative z-10 transition-color duration-300 {{if background_color == "green"}} group-hover:text-properti-black {{elseif background_color == "gray"}}  group-hover:text-properti-white  {{/if}} ">
+            class="flex gap-2.5 items-center relative z-10 transition-color duration-300 {{if background_color == "dark_mode"}} group-hover:text-properti-light-text {{elseif background_color == "light_mode"}}  group-hover:text-properti-white  {{/if}} ">
             {{ svg:arrow-left class="" }}
           </span>
         </button>
@@ -93,9 +93,9 @@
         <button
           class="group content-button-next cursor-pointer rounded-full border px-4 py-4 relative  overflow-hidden inline-flex">
           <span
-            class="absolute inset-0 {{if background_color == "gray"}} bg-properti-green {{else}} bg-properti-gray {{/if}} translate-y-full group-hover:translate-y-0 transition-transform duration-300 z-0"></span>
+            class="absolute inset-0 {{if background_color == "light_mode"}} bg-properti-dark-background {{else}} bg-properti-light-background {{/if}} translate-y-full group-hover:translate-y-0 transition-transform duration-300 z-0"></span>
           <span
-            class="flex gap-2.5 items-center relative z-10 transition-color duration-300 {{if background_color == "green"}} group-hover:text-properti-black {{elseif background_color == "gray"}}  group-hover:text-properti-white  {{/if}} ">
+            class="flex gap-2.5 items-center relative z-10 transition-color duration-300 {{if background_color == "dark_mode"}} group-hover:text-properti-black {{elseif background_color == "light_mode"}}  group-hover:text-properti-white  {{/if}} ">
             {{ svg:arrow-next class="" }}
           </span>
         </button>

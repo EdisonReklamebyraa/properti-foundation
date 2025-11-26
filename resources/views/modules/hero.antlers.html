@@ -13,18 +13,18 @@
          lg:ml-[calc(((100vw-var(--container))/2*-1)+1rem)]
          lg:mr-[calc(((100vw-var(--container))/2*-1)+1rem)]
          lg:rounded-sm relative h-screen w-screen
-         {{/if}} {{if background_color == default}} text-properti-black
-         {{elseif background_color == "light_mode"}} {{if layout == "two"}} bg-properti-white {{elseif layout == "three"}} bg-transparent {{/if}} text-properti-black bg-properti-gray
-         {{elseif background_color == "dark_mode"}} {{if layout == "two"}} bg-properti-white {{elseif layout == "three"}} bg-transparent {{/if}} bg-properti-green text-properti-white
+         {{/if}} {{if background_color == "default"}} bg-properti-default-background text-properti-default-text 
+         {{elseif background_color == "light_mode"}} {{if layout == "two"}} bg-properti-white {{elseif layout == "three"}} bg-transparent {{/if}} bg-properti-light-background text-properti-light-text
+         {{elseif background_color == "dark_mode"}} {{if layout == "two"}} bg-properti-white {{elseif layout == "three"}} bg-transparent {{/if}} bg-properti-dark-background text-properti-dark-text
          {{/if}} grid h-full w-full grid-cols-4 lg:w-auto lg:grid-cols-12">
     {{ if layout == "two" }}
       {{ if background_color == "dark_mode" }}
         <div aria-hidden="true"
-          class="bg-properti-green pointer-events-none absolute inset-x-0 bottom-0 z-0 h-[80%] rounded-t-[5px] lg:h-[70%]">
+          class="bg-properti-dark-background pointer-events-none absolute inset-x-0 bottom-0 z-0 h-[80%] rounded-t-[5px] lg:h-[70%]">
         </div>
       {{ elseif background_color == "light_mode" }}
         <div aria-hidden="true"
-          class="bg-properti-gray pointer-events-none absolute inset-x-0 bottom-0 z-0 h-[80%] rounded-t-[5px] lg:h-[70%]">
+          class="bg-properti-light-background pointer-events-none absolute inset-x-0 bottom-0 z-0 h-[80%] rounded-t-[5px] lg:h-[70%]">
         </div>
       {{ /if }}
     {{ /if }}
@@ -99,12 +99,20 @@
           </div>
         {{ /if }}
         {{ if buttons }}
+          {{ detail = "" }}
+          {{ if background_color == "default" }}
+            {{ detail = "text-properti-default-detail group-hover:text-properti-light-detail" }}
+          {{ elseif background_color == "light_mode" }}
+            {{ detail = "text-properti-light-detail group-hover:text-properti-dark-detail" }}
+          {{ elseif background_color == "dark_mode" }}
+            {{ detail = "text-properti-dark-detail group-hover:text-properti-light-detail" }}
+          {{ /if }}
           <div
             class="{{if layout == "one"}} pt-8 lg:pt-12 flex flex-col lg:items-start {{elseif layout == "two"}} flex flex-col lg:items-end pt-8 lg:pt-12 lg:col-start-11 lg:col-end-13 {{/if}}">
             <div
               class="{{if layout == "one"}}  flex flex-col gap-2 lg:gap-4 lg:items-start {{elseif layout == "two"}} flex flex-col gap-2 lg:gap-4 lg:items-start {{/if}}">
               {{ buttons }}
-                {{ partial:button :label="button_label" :link="button_link" :detail="detail_color" }}
+                {{ partial:button :label="button_label" :link="button_link" :detail="detail" }}
               {{ /buttons }}
             </div>
           </div>
