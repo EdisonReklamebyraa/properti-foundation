@@ -5,6 +5,7 @@ fields:
     field:
       type: replicator
       display: Modules
+      collapse: true
       sets:
         new_set_group:
           display: 'New Set Group'
@@ -44,3 +45,8 @@ fields:
               fields:
                 -
                   import: usp_icons
+            logo_list:
+              display: 'Logo List'
+              fields:
+                -
+                  import: logo_list

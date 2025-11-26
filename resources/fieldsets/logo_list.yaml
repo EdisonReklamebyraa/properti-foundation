@@ -1,0 +1,33 @@
+title: 'Logo List'
+fields:
+  -
+    import: background_color
+  -
+    handle: heading
+    field:
+      type: text
+      display: Heading
+  -
+    handle: logos
+    field:
+      type: replicator
+      display: Logos
+      sets:
+        new_set_group:
+          display: 'New Set Group'
+          sets:
+            item:
+              display: Item
+              fields:
+                -
+                  handle: logo
+                  field:
+                    max_files: 1
+                    container: assets
+                    type: assets
+                    display: Logo
+                -
+                  handle: logo_link
+                  field:
+                    type: link
+                    display: 'Logo Link'

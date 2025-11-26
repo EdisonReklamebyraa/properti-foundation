@@ -10,6 +10,7 @@
   --color-properti-white: #fff;
   --color-properti-detail-green: #888e51;
   --color-properti-detail-brown: #a49079;
+  --color-properti-white-background: #f4f4f4;
 
   --text-h1: clamp(2.188rem, 2.97vw, 2.625rem);
   --text-h1--line-height: 1.2;
