@@ -13,6 +13,6 @@ fields:
         -
           key: dark_mode
           value: 'Dark mode'
-      default: white
+      default: Default
       type: select
       display: 'Background Color'

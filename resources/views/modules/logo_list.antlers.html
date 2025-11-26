@@ -1,0 +1,25 @@
+<section id="{{ type }}-{{ id }}" data-bg="{{ background_color }}"
+  class=" font-inter mb-8 lg:mb-16 rounded-sm px-4 lg:px-0
+  {{ if background_color == 'dark_mode' }} pt-8 pb-8 lg:pt-24 lg:pb-24 bg-properti-green text-properti-white {{ elseif background_color == 'light_mode' }} pt-8 pb-8 lg:pt-24 lg:pb-24  bg-properti-gray {{ /if }}">
+  <div class="lg:container grid grid-cols-4 lg:grid-cols-12">
+    <h3
+      class="mb-8 lg:mb-0 {{if logos | count == 1}} col-start-1 col-end-5 lg:col-start-4 lg:col-end-6 {{else}} col-start-1 col-end-5 lg:col-start-1 lg:col-end-3 {{/if}}">
+      {{ heading }}
+    </h3>
+    <div
+      class="col-start-1 col-end-5 {{if logos | count == 1}}  lg:col-start-7 lg:col-end-10 {{elseif logos | count == 2}} lg:col-start-7 lg:col-end-13 grid lg:grid-cols-6 gap-5 {{elseif logos | count >= 3}}  lg:col-start-4 lg:col-end-13 grid lg:grid-cols-9 gap-5 {{/if}}">
+      {{ logos }}
+        <a class=" lg:col-span-3 py-4 px-4 col-span-5 lg:py-16 lg:px-20 flex justify-center items-center rounded-sm  w-full {{ if background_color == "dark_mode" }}
+            bg-properti-white-background
+          {{ elseif background_color == "light_mode" }}
+            bg-white
+          {{ else }}
+            bg-properti-white-background
+          {{ /if }}"
+          href="{{ logo_link }}">
+          <img class="h-auto w-auto" src="{{ logo }}" alt="">
+        </a>
+      {{ /logos }}
+    </div>
+  </div>
+</section>
