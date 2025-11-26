@@ -1,0 +1,29 @@
+title: 'Image Gallery'
+fields:
+  -
+    import: toggle_lightbox
+  -
+    handle: images_per_row
+    field:
+      options:
+        -
+          key: two_images
+          value: 'Two images per row'
+        -
+          key: three_images
+          value: 'Three images per row'
+      default: three_images
+      type: select
+      display: 'Images Per Row'
+      width: 50
+  -
+    handle: heading
+    field:
+      type: text
+      display: Heading
+  -
+    handle: gallery
+    field:
+      container: assets
+      type: assets
+      display: Gallery
