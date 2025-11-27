@@ -1,5 +1,5 @@
 <section id="{{ type }}-{{ id }}"
-  class=" mb-12 pt-12 rounded-sm font-inter {{ if background_color == 'dark_mode' }} py-8 bg-properti-green text-properti-white {{ elseif background_color == 'light_mode' }} py-8 bg-properti-gray {{ /if }}">
+  class=" mb-12 pt-12 rounded-sm font-inter {{ if background_color == 'dark_mode' }} py-8   bg-properti-dark-background text-properti-dark-text {{ elseif background_color == 'light_mode' }} py-8   bg-properti-light-background text-properti-light-text {{else}}   bg-properti-default-background text-properti-default-text {{ /if }}">
   <div class="lg:container  ">
     <div class="lg:px-0 grid-cols-12 grid mb-16">
       {{ if border_top }}
@@ -12,9 +12,16 @@
         </div>
       {{ /if }}
       {{ if main_image_caption }}
+        {{ detail = "" }}
+        {{ if background_color == "default" }}
+          {{ detail = "text-properti-default-detail " }}
+        {{ elseif background_color == "light_mode" }}
+          {{ detail = "text-properti-light-detail " }}
+        {{ elseif background_color == "dark_mode" }}
+          {{ detail = "text-properti-dark-detail " }}
+        {{ /if }}
         <figcaption class="col-start-1 col-end-5  flex gap-4 w-full items-baseline pt-4">
-          <span
-            class="shrink-0 {{if detail == "green"}} text-properti-detail-green {{elseif detail == "brown"}} text-properti-detail-brown {{/if}}">
+          <span class="shrink-0 {{ detail }}">
             {{ svg:arrow-right class=" w-2.5 h-auto inline-block" }}
           </span>
           {{ main_image_caption }}

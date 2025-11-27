@@ -1,10 +1,12 @@
 <section id="{{ type }}-{{ id }}" data-bg="{{ background_color }}"
   class="content-section font-inter mb-8 lg:mb-16 px-4 lg:px-0
-  {{ if background_color == 'dark_mode' }} py-8 bg-properti-green text-properti-white 
-  {{ elseif background_color == 'light_mode' }} py-8 bg-properti-gray 
+  {{ if background_color == 'dark_mode' }} py-8 bg-properti-dark-background text-properti-dark-text
+  {{ elseif background_color == 'light_mode' }} py-8 bg-properti-light-background text-properti-light-text
+  {{else}}
+  bg-properti-default-background text-properti-default-text
   {{ /if }}">
   <div
-    class="lg:container grid grid-cols-4 gap-x-5 lg:grid-cols-12 {{ if border_top == true }} border-t border-properti-black {{ /if }}">
+    class=" grid grid-cols-4 gap-x-5 lg:grid-cols-12 {{ if border_top == true }} border-t border-properti-black {{ /if }}">
     {{ content }}
       {{ if heading }}
         <div

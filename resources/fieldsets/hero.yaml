@@ -1,8 +1,6 @@
 title: Hero
 fields:
   -
-    import: detail_color
-  -
     import: background_color
   -
     handle: layout
