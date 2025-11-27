@@ -1,0 +1,57 @@
+<section id="{{ type }}-{{ id }}" data-bg="{{ background_color }}"
+  class=" font-inter mb-8 lg:mb-16 rounded-sm px-4 lg:px-0
+  {{ if background_color == 'dark_mode' }} pt-8 pb-8 lg:pt-24 lg:pb-24 bg-properti-dark-background text-properti-dark-text {{ elseif background_color == 'light_mode' }} pt-8 pb-8 lg:pt-24 lg:pb-24  bg-properti-light-background text-properti-light-text {{else}} bg-properti-default-background text-properti-default-text {{ /if }}">
+  <div class="grid grid-cols-4 lg:grid-cols-12 gap-5 lg:container">
+    {{ if image }}
+      <div class="col-start-1 col-end-5 lg:col-end-8">
+        <img class="w-full rounded-sm" src="{{ glide:image height="745" width="742" }}" alt="">
+      </div>
+    {{ /if }}
+    <div
+      class=" {{if image}} lg:col-start-8 lg:col-end-13 col-start-1 col-end-5 {{else}} lg:col-start-1 lg:col-end-6  {{/if}} ">
+      <h2 class="mb-12">{{ heading }}</h2>
+      {{ form:contact_form }}
+        <div class="grid grid-cols-2 gap-4 mb-8">
+          {{ fields }}
+            <div class="relative">
+              {{ if type == "textarea" }}
+                <div class="col-span-2">
+                  <textarea id="{{ handle }}" name="{{ handle }}" placeholder=" "
+                    class="peer w-full border-b border-properti-black bg-transparent px-4 pt-6 pb-2 "
+                    rows="4"></textarea>
+                </div>
+              {{ else }}
+                <div class="col-span-1">
+                  <input type="text" id="{{ handle }}" name="{{ handle }}" placeholder=" "
+                    class="peer w-full border-b border-properti-black bg-transparent px-4 pt-6 pb-2  ">
+                </div>
+              {{ /if }}
+              <label for="{{ handle }}" class="
+            pointer-events-none absolute left-3.5 top-2.5 z-[1] px-1 text-lg text-properti-black transition-all duration-300
+            peer-placeholder-shown:top-3 peer-focus:bg-properti-white peer-placeholder-shown:text-base peer-placeholder-shown:px-0
+            peer-focus:-top-3.5 peer-focus:text-lg peer-focus:px-1 peer-focus:text-properti-black 
+            peer-[:not(:placeholder-shown)]:-top-3.5
+            peer-[:not(:placeholder-shown)]:bg-properti-white
+            peer-[:not(:placeholder-shown)]:text-lg
+            peer-[:not(:placeholder-shown)]:px-1
+            ">
+                {{ display }}
+              </label>
+            </div>
+          {{ /fields }}
+        </div>
+        <div class="flex w-full justify-end">
+          <button
+            class="w-fit rounded-full py-2.5 px-4 flex justify-center items-center gap-2.5 text-properti-white {{if background_color == "dark_mode"}} bg-properti-dark-detail {{elseif background_color == "light_mode"}} bg-properti-light-detail {{else}} bg-properti-default-detail {{/if}}"
+            type="submit">
+            <span>
+              Send
+            </span>
+            <span>{{ svg:arrow-right }}</span>
+          </button>
+        </div>
+      {{ /form:contact_form }}
+    </div>
+  </div>
+
+</section>

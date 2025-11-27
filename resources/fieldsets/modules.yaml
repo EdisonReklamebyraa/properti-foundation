@@ -55,3 +55,8 @@ fields:
               fields:
                 -
                   import: image_gallery
+            contact_form:
+              display: 'Contact Form'
+              fields:
+                -
+                  import: contact_form
