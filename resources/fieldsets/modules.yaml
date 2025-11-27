@@ -55,3 +55,8 @@ fields:
               fields:
                 -
                   import: image_gallery
+            timeline:
+              display: Timeline
+              fields:
+                -
+                  import: timeline
