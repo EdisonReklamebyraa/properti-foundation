@@ -55,3 +55,8 @@ fields:
               fields:
                 -
                   import: image_gallery
+            sun_path:
+              display: 'Sun Path'
+              fields:
+                -
+                  import: sun_path

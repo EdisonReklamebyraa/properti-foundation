@@ -6,7 +6,7 @@
     class="grid grid-cols-1 {{if images_per_row == "two_images"}} lg:grid-cols-2 {{else}} lg:grid-cols-3 {{/if}} gap-5">
     {{ gallery }}
       <a class="w-full h-full {{if enable_lightbox }} cursor-zoom-in {{/if}}"
-        {{if enable_lightbox }} data-caption="{{ caption }}" data-fslightbox="gallery"
+        {{if enable_lightbox }} data-caption="{{ url.alt_text }}" data-fslightbox="gallery"
   href="{{ url }} {{/if}}">
         <img class="w-full h-fit rounded-sm" src="{{ glide:url height="381" width="676" fit="crop_focal" }}" alt="">
       </a>
