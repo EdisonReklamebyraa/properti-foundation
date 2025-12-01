@@ -31,7 +31,7 @@
          {{ else }} lg:col-start-7 lg:col-end-13 col-start-1 col-end-5 {{ /if }}">
 
       <a class="w-full h-full {{if enable_lightbox }} cursor-zoom-in {{/if}}"
-        {{if enable_lightbox }} data-caption="{{ caption }}" data-fslightbox="gallery"
+        {{if enable_lightbox }} data-caption="{{ alt ?? caption }}" data-fslightbox="gallery"
           href="{{ asset }} {{/if}}">
         <img class="w-full h-full object-cover rounded-sm"
           src="{{ glide:asset width='768' height='815' fit='crop_focal' }}" alt="{{ asset:alt }}">

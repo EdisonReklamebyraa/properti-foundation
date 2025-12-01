@@ -274,7 +274,7 @@ h4 {
   }
   ul,
   ol {
-    padding-block: 1rem;
+    padding-block: 2rem;
   }
 
   & a {

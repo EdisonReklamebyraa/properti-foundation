@@ -1,0 +1,21 @@
+title: 'Sun Path'
+fields:
+  -
+    import: background_color
+  -
+    handle: image
+    field:
+      max_files: 1
+      container: assets
+      type: assets
+      display: Image
+  -
+    handle: date
+    field:
+      type: date
+      display: Date
+  -
+    handle: time
+    field:
+      type: time
+      display: Time

@@ -60,3 +60,8 @@ fields:
               fields:
                 -
                   import: contact_form
+            sun_path:
+              display: 'Sun Path'
+              fields:
+                -
+                  import: sun_path
