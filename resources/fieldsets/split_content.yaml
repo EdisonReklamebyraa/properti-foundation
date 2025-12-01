@@ -41,11 +41,12 @@ fields:
                 -
                   import: button
   -
-    import: toggle_lightbox
-  -
     handle: asset
     field:
       max_files: 1
       container: assets
       type: assets
       display: Asset
+      width: 75
+  -
+    import: toggle_lightbox

@@ -14,14 +14,14 @@
               class="{{if media_width == "full_width"}} lg:col-start-1 col-end-5  lg:col-end-13 {{elseif media_width == "text_width" }}  col-end-5  lg:col-end-13 lg:col-start-8 {{/if}} col-start-1 [&>img]:rounded-sm">
               {{ if media_width == "text_width" }}
                 <a class="w-full h-full {{if enable_lightbox }} cursor-zoom-in {{/if}}"
-                  {{if enable_lightbox }} data-caption="{{ caption }}" data-fslightbox="gallery"
+                  {{if enable_lightbox }} data-caption="{{ alt ?? caption }}" data-fslightbox="gallery"
           href="{{ url }} {{/if}}">
                   <img class="h-full w-full" src="{{ glide:url height="500" width="560" fit="crop_focal" }}
                 " alt="" />
                 </a>
               {{ elseif media_width == "full_width" }}
                 <a class="w-full h-full {{if enable_lightbox }} cursor-zoom-in {{/if}}"
-                  {{if enable_lightbox }} data-caption="{{ caption }}" data-fslightbox="gallery"
+                  {{if enable_lightbox }} data-caption="{{ alt ?? caption }}" data-fslightbox="gallery"
           href="{{ url }} {{/if}}">
 
                   <img class="h-full w-full" src="{{ glide:url height="750" width="1372" fit="crop_focal" }}
@@ -34,7 +34,7 @@
           {{ media_source[0] }}
             <div class="col-start-1 col-end-5 mb-4 lg:col-end-8 lg:mb-0 ">
               <a class="w-full h-full {{if enable_lightbox }} cursor-zoom-in {{/if}}"
-                {{if enable_lightbox }} data-caption="{{ caption }}" data-fslightbox="gallery"
+                {{if enable_lightbox }} data-caption="{{ alt ?? caption }}" data-fslightbox="gallery"
           href="{{ url }} {{/if}}">
                 <img class="h-full w-full rounded-sm" src="{{ url }}
                 " alt="" />
@@ -44,7 +44,7 @@
           {{ media_source[1] }}
             <div class="col-start-1 col-end-5 lg:col-start-8 lg:col-end-13">
               <a class="w-full h-full {{if enable_lightbox }} cursor-zoom-in {{/if}}"
-                {{if enable_lightbox }} data-caption="{{ caption }}" data-fslightbox="gallery"
+                {{if enable_lightbox }} data-caption="{{ alt ?? caption }}" data-fslightbox="gallery"
           href="{{ url }} {{/if}}">
                 <img class="h-full w-full rounded-sm" src="{{ glide:url fit="crop_focal" }}
                 " alt="" />
@@ -59,14 +59,14 @@
                   <div class="swiper-slide cursor-pointer !w-auto">
                     {{ if is_image }}
                       <a class="w-full h-full {{if enable_lightbox }} cursor-zoom-in {{/if}}"
-                        {{if enable_lightbox }} data-caption="{{ caption }}" data-fslightbox="gallery" draggable="false"
+                        {{if enable_lightbox }} data-caption="{{ alt ?? caption }}" data-fslightbox="gallery" draggable="false"
           href="{{ url }} {{/if}}">
                         <img width="{{ width }}" height="{{ height }}" draggable="false"
                           class="block h-full w-auto max-w-full rounded-sm object-cover" src="{{ url }}" alt="" />
                       </a>
                     {{ elseif is_video }}
                       <a class="w-full h-full {{if enable_lightbox }} cursor-zoom-in {{/if}}" draggable="false"
-                        {{if enable_lightbox }} data-caption="{{ caption }}" data-fslightbox="gallery"
+                        {{if enable_lightbox }} data-caption="{{ alt ?? caption }}" data-fslightbox="gallery"
           href="{{ url }} {{/if}}">
                         <video class="block h-full w-auto max-w-full rounded-sm" autoplay loop muted
                           src="{{ url }}"></video>
@@ -78,15 +78,15 @@
             </div>
           </div>
           <div class="col-start-1 col-end-5 flex w-full items-center justify-between lg:col-end-13">
-
-            <figcaption
-              class="{{ if media_width == 'full_width' }} {{ elseif media_width == 'text_width' }} lg:col-end-13 lg:col-start-8 {{ /if }} col-start-1 col-end-5 flex w-full items-baseline gap-4 pt-4 lg:col-end-8">
-              <span class="{{ detail }} shrink-0">
-                {{ svg:arrow-right class=" w-2.5 h-auto inline-block" }}
-              </span>
-              {{ caption }}
-            </figcaption>
-
+            {{ if caption }}
+              <figcaption
+                class="{{ if media_width == 'full_width' }} {{ elseif media_width == 'text_width' }} lg:col-end-13 lg:col-start-8 {{ /if }} col-start-1 col-end-5 flex w-full items-baseline gap-4 pt-4 lg:col-end-8">
+                <span class="{{ detail }} shrink-0">
+                  {{ svg:arrow-right class=" w-2.5 h-auto inline-block" }}
+                </span>
+                {{ caption }}
+              </figcaption>
+            {{ /if }}
             <div class="col-start-1 col-end-5 hidden w-full lg:pt-4 justify-end gap-4 lg:col-end-13 lg:flex">
               <button
                 class="group content-button-prev cursor-pointer rounded-full border px-4 py-4 relative  overflow-hidden inline-flex">
@@ -112,12 +112,14 @@
           </div>
         {{ /if }}
         {{ if media_source | count < 3 }}
-          <figcaption
-            class="{{ if media_width == 'full_width' }} {{ elseif media_width == 'text_width' }} lg:col-end-13 lg:col-start-8 {{ /if }} col-start-1 col-end-5 flex items-baseline gap-4 pt-4 lg:col-end-5">
-            <span class="{{ detail }} shrink-0">
-              {{ svg:arrow-right class=" w-2.5 h-auto inline-block  " }}
-            </span>
-            {{ caption }}
-          </figcaption>
+          {{ if caption }}
+            <figcaption
+              class="{{ if media_width == 'full_width' }} {{ elseif media_width == 'text_width' }} lg:col-end-13 lg:col-start-8 {{ /if }} col-start-1 col-end-5 flex items-baseline gap-4 pt-4 lg:col-end-5">
+              <span class="{{ detail }} shrink-0">
+                {{ svg:arrow-right class=" w-2.5 h-auto inline-block  " }}
+              </span>
+              {{ caption }}
+            </figcaption>
+          {{ /if }}
         {{ /if }}
       </div>
