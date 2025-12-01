@@ -1,10 +1,7 @@
 title: 'Image Slider'
 fields:
   -
-    handle: background_color
-    field: content.background_color
-    config:
-      default: white
+    import: background_color
   -
     handle: heading
     field:
@@ -22,6 +19,9 @@ fields:
       container: assets
       type: assets
       display: Media
+      width: 75
+  -
+    import: toggle_lightbox
   -
     handle: caption
     field:

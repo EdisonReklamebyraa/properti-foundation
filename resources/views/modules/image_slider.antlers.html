@@ -7,7 +7,7 @@
         {{ detail = "text-properti-dark-detail group-hover:text-properti-light-detail" }}
       {{ /if }}
       <section
-        class="lg:container pt-24 pb-18 px-18 {{ if background_color == "green" }} bg-properti-green text-white {{ elseif background_color == "gray" }} bg-properti-gray {{ else }} text-properti-black {{ /if }}">
+        class=" pt-24 pb-18 px-18 {{ if background_color == "green" }} bg-properti-green text-white {{ elseif background_color == "gray" }} bg-properti-gray {{ else }} text-properti-black {{ /if }}">
         <h2 class="md:w-1/3">{{ heading }}</h2>
         <div
           class="h-px w-full bg-properti-black mt-8 {{ if background_color == "green" }} bg-white {{ else }} bg-properti-black {{ /if }}">
@@ -76,9 +76,19 @@
                   {{ media }}
                     <div class="swiper-slide lg:!w-auto cursor-pointer">
                       {{ if is_image }}
-                        <img class="block h-full w-auto max-w-none object-cover" src="{{ url }}" alt="" />
+                        <a class="w-full h-full {{if enable_lightbox }} cursor-zoom-in {{/if}}"
+                          {{if enable_lightbox }} data-caption="{{ alt ?? caption }}" data-fslightbox="gallery" draggable="false"
+          href="{{ url }} {{/if}}">
+                          <img width="{{ width }}" height="{{ height }}" draggable="false"
+                            class="block h-full w-auto max-w-full rounded-sm object-cover" src="{{ url }}" alt="" />
+                        </a>
                       {{ elseif is_video }}
-                        <video class="block h-full w-auto max-w-none" autoplay loop src="{{ url }}"></video>
+                        <a class="w-full h-full {{if enable_lightbox }} cursor-zoom-in {{/if}}" draggable="false"
+                          {{if enable_lightbox }} data-caption="{{ alt ?? caption }}" data-fslightbox="gallery"
+          href="{{ url }} {{/if}}">
+                          <video class="block h-full w-auto max-w-full rounded-sm" autoplay loop muted
+                            src="{{ url }}"></video>
+                        </a>
                       {{ /if }}
                     </div>
                   {{ /media }}
@@ -109,3 +119,4 @@
           {{ /if }}
         </div>
         </div>
+      </section>
