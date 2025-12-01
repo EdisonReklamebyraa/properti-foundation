@@ -1,0 +1,16 @@
+title: 'Contact Form'
+fields:
+  -
+    import: background_color
+  -
+    handle: image
+    field:
+      max_files: 1
+      container: assets
+      type: assets
+      display: Image
+  -
+    handle: heading
+    field:
+      type: text
+      display: Heading

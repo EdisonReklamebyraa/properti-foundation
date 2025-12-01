@@ -55,6 +55,11 @@ fields:
               fields:
                 -
                   import: image_gallery
+            contact_form:
+              display: 'Contact Form'
+              fields:
+                -
+                  import: contact_form
             sun_path:
               display: 'Sun Path'
               fields:
