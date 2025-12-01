@@ -1,0 +1,50 @@
+title: Timeline
+fields:
+  -
+    import: background_color
+  -
+    handle: heading
+    field:
+      type: text
+      display: Heading
+  -
+    handle: lead
+    field:
+      buttons:
+        - bold
+        - italic
+        - unorderedlist
+        - orderedlist
+        - anchor
+      remove_empty_nodes: false
+      type: bard
+      display: Lead
+  -
+    handle: timeline_item
+    field:
+      type: replicator
+      display: 'Timeline Item'
+      sets:
+        new_set_group:
+          display: 'New Set Group'
+          sets:
+            item:
+              display: Item
+              fields:
+                -
+                  handle: item_heading
+                  field:
+                    type: text
+                    display: 'Item Heading'
+                -
+                  handle: item_text
+                  field:
+                    buttons:
+                      - bold
+                      - italic
+                      - unorderedlist
+                      - orderedlist
+                      - anchor
+                    remove_empty_nodes: false
+                    type: bard
+                    display: 'Item Text'

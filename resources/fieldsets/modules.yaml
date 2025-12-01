@@ -55,6 +55,11 @@ fields:
               fields:
                 -
                   import: image_gallery
+            timeline:
+              display: Timeline
+              fields:
+                -
+                  import: timeline
             contact_form:
               display: 'Contact Form'
               fields:
