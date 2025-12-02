@@ -1,6 +1,5 @@
 class SunPath {
   constructor() {
-    // Find *all* sliders for this module
     const sliders = document.querySelectorAll('input[type="range"][id^="slider-"]');
 
     sliders.forEach((slider) => {
@@ -13,9 +12,10 @@ class SunPath {
     const sliderElement = document.getElementById(`slider-${blockId}`);
     const outputElement = document.getElementById(`output-${blockId}`);
     const imageElements = document.querySelectorAll(`.time-image-${blockId}`);
-    console.log(imageElements);
+    const columnElement = sliderElement?.closest(".sunpath-column");
+    const outputWrapper = columnElement?.querySelector(".sunpath-output");
 
-    if (!sliderElement || !outputElement || imageElements.length === 0) {
+    if (!sliderElement || !outputElement || !outputWrapper || !columnElement || imageElements.length === 0) {
       console.warn(`SunPath: missing elements for blockId "${blockId}"`);
       return;
     }
@@ -34,7 +34,7 @@ class SunPath {
     sliderElement.max = maxHour;
     sliderElement.value = startHour;
 
-    const updateOutput = (hour) => {
+    const updateOutputText = (hour) => {
       outputElement.textContent = `${hour}:00`;
     };
 
@@ -47,15 +47,62 @@ class SunPath {
       });
     };
 
-    // initial state
-    updateOutput(startHour);
-    showImageForHour(startHour);
+    const syncSliderLength = () => {
+      const isDesktop = window.matchMedia("(min-width: 1024px)").matches;
+      if (isDesktop) {
+        const columnHeight = columnElement.offsetHeight;
+        sliderElement.style.width = `${columnHeight}px`;
+      } else {
+        sliderElement.style.width = "100%";
+      }
+    };
 
-    // on slide
+    const positionOutput = () => {
+      const isDesktop = window.matchMedia("(min-width: 1024px)").matches;
+
+      if (!isDesktop) {
+        outputWrapper.style.top = "";
+        outputWrapper.style.left = "";
+        return;
+      }
+
+      const sliderRect = sliderElement.getBoundingClientRect();
+      const columnRect = columnElement.getBoundingClientRect();
+
+      const min = parseFloat(sliderElement.min);
+      const max = parseFloat(sliderElement.max);
+      const val = parseFloat(sliderElement.value);
+      const percent = (val - min) / (max - min || 1);
+
+      const thumbSize = 24;
+
+      const travel = sliderRect.height - thumbSize;
+      const yCenter = sliderRect.top + thumbSize / 2 + percent * travel;
+      const xCenter = sliderRect.left + sliderRect.width / 2;
+
+      const topWithinColumn = yCenter - columnRect.top;
+      const leftWithinColumn = xCenter - columnRect.left + 8;
+
+      outputWrapper.style.top = `${topWithinColumn}px`;
+      outputWrapper.style.left = `${leftWithinColumn}px`;
+    };
+
+    // Initial state
+    syncSliderLength();
+    updateOutputText(startHour);
+    showImageForHour(startHour);
+    positionOutput();
+
     sliderElement.addEventListener("input", () => {
       const hour = parseInt(sliderElement.value, 10);
-      updateOutput(hour);
+      updateOutputText(hour);
       showImageForHour(hour);
+      positionOutput();
+    });
+
+    window.addEventListener("resize", () => {
+      syncSliderLength();
+      positionOutput();
     });
   }
 }
