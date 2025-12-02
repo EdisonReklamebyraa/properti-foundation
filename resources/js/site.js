@@ -3,7 +3,8 @@ import SplitContentImageResizer from "./modules/SplitContentImageResizer";
 import ArticleTeaserSwiper from "./modules/ArticleTeaserSwiper";
 import Accordion from "./modules/Accordion";
 import Timeline from "./modules/Timeline";
-// require("fslightbox");
+import FormHandler from "./modules/FormHandler";
+import SunPath from "./modules/SunPath";
 
 window.addEventListener("DOMContentLoaded", () => {
   new Timeline();
@@ -11,4 +12,6 @@ window.addEventListener("DOMContentLoaded", () => {
   new SplitContentImageResizer();
   new ArticleTeaserSwiper();
   new Accordion();
+  new FormHandler();
+  new SunPath();
 });
