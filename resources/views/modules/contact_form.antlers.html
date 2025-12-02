@@ -9,10 +9,18 @@
     {{ /if }}
     <div
       class=" {{if image}} lg:col-start-8 lg:col-end-13 col-start-1 col-end-5 {{else}} lg:col-start-1 lg:col-end-6  {{/if}} ">
-      <div class="flex flex-col justify-center h-full form-container">
+
+      <div class="flex flex-col justify-center h-full ">
         <h2 class="mb-12">{{ heading }}</h2>
         {{ form:contact_form }}
-          <div class="grid grid-cols-2 gap-4 mb-8">
+          <input type="hidden" name="_redirect" value="{{ current_url }}#{{ type }}-{{ id }}">
+          <input type="hidden" name="_error_redirect" value="{{ current_url }}#{{ type }}-{{ id }}">
+          <div id="thank-you-message" style="{{ if not success }}display:none;{{ /if }}">
+            <h3 class="text-3xl font-semibold text-seagreen ">{{ thank_you_message }}</h3>
+          </div>
+          <div class="grid grid-cols-2 gap-4 mb-8 form-container"
+            style="{{ if success }}display:none;
+            {{ /if }}">
             {{ fields }}
               {{ if type == "textarea" }}
                 <div class="relative w-full col-span-2">
@@ -25,7 +33,7 @@
                     class="peer w-full border-b focus:outline-none focus:ring-0 {{if background_color == "dark_mode"}} border-properti-dark-text {{elseif background_color == "light_mode"}} border-properti-light-text {{else}} border-properti-default-text {{/if}} bg-transparent pt-6 pb-2  ">
               {{ /if }}
               <label for="{{ handle }}" class="
-            pointer-events-none absolute left-0 top-2.5 z-[1] px-1  {{if background_color == "dark_mode"}} text-properti-dark-text {{elseif background_color == "light_mode"}} text-properti-light-text {{else}} text-properti-default-text {{/if}} transition-all duration-300
+            pointer-events-none absolute left-0 top-2.5 z-[1]   {{if background_color == "dark_mode"}} text-properti-dark-text {{elseif background_color == "light_mode"}} text-properti-light-text {{else}} text-properti-default-text {{/if}} transition-all duration-300
             peer-placeholder-shown:top-3 
             {{if background_color == "dark_mode"}} peer-focus:bg-properti-dark-background {{elseif background_color == "light_mode"}} peer-focus:bg-properti-light-background {{else}} peer-focus:bg-properti-default-background {{/if}}
              peer-placeholder-shown:text-base peer-placeholder-shown:px-0
@@ -38,19 +46,18 @@
           </div>
           {{ /fields }}
       </div>
-      <div class="flex w-full justify-end">
+      <div class="flex w-full justify-end " style="{{ if  success }}display:none;{{ /if }}">
         <button
-          class="w-fit rounded-full cursor-pointer py-2.5 px-4 flex justify-center items-center gap-2.5 text-properti-white {{if background_color == "dark_mode"}} bg-properti-dark-detail {{elseif background_color == "light_mode"}} bg-properti-light-detail {{else}} bg-properti-default-detail {{/if}}"
+          class="w-fit group rounded-full cursor-pointer py-2.5 px-4 flex justify-center items-center gap-2.5 text-properti-white {{if background_color == "dark_mode"}} bg-properti-dark-detail {{elseif background_color == "light_mode"}} bg-properti-light-detail {{else}} bg-properti-default-detail {{/if}}"
           type="submit">
           <span>
             Send
           </span>
-          <span>{{ svg:arrow-right }}</span>
+          <span class="">{{ svg:arrow-right }}</span>
         </button>
       </div>
       {{ /form:contact_form }}
     </div>
-  </div>
   </div>
 
 </section>

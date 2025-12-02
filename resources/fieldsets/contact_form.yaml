@@ -14,3 +14,8 @@ fields:
     field:
       type: text
       display: Heading
+  -
+    handle: thank_you_message
+    field:
+      type: textarea
+      display: 'Thank You Message'
