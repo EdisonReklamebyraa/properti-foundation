@@ -11,9 +11,9 @@
           <section id="{{ type }}-{{ set_id }}" data-bg="{{ background_color }}"
             class="enhancedMap font-inter {{ if background_color == 'dark_mode' }} pt-8 pb-16 lg:pt-24 lg:pb-24 bg-properti-dark-background text-properti-dark-text
   {{ elseif background_color == 'light_mode' }} pt-8 pb-8 lg:pt-24 lg:pb-24 bg-properti-light-background text-properti-light-text
-  {{ else }} bg-properti-default-background text-properti-default-text {{ /if }} mb-8 rounded-sm px-4 lg:mb-16 lg:px-0">
-            <div class="grid grid-cols-4 lg:grid-cols-12 gap-5 lg:container">
-              <hr class="col-start-1 col-end-5 lg:col-end-13 mb-8">
+  {{ else }} bg-properti-default-background text-properti-default-text {{ /if }} mb-8 rounded-sm px-4 lg:mb-16 lg:px-0 lg:container">
+            <hr class="mb-8">
+            <div class="grid grid-cols-4 lg:grid-cols-12 gap-5 ">
 
               <div class="col-start-1 col-end-5 lg:col-end-8">
                 <div class="enhancedMap__map relative h-full w-full">
@@ -23,21 +23,21 @@
               </div>
 
 
-              <div class="col-start-1 col-end-5 lg:col-start-8 lg:col-end-13">
+              <div class="col-start-1 col-end-5 lg:col-start-8 lg:col-end-13 ">
                 <h2 class="mb-4">{{ heading }}</h2>
-                <div class="bard lg:mb-16">
+                <div class="bard lg:mb-16 mb-4">
                   {{ introduction }}
                 </div>
-                <div class="flex flex-col gap-4">
+                <div class="flex flex-col">
                   {{ map_points }}
                     <div data-id="{{ title | slugify | replace('-', '_') }}" data-address="{{ address }}"
-                      data-title="{{ title }}" class="enhancedMap__address group flex pb-4 flex-col cursor-pointer gap-4 border-b
+                      data-title="{{ title }}" class="enhancedMap__address group flex py-4 flex-col cursor-pointer gap-4 border-b 
       {{ if background_color == 'default' }}
-        border-b-properti-default-detail
+        border-b-properti-default-detail hover:bg-properti-default-detail/10
       {{ elseif background_color == 'light_mode' }}
-        border-b-properti-light-detail
+        border-b-properti-light-detail hover:bg-properti-light-detail/10
       {{ elseif background_color == 'dark_mode' }}
-        border-b-properti-dark-detail
+        border-b-properti-dark-detail hover:bg-properti-dark-detail/10
       {{ /if }}
       transition-colors duration-300 lg:mb-0">
                       <div class="flex w-full justify-between ">
@@ -49,7 +49,7 @@
                           </div>
                           <div class="flex w-full flex-col">
                             <p class="pointer-events-none mb-1 w-full ">{{ title }}</p>
-                            <p class="pointer-events-none ">{{ subtitle }}</p>
+                            <p class="pointer-events-none text-sm ">{{ subtitle }}</p>
                           </div>
                         </div>
                         <div class="flex items-start pr-2">

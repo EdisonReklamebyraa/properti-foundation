@@ -420,3 +420,17 @@ details summary::-webkit-details-marker {
 .enhancedMap__address.enhancedMap__address--active .enhancedMap__status-icon--active {
   display: inline-flex;
 }
+
+@layer components {
+  .enhancedMap[data-bg="default"] .enhancedMap__address.is-active {
+    @apply bg-properti-default-detail/10;
+  }
+
+  .enhancedMap[data-bg="light_mode"] .enhancedMap__address.is-active {
+    @apply bg-properti-light-detail/10;
+  }
+
+  .enhancedMap[data-bg="dark_mode"] .enhancedMap__address.is-active {
+    @apply bg-properti-dark-detail/10;
+  }
+}

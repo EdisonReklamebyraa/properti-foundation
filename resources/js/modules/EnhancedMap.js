@@ -9,6 +9,7 @@ class EnhancedMap {
       this.addMarker(container, map, coordinates);
       this.toggleAddress(container, map, coordinates);
       this.toggleMarkers(container, map, coordinates);
+      this.setActiveBackground();
       map.on("load", () => {
         map.resize();
       });
@@ -58,6 +59,16 @@ class EnhancedMap {
       }
     }
     this.defaultMap(map, coordinates);
+  }
+
+  setActiveBackground() {
+    document.querySelectorAll(".enhancedMap__address").forEach((item) => {
+      item.addEventListener("click", () => {
+        document.querySelectorAll(".enhancedMap__address.is-active").forEach((el) => el.classList.remove("is-active"));
+
+        item.classList.add("is-active");
+      });
+    });
   }
 
   toggleAddress(container, map, coordinates) {
