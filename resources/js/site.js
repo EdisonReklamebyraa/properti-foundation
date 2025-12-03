@@ -5,6 +5,7 @@ import Accordion from "./modules/Accordion";
 import Timeline from "./modules/Timeline";
 import FormHandler from "./modules/FormHandler";
 import SunPath from "./modules/SunPath";
+import mapBlock from "./modules/MapBlock";
 
 window.addEventListener("DOMContentLoaded", () => {
   new Timeline();
@@ -14,4 +15,5 @@ window.addEventListener("DOMContentLoaded", () => {
   new Accordion();
   new FormHandler();
   new SunPath();
+  new mapBlock();
 });

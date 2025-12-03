@@ -70,3 +70,8 @@ fields:
               fields:
                 -
                   import: sun_path
+            map:
+              display: Map
+              fields:
+                -
+                  import: map

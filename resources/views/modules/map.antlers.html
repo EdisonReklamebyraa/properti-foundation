@@ -1,0 +1,43 @@
+          {{ detail = "" }}
+          {{ if background_color == "default" }}
+            {{ detail = "text-properti-default-detail group-hover:text-properti-light-detail" }}
+          {{ elseif background_color == "light_mode" }}
+            {{ detail = "text-properti-light-detail group-hover:text-properti-dark-detail" }}
+          {{ elseif background_color == "dark_mode" }}
+            {{ detail = "text-properti-dark-detail group-hover:text-properti-light-detail" }}
+          {{ /if }}
+          {{ if split_color }}
+            <section id="{{ type }}-{{ set_id }}" data-bg="{{ background_color }}"
+              class="font-inter {{ if color_split == 'color_top' }} pt-8 pb-16 lg:pt-24 lg:pb-24 from-properti-dark-background to-properti-default-background  text-properti-dark-text bg-linear-to-b  from-50% to-50% lg:from-70% lg:to-30% bg-linear-70 {{else}} pt-8 pb-16 lg:pt-24 lg:pb-24 from-properti-default-background  to-properti-dark-background   text-properti-default-text bg-linear-to-b  from-50% to-50% lg:from-40% lg:to-40%  {{ /if }}  mb-8 rounded-sm px-4 lg:mb-16 lg:px-0">
+          {{ else }}
+            <section id="{{ type }}-{{ set_id }}" data-bg="{{ background_color }}"
+              class="font-inter {{ if background_color == 'dark_mode' }} pt-8 pb-16 lg:pt-24 lg:pb-24 bg-properti-dark-background text-properti-dark-text
+  {{ elseif background_color == 'light_mode' }} pt-8 pb-8 lg:pt-24 lg:pb-24 bg-properti-light-background text-properti-light-text
+  {{ else }} bg-properti-default-background text-properti-default-text {{ /if }} mb-8 rounded-sm px-4 lg:mb-16 lg:px-0">
+          {{ /if }}
+          <div class="grid grid-cols-4 lg:grid-cols-12 gap-5 lg:container">
+            {{ if settings:address }}
+              <h2 class="col-start-1 col-end-5 lg:col-end-5 mb-4 lg:mb-8">{{ settings:address }}</h2>
+            {{ /if }}
+            {{ if button_link }}
+              <div class="col-start-1 col-end-5 lg:col-end-3">
+                {{ if color_split == 'color_top' }}
+                  {{ partial:button :label="button_label" :link="button_link" :detail="detail" size="small" background="dark" }}
+                {{ else }}
+                  {{ partial:button :label="button_label" :link="button_link" :detail="detail" size="small" }}
+                {{ /if }}
+              </div>
+            {{ /if }}
+            <div class="col-start-1 col-end-5 lg:col-start-5 lg:col-end-13">
+              <div id="map{{ index }}" data-address="{{ settings:address }}"
+                class="map text-da h-[400px] w-full bg-light_background md:h-[600px]"></div>
+            </div>
+          </div>
+          </section>
+
+          {{ once }}
+            {{ push:head_scripts }}
+              <link href="https://api.mapbox.com/mapbox-gl-js/v2.15.0/mapbox-gl.css" rel="stylesheet" />
+              <script defer src="https://api.mapbox.com/mapbox-gl-js/v2.15.0/mapbox-gl.js"></script>
+            {{ /push:head_scripts }}
+          {{ /once }}
