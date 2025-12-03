@@ -1,0 +1,27 @@
+title: Map
+fields:
+  -
+    import: background_color
+  -
+    handle: split_color
+    field:
+      type: toggle
+      display: 'Split Color'
+      width: 50
+  -
+    handle: color_split
+    field:
+      options:
+        -
+          key: color_top
+          value: 'Color Top'
+        -
+          key: color_bottom
+          value: 'Color Bottom'
+      type: select
+      display: 'Color Split'
+      width: 50
+      if:
+        split_color: 'equals true'
+  -
+    import: button
