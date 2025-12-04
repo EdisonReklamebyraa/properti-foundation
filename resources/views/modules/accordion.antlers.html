@@ -20,7 +20,7 @@
                 {{ text }}
               {{ /if }}
               {{ if type == "image" }}
-                <img class="w-full" src="{{ glide:image height="576" width="1025" }}" alt="">
+                <img class="w-full" src="{{ glide:image height="576" width="1025" fit="crop_focal" }}" alt="">
               {{ /if }}
             {{ /content }}
           </div>
