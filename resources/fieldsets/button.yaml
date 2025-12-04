@@ -6,6 +6,7 @@ fields:
       type: text
       display: 'Button Label'
       width: 50
+      character_limit: 20
   -
     handle: button_link
     field:

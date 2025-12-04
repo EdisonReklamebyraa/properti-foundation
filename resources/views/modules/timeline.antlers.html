@@ -1,0 +1,61 @@
+<section id="{{ type }}-{{ id }}" data-bg="{{ background_color }}"
+  class="font-inter mb-8 lg:mb-16 px-4 lg:px-0 js-timeline
+  {{ if background_color == 'dark_mode' }} rounded py-8 lg:py-24 bg-properti-dark-background text-properti-dark-text 
+  {{ elseif background_color == 'light_mode' }} rounded py-8 lg:py-24 bg-properti-light-background text-properti-light-text 
+  {{ else }} bg-properti-default-background text-properti-default-text  {{ /if }}">
+  <div class="grid grid-cols-4 lg:grid-cols-12 gap-x-5 gap-y-6 lg:gap-y-11 lg:container">
+
+    <div class="col-start-1 col-end-5 lg:col-start-1 lg:col-end-6 lead-bard ">
+      <p class="mb-4 lg:mb-6">{{ heading }}</p>
+
+      <div class="bard">
+        {{ lead }}
+      </div>
+    </div>
+
+    <div class="relative col-start-1 col-end-5 lg:col-start-8 lg:col-end-13 lg:self-stretch">
+      {{ detail = "" }}
+      {{ if background_color == "default" }}
+        {{ detail = "text-properti-default-detail" }}
+      {{ elseif background_color == "light_mode" }}
+        {{ detail = "text-properti-light-detail" }}
+      {{ elseif background_color == "dark_mode" }}
+        {{ detail = "text-properti-dark-detail" }}
+      {{ /if }}
+      <div
+        class="absolute -translate-x-1/2 top-0 bottom-0 w-[3px] bg-properti-timeline-background js-timeline-bar {{ detail }}">
+        <div class="w-full h-0 js-timeline-bar-fill"></div>
+      </div>
+
+
+      <div class="flex flex-col gap-12 pb-20 mt-6 lg:mt-56">
+        {{ timeline_item }}
+          <div class="relative js-timeline-item">
+            <div class="absolute -translate-x-1/2 top-1/2 -translate-y-1/2">
+              <div
+                class="lg:w-12 lg:h-12 flex justify-center items-center
+                {{ if background_color == "dark_mode" }} bg-properti-dark-background
+                {{ elseif background_color == "light_mode" }} bg-properti-light-background
+                {{ else }} bg-properti-default-background {{ /if }}">
+                <div class="h-4 w-4 lg:h-6 lg:w-6 rounded-full border-3 border-properti-timeline-background
+                  {{ if background_color == "dark_mode" }} bg-properti-dark-background
+                  {{ elseif background_color == "light_mode" }} bg-properti-light-background
+                  {{ else }} bg-properti-default-background {{ /if }}
+                  js-timeline-dot">
+                </div>
+              </div>
+            </div>
+
+            <div class="col-span-6 pl-12 lg:pl-16">
+              <h3 class="mb-2">{{ item_heading }}</h3>
+              <div>
+                {{ item_text }}
+              </div>
+            </div>
+          </div>
+        {{ /timeline_item }}
+      </div>
+    </div>
+
+  </div>
+</section>

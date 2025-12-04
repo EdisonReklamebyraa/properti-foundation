@@ -5,11 +5,21 @@
 
 @theme {
   --color-properti-black: #21221f;
-  --color-properti-gray: #edeee5;
-  --color-properti-green: #24302f;
+  --color-properti-default-text: var(--properti-default-text);
+  --color-properti-default-background: var(--properti-default-background);
+  --color-properti-default-detail: var(--properti-default-detail);
+
+  --color-properti-light-text: var(--properti-light-text);
+  --color-properti-light-background: var(--properti-light-background);
+  --color-properti-light-detail: var(--properti-light-detail);
+
+  --color-properti-dark-text: var(--properti-dark-text);
+  --color-properti-dark-background: var(--properti-dark-background);
+  --color-properti-dark-detail: var(--properti-dark-detail);
+
   --color-properti-white: #fff;
-  --color-properti-detail-green: #888e51;
-  --color-properti-detail-brown: #a49079;
+  --color-properti-white-background: #f4f4f4;
+  --color-properti-timeline-background: #bdbe9f;
 
   --text-h1: clamp(2.188rem, 2.97vw, 2.625rem);
   --text-h1--line-height: 1.2;
@@ -34,6 +44,10 @@
   --text-body: clamp(1rem, 1.13vw, 1.063rem);
   --text-body--line-height: 1.4;
   --text-body--font-weight: 300;
+
+  --text-large-body: clamp(1.125rem, 1.25vw, 1.188rem);
+  --text-large-body--line-height: 1.3;
+  --text-large-body--font-weight: 400;
 
   --text-caption: clamp(1rem, 1.13vw, 1.063rem);
   --text-caption--line-height: 1.2;
@@ -113,6 +127,16 @@ h4 {
   }
 }
 
+.article-summary {
+  @apply text-large-body;
+  & p + p {
+    padding-top: 1rem;
+    @media (min-width: 64rem) {
+      padding-top: 2rem;
+    }
+  }
+}
+
 .quote-body {
   @apply text-quote-body;
 }
@@ -139,10 +163,10 @@ h4 {
   }
 }
 
-.content-section[data-bg]:not([data-bg="white"]):has(+ .content-section[data-bg]:not([data-bg="white"])) {
+.content-section[data-bg]:not([data-bg="default"]):has(+ .content-section[data-bg]:not([data-bg="default"])) {
   margin-bottom: 0 !important;
 }
-.split-content[data-bg]:not([data-bg="white"]):has(+ .split-content[data-bg]:not([data-bg="white"])) {
+.split-content[data-bg]:not([data-bg="default"]):has(+ .split-content[data-bg]:not([data-bg="default"])) {
   margin-bottom: 16px !important;
 }
 
@@ -169,7 +193,7 @@ h4 {
   }
 
   h3 + p {
-    margin-top: 0.5rem;
+    margin-top: 0.75rem;
   }
   h3 + h3 {
     margin-top: 1.625rem;
@@ -223,7 +247,7 @@ h4 {
     text-decoration: unset;
   }
   & li + li {
-    margin-top: 0.15rem;
+    margin-top: 1rem;
   }
   & u {
     text-decoration: underline;
@@ -249,7 +273,7 @@ h4 {
   }
   ul,
   ol {
-    padding-block: 1rem;
+    padding-block: 2rem;
   }
 
   & a {
@@ -285,18 +309,17 @@ details .accordion-content {
   opacity: 0;
 }
 
-details[open] .accordion-content {
-  max-height: 2000px;
-  opacity: 1;
-}
-
 details .plus-icon,
 details .minus-icon {
   transition: transform 0.3s ease;
 }
 
-.direction-rtl { direction: rtl; }
-.direction-ltr { direction: ltr; }
+.direction-rtl {
+  direction: rtl;
+}
+.direction-ltr {
+  direction: ltr;
+}
 
 /* Component-specific */
 .contacts-wrapper {
@@ -311,5 +334,125 @@ details .minus-icon {
 @media (min-width: 1024px) {
   .contacts-wrapper {
     direction: rtl; /* only desktop flips grid flow */
+  }
+}
+.fslightbox-container {
+  background: #000000 !important;
+}
+
+.fslightboxci {
+  font-size: 18px !important;
+}
+
+.fslightbox-slide-btn-container-previous {
+  left: 4rem !important;
+}
+
+.fslightbox-slide-btn-container-next {
+  right: 4rem !important;
+}
+
+.fslightbox-slide-btn {
+  width: 65px;
+  height: 65px;
+  border-radius: 50%;
+  background-color: #fff !important;
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  padding: 0 !important;
+  background-repeat: no-repeat !important;
+  background-position: center !important;
+  background-size: 18px 18px;
+}
+
+.fslightbox-slide-btn svg {
+  display: none !important;
+}
+
+.fslightbox-slide-btn-container-next .fslightbox-slide-btn {
+  background-image: url("../svg/lightbox-arrow-right.svg");
+}
+
+.fslightbox-slide-btn-container-previous .fslightbox-slide-btn {
+  background-image: url("../svg/lightbox-arrow-left.svg");
+}
+
+.content-button-prev.swiper-button-disabled,
+.content-button-next.swiper-button-disabled {
+  opacity: 0.3;
+  pointer-events: none;
+  cursor: default;
+}
+
+.fslightboxc:after {
+  background: unset !important;
+}
+
+.fslightbox-toolbar-button:nth-child(1) {
+  display: none !important;
+}
+.fslightbox-toolbar-button:nth-child(2) {
+  display: none !important;
+}
+.fslightbox-toolbar-button:nth-child(3) {
+  display: none !important;
+}
+.fslightbox-toolbar-button:nth-child(4) {
+  display: none !important;
+}
+details summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Default: show INACTIVE, hide ACTIVE */
+.enhancedMap__status-icon--active {
+  display: none;
+}
+
+.enhancedMap__status-icon--inactive {
+  display: inline-flex;
+}
+
+/* When an address is active (via [active] or the BEM class) */
+.enhancedMap__address[active] .enhancedMap__status-icon--active,
+.enhancedMap__address.enhancedMap__address--active .enhancedMap__status-icon--active {
+  display: inline-flex;
+}
+
+.enhancedMap__address[active] .enhancedMap__status-icon--inactive,
+.enhancedMap__address.enhancedMap__address--active .enhancedMap__status-icon--inactive {
+  display: none;
+}
+
+.marker.active .enhancedMap__status-icon--active {
+  display: inline-flex;
+}
+
+.marker.active .enhancedMap__status-icon--inactive {
+  display: none;
+}
+
+.enhancedMap__address .enhancedMap__status-icon--inactive,
+.enhancedMap__address .enhancedMap__status-icon--active {
+  display: none;
+}
+
+.enhancedMap__address[active] .enhancedMap__status-icon--active,
+.enhancedMap__address.enhancedMap__address--active .enhancedMap__status-icon--active {
+  display: inline-flex;
+}
+
+@layer components {
+  .enhancedMap[data-bg="default"] .enhancedMap__address.is-active {
+    @apply bg-properti-default-detail/10;
+  }
+
+  .enhancedMap[data-bg="light_mode"] .enhancedMap__address.is-active {
+    @apply bg-properti-light-detail/10;
+  }
+
+  .enhancedMap[data-bg="dark_mode"] .enhancedMap__address.is-active {
+    @apply bg-properti-dark-detail/10;
   }
 }

@@ -1,24 +1,31 @@
 <section id="{{ type }}-{{ id }}"
-  class=" font-inter mb-12 lg:mb-24 px-4 lg:px-0 rounded-sm bg-properti-green py-24 text-properti-white">
-  <div class="lg:container px-4 grid grid-cols-4 grid-flow-dense lg:grid-cols-12 gap-x-5 items-center relative ">
+  class=" font-inter mb-12 lg:mb-24 px-4 lg:px-0 rounded-sm bg-properti-dark-background py-24 text-properti-white">
+  <div class="lg:container px-4 ">
     {{ collection:articles limit="1" }}
-      <div class="lg:col-start-2 lg:col-end-5">
-        <div class="shrink-0 mb-8 ">
-          {{ svg:arrow-wide class="w-5 h-auto inline-block text-properti-detail-green" }}
+      <div class="grid grid-cols-4 grid-flow-dense lg:grid-cols-12 gap-x-5 items-center relative group">
+        <div class=" lg:col-start-2 lg:col-end-6 group-hover:cursor-pointer">
+          <div class="shrink-0 mb-8 lg:group-hover:ml-5 transform duration-500 ">
+            {{ svg:arrow-wide class="w-5 h-auto inline-block text-properti-detail-green" }}
+          </div>
+          <div class="w-fit">
+            <h2 class=" "> <a class="before:absolute before:inset-0 " href="{{ url }}">{{ title }}</a></h2>
+            <div class="mb-4 bg-properti-white h-[2px] w-0 group-hover:w-full transition-all duration-500"></div>
+          </div>
+          <div class="mb-4 article-summary">{{ summary }}</div>
         </div>
-        <h2 class="mb-4 "> <a class="before:absolute before:inset-0" href="{{ url }}">{{ title }}</a></h2>
-        <div class="antialiased mb-4 text-base-large">{{ summary }}</div>
+        <picture class="lg:col-start-6 lg:col-end-12 col-start-1 col-end-5 overflow-hidden">
+          <source media="(max-width: 576px)" srcset="{{ glide:main_image width='480' height='350' fit='crop_focal' }}">
+          <img
+            class="mb-6 md:mb-0 w-full rounded-sm lg:group-hover:scale-110 transition-all duration-500 lg:group-hover:cursor-pointer lg:group-hover:rounded-sm pointer-events-none"
+            src="{{ glide:main_image width='676' height='520' fit='crop_focal' }}" width="992" height="720"
+            alt="{{ main_image.alt }}" loading="lazy">
+        </picture>
       </div>
-      <picture class="lg:col-start-6 lg:col-end-13 col-start-1 col-end-5">
-        <source media="(max-width: 576px)" srcset="{{ glide:main_image width='480' height='350' fit='crop_focal' }}">
-        <img class="mb-6 md:mb-0 w-full" src="{{ glide:main_image width='676' height='520' fit='crop_focal' }}"
-          width="992" height="720" alt="{{ main_image.alt }}" loading="lazy">
-      </picture>
     {{ /collection:articles }}
   </div>
 </section>
 
-<div class="container px-4 grid grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12 mb-24">
+<div class="container px-4 grid grid-cols-2 lg:grid-cols-3 gap-x-5 gap-y-12 mb-24">
   {{ collection:articles }}
     {{ if index > 0 }}
       {{ partial:partials/teaser showall="true" }}

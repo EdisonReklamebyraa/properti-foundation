@@ -47,3 +47,6 @@ fields:
       container: assets
       type: assets
       display: Asset
+      width: 75
+  -
+    import: toggle_lightbox

@@ -1,0 +1,8 @@
+title: 'Toggle Lightbox'
+fields:
+  -
+    handle: enable_lightbox
+    field:
+      type: toggle
+      display: 'Enable Lightbox'
+      width: 25

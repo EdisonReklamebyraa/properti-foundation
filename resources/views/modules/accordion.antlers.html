@@ -1,6 +1,6 @@
 <section id="{{ type }}-{{ id }}" data-bg="{{ background_color }}"
-  class="content-section font-inter mb-8 lg:mb-16 px-4 lg:px-0
-  {{ if background_color == 'green' }} rounded py-8 lg:py-24 bg-properti-green text-properti-white {{ elseif background_color == 'gray' }} rounded py-8 lg:py-24 bg-properti-gray {{ /if }}">
+  class=" font-inter mb-8 lg:mb-16 px-4 lg:px-0
+  {{ if background_color == 'dark_mode' }} rounded py-8 lg:py-24 bg-properti-dark-background text-properti-dark-text {{ elseif background_color == 'light_mode' }} rounded py-8 lg:py-24 bg-properti-light-background text-properti-light-text {{else}} bg-properti-default-background text-properti-default-text  {{ /if }}">
   <div class="grid grid-cols-4 lg:grid-cols-12  lg:container">
     <h2 class="mb-8 col-start-1 col-end-5 lg:col-end-13">{{ heading }}</h2>
     <hr class="mb-8 col-start-1 col-end-5 lg:col-end-13">
@@ -10,9 +10,9 @@
           <summary class="flex w-full cursor-pointer items-center justify-between gap-8">
             <h3>{{ item_heading }}</h3>
             <span
-              class="plus-icon border p-2.5 rounded-full transition-transform duration-300">{{ svg:plus-icon }}</span>
+              class="plus-icon border p-2.5 rounded-full transition-transform ease-in duration-500">{{ svg:plus-icon }}</span>
             <span
-              class="minus-icon hidden border p-2.5 rounded-full transition-transform duration-300">{{ svg:minus-icon }}</span>
+              class="minus-icon hidden border p-2.5 rounded-full transition-transform ease-in duration-500">{{ svg:minus-icon }}</span>
           </summary>
           <div class="accordion-content mt-4">
             {{ content }}

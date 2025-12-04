@@ -1,8 +1,6 @@
 title: Content
 fields:
   -
-    import: detail_color
-  -
     handle: background_color
     field: background_color.background_color
   -
@@ -11,12 +9,15 @@ fields:
       type: toggle
       display: 'Border Top?'
       if:
-        background_color: 'equals white'
+        background_color: 'equals default'
+  -
+    import: toggle_lightbox
   -
     handle: content
     field:
       type: replicator
       display: Content
+      collapse: true
       sets:
         items:
           display: Items

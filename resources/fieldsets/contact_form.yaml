@@ -1,0 +1,21 @@
+title: 'Contact Form'
+fields:
+  -
+    import: background_color
+  -
+    handle: image
+    field:
+      max_files: 1
+      container: assets
+      type: assets
+      display: Image
+  -
+    handle: heading
+    field:
+      type: text
+      display: Heading
+  -
+    handle: thank_you_message
+    field:
+      type: textarea
+      display: 'Thank You Message'

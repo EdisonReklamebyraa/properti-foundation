@@ -1,9 +1,8 @@
 <section id="{{ type }}-{{ id }}" data-bg="{{ background_color }}"
   class="split-content font-inter mb-12 lg:mb-24 px-4 lg:px-0 rounded-sm
-  {{ if background_color == 'green' }} py-8 lg:py-24 bg-properti-green text-properti-white {{ elseif background_color == 'gray' }} lg:py-24 py-8 bg-properti-gray {{ else }}  lg:container {{ /if }}">
-  <hr class="{{if background_color == "white"}} bg-properti-black mb-8 {{else}} hidden {{/if}} ">
+  {{ if background_color == 'dark_mode' }} py-8 lg:py-24 bg-properti-dark-background text-properti-dark-text{{ elseif background_color == 'light_mode' }} lg:py-24 py-8 bg-properti-light-background text-properti-light-text {{ else }} bg-properti-default-background text-properti-default-text  lg:container {{ /if }}">
+  <hr class="{{if background_color == "default"}} bg-properti-black mb-8 {{else}} hidden {{/if}} ">
   <div class="lg:container px-4 lg:px-0 grid grid-cols-4 lg:grid-cols-12 grid-flow-dense  h-auto items-stretch">
-    {{# {{ content }} #}}
     <div
       class="splitContent flex flex-col mb-8 lg:m-0
              {{ if not text_content }} self-stretch h-full justify-between  {{ else }} self-start {{ /if }}
@@ -28,11 +27,15 @@
 
     <div
       class="splitContentImage self-stretch h-full min-h-[450px] max-h-[815px]
-             {{if flip_content}} col-start-1 col-end-5 lg:col-end-7
-             {{else}} lg:col-start-7 lg:col-end-13 col-start-1 col-end-5 {{/if}}">
-      <img class="w-full h-full object-cover rounded-sm"
-        src="{{ glide:asset width='768' height="815" fit='crop_focal' }}" alt="{{ asset.alt }}">
+         {{ if flip_content }} col-start-1 col-end-5 lg:col-end-7
+         {{ else }} lg:col-start-7 lg:col-end-13 col-start-1 col-end-5 {{ /if }}">
+
+      <a class="w-full h-full {{if enable_lightbox }} cursor-zoom-in {{/if}}"
+        {{if enable_lightbox }} data-caption="{{ alt ?? caption }}" data-fslightbox="gallery"
+          href="{{ asset }} {{/if}}">
+        <img class="w-full h-full object-cover rounded-sm"
+          src="{{ glide:asset width='768' height='815' fit='crop_focal' }}" alt="{{ asset:alt }}">
+      </a>
     </div>
-    {{# {{ /content }} #}}
   </div>
 </section>

@@ -1,0 +1,63 @@
+<section id="{{ type }}-{{ id }}" data-bg="{{ background_color }}"
+  class=" font-inter mb-8 lg:mb-16 rounded-sm px-4 lg:px-0
+  {{ if background_color == 'dark_mode' }} pt-8 pb-8 lg:pt-24 lg:pb-24 bg-properti-dark-background text-properti-dark-text {{ elseif background_color == 'light_mode' }} pt-8 pb-8 lg:pt-24 lg:pb-24  bg-properti-light-background text-properti-light-text {{else}} bg-properti-default-background text-properti-default-text {{ /if }}">
+  <div class="grid grid-cols-4 lg:grid-cols-12 gap-5 lg:container">
+    {{ if image }}
+      <div class="col-start-1 col-end-5 lg:col-end-8">
+        <img class="w-full rounded-sm" src="{{ glide:image height="745" width="742" }}" alt="">
+      </div>
+    {{ /if }}
+    <div
+      class=" {{if image}} lg:col-start-8 lg:col-end-13 col-start-1 col-end-5 {{else}} lg:col-start-1 lg:col-end-6  {{/if}} ">
+
+      <div class="flex flex-col justify-center h-full ">
+        <h2 class="mb-12">{{ heading }}</h2>
+        {{ form:contact_form }}
+          <input type="hidden" name="_redirect" value="{{ current_url }}#{{ type }}-{{ id }}">
+          <input type="hidden" name="_error_redirect" value="{{ current_url }}#{{ type }}-{{ id }}">
+          <div id="thank-you-message" style="{{ if not success }}display:none;{{ /if }}">
+            <h3 class="text-3xl font-semibold text-seagreen ">{{ thank_you_message }}</h3>
+          </div>
+          <div class="grid grid-cols-2 gap-4 mb-8 form-container"
+            style="{{ if success }}display:none;
+            {{ /if }}">
+            {{ fields }}
+              {{ if type == "textarea" }}
+                <div class="relative w-full col-span-2">
+                  <textarea id="{{ handle }}" name="{{ handle }}" placeholder=" "
+                    class="peer w-full border-b focus:outline-none focus:ring-0 {{if background_color == "dark_mode"}} border-properti-dark-text {{elseif background_color == "light_mode"}} border-properti-light-text {{else}} border-properti-default-text {{/if}} bg-transparent pt-6 pb-2 "
+                    rows="4"></textarea>
+              {{ else }}
+                <div class="relative w-full col-span-1">
+                  <input type="text" id="{{ handle }}" name="{{ handle }}" placeholder=" "
+                    class="peer w-full border-b focus:outline-none focus:ring-0 {{if background_color == "dark_mode"}} border-properti-dark-text {{elseif background_color == "light_mode"}} border-properti-light-text {{else}} border-properti-default-text {{/if}} bg-transparent pt-6 pb-2  ">
+              {{ /if }}
+              <label for="{{ handle }}" class="
+            pointer-events-none absolute left-0 top-2.5 z-[1]   {{if background_color == "dark_mode"}} text-properti-dark-text {{elseif background_color == "light_mode"}} text-properti-light-text {{else}} text-properti-default-text {{/if}} transition-all duration-300
+            peer-placeholder-shown:top-3 
+            {{if background_color == "dark_mode"}} peer-focus:bg-properti-dark-background {{elseif background_color == "light_mode"}} peer-focus:bg-properti-light-background {{else}} peer-focus:bg-properti-default-background {{/if}}
+             peer-placeholder-shown:text-base peer-placeholder-shown:px-0
+            peer-focus:-top-3 peer-focus:text-lg 
+            peer-[:not(:placeholder-shown)]:-top-3
+            {{if background_color == "dark_mode"}} peer-[:not(:placeholder-shown)]:bg-properti-dark-background {{elseif background_color == "light_mode"}} peer-[:not(:placeholder-shown)]:bg-properti-light-background {{else}} peer-[:not(:placeholder-shown)]:bg-properti-default-background {{/if}}
+            ">
+                {{ display }}
+              </label>
+          </div>
+          {{ /fields }}
+      </div>
+      <div class="flex w-full justify-end " style="{{ if  success }}display:none;{{ /if }}">
+        <button
+          class="w-fit group rounded-full cursor-pointer py-2.5 px-4 flex justify-center items-center gap-2.5 text-properti-white {{if background_color == "dark_mode"}} bg-properti-dark-detail {{elseif background_color == "light_mode"}} bg-properti-light-detail {{else}} bg-properti-default-detail {{/if}}"
+          type="submit">
+          <span>
+            Send
+          </span>
+          <span class="">{{ svg:arrow-right }}</span>
+        </button>
+      </div>
+      {{ /form:contact_form }}
+    </div>
+  </div>
+
+</section>

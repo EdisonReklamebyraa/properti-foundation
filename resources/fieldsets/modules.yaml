@@ -5,6 +5,7 @@ fields:
     field:
       type: replicator
       display: Modules
+      collapse: true
       sets:
         new_set_group:
           display: 'New Set Group'
@@ -44,3 +45,43 @@ fields:
               fields:
                 -
                   import: contact_block
+            usp_icons:
+              display: 'USP Icons'
+              fields:
+                -
+                  import: usp_icons
+            logo_list:
+              display: 'Logo List'
+              fields:
+                -
+                  import: logo_list
+            image_gallery:
+              display: 'Image Gallery'
+              fields:
+                -
+                  import: image_gallery
+            timeline:
+              display: Timeline
+              fields:
+                -
+                  import: timeline
+            contact_form:
+              display: 'Contact Form'
+              fields:
+                -
+                  import: contact_form
+            sun_path:
+              display: 'Sun Path'
+              fields:
+                -
+                  import: sun_path
+            map:
+              display: Map
+              fields:
+                -
+                  import: map
+            map_with_destinations:
+              display: 'Map With Destinations'
+              fields:
+                -
+                  import: map_with_destinations

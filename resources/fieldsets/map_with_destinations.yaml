@@ -1,0 +1,64 @@
+title: 'Map With Destinations'
+fields:
+  -
+    import: background_color
+  -
+    handle: heading
+    field:
+      type: text
+      display: Heading
+  -
+    handle: introduction
+    field:
+      buttons:
+        - h2
+        - h3
+        - bold
+        - italic
+        - unorderedlist
+        - orderedlist
+        - anchor
+      remove_empty_nodes: false
+      type: bard
+      display: Introduction
+  -
+    handle: map_points
+    field:
+      type: replicator
+      display: 'Map Points'
+      sets:
+        new_set_group:
+          display: 'New Set Group'
+          sets:
+            map_point:
+              display: 'Map Point'
+              fields:
+                -
+                  handle: title
+                  field:
+                    type: text
+                    display: Title
+                -
+                  handle: icon
+                  field:
+                    directory: resources/svg
+                    folder: /map-icons
+                    type: icon
+                    display: Icon
+                -
+                  handle: subtitle
+                  field:
+                    type: text
+                    display: Subtitle
+                -
+                  handle: address
+                  field:
+                    type: text
+                    display: Address
+                    width: 50
+                -
+                  handle: distance
+                  field:
+                    type: text
+                    display: Distance
+                    width: 50

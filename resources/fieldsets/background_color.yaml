@@ -5,14 +5,14 @@ fields:
     field:
       options:
         -
-          key: white
-          value: White
+          key: default
+          value: Default
         -
-          key: gray
-          value: Gray
+          key: light_mode
+          value: 'Light mode'
         -
-          key: green
-          value: Green
-      default: white
+          key: dark_mode
+          value: 'Dark mode'
+      default: Default
       type: select
       display: 'Background Color'

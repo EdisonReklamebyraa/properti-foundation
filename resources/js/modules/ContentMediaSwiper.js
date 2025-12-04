@@ -4,6 +4,23 @@ import "swiper/css";
 import "swiper/css/pagination";
 import "swiper/css/navigation";
 
+function alignActiveToLeft(swiper) {
+  const slide = swiper.slides[swiper.activeIndex];
+  if (!slide) return;
+  const slideOffset = slide.swiperSlideOffset ?? slide.offsetLeft ?? 0;
+
+  let translate = -slideOffset;
+
+  const min = swiper.maxTranslate();
+  const max = 0;
+
+  if (translate < min) translate = min;
+  if (translate > max) translate = max;
+
+  swiper.setTranslate(translate);
+  swiper.updateProgress();
+}
+
 export default function ContentMediaSwiper() {
   document.querySelectorAll(".contentSwiper").forEach((container) => {
     if (container.__contentMediaSwiper) return;
@@ -12,14 +29,26 @@ export default function ContentMediaSwiper() {
       modules: [Pagination, Navigation],
       slidesPerView: "auto",
       spaceBetween: 20,
-      observer: true,
-      observeParents: true,
-      freeMode: true,
-      watchSlidesProgress: true,
-      loop: true,
+      loop: false,
+      // loopAdditionalSlides: 1,
+      slideToClickedSlide: true,
+      slidesPerGroup: 1,
+
       navigation: {
         nextEl: ".content-button-next",
         prevEl: ".content-button-prev",
+      },
+
+      on: {
+        init(swiper) {
+          alignActiveToLeft(swiper);
+        },
+        slideChangeTransitionEnd(swiper) {
+          alignActiveToLeft(swiper);
+        },
+        resize(swiper) {
+          alignActiveToLeft(swiper);
+        },
       },
     });
 

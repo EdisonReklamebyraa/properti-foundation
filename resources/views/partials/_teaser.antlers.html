@@ -16,12 +16,12 @@
         width="445" height="280" alt="{{ main_image.alt }}" loading="lazy" />
     {{ /if }}
   {{ /if }}
-  <h3 class="teaser-heading mb-4 text-xl font-medium">
+  <h3 class="teaser-heading mb-2.5 text-xl font-medium">
     <a class="before:absolute before:inset-0" href="{{ url }}">
       {{ title }}
     </a>
   </h3>
   {{ if summary }}
-    <div class="mb-4 antialiased">{{ summary }}</div>
+    <div class="mb-4 line-clamp-4">{{ summary }}</div>
   {{ /if }}
 </div>
