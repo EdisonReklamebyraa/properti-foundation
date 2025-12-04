@@ -1,52 +1,30 @@
-<section id="{{ type }}-{{ id }}" data-bg="{{ background_color }}"
-  class="font-inter mb-8 lg:mb-16 px-4 lg:px-0 js-timeline
-  {{ if background_color == 'dark_mode' }} rounded py-8 lg:py-24 bg-properti-dark-background text-properti-dark-text 
-  {{ elseif background_color == 'light_mode' }} rounded py-8 lg:py-24 bg-properti-light-background text-properti-light-text 
-  {{ else }} bg-properti-default-background text-properti-default-text  {{ /if }}">
-  <div class="grid grid-cols-4 lg:grid-cols-12 gap-x-5 gap-y-6 lg:gap-y-11 lg:container">
-
-    <div class="col-start-1 col-end-5 lg:col-start-1 lg:col-end-6 lead-bard ">
+{{ color_scheme = switch(
+                   (background_color == 'dark_mode') => 'dark',
+                   (background_color == 'light_mode') => 'light',
+                   () => 'default') }}
+<section id="{{ type }}-{{ id }}" data-bg="{{ background_color }}" class="font-inter js-timeline bg-properti-{{ color_scheme }}-background text-properti-{{ color_scheme }}-text {{ if background_color != 'default' }} rounded py-8 lg:py-24 {{ /if }} mb-8 px-4 lg:mb-16 lg:px-0">
+  <div class="grid grid-cols-4 gap-x-5 gap-y-6 lg:container lg:grid-cols-12 lg:gap-y-11">
+    <div class="lead-bard col-end-5 lg:col-end-6"> {{# TODO: Håvard - brukes lead-bard til noe? Og jeg har tok vekk col-start-1 lg:col-start-1, det er default. Om det IKKE hadde vært default ville uansett lg:col-start-1 vær unødvendig. #}}
       <p class="mb-4 lg:mb-6">{{ heading }}</p>
-
       <div class="bard">
         {{ lead }}
       </div>
     </div>
 
     <div class="relative col-start-1 col-end-5 lg:col-start-8 lg:col-end-13 lg:self-stretch">
-      {{ detail = "" }}
-      {{ if background_color == "default" }}
-        {{ detail = "text-properti-default-detail" }}
-      {{ elseif background_color == "light_mode" }}
-        {{ detail = "text-properti-light-detail" }}
-      {{ elseif background_color == "dark_mode" }}
-        {{ detail = "text-properti-dark-detail" }}
-      {{ /if }}
-      <div
-        class="absolute -translate-x-1/2 top-0 bottom-0 w-[3px] bg-properti-timeline-background js-timeline-bar {{ detail }}">
-        <div class="w-full h-0 js-timeline-bar-fill"></div>
+      <div class="bg-properti-timeline-background js-timeline-bar text-properti-{{ color_scheme }}-detail absolute top-0 bottom-0 w-[3px] -translate-x-1/2">
+        <div class="js-timeline-bar-fill h-0 w-full"></div>
       </div>
-
-
-      <div class="flex flex-col gap-12 pb-20 mt-6 lg:mt-56">
+      <div class="mt-6 flex flex-col gap-12 pb-20 lg:mt-56">
         {{ timeline_item }}
-          <div class="relative js-timeline-item">
-            <div class="absolute -translate-x-1/2 top-1/2 -translate-y-1/2">
-              <div
-                class="lg:w-12 lg:h-12 flex justify-center items-center
-                {{ if background_color == "dark_mode" }} bg-properti-dark-background
-                {{ elseif background_color == "light_mode" }} bg-properti-light-background
-                {{ else }} bg-properti-default-background {{ /if }}">
-                <div class="h-4 w-4 lg:h-6 lg:w-6 rounded-full border-3 border-properti-timeline-background
-                  {{ if background_color == "dark_mode" }} bg-properti-dark-background
-                  {{ elseif background_color == "light_mode" }} bg-properti-light-background
-                  {{ else }} bg-properti-default-background {{ /if }}
-                  js-timeline-dot">
-                </div>
+          <div class="js-timeline-item relative">
+            <div class="absolute top-1/2 -translate-x-1/2 -translate-y-1/2">
+              <div class="flex items-center justify-center lg:h-12 lg:w-12">
+                <div class="border-properti-timeline-background bg-properti-{{ color_scheme }}-background js-timeline-dot h-4 w-4 rounded-full border-3 lg:h-6 lg:w-6"></div>
               </div>
             </div>
 
-            <div class="col-span-6 pl-12 lg:pl-16">
+            <div class="col-span-6 pl-12 lg:pl-16"> {{# TODO: Håvard - trenger vi col-span-6 her? #}}
               <h3 class="mb-2">{{ item_heading }}</h3>
               <div>
                 {{ item_text }}
@@ -56,6 +34,5 @@
         {{ /timeline_item }}
       </div>
     </div>
-
   </div>
 </section>
