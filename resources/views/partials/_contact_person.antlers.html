@@ -1,0 +1,53 @@
+{{ if layout == "single" }}
+  {{ if heading }}
+    {{ image_cols = "col-start-1 col-end-5 lg:col-start-6 lg:col-end-9" }}
+    {{ content_cols = "col-start-1 col-end-5 lg:col-start-10 lg:col-end-13" }}
+  {{ else }}
+    {{ image_cols = "col-start-1 col-end-5 lg:col-start-4 lg:col-end-7" }}
+    {{ content_cols = "col-start-1 col-end-5 lg:col-start-8 lg:col-end-11" }}
+  {{ /if }}
+  <div class="{{ image_cols }}">
+    <img src="{{ glide:image height="422" width="328" fit="crop_focal" }}" alt="{{ image.alt }}"
+      class="w-full rounded-sm" />
+  </div>
+
+  <div class="{{ content_cols }}">
+    <div class="flex h-full justify-center flex-col">
+      <div class="flex flex-col gap-1">
+        <p class="font-bold">{{ title }}</p>
+        <p class="font-light">{{ position }}</p>
+      </div>
+      <hr class="{{ detail }} my-4">
+      <div class="flex flex-col gap-1">
+        <a href="mailto:{{ email }}" class="inline-flex items-center gap-1 font-light">
+          {{ svg:arrow-right class="text-properti-detail-green" }}
+          Mail
+        </a>
+        <a href="tel:{{ phone_number }}" class="inline-flex items-center gap-1 font-light">
+          {{ svg:arrow-right class="text-properti-detail-green" }}
+          {{ phone_number }}
+        </a>
+      </div>
+    </div>
+  </div>
+{{ else }}
+  <img src="{{ glide:image height="422" width="328" fit="crop_focal" }}" alt="{{ image.alt }}"
+    class="w-full rounded-sm" />
+  <div class="mt-4">
+    <div class="flex flex-col gap-1">
+      <p class="font-bold">{{ title }}</p>
+      <p class="font-light">{{ position }}</p>
+    </div>
+    <hr class="{{ detail }} my-4">
+    <div class="flex flex-col gap-1">
+      <a href="mailto:{{ email }}" class="inline-flex items-center gap-1 font-light">
+        {{ svg:arrow-right class="text-properti-detail-green" }}
+        Mail
+      </a>
+      <a href="tel:{{ phone_number }}" class="inline-flex items-center gap-1 font-light">
+        {{ svg:arrow-right class="text-properti-detail-green" }}
+        {{ phone_number }}
+      </a>
+    </div>
+  </div>
+{{ /if }}

@@ -314,28 +314,6 @@ details .minus-icon {
   transition: transform 0.3s ease;
 }
 
-.direction-rtl {
-  direction: rtl;
-}
-.direction-ltr {
-  direction: ltr;
-}
-
-/* Component-specific */
-.contacts-wrapper {
-  direction: ltr; /* mobile + tablet */
-}
-
-.contacts-item,
-.contacts-heading {
-  direction: ltr; /* always keep content LTR */
-}
-
-@media (min-width: 1024px) {
-  .contacts-wrapper {
-    direction: rtl; /* only desktop flips grid flow */
-  }
-}
 .fslightbox-container {
   background: #000000 !important;
 }
@@ -405,7 +383,6 @@ details summary::-webkit-details-marker {
   display: none;
 }
 
-/* Default: show INACTIVE, hide ACTIVE */
 .enhancedMap__status-icon--active {
   display: none;
 }
@@ -414,7 +391,6 @@ details summary::-webkit-details-marker {
   display: inline-flex;
 }
 
-/* When an address is active (via [active] or the BEM class) */
 .enhancedMap__address[active] .enhancedMap__status-icon--active,
 .enhancedMap__address.enhancedMap__address--active .enhancedMap__status-icon--active {
   display: inline-flex;

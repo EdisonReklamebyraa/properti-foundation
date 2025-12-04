@@ -1,119 +1,52 @@
-          {{ detail = "" }}
-          {{ if background_color == "default" }}
-            {{ detail = "bg-properti-default-detail text-properti-default-detail " }}
-          {{ elseif background_color == "light_mode" }}
-            {{ detail = "bg-properti-light-detail text-properti-light-detail" }}
-          {{ elseif background_color == "dark_mode" }}
-            {{ detail = "bg-properti-dark-detail text-properti-dark-detail" }}
-          {{ /if }}
-          <section id="{{ type }}-{{ id }}" data-bg="{{ background_color }}"
-            class="font-inter mb-8 lg:mb-16 px-4 lg:px-0 js-timeline
-  {{ if background_color == 'dark_mode' }} rounded py-8 lg:py-24 bg-properti-dark-background text-properti-dark-text 
-  {{ elseif background_color == 'light_mode' }} rounded py-8 lg:py-24 bg-properti-light-background text-properti-light-text 
-  {{ else }} bg-properti-default-background text-properti-default-text  {{ /if }}">
-            <div class="grid grid-cols-4 lg:grid-cols-12 gap-5 lg:container">
-              {{ if {contacts | count} > 2 }}
-                {{ if heading }}
-                  <div class="col-start-1 col-end-5 lg:col-end-8 mb-7">
-                    <h2 class="text-2xl font-light">{{ heading }}</h2>
-                  </div>
-                {{ /if }}
-                <div
-                  class="col-start-1 col-end-5  lg:col-end-13 lg:grid w-full  gap-5 {{if {contacts | count} == 3 }} lg:col-start-4 lg:grid-cols-9 {{elseif {contacts | count} > 3 }} lg:col-start-1 lg:grid-cols-12 {{/if}}">
-                  {{ contacts }}
-                    <div class="lg:col-span-3 mb-8 lg:mb-0">
-
-                      <img class="w-full rounded-sm" src="{{ glide:image height="422" width="328" fit="crop_focal" }}"
-                        alt="{{ image.alt }}" class="aspect-4/5 h-auto w-auto" />
-                      <div class="mt-4">
-                        <div class="flex flex-col gap-1">
-                          <p class="font-bold">{{ title }}</p>
-                          <p class="font-light">{{ position }}</p>
-                        </div>
-                        <hr class="{{ detail }} my-4">
-                        <div class="flex flex-col gap-1">
-                          <a href="mailto:{{ email }}" class="inline-flex items-center gap-1 font-light">
-                            {{ svg:arrow-right class="text-properti-detail-green" }}
-                            Mail
-                          </a>
-                          <a href="tel:{{ phone_number }}" class="inline-flex items-center gap-1 font-light">
-                            {{ svg:arrow-right class="text-properti-detail-green" }}
-                            {{ phone_number }}
-                          </a>
-                        </div>
-                      </div>
-                    </div>
-                  {{ /contacts }}
-                </div>
-              {{ elseif {contacts | count} == 2 }}
-                {{ if heading }}
-                  <h2 class="text-2xl font-light col-start-1 col-end-5 lg:col-end-6 ">
-                    {{ heading }}
-                  </h2>
-                {{ /if }}
-                <div class="col-start-1 col-end-5 lg:col-start-7 lg:col-end-13">
-                  <div class="grid lg:grid-cols-6 gap-5">
-
-                    {{ contacts }}
-                      <div class="lg:col-span-3 ">
-
-                        <img class="w-full rounded-sm"
-                          src="{{ glide:image height="422" width="328" fit="crop_focal" }}" alt="{{ image.alt }}"
-                          class="aspect-4/5 h-auto w-auto" />
-                        <div class="mt-4">
-                          <div class="flex flex-col gap-1">
-                            <p class="font-bold">{{ title }}</p>
-                            <p class="font-light">{{ position }}</p>
-                          </div>
-                          <hr class="{{ detail }} my-4">
-                          <div class="flex flex-col gap-1">
-                            <a href="mailto:{{ email }}" class="inline-flex items-center gap-1 font-light">
-                              {{ svg:arrow-right class="text-properti-detail-green" }}
-                              Mail
-                            </a>
-                            <a href="tel:{{ phone_number }}" class="inline-flex items-center gap-1 font-light">
-                              {{ svg:arrow-right class="text-properti-detail-green" }}
-                              {{ phone_number }}
-                            </a>
-                          </div>
-                        </div>
-                      </div>
-                    {{ /contacts }}
-                  </div>
-                </div>
-              {{ elseif {contacts | count} == 1 }}
-                {{ if heading }}
-                  <h2 class="col-start-1 col-end-5 lg:col-end-5 text-2xl font-light text-balance">
-                    {{ heading }}
-                  </h2>
-                {{ /if }}
-                {{ contacts }}
-                  <div
-                    class="col-start-1 col-end-5 {{if heading}} lg:col-start-6 lg:col-end-9 {{else}} lg:col-start-4 lg:col-end-7 {{/if}}">
-                    <img src="{{ glide:image height="422" width="328" fit="crop_focal" }}" alt="{{ image.alt }}"
-                      class="w-full rounded-sm" />
-                  </div>
-                  <div
-                    class="col-start-1 col-end-5 {{if heading}} lg:col-start-10 lg:col-end-13 {{else}} lg:col-start-8 lg:col-end-11 {{/if}}">
-                    <div class="flex h-full justify-center flex-col">
-                      <div class="flex flex-col gap-1 ">
-                        <p class="font-bold">{{ title }}</p>
-                        <p class="font-light">{{ position }}</p>
-                      </div>
-                      <hr class="{{ detail }} my-4">
-                      <div class="flex flex-col gap-1 ">
-                        <a href="mailto:{{ email }}" class="inline-flex items-center gap-1 font-light">
-                          {{ svg:arrow-right }}
-                          Mail
-                        </a>
-                        <a href="tel:{{ phone_number }}" class="inline-flex items-center gap-1 font-light">
-                          {{ svg:arrow-right }}
-                          {{ phone_number }}
-                        </a>
-                      </div>
-                    </div>
-                  </div>
-                {{ /contacts }}
-              {{ /if }}
+{{ detail = "bg-properti-default-detail text-properti-default-detail" }}
+{{ if background_color == "light_mode" }}
+  {{ detail = "bg-properti-light-detail text-properti-light-detail" }}
+{{ elseif background_color == "dark_mode" }}
+  {{ detail = "bg-properti-dark-detail text-properti-dark-detail" }}
+{{ /if }}
+{{ contacts_count = { contacts | count } }}
+<section id="{{ type }}-{{ id }}" data-bg="{{ background_color }}"
+  class="{{ ['font-inter mb-8 lg:mb-16 px-4 lg:px-0 js-timeline' => true , 'rounded py-8 lg:py-24 bg-properti-dark-background text-properti-dark-text' => background_color == 'dark_mode', 'rounded py-8 lg:py-24 bg-properti-light-background text-properti-light-text' => background_color == 'light_mode', 'bg-properti-default-background text-properti-default-text' => background_color != 'dark_mode' && background_color != 'light_mode'
+ ] | classes }}">
+  <div class="grid grid-cols-4 lg:grid-cols-12 gap-5 lg:container">
+    {{ if contacts_count == 1 }}
+      {{ if heading }}
+        <h2 class="col-start-1 col-end-5 lg:col-end-5 text-2xl font-light text-balance">
+          {{ heading }}
+        </h2>
+      {{ /if }}
+      {{ contacts }}
+        {{ partial:contact_person layout="single" }}
+      {{ /contacts }}
+    {{ elseif contacts_count == 2 }}
+      {{ if heading }}
+        <h2 class="text-2xl font-light col-start-1 col-end-5 lg:col-end-6">
+          {{ heading }}
+        </h2>
+      {{ /if }}
+      <div class="col-start-1 col-end-5 lg:col-start-7 lg:col-end-13">
+        <div class="grid lg:grid-cols-6 gap-5">
+          {{ contacts }}
+            <div class="lg:col-span-3">
+              {{ partial:contact_person }}
             </div>
-          </section>
+          {{ /contacts }}
+        </div>
+      </div>
+    {{ elseif contacts_count > 2 }}
+      {{ if heading }}
+        <div class="col-start-1 col-end-5 lg:col-end-8 mb-7">
+          <h2 class="text-2xl font-light">{{ heading }}</h2>
+        </div>
+      {{ /if }}
+      <div
+        class="{{ ['col-start-1 col-end-5 lg:col-end-13 lg:grid w-full gap-5' => true , 'lg:col-start-4 lg:grid-cols-9' => contacts_count == 3, 'lg:col-start-1 lg:grid-cols-12' => contacts_count > 3] | classes }}">
+        {{ contacts }}
+          <div class="lg:col-span-3 mb-8 lg:mb-0">
+            {{ partial:contact_person }}
+          </div>
+        {{ /contacts }}
+      </div>
+    {{ /if }}
+  </div>
+</section>
