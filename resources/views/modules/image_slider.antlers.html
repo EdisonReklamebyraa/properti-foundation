@@ -1,18 +1,20 @@
       {{ detail = "" }}
-      {{ if background_color == "default" }}
+      {{ if color_theme == "default" }}
         {{ detail = "text-properti-default-detail group-hover:text-properti-light-detail" }}
-      {{ elseif background_color == "light_mode" }}
+      {{ elseif color_theme == "light" }}
         {{ detail = "text-properti-light-detail group-hover:text-properti-dark-detail" }}
-      {{ elseif background_color == "dark_mode" }}
+      {{ elseif color_theme == "dark" }}
         {{ detail = "text-properti-dark-detail group-hover:text-properti-light-detail" }}
       {{ /if }}
-      <section id="{{ type }}-{{ id }}" data-bg="{{ background_color }}"
-        class=" font-inter mb-8 lg:mb-16 px-4 lg:px-0 
-  {{ if background_color == 'dark_mode' }} rounded py-8 lg:py-24 bg-properti-dark-background text-properti-dark-text {{ elseif background_color == 'light_mode' }} rounded py-8 lg:py-24 bg-properti-light-background text-properti-light-text {{else}} bg-properti-default-background text-properti-default-text  {{ /if }}">
+      {{ color_scheme = switch(
+                     (color_theme == 'dark') => 'dark',
+                     (color_theme == 'light') => 'light',
+                     () => 'default') }}
+      <section id="{{ type }}-{{ id }}" data-bg="{{ color_theme }}"
+        class="font-inter js-timeline bg-properti-{{ color_scheme }}-background text-properti-{{ color_scheme }}-text {{ if color_theme != 'default' }} rounded py-8 lg:py-24 {{ /if }} mb-8 px-4 lg:mb-16 lg:px-0">
         <div class="lg:container">
           <h2 class="md:w-1/3">{{ heading }}</h2>
-          <div
-            class="h-px w-full bg-properti-black mt-8 {{ if background_color == "dark_mode" }} bg-properti-dark-text {{ else }} bg-properti-light-text {{ /if }}">
+          <div class="h-px w-full bg-properti-black mt-8 bg-properti-{{ color_theme }}-text ">
           </div>
           <div class="mt-8 flex justify-between">
             <div class="md:w-1/3 font-light">
@@ -23,9 +25,9 @@
                 <button
                   class="group content-button-prev cursor-pointer rounded-full border px-4 py-4 relative  overflow-hidden inline-flex">
                   <span
-                    class="absolute inset-0 {{if background_color == "light_mode"}} bg-properti-dark-background {{else}} bg-properti-light-background {{/if}} translate-y-full group-hover:translate-y-0 transition-transform duration-300 z-0"></span>
+                    class="absolute inset-0 bg-properti-{{ color_scheme }}-background {{if color_theme == "light"}} bg-properti-dark-background {{else}} bg-properti-light-background {{/if}} translate-y-full group-hover:translate-y-0 transition-transform duration-300 z-0"></span>
                   <span
-                    class="flex gap-2.5 items-center relative z-10 transition-color duration-300 {{if background_color == "dark_mode"}} group-hover:text-properti-light-text {{elseif background_color == "light_mode"}}  group-hover:text-properti-white  {{/if}} ">
+                    class="flex gap-2.5 items-center relative z-10 transition-color duration-300 {{if color_theme == "dark"}} group-hover:text-properti-light-text {{elseif color_theme == "light"}}  group-hover:text-properti-white  {{/if}} ">
                     {{ svg:arrow-left class="" }}
                   </span>
                 </button>
@@ -34,9 +36,9 @@
                 <button
                   class="group content-button-next cursor-pointer rounded-full border px-4 py-4 relative  overflow-hidden inline-flex">
                   <span
-                    class="absolute inset-0 {{if background_color == "light_mode"}} bg-properti-dark-background {{else}} bg-properti-light-background {{/if}} translate-y-full group-hover:translate-y-0 transition-transform duration-300 z-0"></span>
+                    class="absolute inset-0 {{if color_theme == "light"}} bg-properti-dark-background {{else}} bg-properti-light-background {{/if}} translate-y-full group-hover:translate-y-0 transition-transform duration-300 z-0"></span>
                   <span
-                    class="flex gap-2.5 items-center relative z-10 transition-color duration-300 {{if background_color == "dark_mode"}} group-hover:text-properti-black {{elseif background_color == "light_mode"}}  group-hover:text-properti-white  {{/if}} ">
+                    class="flex gap-2.5 items-center relative z-10 transition-color duration-300 {{if color_theme == "dark"}} group-hover:text-properti-black {{elseif color_theme == "light"}}  group-hover:text-properti-white  {{/if}} ">
                     {{ svg:arrow-next class="" }}
                   </span>
                 </button>

@@ -1,15 +1,15 @@
 title: Content
 fields:
   -
-    handle: background_color
-    field: background_color.background_color
+    handle: color_theme
+    field: color_theme.color_theme
   -
     handle: border_top
     field:
       type: toggle
       display: 'Border Top?'
       if:
-        background_color: 'equals default'
+        color_theme: 'equals default'
   -
     import: toggle_lightbox
   -

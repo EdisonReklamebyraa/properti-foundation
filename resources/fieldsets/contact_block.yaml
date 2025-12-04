@@ -1,8 +1,8 @@
 title: 'Contact Block'
 fields:
   -
-    handle: background_color
-    field: background_color.background_color
+    handle: color_theme
+    field: color_theme.color_theme
   -
     handle: heading
     field:

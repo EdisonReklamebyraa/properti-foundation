@@ -424,11 +424,11 @@ details summary::-webkit-details-marker {
     @apply bg-properti-default-detail/10;
   }
 
-  .enhancedMap[data-bg="light_mode"] .enhancedMap__address.is-active {
+  .enhancedMap[data-bg="light"] .enhancedMap__address.is-active {
     @apply bg-properti-light-detail/10;
   }
 
-  .enhancedMap[data-bg="dark_mode"] .enhancedMap__address.is-active {
+  .enhancedMap[data-bg="dark"] .enhancedMap__address.is-active {
     @apply bg-properti-dark-detail/10;
   }
 }

@@ -1,16 +1,15 @@
-<section id="{{ type }}-{{ id }}" data-bg="{{ background_color }}"
-  class="content-section font-inter mb-8 lg:mb-16 px-4 lg:px-0
-  {{ if background_color == 'dark_mode' }} py-8 bg-properti-dark-background text-properti-dark-text
-  {{ elseif background_color == 'light_mode' }} py-8 bg-properti-light-background text-properti-light-text
-  {{else}}
-  bg-properti-default-background text-properti-default-text
-  {{ /if }}">
+{{ color_scheme = switch(
+                   (color_theme == 'dark') => 'dark',
+                   (color_theme == 'light') => 'light',
+                   () => 'default') }}
+<section id="{{ type }}-{{ id }}" data-bg="{{ color_theme }}"
+  class="font-inter js-timeline bg-properti-{{ color_scheme }}-background text-properti-{{ color_scheme }}-text {{ if color_theme != 'default' }} rounded py-8 lg:py-24 {{ /if }} mb-8 px-4 lg:mb-16 lg:px-0">
   <div
     class=" grid grid-cols-4 gap-x-5 lg:grid-cols-12 lg:container {{ if border_top == true }} border-t pt-8 border-properti-black {{ /if }}">
     {{ content }}
       {{ if heading }}
         <div
-          class="col-start-1 col-end-5 lg:col-end-6 {{ if background_color == 'default' }}   {{ if not summary && lead }} mt-4  lg:mt-8 {{/if}} {{ /if }}">
+          class="col-start-1 col-end-5 lg:col-end-6 {{ if color_theme == 'default' }}   {{ if not summary && lead }} mt-4  lg:mt-8 {{/if}} {{ /if }}">
           <h2 class="mb-8">{{ heading }}</h2>
         </div>
         {{ break }}
