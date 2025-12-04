@@ -382,3 +382,55 @@ details .minus-icon {
 details summary::-webkit-details-marker {
   display: none;
 }
+
+/* Default: show INACTIVE, hide ACTIVE */
+.enhancedMap__status-icon--active {
+  display: none;
+}
+
+.enhancedMap__status-icon--inactive {
+  display: inline-flex;
+}
+
+/* When an address is active (via [active] or the BEM class) */
+.enhancedMap__address[active] .enhancedMap__status-icon--active,
+.enhancedMap__address.enhancedMap__address--active .enhancedMap__status-icon--active {
+  display: inline-flex;
+}
+
+.enhancedMap__address[active] .enhancedMap__status-icon--inactive,
+.enhancedMap__address.enhancedMap__address--active .enhancedMap__status-icon--inactive {
+  display: none;
+}
+
+.marker.active .enhancedMap__status-icon--active {
+  display: inline-flex;
+}
+
+.marker.active .enhancedMap__status-icon--inactive {
+  display: none;
+}
+
+.enhancedMap__address .enhancedMap__status-icon--inactive,
+.enhancedMap__address .enhancedMap__status-icon--active {
+  display: none;
+}
+
+.enhancedMap__address[active] .enhancedMap__status-icon--active,
+.enhancedMap__address.enhancedMap__address--active .enhancedMap__status-icon--active {
+  display: inline-flex;
+}
+
+@layer components {
+  .enhancedMap[data-bg="default"] .enhancedMap__address.is-active {
+    @apply bg-properti-default-detail/10;
+  }
+
+  .enhancedMap[data-bg="light_mode"] .enhancedMap__address.is-active {
+    @apply bg-properti-light-detail/10;
+  }
+
+  .enhancedMap[data-bg="dark_mode"] .enhancedMap__address.is-active {
+    @apply bg-properti-dark-detail/10;
+  }
+}

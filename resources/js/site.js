@@ -6,6 +6,7 @@ import Timeline from "./modules/Timeline";
 import FormHandler from "./modules/FormHandler";
 import SunPath from "./modules/SunPath";
 import mapBlock from "./modules/MapBlock";
+import EnhancedMap from "./modules/EnhancedMap";
 
 window.addEventListener("DOMContentLoaded", () => {
   new Timeline();
@@ -16,4 +17,5 @@ window.addEventListener("DOMContentLoaded", () => {
   new FormHandler();
   new SunPath();
   new mapBlock();
+  new EnhancedMap();
 });
