@@ -85,3 +85,8 @@ fields:
               fields:
                 -
                   import: map_with_destinations
+            quote:
+              display: Quote
+              fields:
+                -
+                  import: quote

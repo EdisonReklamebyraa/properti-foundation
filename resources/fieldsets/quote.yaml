@@ -1,0 +1,19 @@
+title: Quote
+fields:
+  -
+    import: color_theme
+  -
+    handle: quote
+    field:
+      buttons:
+        - bold
+        - italic
+        - orderedlist
+      remove_empty_nodes: false
+      type: bard
+      display: Quote
+  -
+    handle: quotee
+    field:
+      type: text
+      display: Quotee
