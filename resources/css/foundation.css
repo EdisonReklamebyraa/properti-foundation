@@ -383,7 +383,6 @@ details summary::-webkit-details-marker {
   display: none;
 }
 
-/* Default: show INACTIVE, hide ACTIVE */
 .enhancedMap__status-icon--active {
   display: none;
 }
@@ -392,7 +391,6 @@ details summary::-webkit-details-marker {
   display: inline-flex;
 }
 
-/* When an address is active (via [active] or the BEM class) */
 .enhancedMap__address[active] .enhancedMap__status-icon--active,
 .enhancedMap__address.enhancedMap__address--active .enhancedMap__status-icon--active {
   display: inline-flex;

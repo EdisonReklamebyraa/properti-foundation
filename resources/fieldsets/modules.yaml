@@ -40,6 +40,11 @@ fields:
               fields:
                 -
                   import: accordion
+            contact_block:
+              display: 'Contact Block'
+              fields:
+                -
+                  import: contact_block
             usp_icons:
               display: 'USP Icons'
               fields:

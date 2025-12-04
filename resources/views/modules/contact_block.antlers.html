@@ -1,0 +1,52 @@
+{{ detail = "bg-properti-default-detail text-properti-default-detail" }}
+{{ if background_color == "light_mode" }}
+  {{ detail = "bg-properti-light-detail text-properti-light-detail" }}
+{{ elseif background_color == "dark_mode" }}
+  {{ detail = "bg-properti-dark-detail text-properti-dark-detail" }}
+{{ /if }}
+{{ contacts_count = { contacts | count } }}
+<section id="{{ type }}-{{ id }}" data-bg="{{ background_color }}"
+  class="{{ ['font-inter mb-8 lg:mb-16 px-4 lg:px-0 js-timeline' => true , 'rounded py-8 lg:py-24 bg-properti-dark-background text-properti-dark-text' => background_color == 'dark_mode', 'rounded py-8 lg:py-24 bg-properti-light-background text-properti-light-text' => background_color == 'light_mode', 'bg-properti-default-background text-properti-default-text' => background_color != 'dark_mode' && background_color != 'light_mode'
+ ] | classes }}">
+  <div class="grid grid-cols-4 lg:grid-cols-12 gap-5 lg:container">
+    {{ if contacts_count == 1 }}
+      {{ if heading }}
+        <h2 class="col-start-1 col-end-5 lg:col-end-5 text-2xl font-light text-balance">
+          {{ heading }}
+        </h2>
+      {{ /if }}
+      {{ contacts }}
+        {{ partial:contact_person layout="single" }}
+      {{ /contacts }}
+    {{ elseif contacts_count == 2 }}
+      {{ if heading }}
+        <h2 class="text-2xl font-light col-start-1 col-end-5 lg:col-end-6">
+          {{ heading }}
+        </h2>
+      {{ /if }}
+      <div class="col-start-1 col-end-5 lg:col-start-7 lg:col-end-13">
+        <div class="grid lg:grid-cols-6 gap-5">
+          {{ contacts }}
+            <div class="lg:col-span-3">
+              {{ partial:contact_person }}
+            </div>
+          {{ /contacts }}
+        </div>
+      </div>
+    {{ elseif contacts_count > 2 }}
+      {{ if heading }}
+        <div class="col-start-1 col-end-5 lg:col-end-8 mb-7">
+          <h2 class="text-2xl font-light">{{ heading }}</h2>
+        </div>
+      {{ /if }}
+      <div
+        class="{{ ['col-start-1 col-end-5 lg:col-end-13 lg:grid w-full gap-5' => true , 'lg:col-start-4 lg:grid-cols-9' => contacts_count == 3, 'lg:col-start-1 lg:grid-cols-12' => contacts_count > 3] | classes }}">
+        {{ contacts }}
+          <div class="lg:col-span-3 mb-8 lg:mb-0">
+            {{ partial:contact_person }}
+          </div>
+        {{ /contacts }}
+      </div>
+    {{ /if }}
+  </div>
+</section>
