@@ -4,12 +4,11 @@
          font-inter text-base-normal font-light rounded-4xl
          overflow-hidden group cursor-pointer no-underline
          {{ if size == 'small' }} lg:py-1.5 px-2.75  {{ /if }}
-         {{ if background_color == 'dark_mode' || background == "dark" || border == "white"  }} border-properti-white {{else}} border-properti-black {{ /if }}"
-  href="{{ button_link }}">
+         {{ if color_theme == 'dark' || background == "dark" || border == "white"  }} border-properti-white {{else}} border-properti-black {{ /if }}" href="{{ button_link }}">
   <span
-    class="absolute inset-0 {{if background_color == "light_mode"}} bg-properti-dark-background {{else}} bg-properti-light-background {{/if}} translate-y-full group-hover:translate-y-0 transition-transform duration-300 z-0"></span>
+    class="absolute inset-0 {{if color_theme == "light"}} bg-properti-dark-background {{else}} bg-properti-light-background {{/if}} translate-y-full group-hover:translate-y-0 transition-transform duration-300 z-0"></span>
   <span
-    class="flex gap-2.5 items-center relative z-10 transition-color duration-300 {{if background_color == "dark_mode" || background == "dark"}} group-hover:text-properti-light-text {{elseif background_color == "light_mode"}}  group-hover:text-properti-dark-text  {{/if}} ">
+    class="flex gap-2.5 items-center relative z-10 transition-color duration-300 {{if color_theme == "dark" || background == "dark"}} group-hover:text-properti-light-text {{elseif color_theme == "light"}}  group-hover:text-properti-dark-text  {{/if}} ">
     {{ button_label }}
     <span class=" {{ detail }}">
       {{ svg:arrow-right }}

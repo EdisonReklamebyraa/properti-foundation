@@ -13,16 +13,16 @@
          lg:ml-[calc(((100vw-var(--container))/2*-1)+1rem)]
          lg:mr-[calc(((100vw-var(--container))/2*-1)+1rem)]
          lg:rounded-sm relative h-screen w-screen
-         {{/if}} {{if background_color == "default"}} bg-properti-default-background text-properti-default-text 
-         {{elseif background_color == "light_mode"}} {{if layout == "two"}} bg-properti-white {{elseif layout == "three"}} bg-transparent {{/if}} bg-properti-light-background text-properti-light-text
-         {{elseif background_color == "dark_mode"}} {{if layout == "two"}} bg-properti-white {{elseif layout == "three"}} bg-transparent {{/if}} bg-properti-dark-background text-properti-dark-text
+         {{/if}} {{if color_theme == "default"}} bg-properti-default-background text-properti-default-text 
+         {{elseif color_theme == "light"}} {{if layout == "two"}} bg-properti-white {{elseif layout == "three"}} bg-transparent {{/if}} bg-properti-light-background text-properti-light-text
+         {{elseif color_theme == "dark"}} {{if layout == "two"}} bg-properti-white {{elseif layout == "three"}} bg-transparent {{/if}} bg-properti-dark-background text-properti-dark-text
          {{/if}} grid h-full w-full grid-cols-4 lg:w-auto lg:grid-cols-12">
     {{ if layout == "two" }}
-      {{ if background_color == "dark_mode" }}
+      {{ if color_theme == "dark" }}
         <div aria-hidden="true"
           class="bg-properti-dark-background pointer-events-none absolute inset-x-0 bottom-0 z-0 h-[80%] rounded-t-[5px] lg:h-[70%]">
         </div>
-      {{ elseif background_color == "light_mode" }}
+      {{ elseif color_theme == "light" }}
         <div aria-hidden="true"
           class="bg-properti-light-background pointer-events-none absolute inset-x-0 bottom-0 z-0 h-[80%] rounded-t-[5px] lg:h-[70%]">
         </div>
@@ -100,11 +100,11 @@
         {{ /if }}
         {{ if buttons }}
           {{ detail = "" }}
-          {{ if background_color == "default" }}
+          {{ if color_theme == "default" }}
             {{ detail = "text-properti-default-detail group-hover:text-properti-light-detail" }}
-          {{ elseif background_color == "light_mode" }}
+          {{ elseif color_theme == "light" }}
             {{ detail = "text-properti-light-detail group-hover:text-properti-dark-detail" }}
-          {{ elseif background_color == "dark_mode" }}
+          {{ elseif color_theme == "dark" }}
             {{ detail = "text-properti-dark-detail group-hover:text-properti-light-detail" }}
           {{ /if }}
           <div

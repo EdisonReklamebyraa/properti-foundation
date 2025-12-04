@@ -1,9 +1,9 @@
 {{ color_scheme = switch(
-                   (background_color == 'dark_mode') => 'dark',
-                   (background_color == 'light_mode') => 'light',
+                   (color_theme == 'dark') => 'dark',
+                   (color_theme == 'light') => 'light',
                    () => 'default') }}
-<section id="{{ type }}-{{ id }}" data-bg="{{ background_color }}"
-  class="font-inter js-timeline bg-properti-{{ color_scheme }}-background text-properti-{{ color_scheme }}-text {{ if background_color != 'default' }} rounded py-8 lg:py-24 {{ /if }} mb-8 px-4 lg:mb-16 lg:px-0">
+<section id="{{ type }}-{{ id }}" data-bg="{{ color_theme }}"
+  class="font-inter js-timeline bg-properti-{{ color_scheme }}-background text-properti-{{ color_scheme }}-text {{ if color_theme != 'default' }} rounded py-8 lg:py-24 {{ /if }} mb-8 px-4 lg:mb-16 lg:px-0">
   <div class="grid grid-cols-4 gap-x-5 gap-y-6 lg:container lg:grid-cols-12 lg:gap-y-11">
     <div class="lead-bard col-start-1 col-end-5 lg:col-end-6">
       <p class="mb-4 lg:mb-6">{{ heading }}</p>
@@ -29,7 +29,6 @@
             </div>
 
             <div class="col-span-6 pl-12 lg:pl-16">
-              {{# TODO: Håvard - trenger vi col-span-6 her? #}}
               <h3 class="mb-2">{{ item_heading }}</h3>
               <div>
                 {{ item_text }}

@@ -1,0 +1,14 @@
+title: "Color Theme"
+fields:
+  - handle: color_theme
+    field:
+      options:
+        - key: default
+          value: Default
+        - key: light
+          value: "Light"
+        - key: dark
+          value: "Dark"
+      default: Default
+      type: select
+      display: "Color Theme"

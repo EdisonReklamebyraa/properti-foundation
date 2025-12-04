@@ -1,7 +1,7 @@
 title: 'Map With Destinations'
 fields:
   -
-    import: background_color
+    import: color_theme
   -
     handle: heading
     field:

@@ -1,16 +1,10 @@
 {{ set_id = id }}
-{{ detail = "" }}
-{{ if background_color == "default" }}
-  {{ detail = "bg-properti-default-detail" }}
-{{ elseif background_color == "light_mode" }}
-  {{ detail = "bg-properti-light-detail " }}
-{{ elseif background_color == "dark_mode" }}
-  {{ detail = "bg-properti-dark-detail " }}
-{{ /if }}
-<section id="{{ type }}-{{ set_id }}" data-bg="{{ background_color }}"
-  class="font-inter {{ if background_color == 'dark_mode' }} pt-8 pb-16 lg:pt-24 lg:pb-24 bg-properti-dark-background text-properti-dark-text
-  {{ elseif background_color == 'light_mode' }} pt-8 pb-8 lg:pt-24 lg:pb-24 bg-properti-light-background text-properti-light-text
-  {{ else }} bg-properti-default-background text-properti-default-text {{ /if }} mb-8 rounded-sm px-4 lg:mb-16 lg:px-0">
+{{ color_scheme = switch(
+                   (color_theme == 'dark') => 'dark',
+                   (color_theme == 'light') => 'light',
+                   () => 'default') }}
+<section id="{{ type }}-{{ id }}" data-bg="{{ color_theme }}"
+  class="font-inter js-timeline bg-properti-{{ color_scheme }}-background text-properti-{{ color_scheme }}-text {{ if color_theme != 'default' }} rounded py-8 lg:py-24 {{ /if }} mb-8 px-4 lg:mb-16 lg:px-0">
   <div class="grid h-full grid-cols-4 gap-5 lg:container lg:grid-cols-12">
     <div class="col-start-1 col-end-5 lg:col-end-12">
       {{ images }}
@@ -18,35 +12,21 @@
           src="{{ glide:url height="740" width="1256" fit="crop_focal" }}" alt="" />
       {{ /images }}
     </div>
-
     <div
       class="sunpath-column lg:align-start relative col-start-1 col-end-5 flex h-full w-full flex-col items-center justify-center lg:col-start-12 lg:col-end-13">
       <form class="w-full lg:w-fit lg:-translate-x-8 lg:rotate-90">
         <input type="range" id="slider-{{ set_id }}" step="1" data-start="{{ start_time }}"
           data-count="{{ images | count }}"
-          class="sunpath-slider {{ if background_color == 'default' }}
-      [&::-webkit-slider-runnable-track]:bg-properti-default-detail
-      [&::-webkit-slider-thumb]:bg-properti-default-detail
-      [&::-moz-range-track]:bg-properti-default-detail
-      [&::-moz-range-thumb]:bg-properti-default-detail
-    {{ elseif background_color == 'light_mode' }}
-      [&::-webkit-slider-runnable-track]:bg-properti-light-detail
-      [&::-webkit-slider-thumb]:bg-properti-light-detail
-      [&::-moz-range-track]:bg-properti-light-detail
-      [&::-moz-range-thumb]:bg-properti-light-detail
-    {{ elseif background_color == 'dark_mode' }}
-      [&::-webkit-slider-runnable-track]:bg-properti-dark-detail
-      [&::-webkit-slider-thumb]:bg-properti-dark-detail
-      [&::-moz-range-track]:bg-properti-dark-detail
-      [&::-moz-range-thumb]:bg-properti-dark-detail
-    {{ /if }} w-full appearance-none bg-transparent [&::-moz-range-thumb]:h-4 [&::-moz-range-thumb]:w-4 [&::-moz-range-thumb]:cursor-grab [&::-moz-range-thumb]:rounded-full lg:[&::-moz-range-thumb]:h-6 lg:[&::-moz-range-thumb]:w-6 [&::-moz-range-track]:h-0.5 [&::-moz-range-track]:rounded-full [&::-webkit-slider-runnable-track]:h-0.5 [&::-webkit-slider-runnable-track]:rounded-full [&::-webkit-slider-thumb]:-mt-2 [&::-webkit-slider-thumb]:h-4 [&::-webkit-slider-thumb]:w-4 [&::-webkit-slider-thumb]:cursor-grab [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full lg:[&::-webkit-slider-thumb]:-mt-2.75 lg:[&::-webkit-slider-thumb]:h-6 lg:[&::-webkit-slider-thumb]:w-6" />
+          class="sunpath-slider 
+      [&::-webkit-slider-runnable-track]:bg-properti-{{ color_scheme }}-detail
+      [&::-webkit-slider-thumb]:bg-properti-{{ color_scheme }}-detail
+      [&::-moz-range-track]:bg-properti-{{ color_scheme }}-detail
+      [&::-moz-range-thumb]:bg-properti-{{ color_scheme }}-detail
+ w-full appearance-none bg-transparent [&::-moz-range-thumb]:h-4 [&::-moz-range-thumb]:w-4 [&::-moz-range-thumb]:cursor-grab [&::-moz-range-thumb]:rounded-full lg:[&::-moz-range-thumb]:h-6 lg:[&::-moz-range-thumb]:w-6 [&::-moz-range-track]:h-0.5 [&::-moz-range-track]:rounded-full [&::-webkit-slider-runnable-track]:h-0.5 [&::-webkit-slider-runnable-track]:rounded-full [&::-webkit-slider-thumb]:-mt-2 [&::-webkit-slider-thumb]:h-4 [&::-webkit-slider-thumb]:w-4 [&::-webkit-slider-thumb]:cursor-grab [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full lg:[&::-webkit-slider-thumb]:-mt-2.75 lg:[&::-webkit-slider-thumb]:h-6 lg:[&::-webkit-slider-thumb]:w-6" />
       </form>
 
       <div
-        class="sunpath-output {{ if background_color == 'dark_mode' }} text-properti-dark-text
-    {{ elseif background_color == 'light_mode' }} text-properti-light-text
-    {{ else }} text-properti-default-text
-    {{ /if }} mt-4 w-full text-center whitespace-nowrap lg:absolute lg:mt-0 lg:ml-4 lg:w-auto lg:-translate-y-1/2 lg:text-end">
+        class="sunpath-output text-properti-{{ color_scheme }}-text mt-4 w-full text-center whitespace-nowrap lg:absolute lg:mt-0 lg:ml-4 lg:w-auto lg:-translate-y-1/2 lg:text-end">
         <p class="mb-1 leading-none">{{ date |  format="M y" }}</p>
         <output id="output-{{ set_id }}" class="font-bold"></output>
       </div>

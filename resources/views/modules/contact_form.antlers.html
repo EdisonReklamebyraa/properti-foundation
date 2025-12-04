@@ -1,6 +1,9 @@
-<section id="{{ type }}-{{ id }}" data-bg="{{ background_color }}"
-  class=" font-inter mb-8 lg:mb-16 rounded-sm px-4 lg:px-0
-  {{ if background_color == 'dark_mode' }} pt-8 pb-8 lg:pt-24 lg:pb-24 bg-properti-dark-background text-properti-dark-text {{ elseif background_color == 'light_mode' }} pt-8 pb-8 lg:pt-24 lg:pb-24  bg-properti-light-background text-properti-light-text {{else}} bg-properti-default-background text-properti-default-text {{ /if }}">
+{{ color_scheme = switch(
+                   (color_theme == 'dark') => 'dark',
+                   (color_theme == 'light') => 'light',
+                   () => 'default') }}
+<section id="{{ type }}-{{ id }}" data-bg="{{ color_theme }}"
+  class="font-inter js-timeline bg-properti-{{ color_scheme }}-background text-properti-{{ color_scheme }}-text {{ if color_theme != 'default' }} rounded py-8 lg:py-24 {{ /if }} mb-8 px-4 lg:mb-16 lg:px-0">
   <div class="grid grid-cols-4 lg:grid-cols-12 gap-5 lg:container">
     {{ if image }}
       <div class="col-start-1 col-end-5 lg:col-end-8">
@@ -25,21 +28,21 @@
               {{ if type == "textarea" }}
                 <div class="relative w-full col-span-2">
                   <textarea id="{{ handle }}" name="{{ handle }}" placeholder=" "
-                    class="peer w-full border-b focus:outline-none focus:ring-0 {{if background_color == "dark_mode"}} border-properti-dark-text {{elseif background_color == "light_mode"}} border-properti-light-text {{else}} border-properti-default-text {{/if}} bg-transparent pt-6 pb-2 "
+                    class="peer w-full border-b focus:outline-none focus:ring-0 {{if color_theme == "dark"}} border-properti-dark-text {{elseif color_theme == "light"}} border-properti-light-text {{else}} border-properti-default-text {{/if}} bg-transparent pt-6 pb-2 "
                     rows="4"></textarea>
               {{ else }}
                 <div class="relative w-full col-span-1">
                   <input type="text" id="{{ handle }}" name="{{ handle }}" placeholder=" "
-                    class="peer w-full border-b focus:outline-none focus:ring-0 {{if background_color == "dark_mode"}} border-properti-dark-text {{elseif background_color == "light_mode"}} border-properti-light-text {{else}} border-properti-default-text {{/if}} bg-transparent pt-6 pb-2  ">
+                    class="peer w-full border-b focus:outline-none focus:ring-0 {{if color_theme == "dark"}} border-properti-dark-text {{elseif color_theme == "light"}} border-properti-light-text {{else}} border-properti-default-text {{/if}} bg-transparent pt-6 pb-2  ">
               {{ /if }}
               <label for="{{ handle }}" class="
-            pointer-events-none absolute left-0 top-2.5 z-[1]   {{if background_color == "dark_mode"}} text-properti-dark-text {{elseif background_color == "light_mode"}} text-properti-light-text {{else}} text-properti-default-text {{/if}} transition-all duration-300
+            pointer-events-none absolute left-0 top-2.5 z-[1]   text-properrti{{ color_scheme }}-text transition-all duration-300
             peer-placeholder-shown:top-3 
-            {{if background_color == "dark_mode"}} peer-focus:bg-properti-dark-background {{elseif background_color == "light_mode"}} peer-focus:bg-properti-light-background {{else}} peer-focus:bg-properti-default-background {{/if}}
+            peer-focus:bg-properti-{{ color_scheme }}-background
              peer-placeholder-shown:text-base peer-placeholder-shown:px-0
             peer-focus:-top-3 peer-focus:text-lg 
             peer-[:not(:placeholder-shown)]:-top-3
-            {{if background_color == "dark_mode"}} peer-[:not(:placeholder-shown)]:bg-properti-dark-background {{elseif background_color == "light_mode"}} peer-[:not(:placeholder-shown)]:bg-properti-light-background {{else}} peer-[:not(:placeholder-shown)]:bg-properti-default-background {{/if}}
+            peer-[:not(:placeholder-shown)]:bg-properti-{{ color_scheme }}-background
             ">
                 {{ display }}
               </label>
@@ -48,7 +51,7 @@
       </div>
       <div class="flex w-full justify-end " style="{{ if  success }}display:none;{{ /if }}">
         <button
-          class="w-fit group rounded-full cursor-pointer py-2.5 px-4 flex justify-center items-center gap-2.5 text-properti-white {{if background_color == "dark_mode"}} bg-properti-dark-detail {{elseif background_color == "light_mode"}} bg-properti-light-detail {{else}} bg-properti-default-detail {{/if}}"
+          class="w-fit group rounded-full cursor-pointer py-2.5 px-4 flex justify-center items-center gap-2.5 text-properti-white bg-properti-{{ color_scheme }}-detail "
           type="submit">
           <span>
             Send
