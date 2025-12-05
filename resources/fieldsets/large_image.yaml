@@ -1,0 +1,43 @@
+title: 'Large Image'
+fields:
+  -
+    import: color_theme
+  -
+    handle: split_color
+    field:
+      type: toggle
+      display: 'Split Color'
+      width: 50
+      if:
+        color_theme: 'contains_any light, dark'
+  -
+    handle: fill
+    field:
+      options:
+        -
+          key: bottom
+          value: Bottom
+        -
+          key: top
+          value: Top
+      type: select
+      display: Fill
+      width: 50
+      if:
+        split_color: 'equals true'
+        color_theme: 'not default'
+  -
+    handle: paralax_scrolling
+    field:
+      type: toggle
+      display: 'Paralax Scrolling'
+      width: 50
+      if:
+        color_theme: 'equals default'
+  -
+    handle: image
+    field:
+      max_files: 1
+      container: assets
+      type: assets
+      display: Image

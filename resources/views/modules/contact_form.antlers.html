@@ -6,7 +6,7 @@
   class="font-inter js-timeline bg-properti-{{ color_scheme }}-background text-properti-{{ color_scheme }}-text {{ if color_theme != 'default' }} rounded py-8 lg:py-24 {{ /if }} mb-8 px-4 lg:mb-16 lg:px-0">
   <div class="grid grid-cols-4 lg:grid-cols-12 gap-5 lg:container">
     {{ if image }}
-      <div class="col-start-1 col-end-5 lg:col-end-8">
+      <div class="col-start-1 col-end-5 lg:col-end-7">
         <img class="w-full rounded-sm" src="{{ glide:image height="745" width="742" }}" alt="">
       </div>
     {{ /if }}
@@ -40,7 +40,7 @@
             peer-placeholder-shown:top-3 
             peer-focus:bg-properti-{{ color_scheme }}-background
              peer-placeholder-shown:text-base peer-placeholder-shown:px-0
-            peer-focus:-top-3 peer-focus:text-lg 
+            peer-focus:-top-3 peer-focus:text-xs
             peer-[:not(:placeholder-shown)]:-top-3
             peer-[:not(:placeholder-shown)]:bg-properti-{{ color_scheme }}-background
             ">

@@ -90,3 +90,13 @@ fields:
               fields:
                 -
                   import: quote
+            large_image:
+              display: 'Large Image'
+              fields:
+                -
+                  import: large_image
+            image_collage:
+              display: 'Image Collage'
+              fields:
+                -
+                  import: image_collage

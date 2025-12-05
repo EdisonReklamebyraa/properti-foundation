@@ -54,11 +54,5 @@ fields:
                   handle: address
                   field:
                     type: text
-                    display: Address
-                    width: 50
-                -
-                  handle: distance
-                  field:
-                    type: text
-                    display: Distance
+                    display: Address/Coordinate
                     width: 50

@@ -1,0 +1,23 @@
+{{ color_scheme = switch(
+                   (color_theme == 'dark') => 'dark',
+                   (color_theme == 'light') => 'light',
+                   () => 'default') }}
+<section id="{{ type }}-{{ id }}" data-bg="{{ color_theme }}"
+  class="font-inter js-timeline {{if not split_color }} bg-properti-{{ color_scheme }}-background text-properti-{{ color_scheme }}-text {{ else }} relative overflow-hidden {{/if}} {{ if color_theme != 'default' }} rounded py-8 lg:py-0 lg:pb-24 {{ /if }} mb-8 px-4 lg:mb-16 lg:px-0">
+  <div class="grid grid-cols-4 lg:grid-cols-12 {{if paralax_scrolling}} {{else}} lg:container {{/if}}  ">
+    <div class="col-start-1 col-end-5 lg:col-end-11 relative z-10 {{if paralax_scrolling}} lg:col-end-13 {{/if}}">
+      {{ if paralax_scrolling }}
+        <img class="w-full {{if fill == "top"}} mt-24 {{/if}}"
+          src="{{ glide:image width="1512" height="679" fit="crop_focal" }}" alt="">
+      {{ else }}
+        <img class="w-full {{if fill == "top"}} mt-24 {{/if}}"
+          src="{{ glide:image width="1140" height="749" fit="crop_focal" }}" alt="">
+      {{ /if }}
+    </div>
+    {{ if split_color }}
+      <div aria-hidden="true"
+        class="bg-properti-{{ color_scheme }}-background pointer-events-none absolute inset-x-0 {{if fill == "bottom"}} bottom-0 {{else}} top-0 {{/if}} z-0 h-[80%] rounded-t-[5px] lg:h-[80%]">
+      </div>
+    {{ /if }}
+  </div>
+</section>
