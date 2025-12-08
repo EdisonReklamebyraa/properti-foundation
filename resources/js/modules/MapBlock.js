@@ -19,7 +19,7 @@ class mapBlock {
           mapboxgl.accessToken = "pk.eyJ1IjoicjhlZGdlIiwiYSI6ImNsOWoydXFscDBkMHUzb3Q1Y2UzcmJxODQifQ.po1JQCpZYtVJfaHfXFxluw";
           const map = new mapboxgl.Map({
             container: container,
-            style: "mapbox://styles/mapbox/streets-v12?optimize=true",
+            style: "mapbox://styles/r8edge/closjlp8n00py01pm3wsuhuyv",
             center: addressGeo,
             zoom: 14,
             projection: "globe",
