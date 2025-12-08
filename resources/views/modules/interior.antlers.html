@@ -1,0 +1,18 @@
+{{ color_scheme = switch(
+                   (color_theme == 'dark') => 'dark',
+                   (color_theme == 'light') => 'light',
+                   () => 'default') }}
+<section id="{{ type }}-{{ id }}" data-bg="{{ color_theme }}"
+  class="font-inter js-timeline bg-properti-{{ color_scheme }}-background text-properti-{{ color_scheme }}-text {{ if color_theme != 'default' }} rounded py-8 lg:py-24 {{ /if }} mb-8 px-4 lg:mb-16 lg:px-0">
+  <div class="grid grid-cols-4 lg:grid-cols-12 lg:container">
+    <hr class="col-start-1 col-end-5 lg:col-end-13 mb-2.5">
+    <h2 class="col-start-1 col-end-5 lg:col-end-3">{{ heading }}</h2>
+    <div class="col-start-1 col-end-5 lg:col-start-8 lg:col-end-13 mb-10">
+      {{ lead }}
+    </div>
+
+    <div class="col-start-1 col-end-5 lg:col-end-13 mb-2.5 ">
+      <img class="w-full" src="{{ glide:image height="749" width="1372" }}" alt="">
+    </div>
+  </div>
+</section>

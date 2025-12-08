@@ -16,13 +16,32 @@
       class="sunpath-column lg:align-start relative col-start-1 col-end-5 flex h-full w-full flex-col items-center justify-center lg:col-start-12 lg:col-end-13">
       <form class="w-full lg:w-fit lg:-translate-x-8 lg:rotate-90">
         <input type="range" id="slider-{{ set_id }}" step="1" data-start="{{ start_time }}"
-          data-count="{{ images | count }}"
-          class="sunpath-slider 
-      [&::-webkit-slider-runnable-track]:bg-properti-{{ color_scheme }}-detail
-      [&::-webkit-slider-thumb]:bg-properti-{{ color_scheme }}-detail
-      [&::-moz-range-track]:bg-properti-{{ color_scheme }}-detail
-      [&::-moz-range-thumb]:bg-properti-{{ color_scheme }}-detail
- w-full appearance-none bg-transparent [&::-moz-range-thumb]:h-4 [&::-moz-range-thumb]:w-4 [&::-moz-range-thumb]:cursor-grab [&::-moz-range-thumb]:rounded-full lg:[&::-moz-range-thumb]:h-6 lg:[&::-moz-range-thumb]:w-6 [&::-moz-range-track]:h-0.5 [&::-moz-range-track]:rounded-full [&::-webkit-slider-runnable-track]:h-0.5 [&::-webkit-slider-runnable-track]:rounded-full [&::-webkit-slider-thumb]:-mt-2 [&::-webkit-slider-thumb]:h-4 [&::-webkit-slider-thumb]:w-4 [&::-webkit-slider-thumb]:cursor-grab [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full lg:[&::-webkit-slider-thumb]:-mt-2.75 lg:[&::-webkit-slider-thumb]:h-6 lg:[&::-webkit-slider-thumb]:w-6" />
+          data-count="{{ images | count }}" class="sunpath-slider w-full appearance-none bg-transparent
+    [&::-moz-range-thumb]:h-4 [&::-moz-range-thumb]:w-4 [&::-moz-range-thumb]:cursor-grab [&::-moz-range-thumb]:rounded-full
+    lg:[&::-moz-range-thumb]:h-6 lg:[&::-moz-range-thumb]:w-6
+    [&::-moz-range-track]:h-0.5 [&::-moz-range-track]:rounded-full
+    [&::-webkit-slider-runnable-track]:h-0.5 [&::-webkit-slider-runnable-track]:rounded-full
+    [&::-webkit-slider-thumb]:-mt-2 [&::-webkit-slider-thumb]:h-4 [&::-webkit-slider-thumb]:w-4
+    [&::-webkit-slider-thumb]:cursor-grab [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full
+    lg:[&::-webkit-slider-thumb]:-mt-2.75 lg:[&::-webkit-slider-thumb]:h-6 lg:[&::-webkit-slider-thumb]:w-6
+    {{ if color_scheme == 'dark' }}
+      [&::-webkit-slider-runnable-track]:bg-properti-dark-detail
+      [&::-webkit-slider-thumb]:bg-properti-dark-detail
+      [&::-moz-range-track]:bg-properti-dark-detail
+      [&::-moz-range-thumb]:bg-properti-dark-detail
+    {{ elseif color_scheme == 'light' }}
+      [&::-webkit-slider-runnable-track]:bg-properti-light-detail
+      [&::-webkit-slider-thumb]:bg-properti-light-detail
+      [&::-moz-range-track]:bg-properti-light-detail
+      [&::-moz-range-thumb]:bg-properti-light-detail
+    {{ else }}
+      [&::-webkit-slider-runnable-track]:bg-properti-default-detail
+      [&::-webkit-slider-thumb]:bg-properti-default-detail
+      [&::-moz-range-track]:bg-properti-default-detail
+      [&::-moz-range-thumb]:bg-properti-default-detail
+    {{ /if }}
+  " />
+
       </form>
 
       <div

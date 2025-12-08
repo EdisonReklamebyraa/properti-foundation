@@ -2,6 +2,7 @@
 @plugin "@tailwindcss/typography";
 @source "../views";
 @source "../../content";
+@source inline("bg-properti-dark-detail bg-properti-light-detail bg-properti-default-detail");
 
 @theme {
   --color-properti-black: #21221f;
@@ -435,4 +436,11 @@ details summary::-webkit-details-marker {
   .enhancedMap[data-bg="dark"] .enhancedMap__address.is-active {
     @apply bg-properti-dark-detail/10;
   }
+}
+
+.timeline-item-preactive {
+  opacity: 0.8;
+  transition:
+    opacity 0.25s ease-out,
+    transform 0.25s ease-out;
 }

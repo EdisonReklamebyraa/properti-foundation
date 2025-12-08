@@ -6,10 +6,10 @@
   class="font-inter js-timeline bg-properti-{{ color_scheme }}-background text-properti-{{ color_scheme }}-text {{ if color_theme != 'default' }} rounded py-8 lg:py-24 {{ /if }} mb-8 px-4 lg:mb-16 lg:px-0">
   <div class="grid grid-cols-4 lg:grid-cols-12 lg:container">
     <div class="col-start-1 col-end-5 lg:col-end-8 gap-5">
-      <div class="quote mb-8">
+      <div class="quote-body mb-8">
         "{{ quote | strip_tags }}"
       </div>
-      <hr class="mb-4 bg-properti-{{ color_scheme }}-detail">
+      <hr class="mb-4 border-0 h-0.5 bg-properti-{{ color_scheme }}-detail">
       <div class="flex w-full justify-end">
         <p>- {{ quotee }}</p>
       </div>

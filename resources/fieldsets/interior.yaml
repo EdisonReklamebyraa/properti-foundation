@@ -1,0 +1,50 @@
+title: Interior
+fields:
+  -
+    import: color_theme
+  -
+    handle: heading
+    field:
+      type: text
+      display: Heading
+  -
+    handle: lead
+    field:
+      buttons:
+        - bold
+        - italic
+        - unorderedlist
+        - orderedlist
+        - anchor
+      remove_empty_nodes: false
+      type: bard
+      display: Lead
+  -
+    handle: image
+    field:
+      max_files: 1
+      container: assets
+      type: assets
+      display: Image
+  -
+    handle: points
+    field:
+      type: replicator
+      display: Points
+      sets:
+        new_set_group:
+          display: 'New Set Group'
+          sets:
+            point:
+              display: Point
+              fields:
+                -
+                  handle: information
+                  field:
+                    buttons:
+                      - bold
+                      - italic
+                      - anchor
+                    remove_empty_nodes: false
+                    type: bard
+                    display: Information

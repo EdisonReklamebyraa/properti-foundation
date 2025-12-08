@@ -100,3 +100,8 @@ fields:
               fields:
                 -
                   import: image_collage
+            interior:
+              display: Interior
+              fields:
+                -
+                  import: interior
