@@ -13,54 +13,57 @@
     <div
       class=" {{if image}} lg:col-start-8 lg:col-end-13 col-start-1 col-end-5 {{else}} lg:col-start-1 lg:col-end-6  {{/if}} ">
 
-      <div class="flex flex-col justify-center h-full ">
+      <div class="flex  h-full ">
         <h2 class="mb-12">{{ heading }}</h2>
-        {{ form:contact_form }}
-          <input type="hidden" name="_redirect" value="{{ current_url }}#{{ type }}-{{ id }}">
-          <input type="hidden" name="_error_redirect" value="{{ current_url }}#{{ type }}-{{ id }}">
-          <div id="thank-you-message" style="{{ if not success }}display:none;{{ /if }}">
-            <h3 class="text-3xl font-semibold text-seagreen ">{{ thank_you_message }}</h3>
-          </div>
-          <div class="grid grid-cols-2 gap-4 mb-8 form-container"
-            style="{{ if success }}display:none;
+      </div>
+    </div>
+    <div class="lg:col-start-8 lg:col-end-13 col-start-1 col-end-5  ">
+      {{ form:contact_form }}
+        <input type="hidden" name="_redirect" value="{{ current_url }}#{{ type }}-{{ id }}">
+        <input type="hidden" name="_error_redirect" value="{{ current_url }}#{{ type }}-{{ id }}">
+        <div id="thank-you-message" style="{{ if not success }}display:none;{{ /if }}">
+          <h3 class="text-3xl font-semibold text-seagreen ">{{ thank_you_message }}</h3>
+        </div>
+        <div class="grid grid-cols-2 gap-4 mb-8 form-container"
+          style="{{ if success }}display:none;
             {{ /if }}">
-            {{ fields }}
-              {{ if type == "textarea" }}
-                <div class="relative w-full col-span-2">
-                  <textarea id="{{ handle }}" name="{{ handle }}" placeholder=" "
-                    class="peer w-full border-b focus:outline-none focus:ring-0 {{if color_theme == "dark"}} border-properti-dark-text {{elseif color_theme == "light"}} border-properti-light-text {{else}} border-properti-default-text {{/if}} bg-transparent pt-6 pb-2 "
-                    rows="4"></textarea>
-              {{ else }}
-                <div class="relative w-full col-span-1">
-                  <input type="text" id="{{ handle }}" name="{{ handle }}" placeholder=" "
-                    class="peer w-full border-b focus:outline-none focus:ring-0 {{if color_theme == "dark"}} border-properti-dark-text {{elseif color_theme == "light"}} border-properti-light-text {{else}} border-properti-default-text {{/if}} bg-transparent pt-6 pb-2  ">
-              {{ /if }}
-              <label for="{{ handle }}" class="
+          {{ fields }}
+            {{ if type == "textarea" }}
+              <div class="relative w-full col-span-2">
+                <textarea id="{{ handle }}" name="{{ handle }}" placeholder=" "
+                  class="peer w-full border-b focus:outline-none focus:ring-0 {{if color_theme == "dark"}} border-properti-dark-text {{elseif color_theme == "light"}} border-properti-light-text {{else}} border-properti-default-text {{/if}} bg-transparent pt-6 pb-2 "
+                  rows="4"></textarea>
+            {{ else }}
+              <div class="relative w-full col-span-1">
+                <input type="text" id="{{ handle }}" name="{{ handle }}" placeholder=" "
+                  class="peer w-full border-b focus:outline-none focus:ring-0 {{if color_theme == "dark"}} border-properti-dark-text {{elseif color_theme == "light"}} border-properti-light-text {{else}} border-properti-default-text {{/if}} bg-transparent pt-6 pb-2  ">
+            {{ /if }}
+            <label for="{{ handle }}" class="
             pointer-events-none absolute left-0 top-2.5 z-[1]   text-properrti{{ color_scheme }}-text transition-all duration-300
             peer-placeholder-shown:top-3 
             peer-focus:bg-properti-{{ color_scheme }}-background
              peer-placeholder-shown:text-base peer-placeholder-shown:px-0
-            peer-focus:-top-3 peer-focus:text-xs
-            peer-[:not(:placeholder-shown)]:-top-3
+            peer-focus:top-0 peer-focus:text-xs
+            peer-[:not(:placeholder-shown)]:top-10
             peer-[:not(:placeholder-shown)]:bg-properti-{{ color_scheme }}-background
             ">
-                {{ display }}
-              </label>
-          </div>
-          {{ /fields }}
-      </div>
-      <div class="flex w-full justify-end " style="{{ if  success }}display:none;{{ /if }}">
-        <button
-          class="w-fit group rounded-full cursor-pointer py-2.5 px-4 flex justify-center items-center gap-2.5 text-properti-white bg-properti-{{ color_scheme }}-detail "
-          type="submit">
-          <span>
-            Send
-          </span>
-          <span class="">{{ svg:arrow-right }}</span>
-        </button>
-      </div>
-      {{ /form:contact_form }}
+              {{ display }}
+            </label>
+        </div>
+        {{ /fields }}
     </div>
+    <div class="flex w-full justify-end " style="{{ if  success }}display:none;{{ /if }}">
+      <button
+        class="w-fit group rounded-full cursor-pointer py-2.5 px-4 flex justify-center items-center gap-2.5 text-properti-white bg-properti-{{ color_scheme }}-detail "
+        type="submit">
+        <span>
+          Send
+        </span>
+        <span class="">{{ svg:arrow-right }}</span>
+      </button>
+    </div>
+    {{ /form:contact_form }}
+  </div>
   </div>
 
 </section>

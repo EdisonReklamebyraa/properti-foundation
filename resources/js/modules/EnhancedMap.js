@@ -9,7 +9,7 @@ class EnhancedMap {
       this.addMarker(container, map, coordinates);
       this.toggleAddress(container, map, coordinates);
       this.toggleMarkers(container, map, coordinates);
-      this.setActiveBackground();
+      // this.setActiveBackground();
       map.on("load", () => {
         map.resize();
       });
@@ -20,8 +20,8 @@ class EnhancedMap {
     mapboxgl.accessToken = this.apiKey;
     let mapContainer = container.querySelector(".enhancedMap__map #map");
     let initMap = new mapboxgl.Map({
-      container: mapContainer, // container ID
-      style: "mapbox://styles/r8edge/closjlp8n00py01pm3wsuhuyv", // style URL
+      container: mapContainer,
+      style: "mapbox://styles/r8edge/closjlp8n00py01pm3wsuhuyv",
       center: [9.6267803, 59.1365904],
       zoom: 5,
     });
@@ -43,7 +43,7 @@ class EnhancedMap {
           markerEl.innerHTML = addressEl.querySelector(".enhancedMap__active-status").innerHTML;
         }
         markerEl.setAttribute("data-marker_address", addressEl.dataset.address);
-        markerEl.className = "marker";
+        markerEl.className = "marker cursor-pointer";
         markerEl.id = addressEl.dataset.id;
         marker = new mapboxgl.Marker(markerEl).setLngLat(address).addTo(map);
         coordinates.extend(address);
@@ -61,34 +61,42 @@ class EnhancedMap {
     this.defaultMap(map, coordinates);
   }
 
-  setActiveBackground() {
-    document.querySelectorAll(".enhancedMap__address").forEach((item) => {
-      item.addEventListener("click", () => {
-        document.querySelectorAll(".enhancedMap__address.is-active").forEach((el) => el.classList.remove("is-active"));
+  // setActiveBackground() {
+  //   document.querySelectorAll(".enhancedMap__address").forEach((item) => {
+  //     item.addEventListener("click", () => {
+  //       document.querySelectorAll(".enhancedMap__address.is-active").forEach((el) => el.classList.remove("is-active"));
 
-        item.classList.add("is-active");
-      });
-    });
-  }
+  //       item.classList.add("is-active");
+  //     });
+  //   });
+  // }
 
   toggleAddress(container, map, coordinates) {
-    let prevEl = null;
-    let elements = container.querySelectorAll(".enhancedMap__address");
-    for (const element of elements) {
+    const elements = container.querySelectorAll(".enhancedMap__address");
+
+    elements.forEach((element) => {
       element.addEventListener("click", async () => {
-        if (container.querySelector('[active="true"]')) {
-          container.querySelector('[active="true"]').removeAttribute("active");
-        }
-        if (element.getAttribute("active")) {
+        const isAlreadyActive = element.getAttribute("active") === "true";
+
+        // If this one is already active → toggle OFF
+        if (isAlreadyActive) {
           element.removeAttribute("active");
-        }
-        if (prevEl && element == prevEl) {
+          element.classList.remove("is-active");
           this.revealFacts("empty", container);
           this.defaultMap(map, coordinates);
-          prevEl = null;
           return;
         }
 
+        // Otherwise: deactivate all, then activate this one
+        elements.forEach((el) => {
+          el.removeAttribute("active");
+          el.classList.remove("is-active");
+        });
+
+        element.setAttribute("active", "true");
+        element.classList.add("is-active");
+
+        // Fly to the address
         if (this.checkString(element.dataset.address)) {
           this.flyToAddress(await this.geoCode(element.dataset.address), element, map);
         } else {
@@ -96,6 +104,8 @@ class EnhancedMap {
           let coordinate = [parseFloat(address[1]), parseFloat(address[0])];
           this.flyToAddress(coordinate, element, map);
         }
+
+        // Reveal facts + sync with marker (if not main project)
         if (!element.dataset.main_project) {
           let markers = container.querySelectorAll(".mapboxgl-canvas-container .marker");
           markers.forEach((marker) => {
@@ -104,54 +114,68 @@ class EnhancedMap {
             }
           });
         }
-        element.setAttribute("active", true);
-        prevEl = element;
+
+        this.revealFacts(element, container);
       });
-    }
+    });
   }
 
   toggleMarkers(container, map, coordinates) {
-    let mapEl = container.querySelector(".enhancedMap__map #map");
-    let prevEl;
+    const mapEl = container.querySelector(".enhancedMap__map #map");
+
     mapEl.addEventListener("click", async (ev) => {
-      if (ev.target.classList.contains("marker")) {
-        let addressElements = container.querySelectorAll(".enhancedMap__address");
+      // Find the nearest .marker ancestor (button) even if you clicked the inner SVG/icon
+      const marker = ev.target.closest(".marker");
+      if (!marker) return;
+
+      const markers = container.querySelectorAll(".marker");
+      const addressElements = container.querySelectorAll(".enhancedMap__address");
+      const isAlreadyActive = marker.classList.contains("active");
+
+      // If marker already active → toggle OFF
+      if (isAlreadyActive) {
+        markers.forEach((m) => m.classList.remove("active"));
         addressElements.forEach((el) => {
-          if (el.dataset.id == ev.target.id) {
-            el.setAttribute("active", true);
-          } else {
-            el.removeAttribute("active");
-          }
+          el.removeAttribute("active");
+          el.classList.remove("is-active");
         });
-
-        if ((prevEl && prevEl == ev.target) || (container.querySelector(".marker") && container.querySelector(".marker.active") == ev.target)) {
-          if (container.querySelector(".enhancedMap__address[active='true']") || container.querySelector(".enhancedMap__address--active")) {
-            container.querySelector(".enhancedMap__address[active='true']").removeAttribute("active");
-            container.querySelector(".enhancedMap__address--active").classList.remove("enhancedMap__address--active");
-          }
-          if (container.querySelector(".marker") || container.querySelector(".marker.active")) {
-            container.querySelector(".marker.active").classList.remove("active");
-          }
-          this.revealFacts("empty", container, map);
-          this.defaultMap(map, coordinates);
-          prevEl = null;
-          return;
-        } else {
-          if (this.checkString(ev.target.dataset.marker_address)) {
-            this.flyToAddress(await this.geoCode(ev.target.dataset.marker_address), ev.target, map);
-          } else {
-            let address = ev.target.dataset.marker_address.replace('"', "").split(",");
-            let coordinate = [parseFloat(address[1]), parseFloat(address[0])];
-            this.flyToAddress(coordinate, ev.target, map);
-          }
-        }
-
-        this.revealFacts(ev.target, container);
-
-        prevEl = ev.target;
+        this.revealFacts("empty", container);
+        this.defaultMap(map, coordinates);
+        return;
       }
+
+      // Otherwise: deactivate everything
+      markers.forEach((m) => m.classList.remove("active"));
+      addressElements.forEach((el) => {
+        el.removeAttribute("active");
+        el.classList.remove("is-active");
+      });
+
+      // Activate this marker
+      marker.classList.add("active");
+
+      // Set corresponding address active
+      addressElements.forEach((el) => {
+        if (el.dataset.id == marker.id) {
+          el.setAttribute("active", "true");
+          el.classList.add("is-active");
+        }
+      });
+
+      // Fly to marker position
+      if (this.checkString(marker.dataset.marker_address)) {
+        this.flyToAddress(await this.geoCode(marker.dataset.marker_address), marker, map);
+      } else {
+        let address = marker.dataset.marker_address.replace('"', "").split(",");
+        let coordinate = [parseFloat(address[1]), parseFloat(address[0])];
+        this.flyToAddress(coordinate, marker, map);
+      }
+
+      // Show facts / popup
+      this.revealFacts(marker, container);
     });
   }
+
   checkString(string) {
     let stringArr = string.split(",");
     let isStringAddress = false;

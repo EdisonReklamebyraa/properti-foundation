@@ -5,8 +5,8 @@
 <section id="{{ type }}-{{ id }}" data-bg="{{ color_theme }}"
   class="font-inter js-timeline bg-properti-{{ color_scheme }}-background text-properti-{{ color_scheme }}-text {{ if color_theme != 'default' }} rounded py-8 lg:py-24 {{ /if }} mb-8 px-4 lg:mb-16 lg:px-0">
   <div class="grid grid-cols-4 gap-x-5 gap-y-6 lg:container lg:grid-cols-12 lg:gap-y-11">
-    <div class="lead-bard col-start-1 col-end-5 lg:col-end-6">
-      <p class="mb-4 lg:mb-6">{{ heading }}</p>
+    <div class=" col-start-1 col-end-5 lg:col-end-6 lg:sticky lg:top-24 lg:self-start" ">
+      <h2 class=" mb-4 lg:mb-6">{{ heading }}</h2>
       <div class="bard">
         {{ lead }}
       </div>
@@ -28,7 +28,9 @@
               </div>
             </div>
 
-            <div class="col-span-6 pl-12 lg:pl-16">
+            <div
+              class="col-span-6 pl-12 lg:pl-16 timeline-item opacity-50 transform transition-opacity duration-200 ease-out">
+
               <h3 class="mb-2">{{ item_heading }}</h3>
               <div class="bard">
                 {{ item_text }}

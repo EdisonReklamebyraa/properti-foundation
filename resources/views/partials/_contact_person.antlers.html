@@ -19,14 +19,20 @@
       </div>
       <hr class="{{ detail }} my-4">
       <div class="flex flex-col gap-1">
-        <a href="mailto:{{ email }}" class="inline-flex items-center gap-1 font-light">
-          {{ svg:arrow-right class="text-properti-detail-green" }}
-          Mail
-        </a>
-        <a href="tel:{{ phone_number }}" class="inline-flex items-center gap-1 font-light">
-          {{ svg:arrow-right class="text-properti-detail-green" }}
-          {{ phone_number }}
-        </a>
+        <div class="w-fit group relative">
+          <a class="before:absolute before:inset-0 inline-flex items-center gap-1 group" href="mailto:{{ email }}">
+            {{ svg:arrow-right class="text-properti-{{color_scheme}}-detail" }}
+            Mail
+          </a>
+          <div class=" bg-properti-white h-[1px] w-0 group-hover:w-full transition-all duration-500"></div>
+        </div>
+        <div class="w-fit group relative">
+          <a class="before:absolute before:inset-0 inline-flex items-center gap-1 group" href="tel:{{ phone_number }}">
+            {{ svg:arrow-right class="text-properti-{{color_scheme}}-detail" }}
+            {{ phone_number }}
+          </a>
+          <div class=" bg-properti-white h-[1px] w-0 group-hover:w-full transition-all duration-500"></div>
+        </div>
       </div>
     </div>
   </div>
@@ -40,14 +46,20 @@
     </div>
     <hr class="{{ detail }} my-4">
     <div class="flex flex-col gap-1">
-      <a href="mailto:{{ email }}" class="inline-flex items-center gap-1 font-light">
-        {{ svg:arrow-right class="text-properti-detail-green" }}
-        Mail
-      </a>
-      <a href="tel:{{ phone_number }}" class="inline-flex items-center gap-1 font-light">
-        {{ svg:arrow-right class="text-properti-detail-green" }}
-        {{ phone_number }}
-      </a>
+      <div class="w-fit group relative">
+        <a class="before:absolute before:inset-0 inline-flex items-center gap-1 group" href="mailto:{{ email }}">
+          {{ svg:arrow-right class="text-properti-{{color_scheme}}-detail" }}
+          Mail
+        </a>
+        <div class=" bg-properti-white h-[1px] w-0 group-hover:w-full transition-all duration-500"></div>
+      </div>
+      <div class="w-fit group relative">
+        <a class="before:absolute before:inset-0 inline-flex items-center gap-1 group" href="tel:{{ phone_number }}">
+          {{ svg:arrow-right class="text-properti-{{color_scheme}}-detail" }}
+          {{ phone_number }}
+        </a>
+        <div class="bg-properti-white h-[1px] w-0 group-hover:w-full transition-all duration-500"></div>
+      </div>
     </div>
   </div>
 {{ /if }}

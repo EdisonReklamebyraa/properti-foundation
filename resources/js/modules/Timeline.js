@@ -20,6 +20,8 @@ class Timeline {
 
       if (!items.length || !barTrack || !barFill) return;
 
+      const timelineItems = items.map((item) => item.querySelector(".timeline-item"));
+
       const barComputedStyles = window.getComputedStyle(barTrack);
       const detailColor = barComputedStyles.color;
 
@@ -48,6 +50,7 @@ class Timeline {
         originalDotStyles,
         dotPositions: [],
         progress: 0,
+        timelineItems, // NEW
       };
 
       this.computeDotPositions(data);
@@ -102,7 +105,7 @@ class Timeline {
   }
 
   updateDotsByProgress(timeline) {
-    const { dots, dotPositions, originalDotStyles, detailColor } = timeline;
+    const { dots, dotPositions, originalDotStyles, detailColor, timelineItems } = timeline;
     const p = timeline.progress;
 
     let activeIndex = -1;
@@ -112,21 +115,57 @@ class Timeline {
       }
     }
 
+    const PRE_ACTIVE_WINDOW = 0.1;
+    let preActiveIndex = -1;
+
+    for (let i = 0; i < dotPositions.length; i++) {
+      const pos = dotPositions[i];
+      if (p < pos && pos - p <= PRE_ACTIVE_WINDOW) {
+        preActiveIndex = i;
+        break;
+      }
+    }
+
     if (activeIndex === -1) {
       dots.forEach((dot, index) => {
         this.applyDefaultDotStyles(dot, originalDotStyles[index]);
       });
+      if (timelineItems) {
+        timelineItems.forEach((item) => {
+          item.classList.remove("opacity-100", "timeline-item-preactive");
+          item.classList.add("opacity-50");
+        });
+      }
       return;
     }
 
-    //Decides the styling based on states
     dots.forEach((dot, index) => {
+      const item = timelineItems && timelineItems[index];
+
       if (index < activeIndex) {
         this.applyVisitedDotStyles(dot, detailColor);
+        if (item) {
+          item.classList.remove("opacity-100", "timeline-item-preactive");
+          item.classList.add("opacity-50");
+        }
       } else if (index === activeIndex) {
         this.applyActiveDotStyles(dot, detailColor);
+        if (item) {
+          item.classList.remove("opacity-50", "timeline-item-preactive");
+          item.classList.add("opacity-100");
+        }
+      } else if (index === preActiveIndex) {
+        this.applyDefaultDotStyles(dot, originalDotStyles[index]);
+        if (item) {
+          item.classList.remove("opacity-50", "opacity-100");
+          item.classList.add("timeline-item-preactive");
+        }
       } else {
         this.applyDefaultDotStyles(dot, originalDotStyles[index]);
+        if (item) {
+          item.classList.remove("opacity-100", "timeline-item-preactive");
+          item.classList.add("opacity-50");
+        }
       }
     });
   }

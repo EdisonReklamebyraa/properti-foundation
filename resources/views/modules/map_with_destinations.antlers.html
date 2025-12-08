@@ -8,7 +8,7 @@
     <hr class="mb-8">
     <div class="grid grid-cols-4 lg:grid-cols-12 gap-5 ">
 
-      <div class="col-start-1 col-end-5 lg:col-end-8">
+      <div class="col-start-1 col-end-5 lg:col-end-7">
         <div class="enhancedMap__map relative h-full w-full">
           <div id="map" class="z-20 aspect-[4/3] h-full lg:h-[750px] w-full "></div>
 
@@ -54,18 +54,15 @@
                   </div>
                 </div>
               </div>
-              {{ if distance }}
-                <div class="flex gap-4 enhancedMap__status-icon enhancedMap__status-icon--active">
-                  <span class="w-14"></span>
-                  <div class="flex items-center gap-2">
-                    <a href="https://www.google.com/maps/dir/?api=1&origin={{ settings:address | urlencode }}&destination={{ address | urlencode }}&travelmode=driving"
-                      target="_blank" title="{{ title }}" aria-label="{{ trans:properti.directions }}"
-                      class="underline underline-offset-4">Distanse: {{ distance }}, gå til
-                      veibeskrivelse</a>
-                    {{ svg:arrow-right }}
-                  </div>
+              <div class="flex gap-4 enhancedMap__status-icon enhancedMap__status-icon--active">
+                <span class="w-14"></span>
+                <div class="flex items-center gap-2">
+                  <a href="https://www.google.com/maps/dir/?api=1&origin={{ settings:address | urlencode }}&destination={{ address | urlencode }}&travelmode=driving"
+                    target="_blank" title="{{ title }}" aria-label="{{ trans:properti.directions }}"
+                    class="underline underline-offset-4">Åpne i google maps</a>
+                  {{ svg:arrow-right }}
                 </div>
-              {{ /if }}
+              </div>
             </div>
           {{ /map_points }}
 

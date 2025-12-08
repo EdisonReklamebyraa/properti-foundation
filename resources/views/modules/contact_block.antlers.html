@@ -24,7 +24,8 @@
           {{ heading }}
         </h2>
       {{ /if }}
-      <div class="col-start-1 col-end-5 lg:col-start-7 lg:col-end-13">
+      <div
+        class="{{ ['col-start-1 col-end-5' => true , 'lg:col-start-7 lg:col-end-13' => heading, 'lg:col-start-4 lg:col-end-10' => heading == null ] | classes }}">
         <div class="grid lg:grid-cols-6 gap-5">
           {{ contacts }}
             <div class="lg:col-span-3">
@@ -33,6 +34,7 @@
           {{ /contacts }}
         </div>
       </div>
+    {{ /elseif }}
     {{ elseif contacts_count > 2 }}
       {{ if heading }}
         <div class="col-start-1 col-end-5 lg:col-end-8 mb-7">
@@ -40,7 +42,7 @@
         </div>
       {{ /if }}
       <div
-        class="{{ ['col-start-1 col-end-5 lg:col-end-13 lg:grid w-full gap-5' => true , 'lg:col-start-4 lg:grid-cols-9' => contacts_count == 3, 'lg:col-start-1 lg:grid-cols-12' => contacts_count > 3] | classes }}">
+        class="{{ ['col-start-1 col-end-5 lg:grid w-full gap-5' => true , 'lg:col-start-4 lg:col-end-13 lg:grid-cols-9' => contacts_count == 3 && heading, 'lg:col-start-3 lg:col-end-11 lg:grid-cols-9' => contacts_count == 3 && !heading, 'lg:col-start-1 lg:col-end-13 lg:grid-cols-12' => contacts_count > 3, ] | classes }}">
         {{ contacts }}
           <div class="lg:col-span-3 mb-8 lg:mb-0">
             {{ partial:contact_person }}
