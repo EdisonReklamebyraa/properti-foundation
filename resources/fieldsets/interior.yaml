@@ -39,7 +39,12 @@ fields:
               display: Point
               fields:
                 -
-                  handle: information
+                  handle: pin_point_image_field
+                  field:
+                    type: pin_point_image
+                    display: 'Pin Point Image Field'
+                -
+                  handle: description
                   field:
                     buttons:
                       - bold
@@ -47,4 +52,4 @@ fields:
                       - anchor
                     remove_empty_nodes: false
                     type: bard
-                    display: Information
+                    display: Description

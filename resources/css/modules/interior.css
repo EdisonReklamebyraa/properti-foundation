@@ -1,0 +1,149 @@
+.bg-properti-default-background .pinpoint-image__annotationKey {
+  background-color: var(--color-properti-default-detail) !important;
+}
+
+.bg-properti-light-background .pinpoint-image__annotationKey {
+  background-color: var(--color-properti-light-detail) !important;
+}
+
+.bg-properti-dark-background .pinpoint-image__annotationKey {
+  background-color: var(--color-properti-dark-detail) !important;
+}
+
+.pinpoint-image__annotationKey {
+  border-radius: 50% !important;
+  position: relative;
+  overflow: visible;
+}
+
+.pinpoint-image__annotationKeyInner {
+  font-size: 0;
+  line-height: 0;
+  transition: transform 0.3s ease-in-out;
+  position: relative;
+  z-index: 2;
+}
+
+.pinpoint-image__annotationKeyInner::before {
+  content: url("/resources/svg/plus-interior.svg");
+  font-size: 16px;
+  line-height: 30px;
+  display: block;
+  text-align: center;
+}
+
+.pinpoint-image__annotationKeyInner {
+  transition: transform 0.25s ease-out;
+}
+
+.pinpoint-image__annotationKeyInner:hover {
+  transform: rotate(1deg) !important;
+}
+
+.pinpoint-image__annotationHover {
+  display: block !important;
+  margin-top: 2.5rem;
+  background-color: var(--color-properti-white-opacity) !important;
+  backdrop-filter: blur(5px) !important;
+  padding-inline: 14px !important;
+  padding-block: 11px !important;
+  border-radius: 10px !important;
+  max-width: 200px !important;
+  color: var(--color-properti-black) !important;
+  margin-bottom: unset !important;
+
+  opacity: 0;
+  transform: translateY(-8px) scaleY(0.8);
+  transform-origin: top center;
+
+  pointer-events: none;
+  transition:
+    opacity 0.25s ease-out,
+    transform 0.25s ease-out;
+}
+
+.pinpoint-image__annotationKey:hover + .pinpoint-image__annotationHover,
+.pinpoint-image__annotationKey:focus + .pinpoint-image__annotationHover,
+.pinpoint-image__annotationHover:hover {
+  opacity: 1;
+  transform: translateY(0) scaleY(1);
+  pointer-events: auto;
+}
+
+.pinpoint-image__annotation {
+  position: relative;
+}
+
+.pinpoint-image__annotationHover > div {
+  margin-bottom: unset !important;
+}
+
+.pinpoint-image__annotationKey:hover + .pinpoint-image__annotationHover {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+.pinpoint-image__annotationKey::before,
+.pinpoint-image__annotationKey::after,
+.pinpoint-image__annotationKeyInner::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  transform: translate(-50%, -50%) scale(1);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 1;
+  animation: pinpoint-radio-wave 5s infinite;
+}
+
+.bg-properti-default-background .pinpoint-image__annotationKey::before,
+.pinpoint-image__annotationKey::after,
+.pinpoint-image__annotationKeyInner::after {
+  border: 2px solid var(--color-properti-default-detail);
+}
+
+.bg-properti-light-background .pinpoint-image__annotationKey::before,
+.pinpoint-image__annotationKey::after,
+.pinpoint-image__annotationKeyInner::after {
+  border: 2px solid var(--color-properti-light-detail);
+}
+
+.bg-properti-dark-background .pinpoint-image__annotationKey::before,
+.pinpoint-image__annotationKey::after,
+.pinpoint-image__annotationKeyInner::after {
+  border: 2px solid var(--color-properti-dark-detail);
+}
+
+.pinpoint-image__annotationKey::before {
+  animation-delay: 0s;
+}
+.pinpoint-image__annotationKey::after {
+  animation-delay: 0.8s;
+}
+.pinpoint-image__annotationKeyInner::after {
+  animation-delay: 1.6s;
+}
+
+@keyframes pinpoint-radio-wave {
+  0% {
+    opacity: 0.9;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  70% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(2.3);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(2.3);
+  }
+}
+
+.pinpoint_image + .pinpoint_image {
+  margin-top: 2rem;
+}
