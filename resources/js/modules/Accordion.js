@@ -9,7 +9,9 @@ class Accordion {
       const summary = details.querySelector("summary");
       const content = details.querySelector(".accordion-content");
 
+      // Initial state: if open in markup, make sure icon matches
       if (details.hasAttribute("open")) {
+        details.classList.add("is-open");
         content.style.maxHeight = content.scrollHeight + "px";
         content.style.opacity = "1";
       } else {
@@ -23,13 +25,20 @@ class Accordion {
         const isOpen = details.hasAttribute("open");
 
         if (isOpen) {
+          // Immediately animate icon back to plus
+          details.classList.remove("is-open");
           this.closeDetails(details);
         } else {
+          // Close others
           this.detailsElements.forEach((other) => {
             if (other !== details) {
+              other.classList.remove("is-open");
               this.closeDetails(other);
             }
           });
+
+          // Immediately animate icon to minus
+          details.classList.add("is-open");
           this.openDetails(details);
         }
       });
@@ -38,32 +47,23 @@ class Accordion {
 
   openDetails(details) {
     const content = details.querySelector(".accordion-content");
-    const plusIcon = details.querySelector(".plus-icon");
-    const minusIcon = details.querySelector(".minus-icon");
 
     details.setAttribute("open", "true");
 
     content.style.maxHeight = content.scrollHeight + "px";
     content.style.opacity = "1";
-
-    plusIcon?.classList.add("hidden");
-    minusIcon?.classList.remove("hidden");
   }
 
   closeDetails(details) {
     if (!details.hasAttribute("open")) return;
 
     const content = details.querySelector(".accordion-content");
-    const plusIcon = details.querySelector(".plus-icon");
-    const minusIcon = details.querySelector(".minus-icon");
 
+    // Start transition from current height
     content.style.maxHeight = content.scrollHeight + "px";
-    void content.offsetHeight;
+    void content.offsetHeight; // force reflow
     content.style.maxHeight = "0px";
     content.style.opacity = "0";
-
-    plusIcon?.classList.remove("hidden");
-    minusIcon?.classList.add("hidden");
 
     const onTransitionEnd = (event) => {
       if (event.propertyName !== "max-height") return;

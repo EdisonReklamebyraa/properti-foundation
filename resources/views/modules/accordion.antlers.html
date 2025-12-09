@@ -7,28 +7,32 @@
   <div class="grid grid-cols-4 lg:grid-cols-12  lg:container">
     <h2 class="mb-8 col-start-1 col-end-5 lg:col-end-13">{{ heading }}</h2>
     <hr class="mb-8 col-start-1 col-end-5 lg:col-end-13">
-    <div class="col-start-1 col-end-5 lg:col-start-4 lg:col-end-13 flex flex-col gap-8 bard">
+    <div class="col-start-1 col-end-5 lg:col-start-4 lg:col-end-13 flex flex-col bard">
       {{ accordion_content }}
-        <details>
-          <summary class="flex w-full cursor-pointer items-center justify-between gap-8">
+        <details class="border-b" name="accordion_group_{{ id }}">
+          <summary class="flex w-full cursor-pointer items-center justify-between py-4 ">
             <h3>{{ item_heading }}</h3>
-            <span
-              class="plus-icon border p-2.5 rounded-full transition-transform ease-in duration-500">{{ svg:plus-icon }}</span>
-            <span
-              class="minus-icon hidden border p-2.5 rounded-full transition-transform ease-in duration-500">{{ svg:minus-icon }}</span>
+            <div class="h-10 w-10 flex items-center justify-center">
+              <div class="accordion-icon border p-4 rounded-full transition-transform ease-in duration-250">
+                <span class="icon-bar horizontal bg-properti-{{ color_scheme }}-detail"></span>
+                <span class="icon-bar vertical bg-properti-{{ color_scheme }}-detail"></span>
+              </div>
+            </div>
+
           </summary>
-          <div class="accordion-content mt-4">
-            {{ content }}
-              {{ if type == "text" }}
-                {{ text }}
-              {{ /if }}
-              {{ if type == "image" }}
-                <img class="w-full" src="{{ glide:image height="576" width="1025" fit="crop_focal" }}" alt="">
-              {{ /if }}
-            {{ /content }}
+          <div class="accordion-content">
+            <div class="py-4">
+              {{ content }}
+                {{ if type == "text" }}
+                  {{ text }}
+                {{ /if }}
+                {{ if type == "image" }}
+                  <img class="w-full" src="{{ glide:image height="576" width="1025" fit="crop_focal" }}" alt="">
+                {{ /if }}
+              {{ /content }}
+            </div>
           </div>
         </details>
-        <hr>
       {{ /accordion_content }}
     </div>
   </div>

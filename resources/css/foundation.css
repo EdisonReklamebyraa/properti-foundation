@@ -7,6 +7,7 @@
 @import "./modules/bard.css";
 @import "./modules/lightbox.css";
 @import "./modules/enhancedMap.css";
+@import "./modules/accordion.css";
 
 @theme {
   --color-properti-black: #21221f;
@@ -194,24 +195,6 @@ h4 {
 
 .full-width-media:has(+ .fact-box) {
   margin-bottom: 64px;
-}
-
-details .accordion-content {
-  max-height: 0;
-  overflow: hidden;
-  transition:
-    max-height 0.3s ease,
-    opacity 0.3s ease;
-  opacity: 0;
-}
-
-details .plus-icon,
-details .minus-icon {
-  transition: transform 0.3s ease;
-}
-
-details summary::-webkit-details-marker {
-  display: none;
 }
 
 .content-button-prev.swiper-button-disabled,
