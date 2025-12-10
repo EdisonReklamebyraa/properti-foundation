@@ -2,8 +2,15 @@
   class=" font-inter mb-12 lg:mb-24 px-4 lg:px-0 rounded-sm bg-properti-dark-background py-24 text-properti-white">
   <div class="lg:container px-4 ">
     {{ collection:articles currently_featured:is="true" limit="1" }}
-      {{ currently_featured = slug }}
-      {{ partial:featured_article :heading="title" :summary="summary" }}
+      {{ if total_results == 1 }}
+        {{ currently_featured = slug }}
+        {{ partial:featured_article :heading="title" :summary="summary" }}
+      {{ else }}
+        {{ collection:articles limit="1" }}
+          {{ currently_featured = slug }}
+          {{ partial:featured_article :heading="title" :summary="summary" }}
+        {{ /collection:articles limit="1" }}
+      {{ /if }}
     {{ /collection:articles }}
   </div>
 </section>

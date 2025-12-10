@@ -1,0 +1,23 @@
+title: 'CTA Box'
+fields:
+  -
+    handle: boxes
+    field:
+      type: replicator
+      display: Boxes
+      sets:
+        new_set_group:
+          display: 'New Set Group'
+          sets:
+            item:
+              display: Item
+              fields:
+                -
+                  import: color_theme
+                -
+                  handle: heading
+                  field:
+                    type: textarea
+                    display: Heading
+                -
+                  import: button

@@ -105,3 +105,8 @@ fields:
               fields:
                 -
                   import: interior
+            cta_box:
+              display: 'CTA Box'
+              fields:
+                -
+                  import: cta_box
