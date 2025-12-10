@@ -1,0 +1,17 @@
+<section id="{{ type }}-{{ id }}" class="font-inter  mb-8 px-4 lg:mb-16 lg:px-0">
+  <div class="grid gap-5 grid-cols-4 lg:grid-cols-12">
+    {{ boxes }}
+      {{ color_scheme = switch(
+                     (color_theme == 'dark') => 'dark',
+                     (color_theme == 'light') => 'light',
+                     () => 'default') }}
+      <div data-bg="{{ color_theme }}"
+        class="col-span-4 {{if total_results == 1}} lg:col-span-12 {{else}} lg:col-span-6 {{/if}}  bg-properti-{{ color_scheme }}-background text-properti-{{ color_scheme }}-text {{ if color_theme != 'default' }} py-8 lg:py-24 {{ /if }}">
+        <div class="flex flex-col w-full px-12 justify-center items-center gap-5 lg:container ">
+          <h2 class="text-balance text-center">{{ heading }}</h2>
+          {{ partial:button }}
+        </div>
+      </div>
+    {{ /boxes }}
+  </div>
+</section>
