@@ -1,174 +1,292 @@
-<section>
-  <div class="grid grid-cols-4 lg:grid-cols-12 gap-5 lg:container">
-    <hr class="col-start-1 col-end-5 lg:col-end-13">
-    <div class="col-start-1 col-end-5 lg:col-end-4">
-      <h1>{{ title }}</h1>
-    </div>
-    <div class="col-start-1 col-end-5 lg:col-start-10 lg:col-end-13 ">
-      <div class="lead-bard flex gap-10">
-        <p>Pris:</p>
-        <p>{{ price }}</p>
+  {{ detail = " text-properti-default-detail" }}
+  {{ if color_theme == "light" }}
+    {{ detail = " text-properti-light-detail" }}
+  {{ elseif color_theme == "dark" }}
+    {{ detail = " text-properti-dark-detail" }}
+  {{ /if }}
+  {{ color_scheme = switch(
+                   (color_theme == 'dark') => 'dark',
+                   (color_theme == 'light') => 'light',
+                   () => 'default') }}
+  <section data-bg="{{ color_theme }}">
+    <div class=" grid grid-cols-4 lg:grid-cols-12 gap-x-5 lg:container">
+      <hr class="col-start-1 col-end-5 lg:col-end-13 mb-2.5">
+      <div class="col-start-1 col-end-5 lg:col-end-4 mb-2.5">
+        <h1>{{ title }}</h1>
       </div>
-    </div>
-    <hr class="col-start-1 col-end-5 lg:col-end-13">
+      <div class="col-start-1 col-end-5 lg:col-start-10 lg:col-end-13 ">
+        <div class="lead-bard flex gap-10">
+          <p>Pris:</p>
+          <p>{{ price }}</p>
+        </div>
+      </div>
+      <hr class="col-start-1 col-end-5 lg:col-end-13 mb-6">
 
-    <div class="col-start-1 col-end-5 lg:col-end-13">
-      <div class="relative">
-        {{ if image_gallery }}
+      <div class="col-start-1 col-end-5 lg:col-end-13 mb-5">
+        <div class="relative">
+          {{ if image_gallery }}
+            <div
+              class="property-swiper property-swiper--images overflow-hidden opacity-100 transition-opacity duration-300">
+              <div class="swiper-wrapper">
+                {{ image_gallery }}
+                  <img class="swiper-slide w-full" src="{{ glide:url width="1369" height="671" }}" alt="">
+                {{ /image_gallery }}
+              </div>
+            </div>
+          {{ /if }}
+          {{ if floor_plans }}
+            <div
+              class="property-swiper property-swiper--plans overflow-hidden opacity-0 pointer-events-none transition-opacity duration-300 absolute inset-0">
+              <div class="swiper-wrapper">
+                {{ floor_plans }}
+                  <img class="swiper-slide w-full" src="{{ glide:url width="1369" height="671" }}" alt="">
+                {{ /floor_plans }}
+              </div>
+            </div>
+          {{ /if }}
           <div
-            class="property-swiper property-swiper--images overflow-hidden opacity-100 transition-opacity duration-300">
-            <div class="swiper-wrapper">
-              {{ image_gallery }}
-                <img class="swiper-slide w-full" src="{{ glide:url width="1369" height="671" }}" alt="">
-              {{ /image_gallery }}
-            </div>
+            class="property-button-prev bg-properti-white-opacity absolute p-6 rounded-full -left-8 bottom-52 text-properti-dark-detail z-5 cursor-pointer">
+            {{ svg:lightbox-arrow-left }}
           </div>
-        {{ /if }}
-        {{ if floor_plans }}
           <div
-            class="property-swiper property-swiper--plans overflow-hidden opacity-0 pointer-events-none transition-opacity duration-300 absolute inset-0">
-            <div class="swiper-wrapper">
-              {{ floor_plans }}
-                <img class="swiper-slide w-full" src="{{ glide:url width="1369" height="671" }}" alt="">
-              {{ /floor_plans }}
+            class="property-button-next bg-properti-white-opacity absolute p-6 rounded-full -right-8 bottom-52 text-properti-dark-detail z-5 cursor-pointer">
+            {{ svg:lightbox-arrow-right }}
+          </div>
+          {{ if floor_plans }}
+            <div class="absolute top-5 left-5 z-5">
+              <div class="property-toggle relative flex bg-properti-white-opacity backdrop-blur-lg rounded-full">
+                <div
+                  class="property-toggle-bg absolute top-1/2 left-0 rounded-full bg-white  transition-all duration-300 ease-out"
+                  style="height: 100%;"></div>
+
+                <button class="image-show-button relative z-10 flex-1 py-2 px-6 text-center cursor-pointer"
+                  type="button">
+                  Bilder
+                </button>
+                <button class="floor-plan-show-button relative z-10 flex-1 py-2 px-6 text-center cursor-pointer"
+                  type="button">
+                  Planløsning
+                </button>
+              </div>
+            </div>
+          {{ /if }}
+        </div>
+      </div>
+
+
+      <div
+        class="col-start-1 col-end-5 lg:col-end-10 grid grid-cols-2 md:grid-cols-3 gap-x-10 gap-y-1 bard px-8 py-8 bg-properti-lightBeige mb-16">
+        <!-- Column 1 -->
+        <div class="flex flex-col gap-2 pr-8">
+          <div class="flex items-start justify-between">
+            <div>Pris</div>
+            <div class="text-right font-semibold">{{ price | format_number(0, ',', ' ') }} kr</div>
+          </div>
+
+          <div class="flex items-start justify-between">
+
+            <div>Fellesgjeld</div>
+            <div class="text-right font-semibold">{{ joint_debt | format_number(0, ',', ' ') }} kr</div>
+          </div>
+
+          <div class="flex items-start justify-between">
+
+            <div>Omkostninger</div>
+            <div class="text-right font-semibold">{{ transaction_costs | format_number(0, ',', ' ') }} kr</div>
+          </div>
+
+          <div class="flex items-start justify-between">
+            <div class="font-semibold">Totalpris</div>
+            <div class="text-right font-bold">
+              {{ price | add:joint_debt | add:transaction_costs | format_number(0, ',', ' ') }} kr
             </div>
           </div>
-        {{ /if }}
-        <div
-          class="property-button-prev bg-properti-white-opacity absolute p-6 rounded-full -left-8 bottom-52 text-properti-dark-detail z-5 cursor-pointer">
-          {{ svg:lightbox-arrow-left }}
-        </div>
-        <div
-          class="property-button-next bg-properti-white-opacity absolute p-6 rounded-full -right-8 bottom-52 text-properti-dark-detail z-5 cursor-pointer">
-          {{ svg:lightbox-arrow-right }}
-        </div>
-        {{ if floor_plans }}
-          <div class="absolute top-5 left-5 z-5">
-            <div class="property-toggle relative flex bg-properti-white-opacity backdrop-blur-lg rounded-full">
-              <div
-                class="property-toggle-bg absolute top-1/2 left-0 rounded-full bg-white  transition-all duration-300 ease-out"
-                style="height: 100%;"></div>
 
-              <button class="image-show-button relative z-10 flex-1 py-2 px-6 text-center cursor-pointer" type="button">
-                Bilder
-              </button>
-              <button class="floor-plan-show-button relative z-10 flex-1 py-2 px-6 text-center cursor-pointer"
-                type="button">
-                Planløsning
-              </button>
+
+          <div class="flex items-start justify-between">
+
+            <div>Felleskostnader</div>
+            <div class="text-right font-semibold">{{ community_costs | format_number(0, ',', ' ') }} kr</div>
+          </div>
+        </div>
+
+        <!-- Column 2 -->
+        <div class="flex flex-col gap-2 px-8">
+
+          <div class="flex items-start justify-between">
+
+            <div>Boligtype</div>
+            <div class="text-right">{{ type }}</div>
+          </div>
+
+          <div class="flex items-start justify-between">
+
+            <div>Bruksareal</div>
+            <div class="text-right">{{ usable_area_sqm }} m²</div>
+          </div>
+
+          <div class="flex items-start justify-between">
+
+            <div>Rom</div>
+            <div class="text-right">{{ rooms }}</div>
+          </div>
+
+          <div class="flex items-start justify-between">
+            <div>Soverom</div>
+            <div class="text-right">{{ bedrooms }}</div>
+          </div>
+
+          <div class="flex items-start justify-between">
+            <div>Bad</div>
+            <div class="text-right">{{ full_bathrooms }}</div>
+          </div>
+        </div>
+
+        <!-- Column 3 -->
+        <div class="flex flex-col gap-2 px-8">
+          <div class="flex items-start justify-between">
+
+            <div>Etasje</div>
+            <div class="text-right">{{ floor }}</div>
+          </div>
+
+          <div class="flex items-start justify-between">
+
+            <div>Antall etasjer</div>
+            <div class="text-right">{{ number_of_floors }}</div>
+          </div>
+
+          <div class="flex items-start justify-between">
+
+            <div>Parkeringsplasser</div>
+            <div class="text-right">{{ parking_spaces }}</div>
+          </div>
+
+          <div class="flex items-start justify-between">
+
+            <div>Terrasse</div>
+            <div class="text-right">{{ terrace_sqm }} m²</div>
+          </div>
+
+          <div class="flex items-start justify-between">
+
+            <div>Energimerke</div>
+            <div class="text-right">
+              {{ energy_grade }}
             </div>
           </div>
+        </div>
+      </div>
+
+      <div class=" col-start-1 col-end-5 lg:col-start-10 lg:col-end-13 mb-16
+    bg-properti-darkGreen text-white px-16 py-14 ">
+        <ul class="flex flex-col gap-1 bard">
+          <li class="flex items-center gap-5">
+            {{ if downloadable }}
+              {{ svg:download-icon }}
+            {{ else }}
+              {{ svg:external-link }}
+            {{ /if }}
+            <a href=""> Se Prisliste</a>
+          </li>
+          <li class="flex items-center gap-5">
+            {{ if downloadable }}
+              {{ svg:download-icon }}
+            {{ else }}
+              {{ svg:external-link }}
+            {{ /if }}
+            Se Prisliste
+          </li>
+          <li class="flex items-center gap-5">
+            {{ if downloadable }}
+              {{ svg:download-icon }}
+            {{ else }}
+              {{ svg:external-link }}
+            {{ /if }}
+            Se Prisliste
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-4 lg:grid-cols-12 gap-x-5 lg:container ">
+      <div
+        class="col-start-1 row-span-2  col-end-5 lg:col-start-10 lg:col-end-13 bg-properti-lightBeige px-5 mb-20 py-10">
+        {{ viewing_details }}
+          <div class="px-4">
+            <p class="font-bold mb-1">{{ heading }}</p>
+            <p class="mb-1">{{ date }}</p>
+            <div class="flex gap-1 mb-4">
+              <p>{{ from_time }}</p>
+              -
+              <p>{{ to_time }}</p>
+            </div>
+
+            <div class="mb-12">
+              <p class="mb-1">Legg til i kalender</p>
+              <div class="flex gap-1 text-lg text-properti-{{ color_scheme }}-detail">
+                <a href="https://outlook.live.com/calendar/0/deeplink/compose?path=/calendar/action/compose&rru=addevent&subject={{ heading }}&startdt={{ date format='Y-m-d' }}T{{ from_time format='H:i' }}&enddt={{ date format='Y-m-d' }}T{{ to_time format='H:i' }}"
+                  target="_blank" rel="noopener">
+                  Outlook
+                </a>
+                |
+                <a href="https://www.google.com/calendar/render?action=TEMPLATE&text={{ heading }}&dates={{ date format='Ymd' }}T{{ from_time format='His' }}/{{ date format='Ymd' }}T{{ to_time format='His' }}&ctz=Europe/Oslo"
+                  target="_blank" rel="noopener">
+                  Google kalender
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="mb-15 ">
+            {{ partial:button :label="button_label" :link="button_link" background="light" size="small" :detail="detail" width="full" }}
+          </div>
+          <div>
+            <div id="map{{ index }}" data-address="{{ settings:address }}"
+              class="map text-da h-[200px] w-full bg-light_background md:h-[235px] mb-4"></div>
+            <div class="bard mb-4 px-4">
+              <p>
+                {{ settings:address }}
+              </p>
+            </div>
+
+            <div class="px-4">
+              {{ partial:button :label="'Google maps'" :link="" background="light" :detail="detail" }}
+            </div>
+          </div>
+        {{ /viewing_details }}
+      </div>
+      {{ content }}
+        <div class="col-start-1 col-end-5 row-start-1 lg:col-end-8 border-t">
+          <h2 class="my-8 text-balance">{{ heading }}</h2>
+          <div class="bard mb-20">
+            {{ text_content }}
+          </div>
+        </div>
+        {{ contacts_count = { contacts | count } }}
+        {{ if contacts_count == 1 }}
+          <div class="col-start-1 col-end-5 lg:col-end-7 grid grid-cols-4 lg:grid-cols-7 gap-5">
+            {{ contacts }}
+              {{ partial:contact_person layout="single-contact-property" }}
+            {{ /contacts }}
+          </div>
+        {{ else }}
+          <div class="col-start-1 col-end-5 lg:col-end-7 grid grid-cols-6 gap-5">
+            {{ contacts }}
+              <div class="lg:col-span-3">
+                {{ partial:contact_person }}
+              </div>
+            {{ /contacts }}
+          </div>
         {{ /if }}
-      </div>
     </div>
-
-
-    <div class="col-start-1 col-end-5 lg:col-end-10 grid grid-cols-2 md:grid-cols-3 gap-x-10 gap-y-1 bard px-8">
-      <!-- Column 1 -->
-      <div class="flex flex-col gap-2 pr-8">
-        <div class="flex items-start justify-between">
-          <div>Pris</div>
-          <div class="text-right font-semibold">{{ price }} kr</div>
-        </div>
-
-        <div class="flex items-start justify-between">
-
-          <div>Fellesgjeld</div>
-          <div class="text-right font-semibold">{{ joint_debt }} kr</div>
-        </div>
-
-        <div class="flex items-start justify-between">
-
-          <div>Omkostninger</div>
-          <div class="text-right font-semibold">{{ transaction_costs }} kr</div>
-        </div>
-
-        <div class="flex items-start justify-between">
-          <div class="font-semibold">Totalpris</div>
-          <div class="text-right font-bold">
-            {{ price | add:joint_debt | add:transaction_costs }} kr
-          </div>
-        </div>
-
-
-        <div class="flex items-start justify-between">
-
-          <div>Felleskostnader</div>
-          <div class="text-right font-semibold">{{ community_costs }} kr</div>
-        </div>
-      </div>
-
-      <!-- Column 2 -->
-      <div class="flex flex-col gap-2 px-8">
-
-        <div class="flex items-start justify-between">
-
-          <div>Boligtype</div>
-          <div class="text-right">{{ type }}</div>
-        </div>
-
-        <div class="flex items-start justify-between">
-
-          <div>Bruksareal</div>
-          <div class="text-right">{{ usable_area_sqm }} m²</div>
-        </div>
-
-        <div class="flex items-start justify-between">
-
-          <div>Rom</div>
-          <div class="text-right">{{ rooms }}</div>
-        </div>
-
-        <div class="flex items-start justify-between">
-          <div>Soverom</div>
-          <div class="text-right">{{ bedrooms }}</div>
-        </div>
-
-        <div class="flex items-start justify-between">
-          <div>Bad</div>
-          <div class="text-right">{{ full_bathrooms }}</div>
-        </div>
-      </div>
-
-      <!-- Column 3 -->
-      <div class="flex flex-col gap-2 px-8">
-        <div class="flex items-start justify-between">
-
-          <div>Etasje</div>
-          <div class="text-right">{{ floor }}</div>
-        </div>
-
-        <div class="flex items-start justify-between">
-
-          <div>Antall etasjer</div>
-          <div class="text-right">{{ number_of_floors }}</div>
-        </div>
-
-        <div class="flex items-start justify-between">
-
-          <div>Parkeringsplasser</div>
-          <div class="text-right">{{ parking_spaces }}</div>
-        </div>
-
-        <div class="flex items-start justify-between">
-
-          <div>Terrasse</div>
-          <div class="text-right">{{ terrace_sqm }} m²</div>
-        </div>
-
-        <div class="flex items-start justify-between">
-
-          <div>Energimerke</div>
-          <div class="text-right">
-            {{ energy_grade }}
-          </div>
-        </div>
-      </div>
+    {{ /content }}
     </div>
+  </section>
 
-    <div class="col-start-1 col-end-5 lg:col-start-10 lg:col-end-13 bg-properti-black">
-
-    </div>
-
-  </div>
-</section>
+  {{ once }}
+    {{ push:head_scripts }}
+      <link href="https://api.mapbox.com/mapbox-gl-js/v2.15.0/mapbox-gl.css" rel="stylesheet" />
+      <script defer src="https://api.mapbox.com/mapbox-gl-js/v2.15.0/mapbox-gl.js"></script>
+    {{ /push:head_scripts }}
+  {{ /once }}

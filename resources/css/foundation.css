@@ -29,6 +29,8 @@
   --color-properti-white-background: #f4f4f4;
   --color-properti-timeline-background: #bdbe9f;
 
+  --color-properti-darkGreen: #24302f;
+  --color-properti-lightBeige: #edeee5;
   --text-h1: clamp(2.188rem, 2.97vw, 2.625rem);
   --text-h1--line-height: 1.2;
   --text-h1--font-weight: 700;

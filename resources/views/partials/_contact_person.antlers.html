@@ -1,5 +1,8 @@
-{{ if layout == "single" }}
-  {{ if heading }}
+{{ if layout == "single" || layout == "single-contact-property" }}
+  {{ if layout == "single-contact-property" }}
+    {{ image_cols = "col-start-1 col-end-5 lg:col-start-1 lg:col-end-4" }}
+    {{ content_cols = "col-start-1 col-end-5 lg:col-start-5 lg:col-end-9" }}
+  {{ elseif heading }}
     {{ image_cols = "col-start-1 col-end-5 lg:col-start-6 lg:col-end-9" }}
     {{ content_cols = "col-start-1 col-end-5 lg:col-start-10 lg:col-end-13" }}
   {{ else }}
