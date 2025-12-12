@@ -17,6 +17,7 @@ export default function PropertySwiper() {
         nextEl: ".property-button-next",
         prevEl: ".property-button-prev",
       },
+      watchOverflow: false,
     });
 
     container.__PropertySwiper = instance;

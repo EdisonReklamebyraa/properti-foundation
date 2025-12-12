@@ -17,7 +17,7 @@
       <div class="col-start-1 col-end-5 lg:col-start-10 lg:col-end-13 ">
         <div class="lead-bard flex gap-10">
           <p>Pris:</p>
-          <p>{{ price }}</p>
+          <p>{{ price | format_number(0, ',', ' ') }} kr</p>
         </div>
       </div>
       <hr class="col-start-1 col-end-5 lg:col-end-13 mb-6">
@@ -26,7 +26,8 @@
         <div class="relative">
           {{ if image_gallery }}
             <div
-              class="property-swiper property-swiper--images overflow-hidden opacity-100 transition-opacity duration-300">
+              class="property-swiper property-swiper--images overflow-hidden opacity-100 transition-opacity duration-300"
+              data-slide-count="{{ image_gallery | count }}">
               <div class="swiper-wrapper">
                 {{ image_gallery }}
                   <img class="swiper-slide w-full" src="{{ glide:url width="1369" height="671" }}" alt="">
@@ -36,7 +37,8 @@
           {{ /if }}
           {{ if floor_plans }}
             <div
-              class="property-swiper property-swiper--plans overflow-hidden opacity-0 pointer-events-none transition-opacity duration-300 absolute inset-0">
+              class="property-swiper property-swiper--plans overflow-hidden opacity-0 pointer-events-none transition-opacity duration-300 absolute inset-0"
+              data-slide-count="{{ floor_plans | count }}">
               <div class="swiper-wrapper">
                 {{ floor_plans }}
                   <img class="swiper-slide w-full" src="{{ glide:url width="1369" height="671" }}" alt="">
@@ -209,13 +211,13 @@
       </div>
     </div>
 
-    <div class="grid grid-cols-4 lg:grid-cols-12 gap-x-5 lg:container ">
+    <div class="grid grid-cols-4 lg:grid-cols-12 gap-x-5 lg:container lg:mb-40 ">
       <div
         class="col-start-1 row-span-2  col-end-5 lg:col-start-10 lg:col-end-13 bg-properti-lightBeige px-5 mb-20 py-10">
         {{ viewing_details }}
           <div class="px-4">
             <p class="font-bold mb-1">{{ heading }}</p>
-            <p class="mb-1">{{ date }}</p>
+            <p class="mb-1 first-letter:uppercase">{{ date iso_format="dddd D MMMM" }}</p>
             <div class="flex gap-1 mb-4">
               <p>{{ from_time }}</p>
               -
@@ -225,15 +227,25 @@
             <div class="mb-12">
               <p class="mb-1">Legg til i kalender</p>
               <div class="flex gap-1 text-lg text-properti-{{ color_scheme }}-detail">
-                <a href="https://outlook.live.com/calendar/0/deeplink/compose?path=/calendar/action/compose&rru=addevent&subject={{ heading }}&startdt={{ date format='Y-m-d' }}T{{ from_time format='H:i' }}&enddt={{ date format='Y-m-d' }}T{{ to_time format='H:i' }}"
-                  target="_blank" rel="noopener">
-                  Outlook
-                </a>
+                <div class="w-fit group relative">
+                  <a href="https://outlook.live.com/calendar/0/deeplink/compose?path=/calendar/action/compose&rru=addevent&subject={{ heading }}&startdt={{ date format='Y-m-d' }}T{{ from_time format='H:i' }}&enddt={{ date format='Y-m-d' }}T{{ to_time format='H:i' }}"
+                    target="_blank" rel="noopener">
+                    Outlook
+                  </a>
+                  <div
+                    class=" bg-properti-{{ color_scheme }}-detail h-[1px] w-0 group-hover:w-full transition-all duration-500">
+                  </div>
+                </div>
                 |
-                <a href="https://www.google.com/calendar/render?action=TEMPLATE&text={{ heading }}&dates={{ date format='Ymd' }}T{{ from_time format='His' }}/{{ date format='Ymd' }}T{{ to_time format='His' }}&ctz=Europe/Oslo"
-                  target="_blank" rel="noopener">
-                  Google kalender
-                </a>
+                <div class="w-fit group relative">
+                  <a href="https://www.google.com/calendar/render?action=TEMPLATE&text={{ heading }}&dates={{ date format='Ymd' }}T{{ from_time format='His' }}/{{ date format='Ymd' }}T{{ to_time format='His' }}&ctz=Europe/Oslo"
+                    target="_blank" rel="noopener">
+                    Google kalender
+                  </a>
+                  <div
+                    class=" bg-properti-{{ color_scheme }}-detail h-[1px] w-0 group-hover:w-full transition-all duration-500">
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -249,10 +261,11 @@
                 {{ settings:address }}
               </p>
             </div>
-
-            <div class="px-4">
-              {{ partial:button :label="'Google maps'" :link="" background="light" :detail="detail" }}
-            </div>
+            {{ if settings:address }}
+              <div class="px-4">
+                {{ partial:button :label="'Google maps'" :link="" background="light" :detail="detail" }}
+              </div>
+            {{ /if }}
           </div>
         {{ /viewing_details }}
       </div>
@@ -281,6 +294,9 @@
         {{ /if }}
     </div>
     {{ /content }}
+    </div>
+    <div class="col-start-1 col-end-5 lg:col-end-13 lg:container">
+      <img class="w-full" src="{{ glide:large_image width="1370" height="747" }}" alt="">
     </div>
   </section>
 
