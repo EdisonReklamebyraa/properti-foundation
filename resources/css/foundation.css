@@ -9,6 +9,8 @@
 @import "./modules/enhancedMap.css";
 @import "./modules/accordion.css";
 
+@import "./modules/property_explorer.css";
+
 @theme {
   --color-properti-black: #21221f;
   --color-properti-default-text: var(--properti-default-text);
@@ -212,4 +214,8 @@ h4 {
   transition:
     opacity 0.25s ease-out,
     transform 0.25s ease-out;
+}
+
+.pinpoint-image__image {
+  border-radius: 5px;
 }
