@@ -1,3 +1,11 @@
+{{ detail = "" }}
+{{ if color_theme == "default" }}
+  {{ detail = "text-properti-default-detail group-hover:text-properti-light-detail" }}
+{{ elseif color_theme == "light" }}
+  {{ detail = "text-properti-light-detail group-hover:text-properti-dark-detail" }}
+{{ elseif color_theme == "dark" }}
+  {{ detail = "text-properti-dark-detail group-hover:text-properti-light-detail" }}
+{{ /if }}
 {{ color_scheme = switch(
                    (color_theme == 'dark') => 'dark',
                    (color_theme == 'light') => 'light',

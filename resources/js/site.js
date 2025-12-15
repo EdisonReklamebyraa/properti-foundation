@@ -7,6 +7,13 @@ import FormHandler from "./modules/FormHandler";
 import SunPath from "./modules/SunPath";
 import mapBlock from "./modules/MapBlock";
 import EnhancedMap from "./modules/EnhancedMap";
+import PropertySwiper from "./modules/PropertySwiper";
+import ImageToggleProperty from "./modules/ImageToggleProperty";
+import estatePreview from "./modules/estatePreview";
+import propertyExplorer from "./modules/propertyExplorer";
+import propertyFilter from "./modules/propertyFilter";
+import propertyItem from "./modules/propertyItem";
+import PinPointInterior from "./modules/PinPointInterior";
 
 window.addEventListener("DOMContentLoaded", () => {
   new Timeline();
@@ -18,4 +25,11 @@ window.addEventListener("DOMContentLoaded", () => {
   new SunPath();
   new mapBlock();
   new EnhancedMap();
+  new PropertySwiper();
+  new ImageToggleProperty().init();
+  new estatePreview();
+  new propertyItem();
+  new propertyExplorer();
+  new propertyFilter();
+  new PinPointInterior();
 });

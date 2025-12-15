@@ -1,0 +1,33 @@
+<td class="p-2 hidden md:table-cell ">{{ title }}</td>
+<td class="p-2 whitespace-nowrap">{{ rooms }}</td>
+{{ if has_usable_area }}
+  <td class="p-2 whitespace-nowrap">{{ usable_area }} {{ trans:properti.sqm }}</td>
+{{ /if }}
+{{ if has_terrace }}
+  <td class="p-2 whitespace-nowrap hidden lg:table-cell">{{ terrace }} {{ trans:properti.sqm }}</td>
+{{ /if }}
+{{ if sold }}
+  <td class="hidden p-2 md:table-cell font-medium uppercase">{{ trans:properti.sold }}</td>
+{{ elseif reserved }}
+  <td class="hidden p-2 md:table-cell font-medium uppercase">{{ trans:properti.reserve }}</td>
+{{ elseif coming_for_sale }}
+  <td class="hidden p-2 md:table-cell font-medium uppercase">{{ trans:properti.coming_for_sale }}</td>
+{{ else }}
+  <td class="p-2 hidden md:table-cell">{{ price | format_number(0, ',', ' ') }}</td>
+{{ /if }}
+{{ if has_community_costs }}
+  <td class="p-2 hidden md:table-cell">{{ community_costs | format_number(0, ',', ' ') }}</td>
+{{ /if }}
+{{ if has_joint_debt && has_joint_debt != '' }}
+  <td class="p-2 hidden md:table-cell">{{ joint_debt | format_number(0, ',', ' ') }}</td>
+{{ /if }}
+{{ if sold }}
+  <td class="p-2 font-medium uppercase">{{ trans:properti.sold }}</td>
+{{ elseif reserved }}
+  <td class="p-2 font-medium uppercase">{{ trans:properti.reserve }}</td>
+{{ elseif coming_for_sale }}
+  <td class="p-2 font-medium uppercase">{{ trans:properti.coming_for_sale }}</td>
+{{ else }}
+  {{ total_price = (pricet ?? 0) + (joint_debt ?? 0) + (transaction_costs ?? 0) }}
+  <td class="p-2">{{ total_price | format_number(0, ',', ' ') }}</td>
+{{ /if }}

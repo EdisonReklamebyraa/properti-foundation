@@ -10,6 +10,16 @@
   background-color: var(--color-properti-dark-detail) !important;
 }
 
+.pinpoint-image__annotation.is-open .pinpoint-image__annotationHover {
+  opacity: 1;
+  transform: translateY(0) scaleY(1);
+  pointer-events: auto;
+}
+
+.pinpoint-image__annotation.is-open .pinpoint-image__annotationKeyInner {
+  transform: rotate(1deg) !important;
+}
+
 .pinpoint-image__annotationKey {
   border-radius: 50% !important;
   position: relative;
@@ -36,9 +46,9 @@
   transition: transform 0.25s ease-out;
 }
 
-.pinpoint-image__annotationKeyInner:hover {
+/* .pinpoint-image__annotationKeyInner:hover {
   transform: rotate(1deg) !important;
-}
+} */
 
 .pinpoint-image__annotationHover {
   display: block !important;
@@ -62,13 +72,13 @@
     transform 0.25s ease-out;
 }
 
-.pinpoint-image__annotationKey:hover + .pinpoint-image__annotationHover,
+/* .pinpoint-image__annotationKey:hover + .pinpoint-image__annotationHover,
 .pinpoint-image__annotationKey:focus + .pinpoint-image__annotationHover,
 .pinpoint-image__annotationHover:hover {
   opacity: 1;
   transform: translateY(0) scaleY(1);
   pointer-events: auto;
-}
+} */
 
 .pinpoint-image__annotation {
   position: relative;
@@ -78,11 +88,11 @@
   margin-bottom: unset !important;
 }
 
-.pinpoint-image__annotationKey:hover + .pinpoint-image__annotationHover {
+/* .pinpoint-image__annotationKey:hover + .pinpoint-image__annotationHover {
   opacity: 1;
   transform: translateY(0) scale(1);
   pointer-events: auto;
-}
+} */
 
 .pinpoint-image__annotationKey::before,
 .pinpoint-image__annotationKey::after,
@@ -146,4 +156,23 @@
 
 .pinpoint_image + .pinpoint_image {
   margin-top: 2rem;
+}
+
+.pinpoint-image__annotation.is-open .pinpoint-image__annotationHover {
+  opacity: 1;
+  transform: translateY(0) scaleY(1);
+  pointer-events: auto;
+}
+
+/* Rotate icon while open */
+.pinpoint-image__annotation.is-open .pinpoint-image__annotationKeyInner {
+  transform: rotate(1deg) !important;
+}
+
+/* Force-closed should win over hover */
+.pinpoint-image__annotation.is-force-closed .pinpoint-image__annotationHover,
+.pinpoint-image__annotation.is-force-closed .pinpoint-image__annotationKey:hover + .pinpoint-image__annotationHover {
+  opacity: 0 !important;
+  transform: translateY(-8px) scaleY(0.8) !important;
+  pointer-events: none !important;
 }

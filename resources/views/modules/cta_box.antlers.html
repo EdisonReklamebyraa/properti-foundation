@@ -6,10 +6,10 @@
                      (color_theme == 'light') => 'light',
                      () => 'default') }}
       <div data-bg="{{ color_theme }}"
-        class="col-span-4 {{if total_results == 1}} lg:col-span-12 {{else}} lg:col-span-6 {{/if}}  bg-properti-{{ color_scheme }}-background text-properti-{{ color_scheme }}-text {{ if color_theme != 'default' }} py-8 lg:py-24 {{ /if }}">
-        <div class="flex flex-col w-full px-12 justify-center items-center gap-5 lg:container ">
+        class="col-span-4 rounded-sm {{if total_results == 1}} lg:col-span-12 {{else}} lg:col-span-6 {{/if}}  bg-properti-{{ color_scheme }}-background text-properti-{{ color_scheme }}-text  py-8 lg:py-24 {{if color_scheme == "default"}} bg-properti-default-text/10  {{/if}}">
+        <div class="flex flex-col w-full  px-12 justify-center items-center gap-5 lg:container ">
           <h2 class="text-balance text-center">{{ heading }}</h2>
-          {{ partial:button }}
+          {{ partial:button :label="button_label" :link="button_link" }}
         </div>
       </div>
     {{ /boxes }}
