@@ -21,7 +21,7 @@
   </button>
 {{ else }}
   <a {{ if link | is_external_url }} target="_blank" {{ /if }}
-    class="button group relative items-center gap-2.5
+    class="button group relative items-center gap-2.5 z-1
          border border-properti-black
          {{if width == "full"}} w-full flex justify-center  {{else}} w-fit inline-flex {{/if}}
           px-3.75 py-2.5
@@ -34,7 +34,7 @@
     <span
       class="flex gap-2.5 items-center relative z-10 transition-color duration-300 {{if color_theme == "dark" || background == "dark"}} group-hover:text-properti-light-text {{elseif color_theme == "light" || background == "light"}}  group-hover:text-properti-dark-text  {{/if}} ">
       {{ label }}
-      <span class=" {{ detail }}">
+      <span class="{{ detail }}">
         {{ svg:arrow-right }}
       </span>
     </span>
