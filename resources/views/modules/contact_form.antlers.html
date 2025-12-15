@@ -52,14 +52,7 @@
         {{ /fields }}
     </div>
     <div class="flex w-full justify-end " style="{{ if  success }}display:none;{{ /if }}">
-      <button
-        class="w-fit group rounded-full cursor-pointer py-2.5 px-4 flex justify-center items-center gap-2.5 text-properti-white bg-properti-{{ color_scheme }}-detail "
-        type="submit">
-        <span>
-          Send
-        </span>
-        <span class="">{{ svg:arrow-right }}</span>
-      </button>
+      {{ partial:button :label="'Send'" :detail="detail" type="submit" border="white" }}
     </div>
     {{ /form:contact_form }}
   </div>
