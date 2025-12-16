@@ -8,7 +8,7 @@
 @import "./modules/lightbox.css";
 @import "./modules/enhancedMap.css";
 @import "./modules/accordion.css";
-
+@import "./modules/menu.css";
 @import "./modules/property_explorer.css";
 
 @theme {
@@ -110,7 +110,7 @@
 }
 
 body {
-  padding-top: var(--header-height);
+  padding-top: var(--header-h, 0px);
 }
 
 body.nav-locked {
@@ -228,35 +228,4 @@ h4 {
 
 .pinpoint-image__image {
   border-radius: 5px;
-}
-
-.menu-opener .menu-line {
-  transition:
-    transform 300ms ease,
-    opacity 300ms ease;
-  transform-origin: center;
-}
-
-.menu-opener.is-open .menu-line--top {
-  transform: translateY(7px) rotate(45deg) scaleX(1.2);
-}
-.menu-opener.is-open .menu-line--bot {
-  transform: translateY(-7px) rotate(-45deg) scaleX(1.2);
-}
-
-.menu-opener.is-open .menu-line--mid {
-  transform: translateY(-0px) rotate(-45deg) scaleX(0);
-}
-
-.main-navigation.is-open {
-  opacity: 1;
-  transform: translateY(0);
-  pointer-events: auto;
-}
-
-.main-navigation:not(.is-open) .js-drilldown {
-  transform: translateY(-8px);
-}
-.main-navigation.is-open .js-drilldown {
-  transform: translateY(0);
 }

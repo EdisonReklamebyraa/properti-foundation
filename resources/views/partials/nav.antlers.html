@@ -1,15 +1,17 @@
       {{ detail = "" }}
       {{ detail = "text-properti-default-detail " }}
-      <header class="js-header bg-white">
-        <div class="grid lg:grid-cols-12 grid-cols-4 gap-5 py-7 sticky lg:container">
+      <header class="js-header bg-white fixed top-0 left-0 right-0 z-60 ">
+        <div class="grid lg:grid-cols-12 lg:grid-rows-1 grid-cols-4 gap-5 py-7  lg:container">
 
-          <div class="col-start-1 col-end-3">
+          <div
+            class=" {{if settings:navigation_layout == "logo_left"}} col-start-1 col-end-3 {{elseif settings:navigation_layout == "logo_centered"}} lg:col-start-5 lg:col-end-9 {{/if}} flex justify-center items-center lg:row-start-1">
             <a href="/">
               <img src="{{ settings:site_logo }}" alt="">
             </a>
           </div>
 
-          <nav class="col-start-5 col-end-9 flex gap-6 items-center">
+          <nav
+            class="{{if settings:navigation_layout == "logo_left"}} col-start-5 col-end-9 {{elseif settings:navigation_layout == "logo_centered"}} col-start-1 col-end-5 {{/if}} flex gap-6 items-center ">
             {{ nav:highlight_menu }}
               <ul class="flex items-center ">
                 <li>
@@ -37,16 +39,19 @@
           </div>
         </div>
 
-        <div class="main-navigation bg-property-nav-opacity z-50 backdrop-blur-md absolute w-screen h-full grid grid-cols-12 gap-5
-         opacity-0 -translate-y-4 pointer-events-none transition-all duration-300 ease-out">
+        <div class="main-navigation bg-property-nav-opacity z-50 backdrop-blur-md fixed inset-0 w-full h-screen grid grid-cols-12 gap-5
+  opacity-0 -translate-y-4 pointer-events-none transition-all duration-300 ease-out">
+
 
           <div class="col-start-4 col-end-10 mt-32 js-drilldown transition-transform duration-300">
 
-            <button type="button" class="js-back hidden text-xl mb-4 items-center gap-2 cursor-pointer"
-              aria-label="Back">
-              <span class="js-back-arrow">←</span>
-              <span class="js-back-label"></span>
-            </button>
+            <div class="h-10">
+              <button type="button" class="js-back hidden text-xl mb-4 items-center gap-2 cursor-pointer "
+                aria-label="Back">
+                <span class="js-back-arrow">←</span>
+                <span class="js-back-label"></span>
+              </button>
+            </div>
 
             <div class="js-stage"></div>
 

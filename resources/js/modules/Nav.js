@@ -19,6 +19,19 @@ class Nav {
     });
 
     this.setupMenuToggle();
+    this.setHeaderHeight();
+  }
+
+  setHeaderHeight() {
+    const headerEl = document.querySelector(".js-header");
+
+    const setHeaderHeightVar = () => {
+      if (!headerEl) return;
+      document.documentElement.style.setProperty("--header-h", `${headerEl.offsetHeight}px`);
+    };
+
+    setHeaderHeightVar();
+    window.addEventListener("resize", setHeaderHeightVar);
   }
 
   setupMenuToggle() {
@@ -60,16 +73,16 @@ class Nav {
       root: rootList,
       current: rootList,
       stack: [],
+      isAnimating: false,
     };
 
+    stage.appendChild(state.root);
     state.root.classList.remove("hidden");
 
     const updateBackButton = () => {
       const show = state.stack.length > 0;
-
       backBtn.classList.toggle("hidden", !show);
       backBtn.classList.toggle("flex", show);
-
       backLabel.textContent = show ? state.current.dataset.parentTitle || "" : "";
     };
 
@@ -81,31 +94,95 @@ class Nav {
       if (!childList) return null;
 
       if (!childList.querySelector(":scope > li")) return null;
-
       return childList;
     };
 
     const ensurePlaceholder = (listEl) => {
       if (listEl._placeholder) return;
-
       const placeholder = document.createComment("drilldown");
       listEl.parentNode.insertBefore(placeholder, listEl);
       listEl._placeholder = placeholder;
     };
 
-    const mountIntoStage = (listEl) => {
-      stage.appendChild(listEl);
+    const returnToPlaceholder = (listEl) => {
+      if (!listEl._placeholder) return;
+      listEl._placeholder.parentNode.insertBefore(listEl, listEl._placeholder);
+    };
+
+    const clearSlide = (el) => {
+      el.classList.remove("dd-slide");
+      el.style.transform = "";
+    };
+
+    const animateSwap = (leaving, entering, direction) => {
+      if (state.isAnimating) return;
+      state.isAnimating = true;
+
+      ensurePlaceholder(entering);
+
+      stage.appendChild(entering);
+      entering.classList.remove("hidden");
+
+      const h = Math.max(leaving.offsetHeight, entering.offsetHeight);
+      stage.style.height = `${h}px`;
+      stage.classList.add("is-animating");
+
+      const enterFrom = direction === "forward" ? 100 : -100;
+      const leaveTo = direction === "forward" ? -100 : 100;
+
+      leaving.classList.add("dd-leaving");
+      entering.classList.add("dd-entering");
+
+      leaving.classList.add("dd-no-transition");
+      entering.classList.add("dd-no-transition");
+
+      leaving.style.transform = "translateX(0%)";
+      entering.style.transform = `translateX(${enterFrom}%)`;
+
+      entering.getBoundingClientRect();
+
+      leaving.classList.remove("dd-no-transition");
+      entering.classList.remove("dd-no-transition");
+
+      leaving.classList.add("dd-slide");
+      entering.classList.add("dd-slide");
+
+      requestAnimationFrame(() => {
+        leaving.style.transform = `translateX(${leaveTo}%)`;
+        entering.style.transform = "translateX(0%)";
+      });
+
+      const onDone = (e) => {
+        if (e.propertyName !== "transform") return;
+        entering.removeEventListener("transitionend", onDone);
+
+        leaving.classList.add("hidden");
+
+        leaving.classList.remove("dd-slide", "dd-leaving");
+        entering.classList.remove("dd-slide", "dd-entering");
+
+        leaving.style.transform = "";
+        entering.style.transform = "";
+
+        if (leaving !== state.root) {
+          returnToPlaceholder(leaving);
+        }
+
+        stage.classList.remove("is-animating");
+        stage.style.height = "";
+
+        state.isAnimating = false;
+      };
+
+      entering.addEventListener("transitionend", onDone);
     };
 
     const openList = (nextList) => {
-      state.current.classList.add("hidden");
-
-      mountIntoStage(nextList);
-      nextList.classList.remove("hidden");
-
-      state.stack.push(state.current);
+      const leaving = state.current;
+      state.stack.push(leaving);
       state.current = nextList;
 
+      animateSwap(leaving, nextList, "forward");
       updateBackButton();
     };
 
@@ -113,31 +190,32 @@ class Nav {
       if (!state.stack.length) return;
 
       const leaving = state.current;
-      leaving.classList.add("hidden");
+      const next = state.stack.pop();
+      state.current = next;
 
-      if (leaving._placeholder) {
-        leaving._placeholder.parentNode.insertBefore(leaving, leaving._placeholder);
-      }
-
-      state.current = state.stack.pop();
-      state.current.classList.remove("hidden");
-
+      animateSwap(leaving, next, "back");
       updateBackButton();
     };
 
     const reset = () => {
       while (state.stack.length) {
-        const leaving = state.current;
-        leaving.classList.add("hidden");
-
-        if (leaving._placeholder) {
-          leaving._placeholder.parentNode.insertBefore(leaving, leaving._placeholder);
-        }
-
-        state.current = state.stack.pop();
+        const l = state.stack.pop();
+        l.classList.add("hidden");
+        clearSlide(l);
+        if (l !== state.root) returnToPlaceholder(l);
       }
 
+      if (state.current !== state.root) {
+        state.current.classList.add("hidden");
+        clearSlide(state.current);
+        returnToPlaceholder(state.current);
+      }
+
+      stage.appendChild(state.root);
       state.root.classList.remove("hidden");
+      clearSlide(state.root);
+
+      state.current = state.root;
       updateBackButton();
     };
 
@@ -149,8 +227,6 @@ class Nav {
       if (!childList) return;
 
       e.preventDefault();
-
-      ensurePlaceholder(childList);
       openList(childList);
     });
 
