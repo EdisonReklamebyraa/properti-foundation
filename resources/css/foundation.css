@@ -8,7 +8,7 @@
 @import "./modules/lightbox.css";
 @import "./modules/enhancedMap.css";
 @import "./modules/accordion.css";
-
+@import "./modules/menu.css";
 @import "./modules/property_explorer.css";
 
 @theme {
@@ -30,6 +30,7 @@
   /* --color-properti-white-fade: rgb(255, 255, 255, 0.20); */
   --color-properti-white-background: #f4f4f4;
   --color-properti-timeline-background: #bdbe9f;
+  --color-property-nav-opacity: rgba(255, 255, 255, 0.95);
 
   --color-properti-darkGreen: #24302f;
   --color-properti-lightBeige: #edeee5;
@@ -106,6 +107,15 @@
 
 @utility container {
   margin-inline: auto;
+}
+
+body {
+  padding-top: var(--header-h, 0px);
+}
+
+body.nav-locked {
+  overflow: hidden;
+  touch-action: none;
 }
 
 html {

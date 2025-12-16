@@ -14,6 +14,7 @@ import propertyExplorer from "./modules/propertyExplorer";
 import propertyFilter from "./modules/propertyFilter";
 import propertyItem from "./modules/propertyItem";
 import PinPointInterior from "./modules/PinPointInterior";
+import Nav from "./modules/Nav";
 
 window.addEventListener("DOMContentLoaded", () => {
   new Timeline();
@@ -32,4 +33,5 @@ window.addEventListener("DOMContentLoaded", () => {
   new propertyExplorer();
   new propertyFilter();
   new PinPointInterior();
+  new Nav();
 });
