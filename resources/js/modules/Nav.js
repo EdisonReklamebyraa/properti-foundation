@@ -3,6 +3,8 @@ class Nav {
     this.header = document.querySelector(".js-header") || document;
     this.menuOpener = document.querySelector(".menu-opener");
     this.mainNav = document.querySelector(".main-navigation");
+    this.body = document.querySelector("body");
+    console.log(this.body);
 
     this.drilldowns = document.querySelectorAll(".js-drilldown");
 
@@ -50,7 +52,8 @@ class Nav {
     this.isMenuOpen = true;
     this.mainNav.classList.add("is-open");
     this.menuOpener?.classList.add("is-open");
-    this.header?.classList.add("bg-property-nav-opacity backdrop-blur-md");
+    this.header?.classList.add("bg-property-nav-opacity", "backdrop-blur-md");
+    this.body.classList.add("overflow-hidden");
   }
 
   closeMenu() {
@@ -58,7 +61,8 @@ class Nav {
     this.mainNav.classList.remove("is-open");
     this.menuOpener?.classList.remove("is-open");
     this.drilldownInstances.forEach((d) => d.reset());
-    this.header?.classList.remove("bg-property-nav-opacity backdrop-blur-md");
+    this.header?.classList.remove("bg-property-nav-opacity", "backdrop-blur-md");
+    this.body.classList.remove("overflow-hidden");
   }
 
   setupDrilldown(navEl) {

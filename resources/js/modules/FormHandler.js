@@ -1,18 +1,33 @@
 class FormHandler {
   constructor() {
-    this.thankYouMessage = document.getElementById("thank-you-message");
-    this.formContainer = document.querySelector(".form-container");
+    this.instances = document.querySelectorAll(".newsletter-instance");
+    this.hash = window.location.hash.replace("#", "");
 
-    if (this.thankYouMessage && this.formContainer) {
-      const isVisible = window.getComputedStyle(this.thankYouMessage).display !== "none";
-      console.log(isVisible);
-      if (isVisible) this.init();
-    }
+    this.instances.forEach((root) => this.setup(root));
   }
 
-  init() {
+  setup(root) {
+    const thankYou = root.querySelector(".thank-you-message");
+    const formContainer = root.querySelector(".form-container");
+    if (!thankYou || !formContainer) return;
+
+    const thankVisible = window.getComputedStyle(thankYou).display !== "none";
+    if (!thankVisible) return;
+
+    const sectionId = root.closest("section[id]")?.id;
+
+    if (this.hash && sectionId && this.hash !== sectionId) {
+      thankYou.style.display = "none";
+      formContainer.style.display = "";
+      return;
+    }
+
     setTimeout(() => {
-      window.location.reload();
+      thankYou.style.display = "none";
+      formContainer.style.display = "";
+
+      const form = root.querySelector("form");
+      form?.reset();
     }, 7000);
   }
 }

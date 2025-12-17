@@ -1,0 +1,37 @@
+{{ color_scheme = switch(
+                   (settings:color_theme == 'dark') => 'dark',
+                   (settings:color_theme == 'light') => 'light',
+                   () => 'default') }}
+<footer data-bg="{{ color_theme }}"
+  class=" py-12 rounded-sm bg-properti-{{ color_scheme }}-background text-properti-{{ color_scheme }}-text ">
+  <div class="grid grid-cols-4 lg:grid-cols-12 lg:container">
+
+    <div class="col-start-1 col-end-5 bard mb-16">
+      {{ settings:information }}
+    </div>
+
+    <div class="col-start-1 col-end-5 lg:col-end-3 flex flex-col mb-24">
+      {{ settings:links }}
+        <a class="flex items-center gap-3 text-body " href="{{ link }}">{{ link_label }} <span
+            class="w-2.5 text-properti-{{ color_scheme }}-detail">{{ svg:arrow-right }}</span></a>
+      {{ /settings:links }}
+    </div>
+
+    <div class="col-start-1 col-end-5 ">
+      <img class="w-full" src="{{ settings:footer_logo }}" alt="">
+    </div>
+
+    <div class="col-start-1 col-end-5 lg:col-start-9 lg:col-end-13 flex flex-col row-start-1 row-span-2 gap-5 ">
+      {{ settings.newsletter }}
+        {{ partial:newsletter_form }}
+      {{ /settings.newsletter }}
+    </div>
+
+    <div class="col-start-1 col-end-5 lg:col-start-9 lg:col-end-11 flex gap-5 items-end ">
+      {{ settings:privacy_policy }}
+        <a class="underline" href="{{ Link }}">{{ label }}</a>
+      {{ /settings:privacy_policy }}
+      <p>Copyright &copy; {{ now format="Y" }}</p>
+    </div>
+  </div>
+</footer>

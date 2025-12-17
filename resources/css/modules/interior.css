@@ -58,7 +58,8 @@
   padding-inline: 14px !important;
   padding-block: 11px !important;
   border-radius: 10px !important;
-  max-width: 200px !important;
+  /* max-width: 200px !important; */
+  width: min(200px, 100%) !important;
   color: var(--color-properti-black) !important;
   margin-bottom: unset !important;
 

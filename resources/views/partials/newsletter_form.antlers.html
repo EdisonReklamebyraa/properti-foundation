@@ -1,0 +1,83 @@
+  <h3 class="lg:mb-8">{{ heading }}</h3>
+
+  {{ form:newsletter_form }}
+    <input type="hidden" name="_redirect" value="{{ current_url }}#{{ type }}-{{ id }}">
+    <input type="hidden" name="_error_redirect" value="{{ current_url }}#{{ type }}-{{ id }}">
+
+    <div class="newsletter-instance">
+      <div class="thank-you-message" style="{{ if not success }}display:none;{{ /if }}">
+        <h3 class="text-3xl font-semibold">{{ thank_you_message }}</h3>
+      </div>
+
+      <div class="form-container" style="{{ if success }}display:none;{{ /if }}">
+
+        {{ fields }}
+          {{ if handle == "name" }}
+            {{ if layout == "with_name" }}
+              <div>
+                <label class="mb-2 block" for="">{{ display }}</label>
+                <div class="[&_input]:border-b [&_input]:border-current
+                              [&_input]:bg-transparent
+                              [&_input]:py-2
+                              [&_input]:placeholder:opacity-50
+                              [&_input]:focus:outline-none
+                              [&_input]:focus:ring-0
+                              [&_input]:w-full
+                               [&_input]:mb-4
+                              [&_input]:focus:border-current">
+                  {{ field }}
+                </div>
+              </div>
+            {{ /if }}
+          {{ else }}
+            {{ if type == "text" }}
+              {{ if layout == "without_name" }}
+                <div class="flex items-center gap-3 border-b border-current">
+                  <div class="flex-1">
+                    <div class="[&_input]:w-full
+                  [&_input]:border-0
+                  [&_input]:bg-transparent
+                  [&_input]:py-2
+                  [&_input]:placeholder:opacity-50
+                  [&_input]:focus:outline-none
+                  [&_input]:focus:ring-0">
+                      {{ field }}
+                    </div>
+                  </div>
+
+                  <button type="submit" class="shrink-0 inline-flex items-center justify-center
+             h-10 w-10 rounded-full border border-current mb-1
+             focus:outline-none focus:ring-0" aria-label="Send">
+                    {{ svg:arrow-right class="h-3 w-5 {{detail}} cursor-pointer" }}
+                  </button>
+                </div>
+              {{ else }}
+                <div>
+                  <label class="mb-2 block" for="">{{ display }}</label>
+                  <div class="[&_input]:border-b [&_input]:border-current
+                              [&_input]:bg-transparent
+                              [&_input]:py-2
+                              [&_input]:placeholder:opacity-50
+                              [&_input]:focus:outline-none
+                              [&_input]:focus:ring-0
+                              [&_input]:w-full
+                              [&_input]:focus:border-current">
+                    {{ field }}
+                  </div>
+                </div>
+              {{ /if }}
+            {{ else }}
+              <div class="mt-4 p-1 checkbox-newsletter [&_input[type=checkbox]]:appearance-none">
+                {{ field }}
+              </div>
+            {{ /if }}
+          {{ /if }}
+        {{ /fields }}
+        {{ if layout != "without_name" }}
+          <div class="flex w-full">
+            {{ partial:button :label="'Send'" :detail="detail" type="submit" border="white" }}
+          </div>
+        {{ /if }}
+      </div>
+    </div>
+  {{ /form:newsletter_form }}

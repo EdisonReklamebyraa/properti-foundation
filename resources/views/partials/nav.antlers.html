@@ -29,7 +29,9 @@
           <div
             class="col-start-3 col-end-5 lg:col-start-11 lg:col-end-13 pr-4 lg:pr-0 flex justify-end gap-4 items-center">
             {{ if settings:button_label }}
-              {{ partial:button :label="settings:button_label" :detail="detail" :link="settings:button_link" }}
+              <div class="lg:block hidden">
+                {{ partial:button :label="settings:button_label" :detail="detail" :link="settings:button_link" }}
+              </div>
             {{ /if }}
             <div
               class="menu-opener border rounded-full flex flex-col gap-1.5 px-2.75 py-3 h-fit w-fit cursor-pointer group relative z-1 overflow-hidden">
@@ -45,10 +47,8 @@
         <div class="main-navigation bg-property-nav-opacity z-50 backdrop-blur-md fixed inset-0 w-full min-h-screen grid grid-cols-4 lg:grid-cols-12 gap-5
   opacity-0 -translate-y-4 pointer-events-none transition-all duration-300 ease-out">
 
-
           <div
             class="lg:col-start-4 lg:col-end-10 col-start-1 px-4 lg:px-0 col-end-5 mt-32 js-drilldown transition-transform duration-300">
-
             <div class="h-10">
               <button type="button" class="js-back hidden text-xl mb-4 items-center gap-2 cursor-pointer "
                 aria-label="Back">
