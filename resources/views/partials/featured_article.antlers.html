@@ -1,11 +1,11 @@
       <div class="grid grid-cols-4 grid-flow-dense lg:grid-cols-12 gap-x-5 items-center relative group">
         <div class=" lg:col-start-2 lg:col-end-6 group-hover:cursor-pointer">
           <div class="shrink-0 mb-8 lg:group-hover:ml-5 transform duration-500  ">
-            {{ svg:arrow-wide class="w-5 h-auto inline-block {{detail}} " }}
+            {{ svg:arrow-wide class="w-5 h-auto inline-block {{detail_color}} " }}
           </div>
           <div class="w-fit">
             <h2 class=" "> <a class="before:absolute before:inset-0 " href="{{ url }}">{{ title }}</a></h2>
-            <div class="mb-4 {{ detail }} h-[2px] w-0 group-hover:w-full transition-all duration-500"></div>
+            <div class="mb-4 {{ detail_background }} h-[2px] w-0 group-hover:w-full transition-all duration-500"></div>
           </div>
           <div class="mb-4 article-summary">{{ summary }}</div>
         </div>
