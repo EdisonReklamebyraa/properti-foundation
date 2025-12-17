@@ -1,0 +1,13 @@
+{{ detail = "text-properti-{{color_scheme}}-detail" }}
+{{ color_scheme = switch(
+                   (color_theme == 'dark') => 'dark',
+                   (color_theme == 'light') => 'light',
+                   () => 'default') }}
+<section id="{{ type }}-{{ id }}" data-bg="{{ color_theme }}"
+  class="font-inter js-timeline mb-8 px-4 lg:mb-16 lg:px-0 grid grid-cols-4 lg:grid-cols-12 gap-5 lg:container">
+
+  <div class="col-start-1 col-end-5 lg:col-end-6 bg-properti-{{ color_scheme }}-background text-properti-{{ color_scheme }}-text
+              {{ if color_theme != 'default' }} rounded py-8 lg:px-14 lg:py-16 {{ /if }}">
+    {{ partial:newsletter_form }}
+  </div>
+</section>

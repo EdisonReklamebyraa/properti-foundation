@@ -113,9 +113,10 @@ body {
   padding-top: var(--header-h, 0px);
 }
 
-body.nav-locked {
+body.no-scroll {
   overflow: hidden;
-  touch-action: none;
+  position: fixed;
+  width: 100%;
 }
 
 html {
@@ -228,4 +229,46 @@ h4 {
 
 .pinpoint-image__image {
   border-radius: 5px;
+}
+
+.checkbox-newsletter input[type="checkbox"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 1rem;
+  height: 1rem;
+  border: 1.5px solid currentColor;
+  border-radius: 1px;
+  background: transparent;
+  display: inline-grid;
+  place-content: center;
+  flex: 0 0 auto;
+  cursor: pointer;
+}
+
+.checkbox-newsletter input[type="checkbox"]::before {
+  content: "";
+  width: 0.55rem;
+  height: 0.35rem;
+  border-left: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(-45deg) scale(0);
+  transform-origin: center;
+}
+
+.checkbox-newsletter input[type="checkbox"]:checked::before {
+  transform: rotate(-45deg) scale(1);
+}
+
+.checkbox-newsletter input[type="checkbox"]:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+.checkbox-newsletter label {
+  display: flex;
+  align-items: flex-start;
+  column-gap: 0.5rem;
+}
+.checkbox-newsletter input[type="checkbox"] {
+  margin-top: 0.2rem; /* tweak as you like */
 }

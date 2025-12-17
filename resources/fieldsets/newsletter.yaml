@@ -1,0 +1,27 @@
+title: Newsletter
+fields:
+  -
+    import: color_theme
+  -
+    handle: layout
+    field:
+      options:
+        -
+          key: with_name
+          value: 'With Name'
+        -
+          key: without_name
+          value: 'Without Name'
+      type: select
+      display: Layout
+      default: with_name
+  -
+    handle: heading
+    field:
+      type: text
+      display: Heading
+  -
+    handle: thank_you_message
+    field:
+      type: text
+      display: 'Thank You Message'

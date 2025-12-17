@@ -110,3 +110,8 @@ fields:
               fields:
                 -
                   import: cta_box
+            newsletter:
+              display: 'Newsletter Form'
+              fields:
+                -
+                  import: newsletter
