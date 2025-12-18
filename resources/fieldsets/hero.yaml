@@ -7,17 +7,17 @@ fields:
     field:
       options:
         -
-          key: one
-          value: One
+          key: split_panel
+          value: 'Split Panel'
         -
-          key: two
-          value: Two
+          key: bottom_panel
+          value: 'Bottom Panel'
         -
-          key: three
-          value: Three
+          key: overlay
+          value: Overlay
       type: select
       display: Layout
-      default: one
+      default: split_panel
       width: 25
   -
     handle: darkness_level
@@ -28,7 +28,7 @@ fields:
       display: 'Darkness Level'
       width: 25
       if:
-        layout: 'equals three'
+        layout: 'equals overlay'
   -
     handle: asset
     field:

@@ -1,25 +1,19 @@
+/* =========================
+   Pinpoint — Theme colors
+   ========================= */
 .bg-properti-default-background .pinpoint-image__annotationKey {
   background-color: var(--color-properti-default-detail) !important;
 }
-
 .bg-properti-light-background .pinpoint-image__annotationKey {
   background-color: var(--color-properti-light-detail) !important;
 }
-
 .bg-properti-dark-background .pinpoint-image__annotationKey {
   background-color: var(--color-properti-dark-detail) !important;
 }
 
-.pinpoint-image__annotation.is-open .pinpoint-image__annotationHover {
-  opacity: 1;
-  transform: translateY(0) scaleY(1);
-  pointer-events: auto;
-}
-
-.pinpoint-image__annotation.is-open .pinpoint-image__annotationKeyInner {
-  transform: rotate(1deg) !important;
-}
-
+/* =========================
+   Pinpoint — Button styling
+   ========================= */
 .pinpoint-image__annotationKey {
   border-radius: 50% !important;
   position: relative;
@@ -29,7 +23,7 @@
 .pinpoint-image__annotationKeyInner {
   font-size: 0;
   line-height: 0;
-  transition: transform 0.3s ease-in-out;
+  transition: transform 0.25s ease-out;
   position: relative;
   z-index: 2;
 }
@@ -42,59 +36,76 @@
   text-align: center;
 }
 
-.pinpoint-image__annotationKeyInner {
-  transition: transform 0.25s ease-out;
+/* Rotate icon while open */
+.pinpoint-image__annotation.is-open .pinpoint-image__annotationKeyInner {
+  transform: rotate(1deg) !important;
 }
 
-/* .pinpoint-image__annotationKeyInner:hover {
-  transform: rotate(1deg) !important;
-} */
+/* =========================
+   Pinpoint — Wrapper
+   ========================= */
+.pinpoint-image__annotation {
+  position: relative;
+  overflow: visible;
+}
 
-.pinpoint-image__annotationHover {
+/* =========================
+   Pinpoint — Tooltip
+   Positioned by JS via CSS vars:
+   --pp-left, --pp-top
+   ========================= */
+.pinpoint-image__annotation .pinpoint-image__annotationHover {
   display: block !important;
-  margin-top: 2.5rem;
+
+  position: absolute !important;
+  left: var(--pp-left, 0px) !important;
+  top: var(--pp-top, 0px) !important;
+
+  width: 200px !important;
+  max-width: 200px !important;
+
   background-color: var(--color-properti-white-opacity) !important;
   backdrop-filter: blur(5px) !important;
   padding-inline: 14px !important;
   padding-block: 11px !important;
   border-radius: 10px !important;
-  /* max-width: 200px !important; */
-  width: min(200px, 100%) !important;
   color: var(--color-properti-black) !important;
   margin-bottom: unset !important;
 
+  /* CLOSED (no overflow) */
   opacity: 0;
-  transform: translateY(-8px) scaleY(0.8);
-  transform-origin: top center;
+  transform: translateY(-8px) scaleY(0);
+  transform-origin: top center; /* <-- always "from top", never top-right */
 
   pointer-events: none;
   transition:
     opacity 0.25s ease-out,
     transform 0.25s ease-out;
+  will-change: transform;
 }
 
-/* .pinpoint-image__annotationKey:hover + .pinpoint-image__annotationHover,
-.pinpoint-image__annotationKey:focus + .pinpoint-image__annotationHover,
-.pinpoint-image__annotationHover:hover {
+/* OPEN (top -> down) */
+.pinpoint-image__annotation.is-open .pinpoint-image__annotationHover {
   opacity: 1;
   transform: translateY(0) scaleY(1);
   pointer-events: auto;
-} */
-
-.pinpoint-image__annotation {
-  position: relative;
 }
 
+/* FORCE CLOSED */
+.pinpoint-image__annotation.is-force-closed .pinpoint-image__annotationHover {
+  opacity: 0 !important;
+  transform: translateY(-8px) scaleY(0) !important;
+  pointer-events: none !important;
+}
+
+/* Tooltip inner spacing */
 .pinpoint-image__annotationHover > div {
   margin-bottom: unset !important;
 }
 
-/* .pinpoint-image__annotationKey:hover + .pinpoint-image__annotationHover {
-  opacity: 1;
-  transform: translateY(0) scale(1);
-  pointer-events: auto;
-} */
-
+/* =========================
+   Pinpoint — Radio-wave rings
+   ========================= */
 .pinpoint-image__annotationKey::before,
 .pinpoint-image__annotationKey::after,
 .pinpoint-image__annotationKeyInner::after {
@@ -112,24 +123,26 @@
   animation: pinpoint-radio-wave 5s infinite;
 }
 
+/* Ring colors */
 .bg-properti-default-background .pinpoint-image__annotationKey::before,
-.pinpoint-image__annotationKey::after,
-.pinpoint-image__annotationKeyInner::after {
+.bg-properti-default-background .pinpoint-image__annotationKey::after,
+.bg-properti-default-background .pinpoint-image__annotationKeyInner::after {
   border: 2px solid var(--color-properti-default-detail);
 }
 
 .bg-properti-light-background .pinpoint-image__annotationKey::before,
-.pinpoint-image__annotationKey::after,
-.pinpoint-image__annotationKeyInner::after {
+.bg-properti-light-background .pinpoint-image__annotationKey::after,
+.bg-properti-light-background .pinpoint-image__annotationKeyInner::after {
   border: 2px solid var(--color-properti-light-detail);
 }
 
 .bg-properti-dark-background .pinpoint-image__annotationKey::before,
-.pinpoint-image__annotationKey::after,
-.pinpoint-image__annotationKeyInner::after {
+.bg-properti-dark-background .pinpoint-image__annotationKey::after,
+.bg-properti-dark-background .pinpoint-image__annotationKeyInner::after {
   border: 2px solid var(--color-properti-dark-detail);
 }
 
+/* Ring timing */
 .pinpoint-image__annotationKey::before {
   animation-delay: 0s;
 }
@@ -155,25 +168,21 @@
   }
 }
 
+/* Spacing between multiple images */
 .pinpoint_image + .pinpoint_image {
   margin-top: 2rem;
 }
 
-.pinpoint-image__annotation.is-open .pinpoint-image__annotationHover {
-  opacity: 1;
-  transform: translateY(0) scaleY(1);
-  pointer-events: auto;
+.pinpoint-image__annotation .pinpoint-image__annotationHover {
+  width: var(--pp-w, 200px) !important;
+  max-width: var(--pp-w, 200px) !important;
+
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
-/* Rotate icon while open */
-.pinpoint-image__annotation.is-open .pinpoint-image__annotationKeyInner {
-  transform: rotate(1deg) !important;
-}
-
-/* Force-closed should win over hover */
-.pinpoint-image__annotation.is-force-closed .pinpoint-image__annotationHover,
-.pinpoint-image__annotation.is-force-closed .pinpoint-image__annotationKey:hover + .pinpoint-image__annotationHover {
-  opacity: 0 !important;
-  transform: translateY(-8px) scaleY(0.8) !important;
-  pointer-events: none !important;
+@media (max-width: 768px) {
+  .interior-container {
+    overflow-x: clip;
+  }
 }
