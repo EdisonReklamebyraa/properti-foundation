@@ -7,8 +7,10 @@
   <div class="grid grid-cols-4 lg:grid-cols-12 {{if paralax_scrolling}} {{else}} lg:container {{/if}}  ">
     <div class="col-start-1 col-end-5 lg:col-end-11 relative z-10 {{if paralax_scrolling}} lg:col-end-13 {{/if}}">
       {{ if paralax_scrolling }}
-        <img class="w-full {{if fill == "top"}} mt-24 {{/if}}"
-          src="{{ glide:image width="1512" height="679" fit="crop_focal" }}" alt="">
+        <div class="parallax-wrapper overflow-hidden">
+          <img class="parallax-image w-full {{if fill == "top"}} mt-24 {{/if}}"
+            src="{{ glide:image width="1512" height="679" fit="crop_focal" }}" alt="">
+        </div>
       {{ else }}
         <img class="w-full {{if fill == "top"}} mt-24 {{/if}}"
           src="{{ glide:image width="1140" height="749" fit="crop_focal" }}" alt="">

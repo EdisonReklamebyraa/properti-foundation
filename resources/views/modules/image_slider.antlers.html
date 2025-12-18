@@ -14,8 +14,8 @@
         class="font-inter js-timeline bg-properti-{{ color_scheme }}-background text-properti-{{ color_scheme }}-text {{ if color_theme != 'default' }} rounded py-8 lg:py-24 {{ /if }} mb-8 px-4 lg:mb-16 lg:px-0">
         <div class="lg:container">
           <h2 class="md:w-1/3">{{ heading }}</h2>
-          <div class="h-px w-full bg-properti-black mt-8 bg-properti-{{ color_theme }}-text ">
-          </div>
+          <hr class="h-px w-full mt-8 bg-properti-{{ color_scheme }}-text ">
+
           <div class="mt-8 flex justify-between">
             <div class="md:w-1/3 font-light">
               {{ summary }}
@@ -23,7 +23,7 @@
             <div>
               <div class="hidden justify-end gap-4 w-full col-start-1 col-end-5 lg:col-end-13 lg:flex">
                 <button
-                  class="group content-button-prev cursor-pointer rounded-full border px-4 py-4 relative  overflow-hidden inline-flex">
+                  class="group slider-button-prev cursor-pointer rounded-full border px-4 py-4 relative  overflow-hidden inline-flex">
                   <span
                     class="absolute inset-0 bg-properti-{{ color_scheme }}-background {{if color_theme == "light"}} bg-properti-dark-background {{else}} bg-properti-light-background {{/if}} translate-y-full group-hover:translate-y-0 transition-transform duration-300 z-0"></span>
                   <span
@@ -34,7 +34,7 @@
 
 
                 <button
-                  class="group content-button-next cursor-pointer rounded-full border px-4 py-4 relative  overflow-hidden inline-flex">
+                  class="group slider-button-next cursor-pointer rounded-full border px-4 py-4 relative  overflow-hidden inline-flex">
                   <span
                     class="absolute inset-0 {{if color_theme == "light"}} bg-properti-dark-background {{else}} bg-properti-light-background {{/if}} translate-y-full group-hover:translate-y-0 transition-transform duration-300 z-0"></span>
                   <span
@@ -75,7 +75,7 @@
               {{ /media[1] }}
             {{ elseif media | count >= 3 }}
               <div class="w-full col-start-1 col-end-5 lg:col-end-13 relative">
-                <div class="swiper contentSwiper h-[500px]">
+                <div class="swiper imageSwiper h-[500px]">
                   <div class="swiper-wrapper">
                     {{ media }}
                       <div class="swiper-slide lg:!w-auto cursor-pointer">
