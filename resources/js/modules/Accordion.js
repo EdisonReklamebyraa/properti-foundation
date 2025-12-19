@@ -9,7 +9,6 @@ class Accordion {
       const summary = details.querySelector("summary");
       const content = details.querySelector(".accordion-content");
 
-      // Initial state: if open in markup, make sure icon matches
       if (details.hasAttribute("open")) {
         details.classList.add("is-open");
         content.style.maxHeight = content.scrollHeight + "px";
@@ -25,11 +24,9 @@ class Accordion {
         const isOpen = details.hasAttribute("open");
 
         if (isOpen) {
-          // Immediately animate icon back to plus
           details.classList.remove("is-open");
           this.closeDetails(details);
         } else {
-          // Close others
           this.detailsElements.forEach((other) => {
             if (other !== details) {
               other.classList.remove("is-open");
@@ -37,7 +34,6 @@ class Accordion {
             }
           });
 
-          // Immediately animate icon to minus
           details.classList.add("is-open");
           this.openDetails(details);
         }

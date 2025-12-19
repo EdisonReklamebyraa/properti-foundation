@@ -30,7 +30,6 @@ export default function ContentMediaSwiper() {
       slidesPerView: "auto",
       spaceBetween: 20,
       loop: false,
-      // loopAdditionalSlides: 1,
       slideToClickedSlide: true,
       slidesPerGroup: 1,
 

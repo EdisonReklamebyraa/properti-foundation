@@ -15,6 +15,8 @@ import propertyFilter from "./modules/propertyFilter";
 import propertyItem from "./modules/propertyItem";
 import PinPointInterior from "./modules/PinPointInterior";
 import Nav from "./modules/Nav";
+import ImageSlider from "./modules/ImageSlider";
+import ImageParralax from "./modules/ImageParralax";
 
 window.addEventListener("DOMContentLoaded", () => {
   new Timeline();
@@ -34,4 +36,6 @@ window.addEventListener("DOMContentLoaded", () => {
   new propertyFilter();
   new PinPointInterior();
   new Nav();
+  new ImageSlider();
+  new ImageParralax();
 });

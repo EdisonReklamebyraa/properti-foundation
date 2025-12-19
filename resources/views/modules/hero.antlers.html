@@ -1,23 +1,23 @@
 <section id="{{ type }}-{{ id }}" class="font-inter mb-12 w-screen lg:container lg:mb-24 lg:px-0">
   <div
-    class="{{if layout == "one"}}
+    class="{{if layout == "split_panel"}}
          lg:ml-[calc(((100vw-var(--container))/2*-1)+1rem)]
          lg:mr-[calc(((100vw-var(--container))/2*-1)+1rem)]
          pb-16 lg:pb-0 px-4 lg:px-0
-         {{elseif layout == "two"}}
+         {{elseif layout == "bottom_panel"}}
          lg:ml-[calc(((100vw-var(--container))/2*-1)+1rem)]
          lg:mr-[calc(((100vw-var(--container))/2*-1)+1rem)]
          lg:rounded-sm lg:pb-20 pb-16 
          px-4 3xl:px-0 relative overflow-hidden
-         {{elseif layout == "three"}}
+         {{elseif layout == "overlay"}}
          lg:ml-[calc(((100vw-var(--container))/2*-1)+1rem)]
          lg:mr-[calc(((100vw-var(--container))/2*-1)+1rem)]
          lg:rounded-sm relative h-screen w-screen
          {{/if}} {{if color_theme == "default"}} bg-properti-default-background text-properti-default-text 
-         {{elseif color_theme == "light"}} {{if layout == "two"}} bg-properti-white {{elseif layout == "three"}} bg-transparent {{/if}} bg-properti-light-background text-properti-light-text
-         {{elseif color_theme == "dark"}} {{if layout == "two"}} bg-properti-white {{elseif layout == "three"}} bg-transparent {{/if}} bg-properti-dark-background text-properti-dark-text
+         {{elseif color_theme == "light"}} {{if layout == "bottom_panel"}} bg-properti-white {{elseif layout == "overlay"}} bg-transparent {{/if}} bg-properti-light-background text-properti-light-text
+         {{elseif color_theme == "dark"}} {{if layout == "bottom_panel"}} bg-properti-white {{elseif layout == "overlay"}} bg-transparent {{/if}} bg-properti-dark-background text-properti-dark-text
          {{/if}} grid h-full w-full grid-cols-4 lg:w-auto lg:grid-cols-12">
-    {{ if layout == "two" }}
+    {{ if layout == "bottom_panel" }}
       {{ if color_theme == "dark" }}
         <div aria-hidden="true"
           class="bg-properti-dark-background pointer-events-none absolute inset-x-0 bottom-0 z-0 h-[80%] rounded-t-[5px] lg:h-[70%]">
@@ -29,17 +29,17 @@
       {{ /if }}
     {{ /if }}
     <div
-      class="{{if layout == "one"}} col-start-1 col-end-5 lg:col-end-7 xl:col-end-8 bg-red-500/10
-                {{elseif layout == "two"}} lg:aspect-2/1 col-start-1 col-end-13 lg:container relative z-10
-                {{elseif layout == "three"}}  col-start-1 col-end-13 relative
+      class="{{if layout == "split_panel"}} col-start-1 col-end-5 lg:col-end-7 xl:col-end-8 bg-red-500/10
+                {{elseif layout == "bottom_panel"}} lg:aspect-2/1 col-start-1 col-end-13 lg:container relative z-10
+                {{elseif layout == "overlay"}}  col-start-1 col-end-13 relative
                 {{/if}} h-full pt-1 lg:pt-0">
-      {{ if layout == "one" }}
+      {{ if layout == "split_panel" }}
         <picture>
           <source media="(max-width: 768px)" srcset="{{ glide:asset height="290" width="385" fit="crop_focal" }}" />
           <img class="h-full w-full rounded-sm object-cover lg:rounded-none" height="950" width="864"
             src="{{ glide:asset height="1080" width="990" fit="crop_focal" }} " alt="" />
         </picture>
-      {{ elseif layout == "three" }}
+      {{ elseif layout == "overlay" }}
         <div class="absolute inset-0 h-full rounded-sm lg:hidden"
           style="background-image: url(&quot;{{ glide:asset height="700" width="385" fit="crop_focal" }}&quot;); background-size: cover; background-position: center">
         </div>
@@ -80,21 +80,21 @@
         </picture>
       {{ /if }}
     </div>
-    {{ if layout != "three" }}
+    {{ if layout != "overlay" }}
       <div
-        class="{{if layout == "one"}} lg:col-start-8 lg:col-end-12 xl:col-start-9 xl:col-end-12
-                   {{elseif layout == "two"}} lg:col-start-1 lg:col-end-13 lg:grid lg:grid-cols-12 container relative z-10 {{/if}} col-start-1 col-end-5 content-center lg:mt-0">
+        class="{{if layout == "split_panel"}} lg:col-start-8 lg:col-end-12 xl:col-start-9 xl:col-end-12
+                   {{elseif layout == "bottom_panel"}} lg:col-start-1 lg:col-end-13 lg:grid lg:grid-cols-12 container relative z-10 {{/if}} col-start-1 col-end-5 content-center lg:mt-0">
         {{ if heading }}
           <h1
-            class="{{if layout == "one"}} pt-8 lg:pt-12
-                   {{elseif layout == "two"}} pt-8 lg:pt-12 lg:col-start-1 lg:col-end-5
+            class="{{if layout == "split_panel"}} pt-8 lg:pt-12
+                   {{elseif layout == "bottom_panel"}} pt-8 lg:pt-12 lg:col-start-1 lg:col-end-5
                    {{/if}}">
             {{ heading }}
           </h1>
         {{ /if }}
         {{ if summary }}
           <div
-            class="bard text-base-large {{if layout == "one"}} pt-8 lg:pt-12 {{elseif layout == "two"}} {{if heading}} pt-8 lg:pt-12 lg:col-start-6 lg:col-end-10 {{else}} pt-8 lg:pt-12 lg:col-start-1 lg:col-end-5 {{/if}} {{/if}} font-light">
+            class="bard text-base-large {{if layout == "split_panel"}} pt-8 lg:pt-12 {{elseif layout == "bottom_panel"}} {{if heading}} pt-8 lg:pt-12 lg:col-start-6 lg:col-end-10 {{else}} pt-8 lg:pt-12 lg:col-start-1 lg:col-end-5 {{/if}} {{/if}} font-light">
             {{ summary }}
           </div>
         {{ /if }}
@@ -108,9 +108,9 @@
             {{ detail = "text-properti-dark-detail group-hover:text-properti-light-detail" }}
           {{ /if }}
           <div
-            class="{{if layout == "one"}} pt-8 lg:pt-12 flex flex-col lg:items-start {{elseif layout == "two"}} flex flex-col lg:items-end pt-8 lg:pt-12 lg:col-start-11 lg:col-end-13 {{/if}}">
+            class="{{if layout == "split_panel"}} pt-8 lg:pt-12 flex flex-col lg:items-start {{elseif layout == "bottom_panel"}} flex flex-col lg:items-end pt-8 lg:pt-12 lg:col-start-11 lg:col-end-13 {{/if}}">
             <div
-              class="{{if layout == "one"}}  flex flex-col gap-2 lg:gap-4 lg:items-start {{elseif layout == "two"}} flex flex-col gap-2 lg:gap-4 lg:items-start {{/if}}">
+              class="{{if layout == "split_panel"}}  flex flex-col gap-2 lg:gap-4 lg:items-start {{elseif layout == "bottom_panel"}} flex flex-col gap-2 lg:gap-4 lg:items-start {{/if}}">
               {{ buttons }}
                 {{ partial:button :label="button_label" :link="button_link" :detail="detail" }}
               {{ /buttons }}

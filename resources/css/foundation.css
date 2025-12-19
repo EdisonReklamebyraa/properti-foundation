@@ -215,9 +215,20 @@ h4 {
 
 .content-button-prev.swiper-button-disabled,
 .content-button-next.swiper-button-disabled {
-  opacity: 0.3;
-  pointer-events: none;
-  cursor: default;
+  opacity: 0.3 !important;
+  pointer-events: none !important;
+  cursor: default !important;
+}
+
+.slider-button-prev.swiper-button-disabled,
+.slider-button-next.swiper-button-disabled {
+  opacity: 0.3 !important;
+  pointer-events: none !important;
+  cursor: default !important;
+}
+.slider-button-prev.swiper-button-lock,
+.slider-button-next.swiper-button-lock {
+  display: inline-flex;
 }
 
 .timeline-item-preactive {
@@ -271,4 +282,15 @@ h4 {
 }
 .checkbox-newsletter input[type="checkbox"] {
   margin-top: 0.2rem; /* tweak as you like */
+}
+
+.parallax-wrapper {
+  position: relative;
+  overflow: hidden;
+}
+
+.parallax-image {
+  will-change: transform;
+  transform: translateY(0);
+  transition: transform 0.1s linear;
 }
