@@ -16,8 +16,16 @@
         href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
         rel="stylesheet">
     {{ scripts:head_scripts }}
+    <script>
+        const googleFonts = ["{{ settings:base_text_font }}:300,400,500,700",
+            "{{ settings:headline_font }}:400,700&display=swap"
+        ];
+    </script>
     <style>
         :root {
+            --base-text: {{ settings:base_text_font }};
+            --headline: {{ settings:headline_font }};
+
             --properti-default-background: {{ settings:default_background }};
             --properti-default-text: {{ settings:default_textcolor }};
             --properti-default-detail: {{ settings:default_detail }};

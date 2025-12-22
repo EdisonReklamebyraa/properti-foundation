@@ -3,7 +3,7 @@
                    (color_theme == 'light') => 'light',
                    () => 'default') }}
 <section id="{{ type }}-{{ id }}" data-bg="{{ color_theme }}"
-  class="font-inter js-timeline bg-properti-{{ color_scheme }}-background text-properti-{{ color_scheme }}-text {{ if color_theme != 'default' }} rounded py-8 lg:py-24 {{ /if }} mb-8 px-4 lg:mb-16 lg:px-0">
+  class=" bg-properti-{{ color_scheme }}-background text-properti-{{ color_scheme }}-text {{ if color_theme != 'default' }} rounded py-8 lg:py-24 {{ /if }} mb-8 px-4 lg:mb-16 lg:px-0">
   <div
     class=" grid grid-cols-4 gap-x-5 lg:grid-cols-12 lg:container {{ if border_top == true }} border-t pt-8 border-properti-black {{ /if }}">
     {{ content }}
@@ -16,14 +16,14 @@
       {{ /if }}
     {{ /content }}
     {{ if summary }}
-      <div class="lead-bard mb-8 lg:mb-0 font-inter col-start-1 col-end-5 lg:col-end-6 antialiased">
+      <div class="lead-bard mb-8 lg:mb-0 col-start-1 col-end-5 lg:col-end-6 antialiased">
         {{ summary }}
       </div>
     {{ /if }}
     {{ content }}
       {{ if type == "text_content" }}
         {{ if not summary && lead }}
-          <div class="lead-bard mb-8 lg:mb-0 font-inter col-start-1 col-end-5 lg:col-end-6 antialiased">
+          <div class="lead-bard mb-8 lg:mb-0 col-start-1 col-end-5 lg:col-end-6 antialiased">
             {{ lead }}
           </div>
         {{ /if }}
