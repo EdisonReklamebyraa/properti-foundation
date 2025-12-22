@@ -65,11 +65,11 @@ fields:
               fields:
                 -
                   import: timeline
-            contact_form:
-              display: 'Contact Form'
+            form:
+              display: Form
               fields:
                 -
-                  import: contact_form
+                  import: form
             sun_path:
               display: 'Sun Path'
               fields:
@@ -110,8 +110,3 @@ fields:
               fields:
                 -
                   import: cta_box
-            newsletter:
-              display: 'Newsletter Form'
-              fields:
-                -
-                  import: newsletter

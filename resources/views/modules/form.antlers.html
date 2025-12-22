@@ -7,7 +7,7 @@
   class="font-inter js-timeline bg-properti-{{ color_scheme }}-background text-properti-{{ color_scheme }}-text {{ if color_theme != 'default' }} rounded py-8 lg:py-24 {{ /if }} mb-8 px-4 lg:mb-16 lg:px-0">
   <div class="grid grid-cols-4 lg:grid-cols-12 gap-5 lg:container">
     {{ if image }}
-      <div class="col-start-1 col-end-5 lg:col-end-7">
+      <div class="col-start-1 col-end-5 lg:col-end-7 row-span-2">
         <img class="w-full rounded-sm" src="{{ glide:image height="745" width="742" }}" alt="">
       </div>
     {{ /if }}
@@ -19,7 +19,7 @@
       </div>
     </div>
     <div class="lg:col-start-8 lg:col-end-13 col-start-1 col-end-5  ">
-      {{ form:contact_form }}
+      {{ form:form }}
         <input type="hidden" name="_redirect" value="{{ current_url }}#{{ type }}-{{ id }}">
         <input type="hidden" name="_error_redirect" value="{{ current_url }}#{{ type }}-{{ id }}">
         <div id="thank-you-message" style="{{ if not success }}display:none;{{ /if }}">
@@ -53,9 +53,13 @@
         {{ /fields }}
     </div>
     <div class="flex w-full justify-end " style="{{ if  success }}display:none;{{ /if }}">
-      {{ partial:button :label="'Send'" :detail="detail" type="submit" border="white" }}
+      {{ if color_scheme == "dark" }}
+        {{ partial:button :label="'Send'" :detail="detail" type="submit" border="white" }}
+      {{ else }}
+        {{ partial:button :label="'Send'" :detail="detail" type="submit" }}
+      {{ /if }}
     </div>
-    {{ /form:contact_form }}
+    {{ /form:form }}
   </div>
   </div>
 

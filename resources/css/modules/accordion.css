@@ -56,3 +56,12 @@ details.is-open .accordion-icon {
   height: 24px;
   border-radius: 999px;
 }
+
+.accordion-content {
+  overflow: hidden;
+  transition: height 300ms ease;
+}
+
+.accordion-arrow.open {
+  transform: rotate(180deg);
+}
