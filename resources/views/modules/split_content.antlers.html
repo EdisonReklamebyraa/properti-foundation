@@ -11,7 +11,7 @@
                    (color_theme == 'light') => 'light',
                    () => 'default') }}
 <section id="{{ type }}-{{ id }}" data-bg="{{ color_theme }}"
-  class="font-inter js-timeline bg-properti-{{ color_scheme }}-background text-properti-{{ color_scheme }}-text {{ if color_theme != 'default' }} rounded py-8 lg:py-24 {{ /if }} mb-8 px-4 lg:mb-16 lg:px-0">
+  class=" bg-properti-{{ color_scheme }}-background text-properti-{{ color_scheme }}-text {{ if color_theme != 'default' }} rounded py-8 lg:py-24 {{ /if }} mb-8 px-4 lg:mb-16 lg:px-0">
   <div class="lg:container">
     <hr class="{{if color_theme == "default"}} bg-properti-black mb-8 {{else}} hidden {{/if}} ">
     <div class="lg:container px-4 lg:px-0 grid grid-cols-4 lg:grid-cols-12 grid-flow-dense  h-auto items-stretch">
@@ -21,7 +21,7 @@
              {{if flip_content}} lg:col-start-8 lg:col-end-13 col-start-1 col-end-5
              {{else}} col-start-1 col-end-5 lg:col-end-6 {{/if}}">
         {{ if heading }}
-          <h2 class="mb-4 lg:mb-7.5 font-medium font-inter">{{ heading }}</h2>
+          <h2 class="mb-4 lg:mb-7.5 font-medium">{{ heading }}</h2>
         {{ /if }}
         {{ if text_content }}
           <div class="bard">

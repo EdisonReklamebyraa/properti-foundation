@@ -10,7 +10,7 @@
 }
 
 .bard {
-  font-family: var(--font-seasonsans);
+  /* font-family: var(--font-seasonsans); */
 
   .quote-bard + .quote-bard {
     padding-top: 0rem;

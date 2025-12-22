@@ -8,14 +8,14 @@
 {{ /if }}
 {{ if split_color }}
   <section id="{{ type }}-{{ set_id }}" data-bg="{{ color_theme }}"
-    class="font-inter {{ if color_split == 'color_top' }} pt-8 pb-16 lg:pt-24 lg:pb-24 from-properti-dark-background to-properti-default-background  text-properti-dark-text bg-linear-to-b  from-50% to-50% lg:from-70% lg:to-30% bg-linear-70 {{else}} pt-8 pb-16 lg:pt-24 lg:pb-24 from-properti-default-background  to-properti-dark-background   text-properti-default-text bg-linear-to-b  from-50% to-50% lg:from-40% lg:to-40%  {{ /if }}  mb-8 rounded-sm px-4 lg:mb-16 lg:px-0">
+    class=" {{ if color_split == 'color_top' }} pt-8 pb-16 lg:pt-24 lg:pb-24 from-properti-dark-background to-properti-default-background  text-properti-dark-text bg-linear-to-b  from-50% to-50% lg:from-70% lg:to-30% bg-linear-70 {{else}} pt-8 pb-16 lg:pt-24 lg:pb-24 from-properti-default-background  to-properti-dark-background   text-properti-default-text bg-linear-to-b  from-50% to-50% lg:from-40% lg:to-40%  {{ /if }}  mb-8 rounded-sm px-4 lg:mb-16 lg:px-0">
 {{ else }}
   {{ color_scheme = switch(
                    (color_theme == 'dark') => 'dark',
                    (color_theme == 'light') => 'light',
                    () => 'default') }}
   <section id="{{ type }}-{{ set_id }}" data-bg="{{ color_theme }}"
-    class="font-inter js-timeline bg-properti-{{ color_scheme }}-background text-properti-{{ color_scheme }}-text {{ if color_theme != 'default' }} rounded py-8 lg:py-24 {{ /if }} mb-8 px-4 lg:mb-16 lg:px-0">
+    class=" bg-properti-{{ color_scheme }}-background text-properti-{{ color_scheme }}-text {{ if color_theme != 'default' }} rounded py-8 lg:py-24 {{ /if }} mb-8 px-4 lg:mb-16 lg:px-0">
 {{ /if }}
 <div class="grid grid-cols-4 lg:grid-cols-12 gap-5 lg:container">
   <div class="col-start-1 col-end-5">
