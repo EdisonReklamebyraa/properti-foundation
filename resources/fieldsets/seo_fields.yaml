@@ -10,6 +10,7 @@ fields:
     field:
       type: textarea
       display: 'SEO Description'
+      character_limit: 150
   -
     handle: seo_image
     field:

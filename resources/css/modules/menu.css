@@ -29,18 +29,15 @@
   transform: translateY(0);
 }
 
-/* viewport */
 .js-stage {
   position: relative;
   overflow: hidden;
 }
 
-/* normal/default: lists are in flow */
 .js-stage > .js-list {
   position: relative;
 }
 
-/* only during animation: both lists overlap and can slide */
 .js-stage.is-animating > .js-list {
   position: absolute;
   top: 0;
@@ -58,7 +55,7 @@
     transition: none;
   }
 }
-/* prevents the "pop in" */
+
 .dd-no-transition {
   transition: none !important;
 }
@@ -77,4 +74,5 @@
   bottom: 0;
   height: auto;
   background: var(--color-property-nav-opacity);
+  backdrop-filter: blur(10px);
 }
