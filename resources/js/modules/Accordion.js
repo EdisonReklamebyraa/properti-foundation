@@ -1,6 +1,7 @@
 class Accordion {
   constructor() {
-    this.detailsElements = document.querySelectorAll("details");
+    this.detailsElements = document.querySelectorAll(".accordion-details");
+    console.log(this.detailsElements);
     this.init();
   }
 
@@ -8,14 +9,17 @@ class Accordion {
     this.detailsElements.forEach((details) => {
       const summary = details.querySelector("summary");
       const content = details.querySelector(".accordion-content");
+      const arrow = details.querySelector(".accordion-arrow");
 
       if (details.hasAttribute("open")) {
         details.classList.add("is-open");
         content.style.maxHeight = content.scrollHeight + "px";
         content.style.opacity = "1";
+        if (arrow) arrow.classList.add("rotate-180");
       } else {
         content.style.maxHeight = "0px";
         content.style.opacity = "0";
+        if (arrow) arrow.classList.remove("rotate-180");
       }
 
       summary.addEventListener("click", (event) => {
@@ -43,23 +47,28 @@ class Accordion {
 
   openDetails(details) {
     const content = details.querySelector(".accordion-content");
+    const arrow = details.querySelector(".accordion-arrow");
 
     details.setAttribute("open", "true");
 
     content.style.maxHeight = content.scrollHeight + "px";
     content.style.opacity = "1";
+
+    if (arrow) arrow.classList.add("rotate-180");
   }
 
   closeDetails(details) {
     if (!details.hasAttribute("open")) return;
 
     const content = details.querySelector(".accordion-content");
+    const arrow = details.querySelector(".accordion-arrow");
 
-    // Start transition from current height
     content.style.maxHeight = content.scrollHeight + "px";
-    void content.offsetHeight; // force reflow
+    void content.offsetHeight;
     content.style.maxHeight = "0px";
     content.style.opacity = "0";
+
+    if (arrow) arrow.classList.remove("rotate-180");
 
     const onTransitionEnd = (event) => {
       if (event.propertyName !== "max-height") return;
