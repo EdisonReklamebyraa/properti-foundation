@@ -1,4 +1,5 @@
-.property_item_svg {
+.property_item_svg,
+.property_explorer_svg_item {
   @apply cursor-pointer;
   &.highlight {
     & .st0 {

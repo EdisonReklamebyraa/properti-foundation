@@ -305,3 +305,28 @@ h4 {
   transform: translateY(0);
   transition: transform 0.1s linear;
 }
+
+.enhancedMap__address .enhancedMap__status-icon--active {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  margin-top: -0.5rem;
+}
+
+.enhancedMap__address.is-active .enhancedMap__status-icon--active {
+  max-height: 100px;
+  opacity: 1;
+  overflow: visible;
+  margin-top: 0;
+  transition:
+    max-height 0.4s ease-out,
+    opacity 0.3s ease-out,
+    margin-top 0.3s ease-out;
+}
+
+.enhancedMap__address:not(.is-active) .enhancedMap__status-icon--active {
+  transition:
+    max-height 0.3s ease-in,
+    opacity 0.2s ease-in,
+    margin-top 0.2s ease-in;
+}
