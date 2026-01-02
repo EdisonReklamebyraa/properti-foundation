@@ -103,11 +103,36 @@
                             class="transition-colors {{ if sold }}st1{{ elseif reserved}}st2{{ elseif upcoming }}st3{{ elseif form_of_ownership == 'renttoown'}}st4{{ elseif coming_for_sale }}st5{{ else }}st0{{ /if }}"
                             points="{{ polygon }}"></polygon>
                         </g>
-                      {{ /collection:property_items }}
-                    {{ /if }}
-                  {{ /if }}
-                {{ /items }}
-              </svg>
+                        {{ /collection:property_items }}
+                        {{ /if }}
+                        {{ /if }}
+                        {{ /items }}
+                      </svg>
+<div class="bg-properti-darkGreen/80 flex gap-4 items-center w-[510px] backdrop-blur-lg px-8 py-5 left-1/2 -translate-x-1/2 rounded-full absolute bottom-4 justify-between text-properti-white">
+  
+  {{ collection:property_explorers project_phases:is="false" }}
+    {{ if prev }}
+      <a href="{{ prev:url }}">{{svg:lightbox-arrow-left}}</a>
+    {{ elseif last }}
+      {{ collection:property_explorers project_phases:is="false"  sort="order:desc" }}
+        <a href="{{ url }}">{{svg:lightbox-arrow-left}}</a>
+      {{ /collection:property_explorers }}
+    {{ /if }}
+  {{ /collection:property_explorers }}
+  
+  <span>{{ title }}</span>
+  
+  {{ collection:property_explorers project_phases:is="false" }}
+    {{ if next }}
+      <a href="{{ next:url }}">{{svg:lightbox-arrow-right}}</a>
+    {{ elseif first }}
+      {{ collection:property_explorers project_phases:is="false"  }}
+        <a href="{{ url }}">{{svg:lightbox-arrow-right}}</a>
+      {{ /collection:property_explorers }}
+    {{ /if }}
+  {{ /collection:property_explorers }}
+  
+</div>
               {{ asset :url="value" }}
                 {{ image_alt = alt ? alt : false }}
               {{ /asset }}

@@ -45,9 +45,9 @@
   background-size: 18px 18px;
 }
 
-.fslightbox-slide-btn svg {
+/* .fslightbox-slide-btn svg {
   display: none !important;
-}
+} */
 
 .fslightbox-slide-btn-container-next .fslightbox-slide-btn {
   background-image: url("../svg/lightbox-arrow-right.svg");

@@ -8,3 +8,6 @@ fields:
       container: assets
       type: assets
       display: Images
+      width: 75
+  -
+    import: toggle_lightbox
