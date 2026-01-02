@@ -6,14 +6,18 @@ class propertyExplorer {
     this.property_items_sold_toggle = document.querySelector(".property_items_sold_toggle");
     this.property_items_filter_toggle = document.querySelector(".property_items_filter_toggle");
     this.property_items_filter = document.querySelector(".property_items_filter");
+
+    // Check if we're in explorer mode (no table/filters present)
+    this.is_explorer_mode = !this.property_items_sold_toggle && !this.property_items_filter_toggle;
+
     if (this.property_items.length != 0) {
       this.init();
     }
   }
 
   init() {
-    // Hide the filter as default
-    if (this.property_items_filter) {
+    // Hide the filter as default (only if not in explorer mode)
+    if (this.property_items_filter && !this.is_explorer_mode) {
       this.property_items_filter.parentElement.style.gridTemplateRows = "0fr";
     }
 
@@ -24,13 +28,22 @@ class propertyExplorer {
           node.classList.add("highlight");
         });
       });
+
       item.addEventListener("mouseleave", () => {
         let highlightEls = document.querySelectorAll('[data-slug="' + item.dataset.slug + '"]');
         highlightEls.forEach((node) => {
           node.classList.remove("highlight");
         });
       });
+
       item.addEventListener("click", () => {
+        // For explorer mode, always navigate
+        if (this.is_explorer_mode || item.dataset.objecttype == "explorer") {
+          window.location = item.dataset.url;
+          return;
+        }
+
+        // For property items, check if sold
         if (item.dataset.sold == "0") {
           if (item.dataset.objecttype == "property_phase_explorer") {
             if (!window.matchMedia("(pointer: coarse)").matches) {
@@ -52,47 +65,50 @@ class propertyExplorer {
       });
     });
 
-    if (this.property_items_sold_toggle) {
-      this.property_items_sold_toggle.addEventListener("click", (e) => {
-        e.target.classList.toggle("on");
-        if (e.target.classList.contains("on")) {
-          this.property_items.forEach((item) => {
-            if (item.dataset.sold == "1") {
-              item.classList.add("hidden");
-            }
-          });
-        } else {
-          this.property_items.forEach((item) => {
-            item.classList.remove("hidden");
-          });
-        }
-        propertyFilter.reset_sqm_values();
-        propertyFilter.reset_price_values();
-        propertyFilter.reset_rooms_values();
-        propertyFilter.reset_floor_values();
-        propertyExplorer.update_floor_headings();
+    // Only set up these toggles if not in explorer mode
+    if (!this.is_explorer_mode) {
+      if (this.property_items_sold_toggle) {
+        this.property_items_sold_toggle.addEventListener("click", (e) => {
+          e.target.classList.toggle("on");
+          if (e.target.classList.contains("on")) {
+            this.property_items.forEach((item) => {
+              if (item.dataset.sold == "1") {
+                item.classList.add("hidden");
+              }
+            });
+          } else {
+            this.property_items.forEach((item) => {
+              item.classList.remove("hidden");
+            });
+          }
+          propertyFilter.reset_sqm_values();
+          propertyFilter.reset_price_values();
+          propertyFilter.reset_rooms_values();
+          propertyFilter.reset_floor_values();
+          propertyExplorer.update_floor_headings();
 
-        // Event tracking in Clicky
-        if (typeof clicky == "object") {
-          clicky.goal("Property Explorer: Hide sold items");
-        }
-      });
-    }
+          // Event tracking in Clicky
+          if (typeof clicky == "object") {
+            clicky.goal("Property Explorer: Hide sold items");
+          }
+        });
+      }
 
-    if (this.property_items_filter_toggle) {
-      this.property_items_filter_toggle.addEventListener("click", (e) => {
-        this.property_items_filter_toggle.classList.toggle("open");
-        if (this.property_items_filter_toggle.classList.contains("open")) {
-          this.property_items_filter.parentElement.style.gridTemplateRows = "1fr";
-        } else {
-          this.property_items_filter.parentElement.style.gridTemplateRows = "0fr";
-        }
+      if (this.property_items_filter_toggle) {
+        this.property_items_filter_toggle.addEventListener("click", (e) => {
+          this.property_items_filter_toggle.classList.toggle("open");
+          if (this.property_items_filter_toggle.classList.contains("open")) {
+            this.property_items_filter.parentElement.style.gridTemplateRows = "1fr";
+          } else {
+            this.property_items_filter.parentElement.style.gridTemplateRows = "0fr";
+          }
 
-        // Event tracking in Clicky
-        if (typeof clicky == "object") {
-          clicky.goal("Property Explorer: Enabled Filter");
-        }
-      });
+          // Event tracking in Clicky
+          if (typeof clicky == "object") {
+            clicky.goal("Property Explorer: Enabled Filter");
+          }
+        });
+      }
     }
   }
 

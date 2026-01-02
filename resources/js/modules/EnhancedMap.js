@@ -82,6 +82,7 @@ class EnhancedMap {
         if (isAlreadyActive) {
           element.removeAttribute("active");
           element.classList.remove("is-active");
+          this.animateDetailsSection(element, false);
           this.revealFacts("empty", container);
           this.defaultMap(map, coordinates);
           return;
@@ -91,10 +92,12 @@ class EnhancedMap {
         elements.forEach((el) => {
           el.removeAttribute("active");
           el.classList.remove("is-active");
+          this.animateDetailsSection(el, false);
         });
 
         element.setAttribute("active", "true");
         element.classList.add("is-active");
+        this.animateDetailsSection(element, true);
 
         // Fly to the address
         if (this.checkString(element.dataset.address)) {
@@ -138,6 +141,7 @@ class EnhancedMap {
         addressElements.forEach((el) => {
           el.removeAttribute("active");
           el.classList.remove("is-active");
+          this.animateDetailsSection(el, false);
         });
         this.revealFacts("empty", container);
         this.defaultMap(map, coordinates);
@@ -149,6 +153,7 @@ class EnhancedMap {
       addressElements.forEach((el) => {
         el.removeAttribute("active");
         el.classList.remove("is-active");
+        this.animateDetailsSection(el, false);
       });
 
       // Activate this marker
@@ -159,6 +164,7 @@ class EnhancedMap {
         if (el.dataset.id == marker.id) {
           el.setAttribute("active", "true");
           el.classList.add("is-active");
+          this.animateDetailsSection(el, true);
         }
       });
 
@@ -174,6 +180,37 @@ class EnhancedMap {
       // Show facts / popup
       this.revealFacts(marker, container);
     });
+  }
+
+  animateDetailsSection(element, show) {
+    // Find the details section (the one with Google Maps link)
+    const detailsSection = element.querySelector(".flex.gap-4.enhancedMap__status-icon.enhancedMap__status-icon--active");
+
+    if (!detailsSection) return;
+
+    if (show) {
+      // Set initial state for animation
+      detailsSection.style.maxHeight = "0px";
+      detailsSection.style.opacity = "0";
+      detailsSection.style.overflow = "hidden";
+      detailsSection.style.transition = "max-height 0.4s ease-out, opacity 0.3s ease-out, margin-top 0.3s ease-out";
+
+      // Force reflow
+      detailsSection.offsetHeight;
+
+      // Animate to visible state
+      requestAnimationFrame(() => {
+        detailsSection.style.maxHeight = "100px"; // Adjust based on your content height
+        detailsSection.style.opacity = "1";
+        detailsSection.style.marginTop = "0";
+      });
+    } else {
+      // Animate to hidden state
+      detailsSection.style.transition = "max-height 0.3s ease-in, opacity 0.2s ease-in, margin-top 0.2s ease-in";
+      detailsSection.style.maxHeight = "0px";
+      detailsSection.style.opacity = "0";
+      detailsSection.style.marginTop = "-0.5rem";
+    }
   }
 
   checkString(string) {

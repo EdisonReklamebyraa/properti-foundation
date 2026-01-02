@@ -6,14 +6,19 @@
   class=" py-12 rounded-sm bg-properti-{{ color_scheme }}-background text-properti-{{ color_scheme }}-text ">
   <div class="grid grid-cols-4 lg:grid-cols-12 lg:container">
 
-    <div class="col-start-1 col-end-5 bard mb-16">
+    <div class="col-start-1 col-end-5 bard mb-16 underline-offset-4">
       {{ settings:information }}
     </div>
 
     <div class="col-start-1 col-end-5 lg:col-end-3 flex flex-col mb-24">
       {{ settings:links }}
-        <a class="flex items-center gap-3 text-body " href="{{ link }}">{{ link_label }} <span
-            class="w-2.5 text-properti-{{ color_scheme }}-detail">{{ svg:arrow-right }}</span></a>
+        <div class="w-fit group relative">
+          <a {{if link | is_external_url}} target="_blank" {{/if}}
+            class="before:absolute before:inset-0 inline-flex items-center gap-3 text-body "
+            href="{{ link }}">{{ link_label }} <span
+              class="w-2.5 text-properti-{{ color_scheme }}-detail">{{ svg:arrow-right }}</span></a>
+          <div class=" bg-properti-black h-[1px] w-0 group-hover:w-full transition-all duration-500"></div>
+        </div>
       {{ /settings:links }}
     </div>
 

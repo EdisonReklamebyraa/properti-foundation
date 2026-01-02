@@ -2,10 +2,24 @@
 {{ if ({contains_property_type type="apartment"} == true ) }}
   {{ contains_apartment = true }}
 {{ /if }}
+
+{{# Determine if we're using explorers or items by checking the first entry #}}
+{{ using_explorers = false }}
+{{ estate_explorer_editor }}
+  {{ entries }}
+    {{ if count == 1 }}
+      {{# Check if this entry exists in property_explorers collection #}}
+      {{ if ({collection:count from="property_explorers" :id:is="value"}) > 0 }}
+        {{ using_explorers = true }}
+      {{ /if }}
+    {{ /if }}
+  {{ /entries }}
+{{ /estate_explorer_editor }}
+
 {{ collection:property_explorers :id:is="id" }}
   {{ estate_explorer_editor }}
   {{# Property Explorer #}}
-  <div class="container md:px-4 explorer-swiper overflow-hidden relative properti-explorer">
+  <div class="container md:px-4 explorer-swiper overflow-hidden relative properti-explorer mb-20">
     {{ if qispace_building_id }}
       {{ push:scripts }}
         <script src="https://flow.qispace.com/iframeLoader.js"></script>
@@ -20,17 +34,7 @@
               style="background-image:url('{{ glide:value width='1920' height='1080' fit='crop_focal' }}');">
               <svg class="have-swiper property_explorer_svg w-full" version="1.1" width="100%" height="100%"
                 xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
-                preserveAspectRatio="xMidYMid slice" viewBox="0 0 {{ asset :url="value" }}
-
-
-
-
-{{ width }}
-{{ /asset }}
- {{ asset :url="value" }}
-{{ height }}
-{{ /asset }}
-" xml:space="preserve">
+                preserveAspectRatio="xMidYMid slice" viewBox="0 0 {{ asset :url="value" }}{{ width }}{{ /asset }} {{ asset :url="value" }}{{ height }}{{ /asset }}" xml:space="preserve">
                 <style type="text/css">
                   .st0 {
                     fill: rgba(102, 186, 57, 0.33);
@@ -58,34 +62,77 @@
                 </style>
                 {{ items }}
                   {{ if value == assetId }}
-                    {{ collection:property_items :id:is="entryId" locale="default" }}
-                      <g id="{{ label | lower | underscored }}" data-id="{{ entryId }}" data-slug="{{ slug }}"
-                        data-objecttype="{{ type }}" data-sold="{{ if sold }}1{{ else }}0{{ /if }}"
-                        data-reserved="{{ if reserved }}true{{ else }}false{{ /if }}"
-                        data-upcoming="{{ if upcoming }}true{{ else }}false{{ /if }}"
-                        data-coming_for_sale="{{ coming_for_sale ? 'true' : 'false' }}" data-name="{{ title }}"
-                        data-price="{{ price }}" data-rooms="{{ rooms }}" data-type="{{ type }}"
-                        data-size="{{ usable_area_sqm | round }} {{ trans:properti.sqm }}"
-                        data-plot="{{ tomteareal | round }} {{ trans:properti.sqm }}"
-                        {{ if site:handle == 'en' }}
-                        {{ current_id = id }}
-                        {{ collection:property_items locale="en" }}
-                          {{ if current_id == origin_id }}
-                            data-url="{{ url }}"
-                          {{ /if }}
-                            {{ /collection:property_items }}
+                    {{# Check if using explorers or items #}}
+                    {{ if using_explorers }}
+                      {{# Render Property Explorers #}}
+                      {{ collection:property_explorers :id:is="entryId" locale="default" }}
+                        <g id="{{ label | lower | underscored }}" data-id="{{ entryId }}" data-slug="{{ slug }}"
+                          data-objecttype="explorer"
+                          data-name="{{ title }}"
+                          data-url="{{ url }}"
+                          data-sold="0"
+                          class="property_explorer_svg_item">
+                          <polygon
+                            class="transition-colors st0"
+                            points="{{ polygon }}"></polygon>
+                        </g>
+                      {{ /collection:property_explorers }}
+                    {{ else }}
+                      {{# Render Property Items #}}
+                      {{ collection:property_items :id:is="entryId" locale="default" }}
+                        <g id="{{ label | lower | underscored }}" data-id="{{ entryId }}" data-slug="{{ slug }}"
+                          data-objecttype="{{ type }}" data-sold="{{ if sold }}1{{ else }}0{{ /if }}"
+                          data-reserved="{{ if reserved }}true{{ else }}false{{ /if }}"
+                          data-upcoming="{{ if upcoming }}true{{ else }}false{{ /if }}"
+                          data-coming_for_sale="{{ coming_for_sale ? 'true' : 'false' }}" data-name="{{ title }}"
+                          data-price="{{ price }}" data-rooms="{{ rooms }}" data-type="{{ type }}"
+                          data-size="{{ usable_area_sqm | round }} {{ trans:properti.sqm }}"
+                          data-plot="{{ tomteareal | round }} {{ trans:properti.sqm }}"
+                          {{ if site:handle == 'en' }}
+                          {{ current_id = id }}
+                          {{ collection:property_items locale="en" }}
+                            {{ if current_id == origin_id }}
+                              data-url="{{ url }}"
+                            {{ /if }}
+                          {{ /collection:property_items }}
                           {{ else }}
                             data-url="{{ url }}"
+                          {{ /if }}
+                          class="property_item_svg" {{ if usable_area_sqm == '' }}style="display:none;"{{ /if }}>
+                          <polygon
+                            class="transition-colors {{ if sold }}st1{{ elseif reserved}}st2{{ elseif upcoming }}st3{{ elseif form_of_ownership == 'renttoown'}}st4{{ elseif coming_for_sale }}st5{{ else }}st0{{ /if }}"
+                            points="{{ polygon }}"></polygon>
+                        </g>
+                        {{ /collection:property_items }}
                         {{ /if }}
-                        class="property_item_svg" {{ if usable_area_sqm == '' }}style="display:none;"{{ /if }}>
-                        <polygon
-                          class="transition-colors {{ if sold }}st1{{ elseif reserved}}st2{{ elseif upcoming }}st3{{ elseif form_of_ownership == 'renttoown'}}st4{{ elseif coming_for_sale }}st5{{ else }}st0{{ /if }}"
-                          points="{{ polygon }}"></polygon>
-                      </g>
-                    {{ /collection:property_items }}
-                  {{ /if }}
-                {{ /items }}
-              </svg>
+                        {{ /if }}
+                        {{ /items }}
+                      </svg>
+<div class="bg-properti-darkGreen/80 flex gap-4 items-center w-[510px] backdrop-blur-lg px-8 py-5 left-1/2 -translate-x-1/2 rounded-full absolute bottom-4 justify-between text-properti-white">
+  
+  {{ collection:property_explorers project_phases:is="false" }}
+    {{ if prev }}
+      <a href="{{ prev:url }}">{{svg:lightbox-arrow-left}}</a>
+    {{ elseif last }}
+      {{ collection:property_explorers project_phases:is="false"  sort="order:desc" }}
+        <a href="{{ url }}">{{svg:lightbox-arrow-left}}</a>
+      {{ /collection:property_explorers }}
+    {{ /if }}
+  {{ /collection:property_explorers }}
+  
+  <span>{{ title }}</span>
+  
+  {{ collection:property_explorers project_phases:is="false" }}
+    {{ if next }}
+      <a href="{{ next:url }}">{{svg:lightbox-arrow-right}}</a>
+    {{ elseif first }}
+      {{ collection:property_explorers project_phases:is="false"  }}
+        <a href="{{ url }}">{{svg:lightbox-arrow-right}}</a>
+      {{ /collection:property_explorers }}
+    {{ /if }}
+  {{ /collection:property_explorers }}
+  
+</div>
               {{ asset :url="value" }}
                 {{ image_alt = alt ? alt : false }}
               {{ /asset }}
@@ -115,262 +162,285 @@
     <div class="pop-container"></div>
   </div>
 
-  {{# Settings #}}
-  <div class="container px-4 flex justify-end gap-14 my-4">
-    <div class="flex gap-4 font-normal uppercase">
-      <div class="flex gap-2 items-center">
-        <div class="leading-none text-label-1">{{ trans:properti.hide_sold }}</div>
-        <div class="property_items_sold_toggle w-6 h-6 border-2 border-accent_1 transition-colors rounded-[5px]">
+  {{# Only show settings and filters if NOT using explorers #}}
+  {{ if !using_explorers }}
+    {{# Settings #}}
+    <div class="container px-4 flex justify-end gap-14 my-4">
+      <div class="flex gap-4 font-normal uppercase">
+        <div class="flex gap-2 items-center">
+          <div class="leading-none text-label-1">{{ trans:properti.hide_sold }}</div>
+          <div class="property_items_sold_toggle w-6 h-6 border-2 border-accent_1 transition-colors rounded-[5px]">
+          </div>
+        </div>
+      </div>
+      <div class="flex gap-4 font-normal uppercase">
+        <div class="property_items_filter_toggle flex gap-2 items-center cursor-pointer">
+          <div class="leading-none text-label-1">Filter</div>
+          <div class="w-6 h-6"><span></span><span></span></div>
         </div>
       </div>
     </div>
-    <div class="flex gap-4 font-normal uppercase">
-      <div class="property_items_filter_toggle flex gap-2 items-center cursor-pointer">
-        <div class="leading-none text-label-1">Filter</div>
-        <div class="w-6 h-6"><span></span><span></span></div>
+
+    {{# Filter #}}
+    <div class="properti_items_filter_container container px-4 overflow-y-hidden grid">
+      <div class="property_items_filter grid grid-cols-4 lg:grid-cols-12 overflow-hidden">
+        <div class="col-start-1 col-end-5 lg:col-start-2 lg:col-end-5 w-full row-span-3 row-start-1">
+          <h2>Finn din nye bolig</h2>
+          <p>Antall:
+            {{ estate_explorer_editor | count }}
+          </p>
+          <p>Antall:
+            {{ estate_explorer_editor }}
+          </p>
+        </div>
+
+        <div class="col-start-1 col-end-5 lg:col-start-7 lg:col-end-11 w-full">
+          <details class="w-full border-b accordion-details">
+            <summary class="flex items-center gap-4 w-full text-label-1 py-1 cursor-pointer select-none">
+              <span>{{ trans:properti.usable_area }}</span>
+              <span class="accordion-arrow transition-transform duration-300">{{ svg:accordion-arrow }}</span>
+            </summary>
+
+            <div class="accordion-content">
+              <div class="accordion-inner flex flex-col w-full text-label-1 pb-1 lg:pb-4">
+                <div class="flex justify-between">
+                  <span>{{ trans:properti.usable_area }}</span>
+                  <span class="font-bold">
+                    <span id="filter_sqm_current_low"></span> - <span id="filter_sqm_current_high"></span>
+                    {{ trans:properti.sqm }}
+                  </span>
+                </div>
+
+                <div class="w-full multi-range my-2">
+                  <input type="range" min="1" max="50" value="1" step="1" id="filter_sqm_lower">
+                  <input type="range" min="1" max="50" value="50" step="1" id="filter_sqm_upper">
+                </div>
+
+                <div class="flex justify-between text-accent_1">
+                  <span><span id="filter_sqm_low"></span> {{ trans:properti.sqm }}</span>
+                  <span><span id="filter_sqm_high"></span> {{ trans:properti.sqm }}</span>
+                </div>
+              </div>
+            </div>
+          </details>
+        </div>
+
+
+        <div class="flex flex-col w-full py-1 col-start-1 col-end-5 lg:col-start-7 lg:col-end-11">
+          <details class="w-full border-b accordion-details">
+            <summary class="flex items-center gap-4 w-full text-label-1 py-1 cursor-pointer select-none">
+              <span>{{ trans:properti.price_payment }}</span>
+              <span class="accordion-arrow transition-transform duration-300">
+                {{ svg:accordion-arrow }}
+              </span>
+            </summary>
+
+            <div class="accordion-content">
+              <div class="accordion-inner flex flex-col w-full text-label-1 pb-1 lg:pb-4">
+                <div class="flex justify-between gap-2">
+                  <span>{{ trans:properti.price_payment }}</span>
+                  <span class="font-bold w-max">
+                    <span id="filter_price_current_low"></span> - <span id="filter_price_current_high"></span>
+                  </span>
+                </div>
+
+                <div class="w-full multi-range my-2">
+                  <input type="range" min="1" max="50" value="1" step="100" id="filter_price_lower">
+                  <input type="range" min="1" max="50" value="50" step="100" id="filter_price_upper">
+                </div>
+
+                <div class="flex justify-between text-accent_1">
+                  <span id="filter_price_low"></span>
+                  <span id="filter_price_high"></span>
+                </div>
+              </div>
+            </div>
+          </details>
+
+
+        </div>
+
+        <div class="flex flex-col w-full py-1 col-start-1 col-end-5 lg:col-start-7 lg:col-end-11">
+          <details class="w-full border-b accordion-details">
+            <summary class="flex items-center gap-4 w-full text-label-1 py-1 cursor-pointer select-none">
+              <span>{{ trans:properti.rooms }}</span>
+              <span class="accordion-arrow transition-transform duration-300">
+                {{ svg:accordion-arrow }}
+              </span>
+            </summary>
+
+            <div class="accordion-content">
+              <div class="accordion-inner flex flex-col w-full text-label-1 pb-1 lg:pb-4">
+                <div class="flex justify-between">
+                  <span>{{ trans:properti.rooms }}</span>
+                  <span class="font-bold">
+                    <span id="filter_rooms_current_low"></span> - <span id="filter_rooms_current_high"></span>
+                  </span>
+                </div>
+
+                <div class="w-full multi-range my-2">
+                  <input type="range" min="1" max="10" value="1" step="1" id="filter_rooms_lower">
+                  <input type="range" min="1" max="10" value="10" step="1" id="filter_rooms_upper">
+                </div>
+
+                <div class="flex justify-between text-accent_1">
+                  <span id="filter_rooms_low"></span>
+                  <span id="filter_rooms_high"></span>
+                </div>
+              </div>
+            </div>
+          </details>
+
+
+        </div>
+
+        <div class="flex flex-col w-full py-1  col-start-1 col-end-5 lg:col-start-7 lg:col-end-11">
+          <details class="w-full border-b accordion-details">
+            <summary class="flex items-center gap-4 w-full text-label-1 py-1 cursor-pointer select-none">
+              <span>{{ trans:properti.floor }}</span>
+              <span class="accordion-arrow transition-transform duration-300">
+                {{ svg:accordion-arrow }}
+              </span>
+            </summary>
+
+            <div class="accordion-content">
+              <div class="accordion-inner flex flex-col w-full text-label-1 pb-1 lg:pb-4">
+                <div class="flex justify-between">
+                  <span>{{ trans:properti.floor }}</span>
+                  <span class="font-bold">
+                    <span id="filter_floor_current_low"></span> - <span id="filter_floor_current_high"></span>
+                  </span>
+                </div>
+
+                <div class="w-full multi-range my-2">
+                  <input type="range" min="1" max="10" value="1" step="1" id="filter_floor_lower">
+                  <input type="range" min="1" max="10" value="10" step="1" id="filter_floor_upper">
+                </div>
+
+                <div class="flex justify-between text-accent_1">
+                  <span id="filter_floor_low"></span>
+                  <span id="filter_floor_high"></span>
+                </div>
+              </div>
+            </div>
+          </details>
+
+
+        </div>
+
       </div>
     </div>
-  </div>
 
-  {{# Filter #}}
-  <div class="properti_items_filter_container container px-4 overflow-y-hidden grid">
-    <div class="property_items_filter grid grid-cols-4 lg:grid-cols-12 overflow-hidden">
-      <div class="col-start-1 col-end-5 lg:col-start-2 lg:col-end-5 w-full row-span-3 row-start-1">
-        <h2>Finn din nye bolig</h2>
-        <p>Antall:
-          {{ estate_explorer_editor | count }}
-        </p>
-        <p>Antall:
-          {{ estate_explorer_editor }}
-        </p>
-      </div>
-
-      <div class="col-start-1 col-end-5 lg:col-start-7 lg:col-end-11 w-full">
-        <details class="w-full border-b accordion-details">
-          <summary class="flex items-center gap-4 w-full text-label-1 py-1 cursor-pointer select-none">
-            <span>{{ trans:properti.usable_area }}</span>
-            <span class="accordion-arrow transition-transform duration-300">{{ svg:accordion-arrow }}</span>
-          </summary>
-
-          <div class="accordion-content">
-            <div class="accordion-inner flex flex-col w-full text-label-1 pb-1 lg:pb-4">
-              <div class="flex justify-between">
-                <span>{{ trans:properti.usable_area }}</span>
-                <span class="font-bold">
-                  <span id="filter_sqm_current_low"></span> - <span id="filter_sqm_current_high"></span>
-                  {{ trans:properti.sqm }}
-                </span>
-              </div>
-
-              <div class="w-full multi-range my-2">
-                <input type="range" min="1" max="50" value="1" step="1" id="filter_sqm_lower">
-                <input type="range" min="1" max="50" value="50" step="1" id="filter_sqm_upper">
-              </div>
-
-              <div class="flex justify-between text-accent_1">
-                <span><span id="filter_sqm_low"></span> {{ trans:properti.sqm }}</span>
-                <span><span id="filter_sqm_high"></span> {{ trans:properti.sqm }}</span>
-              </div>
-            </div>
-          </div>
-        </details>
-      </div>
-
-
-      <div class="flex flex-col w-full py-1 col-start-1 col-end-5 lg:col-start-7 lg:col-end-11">
-        <details class="w-full border-b accordion-details">
-          <summary class="flex items-center gap-4 w-full text-label-1 py-1 cursor-pointer select-none">
-            <span>{{ trans:properti.price_payment }}</span>
-            <span class="accordion-arrow transition-transform duration-300">
-              {{ svg:accordion-arrow }}
-            </span>
-          </summary>
-
-          <div class="accordion-content">
-            <div class="accordion-inner flex flex-col w-full text-label-1 pb-1 lg:pb-4">
-              <div class="flex justify-between gap-2">
-                <span>{{ trans:properti.price_payment }}</span>
-                <span class="font-bold w-max">
-                  <span id="filter_price_current_low"></span> - <span id="filter_price_current_high"></span>
-                </span>
-              </div>
-
-              <div class="w-full multi-range my-2">
-                <input type="range" min="1" max="50" value="1" step="100" id="filter_price_lower">
-                <input type="range" min="1" max="50" value="50" step="100" id="filter_price_upper">
-              </div>
-
-              <div class="flex justify-between text-accent_1">
-                <span id="filter_price_low"></span>
-                <span id="filter_price_high"></span>
-              </div>
-            </div>
-          </div>
-        </details>
-
-
-      </div>
-
-      <div class="flex flex-col w-full py-1 col-start-1 col-end-5 lg:col-start-7 lg:col-end-11">
-        <details class="w-full border-b accordion-details">
-          <summary class="flex items-center gap-4 w-full text-label-1 py-1 cursor-pointer select-none">
-            <span>{{ trans:properti.rooms }}</span>
-            <span class="accordion-arrow transition-transform duration-300">
-              {{ svg:accordion-arrow }}
-            </span>
-          </summary>
-
-          <div class="accordion-content">
-            <div class="accordion-inner flex flex-col w-full text-label-1 pb-1 lg:pb-4">
-              <div class="flex justify-between">
-                <span>{{ trans:properti.rooms }}</span>
-                <span class="font-bold">
-                  <span id="filter_rooms_current_low"></span> - <span id="filter_rooms_current_high"></span>
-                </span>
-              </div>
-
-              <div class="w-full multi-range my-2">
-                <input type="range" min="1" max="10" value="1" step="1" id="filter_rooms_lower">
-                <input type="range" min="1" max="10" value="10" step="1" id="filter_rooms_upper">
-              </div>
-
-              <div class="flex justify-between text-accent_1">
-                <span id="filter_rooms_low"></span>
-                <span id="filter_rooms_high"></span>
-              </div>
-            </div>
-          </div>
-        </details>
-
-
-      </div>
-
-      <div class="flex flex-col w-full py-1  col-start-1 col-end-5 lg:col-start-7 lg:col-end-11">
-        <details class="w-full border-b accordion-details">
-          <summary class="flex items-center gap-4 w-full text-label-1 py-1 cursor-pointer select-none">
-            <span>{{ trans:properti.floor }}</span>
-            <span class="accordion-arrow transition-transform duration-300">
-              {{ svg:accordion-arrow }}
-            </span>
-          </summary>
-
-          <div class="accordion-content">
-            <div class="accordion-inner flex flex-col w-full text-label-1 pb-1 lg:pb-4">
-              <div class="flex justify-between">
-                <span>{{ trans:properti.floor }}</span>
-                <span class="font-bold">
-                  <span id="filter_floor_current_low"></span> - <span id="filter_floor_current_high"></span>
-                </span>
-              </div>
-
-              <div class="w-full multi-range my-2">
-                <input type="range" min="1" max="10" value="1" step="1" id="filter_floor_lower">
-                <input type="range" min="1" max="10" value="10" step="1" id="filter_floor_upper">
-              </div>
-
-              <div class="flex justify-between text-accent_1">
-                <span id="filter_floor_low"></span>
-                <span id="filter_floor_high"></span>
-              </div>
-            </div>
-          </div>
-        </details>
-
-
-      </div>
-
-    </div>
-  </div>
-
-  {{# Property Items List #}}
-  {{ has_usable_area = false }}
-  {{ has_living_area = false }}
-  {{ has_terrace = false }}
-  {{ has_joint_debt = false }}
-  {{ has_community_costs = false }}
-  {{ has_parking_spaces = false }}
-  {{ entries }}
-    {{ collection:property_items :id:is="value" locale="default" }}
-      {{ if usable_area != '' || usable_area != 0 }}
-        {{ has_usable_area = true }}
-      {{ /if }}
-      {{ if terrace != '' }}
-        {{ has_terrace = true }}
-      {{ /if }}
-      {{ if joint_debt != '' || joint_debt != 0 }}
-        {{ has_joint_debt = true }}
-      {{ /if }}
-      {{ if community_costs && community_costs != 0 }}
-        {{ has_community_costs = true }}
-      {{ /if }}
-    {{ /collection:property_items }}
-  {{ /entries }}
-  <div class="container px-4">
-    <div class="overflow-x-auto">
-      <table class="property_explorer_table w-full table-fixed mt-8 mb-12">
-        <thead>
-          <tr class="text-label-2 font-medium border-b-2 border-gray-200">
-            <td class="p-2 hidden md:table-cell md:w-[11%]">{{ trans:properti.unit }}</td>
-            <td class="p-2 md:w-[8%]">{{ trans:properti.rooms }}</td>
-            {{ if has_usable_area }}
-              <td class="p-2 md:w-[10%]">{{ trans:properti.usable_area_label }}</td>
-            {{ /if }}
-            {{ if has_terrace }}
-              <td class="p-2 hidden lg:table-cell lg:w-[11%]">{{ trans:properti.terrace }}</td>
-            {{ /if }}
-            <td class="p-2 whitespace-nowrap hidden md:table-cell md:w-[15%]">{{ trans:properti.price }}</td>
-            {{ if has_community_costs }}
-              <td class="p-2 whitespace-nowrap hidden md:table-cell md:w-[15%]">{{ trans:properti.community_costs }}
-              </td>
-            {{ /if }}
-            {{ if has_joint_debt }}
-              <td class="p-2 whitespace-nowrap hidden md:table-cell md:w-[15%]">{{ trans:properti.joint_debt }}</td>
-            {{ /if }}
-            <td class="p-2 whitespace-nowrap md:w-[15%]">{{ trans:properti.total_price }}</td>
-          </tr>
-        </thead>
-        {{ if contains_apartment }}
-          {{# To check wether a floor-label has already been shown #}}
-          {{ processed = 0 }}
-          {{ entries }}
-            {{# Loop through every possible floor #}}
-            {{ entryId = value }}
-            {{ loop from="1" to="10" }}
-              {{ if ({collection:count from="property_items" locale="default" :id:is="entryId" :floor:is="value"}) != 0 }}
-                {{# Show floor heading only once #}}
-                {{ if processed != {value} }}
-                  {{ processed = {value} }}
-                  <tr data-floor-heading="{{ value }}" class="border-b border-gray-200 label-3">
-                    <td class="p-2 pt-8 uppercase text-label-2 font-medium">{{ value }} etasje</td>
-                  </tr>
-                {{ /if }}
-                {{ collection:property_items :id:is="entryId" locale="default" :floor:is="value" sort="slug" }}
-                  {{ if floor == value }}
-                    <tr data-slug="{{ slug }}" data-url="{{ url }}" data-sold="{{ sold ?? '0' }}"
-                      data-usable_area="{{ usable_area_sqm }}" data-price="{{ price }}" data-rooms="{{ rooms }}"
-                      data-floor="{{ floor }}"
-                      class="property_item_row border-b border-gray-200 label-3 font-light hover:bg-accent_1 hover:text-white transition-colors cursor-pointer">
-                      {{ partial:property_explorers/partials/property_selector_row }}
+    {{# Property Items List #}}
+    {{ has_usable_area = false }}
+    {{ has_living_area = false }}
+    {{ has_terrace = false }}
+    {{ has_joint_debt = false }}
+    {{ has_community_costs = false }}
+    {{ has_parking_spaces = false }}
+    {{ entries }}
+      {{ collection:property_items :id:is="value" locale="default" }}
+        {{ if usable_area != '' || usable_area != 0 }}
+          {{ has_usable_area = true }}
+        {{ /if }}
+        {{ if terrace != '' }}
+          {{ has_terrace = true }}
+        {{ /if }}
+        {{ if joint_debt != '' || joint_debt != 0 }}
+          {{ has_joint_debt = true }}
+        {{ /if }}
+        {{ if community_costs && community_costs != 0 }}
+          {{ has_community_costs = true }}
+        {{ /if }}
+      {{ /collection:property_items }}
+    {{ /entries }}
+    <div class="container px-4">
+      <div class="overflow-x-auto">
+        <table class="property_explorer_table w-full table-fixed mt-8 mb-12">
+          <thead>
+            <tr class="text-label-2 font-medium border-b-2 border-gray-200">
+              <td class="p-2 hidden md:table-cell md:w-[11%]">{{ trans:properti.unit }}</td>
+              <td class="p-2 md:w-[8%]">{{ trans:properti.rooms }}</td>
+              {{ if has_usable_area }}
+                <td class="p-2 md:w-[10%]">{{ trans:properti.usable_area_label }}</td>
+              {{ /if }}
+              {{ if has_terrace }}
+                <td class="p-2 hidden lg:table-cell lg:w-[11%]">{{ trans:properti.terrace }}</td>
+              {{ /if }}
+              <td class="p-2 whitespace-nowrap hidden md:table-cell md:w-[15%]">{{ trans:properti.price }}</td>
+              {{ if has_community_costs }}
+                <td class="p-2 whitespace-nowrap hidden md:table-cell md:w-[15%]">{{ trans:properti.community_costs }}
+                </td>
+              {{ /if }}
+              {{ if has_joint_debt }}
+                <td class="p-2 whitespace-nowrap hidden md:table-cell md:w-[15%]">{{ trans:properti.joint_debt }}</td>
+              {{ /if }}
+              <td class="p-2 whitespace-nowrap md:w-[15%]">{{ trans:properti.total_price }}</td>
+            </tr>
+          </thead>
+          {{ if contains_apartment }}
+            {{# To check wether a floor-label has already been shown #}}
+            {{ processed = 0 }}
+            {{ entries }}
+              {{# Loop through every possible floor #}}
+              {{ entryId = value }}
+              {{ loop from="1" to="10" }}
+                {{ if ({collection:count from="property_items" locale="default" :id:is="entryId" :floor:is="value"}) != 0 }}
+                  {{# Show floor heading only once #}}
+                  {{ if processed != {value} }}
+                    {{ processed = {value} }}
+                    <tr data-floor-heading="{{ value }}" class="border-b border-gray-200 label-3">
+                      <td class="p-2 pt-8 uppercase text-label-2 font-medium">{{ value }} etasje</td>
                     </tr>
                   {{ /if }}
-                {{ /collection:property_items }}
-              {{ /if }}
-            {{ /loop }}
-          {{ /entries }}
-        {{ else }}
-          {{ entries }}
-            {{ collection:property_items :id:is="value" locale="default" }}
-              <tr data-slug="{{ slug }}" data-url="{{ url }}" data-sold="{{ sold ?? '0' }}"
-                data-usable_area="{{ usable_area_sqm }}" data-price="{{ price }}" data-rooms="{{ rooms }}"
-                data-floor="{{ floor }}"
-                class="property_item_row border-b border-gray-200 label-3 font-light hover:bg-accent_1 hover:text-white transition-colors cursor-pointer">
-                {{ partial:property_explorers/partials/property_selector_row }}
-              </tr>
-            {{ /collection:property_items }}
-          {{ /entries }}
-        {{ /if }}
-      </table>
+                  {{ collection:property_items :id:is="entryId" locale="default" :floor:is="value" sort="slug" }}
+                    {{ if floor == value }}
+                      <tr data-slug="{{ slug }}" data-url="{{ url }}" data-sold="{{ sold ?? '0' }}"
+                        data-usable_area="{{ usable_area_sqm }}" data-price="{{ price }}" data-rooms="{{ rooms }}"
+                        data-floor="{{ floor }}"
+                        class="property_item_row border-b border-gray-200 label-3 font-light hover:bg-accent_1 hover:text-white transition-colors cursor-pointer">
+                        {{ partial:property_explorers/partials/property_selector_row }}
+                      </tr>
+                    {{ /if }}
+                  {{ /collection:property_items }}
+                {{ /if }}
+              {{ /loop }}
+            {{ /entries }}
+          {{ else }}
+            {{ entries }}
+              {{ collection:property_items :id:is="value" locale="default" }}
+                <tr data-slug="{{ slug }}" data-url="{{ url }}" data-sold="{{ sold ?? '0' }}"
+                  data-usable_area="{{ usable_area_sqm }}" data-price="{{ price }}" data-rooms="{{ rooms }}"
+                  data-floor="{{ floor }}"
+                  class="property_item_row border-b border-gray-200 label-3 font-light hover:bg-accent_1 hover:text-white transition-colors cursor-pointer">
+                  {{ partial:property_explorers/partials/property_selector_row }}
+                </tr>
+              {{ /collection:property_items }}
+            {{ /entries }}
+          {{ /if }}
+        </table>
+      </div>
     </div>
-  </div>
+    {{else}}
+    <div class="lg:container grid grid-cols-4 lg:grid-cols-12">
+      {{content}}
+      <h2 class="col-start-1 col-end-6 mb-8">{{heading}}</h2>
+      <div class="col-start-1 col-end-9 lead-bard mb-14">
+        <p>{{lead_text}}</p>
+      </div>
+      <div class="bard text-base-normal lg:mb-16 col-start-1 col-end-5 lg:col-start-8 lg:col-end-13 block-content ">
+        {{text_content}}  
+          {{ text }}
+          {{ if type == "buttons" }}
+            <div class="buttons {{if not last}} my-8 {{else}} mt-8 {{/if}} flex flex-col gap-4">
+          {{ partial:button :label="button_label" :link="button_link" :detail="detail" :size="small" }}
+      </div>
+    {{ /if }}
+
+    {{/text_content}}
+</div>
+      {{/content}}
+    </div>
+  {{ /if }}
   {{ /estate_explorer_editor }}
 {{ /collection:property_explorers }}
