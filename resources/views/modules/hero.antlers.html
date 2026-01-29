@@ -34,19 +34,16 @@
                 {{elseif layout == "overlay"}}  col-start-1 col-end-13 relative
                 {{/if}} h-full pt-1 lg:pt-0">
       {{ if layout == "split_panel" }}
-        {{ if asset }}
-          <picture>
-            <source media="(max-width: 768px)" srcset="{{ glide:asset height="290" width="385" fit="crop_focal" }}" />
-            <img class="h-full w-full rounded-sm object-cover lg:rounded-none" height="950" width="864"
-              src="{{ glide:asset height="940" width="862" fit="crop_focal" }} " alt="" />
-          </picture>
-        {{ /if }}
+        <picture>
+          <source media="(max-width: 768px)" srcset="{{ glide:asset height="290" width="385" fit="crop_focal" }}" />
+          <img class="h-full w-full rounded-sm object-cover lg:rounded-none" height="950" width="864"
+            src="{{ glide:asset height="940" width="862" fit="crop_focal" }} " alt="" />
+        </picture>
       {{ elseif layout == "overlay" }}
-        {{ if asset }}
-          <div class="absolute inset-0 h-full rounded-sm lg:hidden"
-            style="background-image: url(&quot;{{ glide:asset height="700" width="385" fit="crop_focal" }}&quot;); background-size: cover; background-position: center">
-          </div>
-        {{ /if }}
+        <div class="absolute inset-0 h-full rounded-sm lg:hidden"
+          style="background-image: url(&quot;{{ glide:asset height="700" width="385" fit="crop_focal" }}&quot;); background-size: cover; background-position: center">
+        </div>
+
         <div class="absolute inset-0 hidden rounded-sm lg:block"
           style="background-image: url(&quot;{{ glide:asset height="1000" width="1500" fit="crop_focal" }}&quot;); background-size: cover; background-position: center">
         </div>

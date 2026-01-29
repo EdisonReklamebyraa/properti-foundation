@@ -42,18 +42,32 @@
         {{ elseif color_theme == "dark" }}
           {{ detail = "text-properti-dark-detail group-hover:text-properti-light-detail" }}
         {{ /if }}
-        {{ partial:button :label="button_label" :link="button_link" :detail="detail" }}
+        {{ if button_label }}
+          {{ partial:button :label="button_label" :link="button_link" :detail="detail" }}
+        {{ /if }}
       </div>
       <div class="col-start-1 col-end-5 lg:col-start-4 lg:col-end-13">
-        <div class="swiper articleSwiper w-full">
-          <div class="swiper-wrapper">
-            {{ collection:articles }}
-              <div class="swiper-slide">
-                {{ partial:partials/teaser tall_image="true" }}
-              </div>
-            {{ /collection:articles }}
+        {{ if articles }}
+          <div class="swiper articleSwiper w-full">
+            <div class="swiper-wrapper">
+              {{ articles }}
+                <div class="swiper-slide">
+                  {{ partial:partials/teaser tall_image="true" }}
+                </div>
+              {{ /articles }}
+            </div>
           </div>
-        </div>
+        {{ else }}
+          <div class="swiper articleSwiper w-full">
+            <div class="swiper-wrapper">
+              {{ collection:articles }}
+                <div class="swiper-slide">
+                  {{ partial:partials/teaser tall_image="true" }}
+                </div>
+              {{ /collection:articles }}
+            </div>
+          </div>
+        {{ /if }}
       </div>
     </div>
   </div>

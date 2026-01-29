@@ -6,24 +6,27 @@
           <div
             class=" {{if settings:navigation_layout == "logo_left"}} col-start-1 col-end-3 {{elseif settings:navigation_layout == "logo_centered"}} flex justify-center col-start-1 col-end-3 lg:col-start-6 lg:col-end-9 {{/if}} flex justify-center items-center lg:row-start-1">
             <a class="w-full" href="/">
-              <img class="w-[200px] h-[41px]" src="{{ settings:site_logo }}" alt="">
+              <img class="" src="{{ settings:site_logo }}" alt="">
             </a>
           </div>
 
           <nav
             class="{{if settings:navigation_layout == "logo_left"}} col-start-5 col-end-9 {{elseif settings:navigation_layout == "logo_centered"}} col-start-1 col-end-5 {{/if}} hidden lg:flex gap-6 items-center ">
+
             {{ nav:highlight_menu }}
-              <ul class="flex items-center ">
-                <li>
-                  <div class="w-fit group relative">
-                    <a class="before:absolute before:inset-0 inline-flex items-center gap-1 group text-lg"
-                      href="{{ url }}">
-                      {{ title }}
-                    </a>
-                    <div class=" bg-properti-black h-[1px] w-0 group-hover:w-full transition-all duration-500"></div>
-                  </div>
-                </li>
-              </ul>
+              {{ if total_results > 0 }}
+                <ul class="flex items-center ">
+                  <li>
+                    <div class="w-fit group relative">
+                      <a class="before:absolute before:inset-0 inline-flex items-center gap-1 group text-lg"
+                        href="{{ url }}">
+                        {{ title }}
+                      </a>
+                      <div class=" bg-properti-black h-[1px] w-0 group-hover:w-full transition-all duration-500"></div>
+                    </div>
+                  </li>
+                </ul>
+              {{ /if }}
             {{ /nav:highlight_menu }}
           </nav>
           <div

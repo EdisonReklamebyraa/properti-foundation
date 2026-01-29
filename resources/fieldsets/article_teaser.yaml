@@ -15,6 +15,7 @@ fields:
     field:
       collections:
         - articles
+        - property_items
       type: entries
       display: Articles
       instructions: 'If none are selected, all will be shown'
