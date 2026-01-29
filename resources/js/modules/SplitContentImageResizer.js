@@ -3,7 +3,7 @@ class SplitContentImageResizer {
     this.splitContent = document.querySelectorAll(".splitContent");
     this.splitContentImage = document.querySelectorAll(".splitContentImage");
 
-    if (this.splitContent && this.splitContent.length) {
+    if (this.splitContent.length) {
       this.init();
     }
   }
@@ -11,15 +11,16 @@ class SplitContentImageResizer {
   init() {
     this.splitContent.forEach((element, i) => {
       const contentHeight = element.clientHeight;
-
       const imageEl = this.splitContentImage[i];
+
       if (!imageEl) return;
 
-      if (contentHeight >= 450 && contentHeight <= 815) {
-        imageEl.style.height = contentHeight + "px";
-      } else {
-        imageEl.style.height = "";
-      }
+      const minHeight = 450;
+      const maxHeight = 815;
+
+      const newHeight = Math.min(Math.max(contentHeight, minHeight), maxHeight);
+
+      imageEl.style.height = `${newHeight}px`;
     });
   }
 }

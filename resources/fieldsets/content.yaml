@@ -3,6 +3,8 @@ fields:
   -
     handle: color_theme
     field: color_theme.color_theme
+    config:
+      default: default
   -
     handle: border_top
     field:
