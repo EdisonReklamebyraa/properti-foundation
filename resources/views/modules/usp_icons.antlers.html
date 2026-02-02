@@ -31,10 +31,11 @@
             bg-black/2
           {{ /if }}
         ">
-
-          <div class="flex items-center justify-center">
-            <img class="mb-12" src="{{ icon }}" alt="">
-          </div>
+          {{ if icon }}
+            <div class="flex items-center justify-center">
+              <img class="mb-12" src="{{ icon }}" alt="">
+            </div>
+          {{ /if }}
           <p class="font-bold bard mb-2">{{ name }}</p>
           <div class="bard ">
             {{ summary }}
