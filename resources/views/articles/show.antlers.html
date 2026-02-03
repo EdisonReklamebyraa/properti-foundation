@@ -10,13 +10,15 @@
         <hr class=" col-start-1 col-end-5 lg:col-end-13 mb-14">
       {{ /if }}
       <h2 class="mb-8 col-start-1 col-end-5 lg:col-end-8 ">{{ title }}</h2>
+      {{ if summary }}
+        <div class="lg:col-start-8 lg:col-end-13 {{if main_image}} lg:mb-[54px] {{/if}} bard">{{ summary }}</div>
+      {{ /if }}
       {{ if main_image }}
         <div class="col-start-1 lg:col-end-13">
           <img class="w-full" src="{{ glide:main_image height="750" width="1372" }}" alt="">
         </div>
       {{ /if }}
       {{ if main_image_caption }}
-
         <figcaption class="col-start-1 col-end-5  flex gap-4 w-full items-baseline pt-4">
           <span class="shrink-0 text-properti-{{ color_scheme }}-detail">
             {{ svg:arrow-right class=" w-2.5 h-auto inline-block" }}
