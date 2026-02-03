@@ -6,6 +6,12 @@ fields:
       type: text
       display: Heading
   -
+    handle: accordion
+    field:
+      type: toggle
+      display: Accordion
+      instructions: 'Will make the heading visible by default, then the rest of the content will display after clicking the box'
+  -
     handle: fact_content
     field:
       buttons:
