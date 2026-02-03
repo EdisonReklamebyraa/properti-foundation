@@ -11,9 +11,12 @@
       <div class="col-start-1 col-end-5 lg:col-end-7">
         <div class="enhancedMap__map relative h-full w-full">
           <div id="map" class="z-20 aspect-[4/3] h-full lg:h-[750px] w-full "></div>
-          <button class="enhancedMap__zoom-toggle absolute bottom-4 right-4 z-30 bg-white hover:bg-gray-100 text-gray-800 font-medium py-2 px-4 rounded-lg shadow-lg transition-colors duration-200 flex items-center gap-2" data-zoom-enabled="false">
+          <button
+            class="enhancedMap__zoom-toggle absolute bottom-4 right-4 z-30 bg-white hover:bg-gray-100 text-gray-800 font-medium py-2 px-4 rounded-lg shadow-lg transition-colors duration-200 flex items-center gap-2"
+            data-zoom-enabled="false">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"></path>
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"></path>
             </svg>
             <span class="zoom-toggle-text">Enable Zoom</span>
           </button>
@@ -24,7 +27,7 @@
         <div class="bard lg:mb-16 mb-4">
           {{ introduction }}
         </div>
-        <div class="flex flex-col">
+        <div class="flex flex-col lg:max-h-[550px] lg:overflow-y-auto">
           {{ map_points }}
             <div data-id="{{ title | slugify | replace('-', '_') }}" data-address="{{ address }}"
               data-title="{{ title }}" {{ if is_default_start }}data-default-start="true"{{ /if }} class="enhancedMap__address group flex py-4 flex-col cursor-pointer gap-4 border-b 
