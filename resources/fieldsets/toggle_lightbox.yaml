@@ -6,3 +6,4 @@ fields:
       type: toggle
       display: 'Enable Lightbox'
       width: 25
+      instructions: 'When enabled, all images in this module can be opened in a lightbox. This lets visitors view larger versions of images in an overlay on the page.'
