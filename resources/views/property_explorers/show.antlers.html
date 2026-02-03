@@ -108,7 +108,7 @@
                         {{ /if }}
                         {{ /items }}
                       </svg>
-<div class="bg-properti-darkGreen/80 flex gap-4 items-center w-[510px] backdrop-blur-lg px-8 py-5 left-1/2 -translate-x-1/2 rounded-full absolute bottom-4 justify-between text-properti-white">
+{{# <div class="bg-properti-darkGreen/80 flex gap-4 items-center w-[510px] backdrop-blur-lg px-8 py-5 left-1/2 -translate-x-1/2 rounded-full absolute bottom-4 justify-between text-properti-white">
   
   {{ collection:property_explorers project_phases:is="false" }}
     {{ if prev }}
@@ -132,7 +132,7 @@
     {{ /if }}
   {{ /collection:property_explorers }}
   
-</div>
+</div> #}}
               {{ asset :url="value" }}
                 {{ image_alt = alt ? alt : false }}
               {{ /asset }}
