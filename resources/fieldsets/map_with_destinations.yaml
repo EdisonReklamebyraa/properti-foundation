@@ -56,3 +56,10 @@ fields:
                     type: text
                     display: Address/Coordinate
                     width: 50
+                -
+                  handle: is_default_start
+                  field:
+                    type: toggle
+                    display: 'Set as default starting point'
+                    instructions: 'When enabled, the map will center on this point when first loaded. Only enable this for one point.'
+                    width: 50
