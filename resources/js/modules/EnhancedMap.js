@@ -9,6 +9,7 @@ class EnhancedMap {
       this.addMarker(container, map, coordinates);
       this.toggleAddress(container, map, coordinates);
       this.toggleMarkers(container, map, coordinates);
+      this.setupZoomToggle(container, map);
       // this.setActiveBackground();
       map.on("load", () => {
         map.resize();
@@ -25,7 +26,9 @@ class EnhancedMap {
       center: [9.6267803, 59.1365904],
       zoom: 5,
     });
+    // Start with zoom disabled to prevent accidental zooming while scrolling
     initMap.scrollZoom.disable();
+    initMap.touchZoomRotate.disable();
     initMap.addControl(new mapboxgl.NavigationControl());
     return initMap;
   }
@@ -196,6 +199,35 @@ class EnhancedMap {
 
       // Show facts / popup
       this.revealFacts(marker, container);
+    });
+  }
+
+  setupZoomToggle(container, map) {
+    const toggleButton = container.querySelector('.enhancedMap__zoom-toggle');
+    if (!toggleButton) return;
+
+    toggleButton.addEventListener('click', () => {
+      const isEnabled = toggleButton.dataset.zoomEnabled === 'true';
+      const toggleText = toggleButton.querySelector('.zoom-toggle-text');
+
+      if (isEnabled) {
+        // Disable zoom
+        map.scrollZoom.disable();
+        map.touchZoomRotate.disable();
+        toggleButton.dataset.zoomEnabled = 'false';
+        toggleText.textContent = 'Enable Zoom';
+        toggleButton.classList.remove('bg-blue-500', 'hover:bg-blue-600', 'text-white');
+        toggleButton.classList.add('bg-white', 'hover:bg-gray-100', 'text-gray-800');
+      } else {
+        // Enable zoom
+        map.scrollZoom.setWheelZoomRate(1/200);
+        map.scrollZoom.enable();
+        map.touchZoomRotate.enable();
+        toggleButton.dataset.zoomEnabled = 'true';
+        toggleText.textContent = 'Disable Zoom';
+        toggleButton.classList.remove('bg-white', 'hover:bg-gray-100', 'text-gray-800');
+        toggleButton.classList.add('bg-blue-500', 'hover:bg-blue-600', 'text-white');
+      }
     });
   }
 
