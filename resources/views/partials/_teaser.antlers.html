@@ -6,6 +6,11 @@
     {{ elseif seo_image }}
       <img class="mb-6 w-full rounded-sm" src="{{ glide:seo_image width='328' height='373' fit='crop_focal' }}"
         width="328" height="373" alt="{{ main_image.alt }}" loading="lazy" />
+    {{ else }}
+      {{ image_gallery }}
+        <img class="mb-6 w-full rounded-sm" src="{{ glide:url width='328' height='373' fit='crop_focal' }}" width="328"
+          height="373" alt="{{ url.alt }}" loading="lazy" />
+      {{ /image_gallery }}
     {{ /if }}
   {{ else }}
     {{ if main_image }}
@@ -16,7 +21,7 @@
         width="445" height="280" alt="{{ main_image.alt }}" loading="lazy" />
     {{ /if }}
   {{ /if }}
-  <h3 class="teaser-heading mb-2.5 text-xl font-medium">
+  <h3 class="teaser-heading mb-2.5 text-xl font-medium ">
     <a class="before:absolute before:inset-0" href="{{ url }}">
       {{ title }}
     </a>

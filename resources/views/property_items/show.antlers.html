@@ -76,44 +76,56 @@
       </div>
 
 
-      <div
-        class="col-start-1 col-end-5 lg:col-end-10 grid grid-cols-2 md:grid-cols-3 gap-x-10 gap-y-1 bard px-8 py-8 bg-properti-lightBeige mb-16">
-        <!-- Column 1 -->
-        <div class="flex flex-col gap-2 pr-8">
-          <div class="flex items-start justify-between">
-            <div>Pris</div>
-            <div class="text-right font-semibold">{{ price | format_number(0, ',', ' ') }} kr</div>
-          </div>
-
-          <div class="flex items-start justify-between">
-
-            <div>Fellesgjeld</div>
-            <div class="text-right font-semibold">{{ joint_debt | format_number(0, ',', ' ') }} kr</div>
-          </div>
-
-          <div class="flex items-start justify-between">
-
-            <div>Omkostninger</div>
-            <div class="text-right font-semibold">{{ transaction_costs | format_number(0, ',', ' ') }} kr</div>
-          </div>
-
-          <div class="flex items-start justify-between">
-            <div class="font-semibold">Totalpris</div>
-            <div class="text-right font-bold">
-              {{ price | add:joint_debt | add:transaction_costs | format_number(0, ',', ' ') }} kr
+      <!-- Column 1 Box -->
+      <div class="col-start-1 col-end-5 lg:col-end-4 bard px-8 py-8 bg-properti-lightBeige mb-16">
+        <div class="flex flex-col gap-2">
+          {{ if price_list }}
+            {{ price_list }}
+              <div class="flex items-start justify-between">
+                <div>{{ label }}</div>
+                <div class="text-right ">{{ price | format_number(0, ',', ' ') }},-</div>
+              </div>
+            {{ /price_list }}
+          {{ else }}
+            <div class="flex items-start justify-between">
+              <div>Pris</div>
+              <div class="text-right font-semibold">{{ price | format_number(0, ',', ' ') }} kr</div>
             </div>
-          </div>
+
+            <div class="flex items-start justify-between">
+
+              <div>Fellesgjeld</div>
+              <div class="text-right font-semibold">{{ joint_debt | format_number(0, ',', ' ') }} kr</div>
+            </div>
+
+            <div class="flex items-start justify-between">
+
+              <div>Omkostninger</div>
+              <div class="text-right font-semibold">{{ transaction_costs | format_number(0, ',', ' ') }} kr</div>
+            </div>
+
+            <div class="flex items-start justify-between">
+              <div class="font-semibold">Totalpris</div>
+              <div class="text-right font-bold">
+                {{ price | add:joint_debt | add:transaction_costs | format_number(0, ',', ' ') }} kr
+              </div>
+            </div>
 
 
-          <div class="flex items-start justify-between">
+            <div class="flex items-start justify-between">
 
-            <div>Felleskostnader</div>
-            <div class="text-right font-semibold">{{ community_costs | format_number(0, ',', ' ') }} kr</div>
-          </div>
+              <div>Felleskostnader</div>
+              <div class="text-right font-semibold">{{ community_costs | format_number(0, ',', ' ') }} kr</div>
+            </div>
+          {{ /if }}
         </div>
+      </div>
 
+      <!-- Columns 2 & 3 Box -->
+      <div
+        class="col-start-1 col-end-5 lg:col-start-4 lg:col-end-10 grid grid-cols-2 gap-x-10 gap-y-1 bard px-8 py-8 bg-properti-lightBeige mb-16">
         <!-- Column 2 -->
-        <div class="flex flex-col gap-2 px-8">
+        <div class="flex flex-col gap-2 pr-5">
 
           <div class="flex items-start justify-between">
 
@@ -145,7 +157,7 @@
         </div>
 
         <!-- Column 3 -->
-        <div class="flex flex-col gap-2 px-8">
+        <div class="flex flex-col gap-2 pl-5">
           <div class="flex items-start justify-between">
 
             <div>Etasje</div>
@@ -254,13 +266,15 @@
             {{ partial:button :label="button_label" :link="button_link" background="light" size="small" :detail="detail" width="full" }}
           </div>
           <div>
-            <div id="map{{ index }}" data-address="{{ settings:address }}"
-              class="map text-da h-[200px] w-full bg-light_background md:h-[235px] mb-4"></div>
-            <div class="bard mb-4 px-4">
-              <p>
-                {{ settings:address }}
-              </p>
-            </div>
+            {{ if settings:address }}
+              <div id="map{{ index }}" data-address="{{ settings:address }}"
+                class="map text-da h-[200px] w-full bg-light_background md:h-[235px] mb-4"></div>
+              <div class="bard mb-4 px-4">
+                <p>
+                  {{ settings:address }}
+                </p>
+              </div>
+            {{ /if }}
             {{ if settings:address }}
               <div class="px-4">
                 {{ partial:button :label="'Google maps'" :link="" background="light" :detail="detail" }}
@@ -284,20 +298,27 @@
             {{ /contacts }}
           </div>
         {{ else }}
-          <div class="col-start-1 col-end-5 lg:col-end-7 grid grid-cols-6 gap-5">
-            {{ contacts }}
-              <div class="lg:col-span-3">
-                {{ partial:contact_person }}
-              </div>
-            {{ /contacts }}
-          </div>
+          {{ if contacts }}
+            <div class="col-start-1 col-end-5 lg:col-end-7 grid grid-cols-6 gap-5">
+              {{ contacts }}
+                <div class="lg:col-span-3">
+                  {{ partial:contact_person }}
+                </div>
+              {{ /contacts }}
+            </div>
+          {{ /if }}
         {{ /if }}
     </div>
     {{ /content }}
     </div>
-    <div class="col-start-1 col-end-5 lg:col-end-13 lg:container">
-      <img class="w-full" src="{{ glide:large_image width="1370" height="747" }}" alt="">
-    </div>
+    {{ if large_image }}
+      <div class="col-start-1 col-end-5 lg:col-end-13 lg:container">
+        <img class="w-full" src="{{ glide:large_image width="1370" height="747" }}" alt="">
+      </div>
+    {{ /if }}
+    {{ if items }}
+      {{ partial:modules/items_teaser }}
+    {{ /if }}
   </section>
 
   {{ once }}

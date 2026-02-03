@@ -1,0 +1,58 @@
+{{ color_scheme = switch(
+                   (color_theme == 'dark') => 'dark',
+                   (color_theme == 'light') => 'light',
+                   () => 'default') }}
+<section id="{{ type }}-{{ id }}" data-bg="{{ color_theme }}"
+  class="js-timeline bg-properti-{{ color_scheme }}-background text-properti-{{ color_scheme }}-text {{ if color_theme != 'default' }} rounded py-8 lg:py-24 {{ /if }} mb-8 px-4 lg:mb-16 lg:px-0">
+  <div class="lg:container px-4 lg:px-0">
+    <div class="grid grid-cols-4 lg:grid-cols-12 gap-x-5 ">
+      <div class="col-start-1 col-end-5 lg:col-end-13 mb-8 grid-cols-4 grid lg:grid-cols-12">
+        <div class="flex items-center justify-between w-full mb-7">
+          <h2 class="font-bold">{{ heading }}</h2>
+        </div>
+        <hr
+          class="col-start-1 col-end-5 lg:col-end-13 mb-8 lg:mb-12 {{if color_theme == "light"}} bg-properti-black {{elseif color_theme == "dark"}} bg-properti-white {{else}} bg-properti-black {{/if}}">
+
+        <div class="col-start-1 col-end-5 lg:col-end-6 bard">
+          {{ lead_text }}
+        </div>
+        <div class="col-start-1 col-end-5 lg:col-start-8 lg:col-end-13">
+          {{ information }}
+        </div>
+
+        {{#
+          <div class="col-start-1 col-end-5 lg:col-end-3 buttons mb-8 lg:mb-0">
+            {{ detail = "" }}
+            {{ if color_theme == "default" }}
+              {{ detail = "text-properti-default-detail group-hover:text-properti-light-detail" }}
+            {{ elseif color_theme == "light" }}
+              {{ detail = "text-properti-light-detail group-hover:text-properti-dark-detail" }}
+            {{ elseif color_theme == "dark" }}
+              {{ detail = "text-properti-dark-detail group-hover:text-properti-light-detail" }}
+            {{ /if }}
+            {{ if button_label }}
+              {{ partial:button :label="button_label" :link="button_link" :detail="detail" }}
+            {{ /if }}
+          </div>
+        #}}
+        <div class="grid-cols-1 grid lg:grid-cols-3 col-start-1 col-end-5 lg:col-end-13 gap-5 pt-12">
+          {{ if items }}
+            {{ items }}
+              <div class=" col-span-1">
+                {{ partial:partials/item_teaser_card tall_image="false" }}
+              </div>
+            {{ /items }}
+        </div>
+        {{ else }}
+          <div class=" w-full">
+            {{ collection:property_items }}
+              <div class="swiper-slide">
+                {{ partial:partials/item_teaser_card tall_image="false" }}
+              </div>
+            {{ /collection:property_items }}
+          </div>
+        {{ /if }}
+      </div>
+    </div>
+  </div>
+</section>
