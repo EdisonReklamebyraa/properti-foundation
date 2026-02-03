@@ -22,7 +22,7 @@
         <div class="flex flex-col">
           {{ map_points }}
             <div data-id="{{ title | slugify | replace('-', '_') }}" data-address="{{ address }}"
-              data-title="{{ title }}" class="enhancedMap__address group flex py-4 flex-col cursor-pointer gap-4 border-b 
+              data-title="{{ title }}" {{ if is_default_start }}data-default-start="true"{{ /if }} class="enhancedMap__address group flex py-4 flex-col cursor-pointer gap-4 border-b 
       {{ if color_theme == 'default' }}
         border-b-properti-{{color_scheme}}-detail hover:bg-properti-{{color_scheme}}-detail/10
       {{ elseif color_theme == 'light' }}

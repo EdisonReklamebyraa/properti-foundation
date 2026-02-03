@@ -58,7 +58,24 @@ class EnhancedMap {
         coordinates.extend([parseFloat(address[1]), parseFloat(address[0])]);
       }
     }
-    this.defaultMap(map, coordinates);
+
+    // Check if there's a default starting point
+    const defaultStart = container.querySelector('.enhancedMap__address[data-default-start="true"]');
+    if (defaultStart) {
+      // Fly to the default starting point
+      if (this.checkString(defaultStart.dataset.address)) {
+        this.geoCode(defaultStart.dataset.address).then(coords => {
+          this.flyToAddress(coords, defaultStart, map);
+        });
+      } else {
+        let address = defaultStart.dataset.address.replace('"', '').split(',');
+        let coordinate = [parseFloat(address[1]), parseFloat(address[0])];
+        this.flyToAddress(coordinate, defaultStart, map);
+      }
+    } else {
+      // Default behavior: fit all bounds
+      this.defaultMap(map, coordinates);
+    }
   }
 
   // setActiveBackground() {
