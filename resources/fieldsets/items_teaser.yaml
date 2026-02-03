@@ -1,0 +1,31 @@
+title: 'Items Teaser'
+fields:
+  -
+    handle: heading
+    field:
+      type: text
+      display: Heading
+  -
+    handle: lead_text
+    field:
+      type: textarea
+      display: 'Lead Text'
+  -
+    handle: information
+    field:
+      buttons:
+        - bold
+        - italic
+        - unorderedlist
+        - orderedlist
+        - anchor
+      remove_empty_nodes: false
+      type: bard
+      display: Information
+  -
+    handle: items
+    field:
+      collections:
+        - property_items
+      type: entries
+      display: Items

@@ -1,0 +1,55 @@
+<div class="relative">
+  {{ if tall_image == "true" }}
+    {{ if main_image }}
+      <img class="mb-6 w-full rounded-sm" src="{{ glide:main_image width='328' height='373' fit='crop_focal' }}"
+        width="328" height="373" alt="{{ main_image.alt }}" loading="lazy" />
+    {{ elseif seo_image }}
+      <img class="mb-6 w-full rounded-sm" src="{{ glide:seo_image width='328' height='373' fit='crop_focal' }}"
+        width="328" height="373" alt="{{ main_image.alt }}" loading="lazy" />
+    {{ else }}
+      {{ image_gallery[0] }}
+        <img class="mb-6 w-full rounded-sm" src="{{ glide:url width='328' height='373' fit='crop_focal' }}" width="328"
+          height="373" alt="{{ url.alt }}" loading="lazy" />
+      {{ /image_gallery[0] }}
+    {{ /if }}
+  {{ else }}
+    {{ if main_image }}
+      <img class="mb-6 w-full rounded-sm" src="{{ glide:main_image width='445' height='280' fit='crop_focal' }}"
+        width="445" height="280" alt="{{ main_image.alt }}" loading="lazy" />
+    {{ elseif seo_image }}
+      <img class="mb-6 w-full rounded-sm" src="{{ glide:seo_image width='445' height='280' fit='crop_focal' }}"
+        width="445" height="280" alt="{{ main_image.alt }}" loading="lazy" />
+    {{ else }}
+      {{ image_gallery[0] }}
+        <img class="mb-6 w-full rounded-sm" src="{{ glide:url width='445' height='280' fit='crop_focal' }}" width='445'
+          height='280' alt="{{ url.alt }}" loading="lazy" />
+      {{ /image_gallery[0] }}
+    {{ /if }}
+  {{ /if }}
+  <h3 class="teaser-heading mb-2.5 text-xl font-medium {{if price}} border-b border-black pb-3{{/if}}">
+    <a class="before:absolute before:inset-0" href="{{ url }}">
+      {{ title }}
+    </a>
+  </h3>
+  {{ if summary }}
+    <div class="mb-4 line-clamp-4">{{ summary }}</div>
+  {{ elseif price }}
+    <div class="flex  justify-between">
+      <div>
+        Pris {{ price | format_number(0, ',', ' ') }}
+      </div>
+      <div class="flex gap-6">
+        {{ if usable_area_sqm }}
+          <div>
+            BRA {{ usable_area_sqm }} m2
+          </div>
+        {{ /if }}
+        {{ if bedrooms }}
+          <div>
+            Soverom {{ bedrooms }}
+          </div>
+        {{ /if }}
+      </div>
+    </div>
+  {{ /if }}
+</div>
