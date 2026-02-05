@@ -5,6 +5,7 @@ fields:
     field: color_theme.color_theme
     config:
       default: default
+      width: 33
   -
     handle: border_top
     field:
@@ -12,6 +13,7 @@ fields:
       display: 'Border Top?'
       if:
         color_theme: 'equals default'
+      width: 33
   -
     import: toggle_lightbox
   -
@@ -49,3 +51,8 @@ fields:
               fields:
                 -
                   import: quote_block
+            image_collage:
+              display: 'Image Collage'
+              fields:
+                -
+                  import: image_collage

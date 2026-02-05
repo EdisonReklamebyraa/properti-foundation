@@ -10,18 +10,30 @@
                    () => 'default') }}
   <section data-bg="{{ color_theme }}">
     <div class=" grid grid-cols-4 lg:grid-cols-12 gap-x-5 lg:container">
-      <hr class="col-start-1 col-end-5 lg:col-end-13 mb-2.5">
-      <div class="col-start-1 col-end-5 lg:col-end-4 mb-2.5">
+      {{ if type == "plot" }}
+        <hr class="col-start-1 col-end-5 lg:col-end-13 ">
+      {{ /if }}
+      <div class="col-start-1 col-end-5 lg:col-end-4 {{if type == "plot" }}  py-2.5 {{/if}}">
         <h1>{{ title }}</h1>
+        {{ unless type == "plot" }}
+          <div class=" text-4xl font-light">
+            {{ type }}
+          </div>
+        {{ /unless }}
       </div>
-      <div class="col-start-1 col-end-5 lg:col-start-10 lg:col-end-13 ">
-        <div class="lead-bard flex gap-10">
-          <p>Pris:</p>
-          <p>{{ price | format_number(0, ',', ' ') }} kr</p>
+      {{ if type == "plot" }}
+        <div class="col-start-1 col-end-5 lg:col-start-10 lg:col-end-13 flex justify-end items-center  ">
+          <div class="lead-bard flex gap-10 ">
+            <p>Pris:</p>
+            <p>{{ price | format_number(0, ',', ' ') }} kr</p>
+          </div>
         </div>
-      </div>
-      <hr class="col-start-1 col-end-5 lg:col-end-13 mb-6">
-
+        <hr class="col-start-1 col-end-5 lg:col-end-13 mb-6">
+      {{ else }}
+        <div class="col-start-1 col-end-5 lg:col-start-8 lg:col-end-13 flex justify-end items-center bard lg:mb-18">
+          {{ description }}
+        </div>
+      {{ /if }}
       <div class="col-start-1 col-end-5 lg:col-end-13 mb-5">
         <div class="relative">
           {{ if image_gallery }}
@@ -77,7 +89,7 @@
 
 
       <!-- Column 1 Box -->
-      <div class="col-start-1 col-end-5 lg:col-end-4 bard px-8 py-8 bg-properti-lightBeige mb-16">
+      <div class="col-start-1 col-end-5 lg:col-end-4 bard px-8 py-8 bg-properti-lightBlue mb-16">
         <div class="flex flex-col gap-2">
           {{ if price_list }}
             {{ price_list }}
@@ -123,7 +135,7 @@
 
       <!-- Columns 2 & 3 Box -->
       <div
-        class="col-start-1 col-end-5 lg:col-start-4 lg:col-end-10 grid grid-cols-2 gap-x-10 gap-y-1 bard px-8 py-8 bg-properti-lightBeige mb-16">
+        class="col-start-1 col-end-5 lg:col-start-4 lg:col-end-10 grid grid-cols-2 gap-x-10 gap-y-1 bard px-8 py-8 bg-properti-lightBlue mb-16">
         <!-- Column 2 -->
         <div class="flex flex-col gap-2 pr-5">
 
@@ -193,31 +205,43 @@
       </div>
 
       <div class=" col-start-1 col-end-5 lg:col-start-10 lg:col-end-13 mb-16
-    bg-properti-darkGreen text-white px-16 py-14 ">
+    bg-properti-{{ color_scheme }}-background text-properti-{{ color_scheme }}-text px-16 py-14 ">
         <ul class="flex flex-col gap-1 bard">
-          <li class="flex items-center gap-5">
+          <li class="flex items-center gap-5 text-properti-{{ color_scheme }}-text">
             {{ if downloadable }}
-              {{ svg:download-icon }}
+              <div class="text-properti-{{ color_scheme }}-detail">
+                {{ svg:download-icon }}
+              </div>
             {{ else }}
-              {{ svg:external-link }}
+              <div class="text-properti-{{ color_scheme }}-detail">
+                {{ svg:external-link }}
+              </div>
             {{ /if }}
             <a href=""> Se Prisliste</a>
           </li>
-          <li class="flex items-center gap-5">
+          <li class="flex items-center gap-5 text-properti-{{ color_scheme }}-text">
             {{ if downloadable }}
-              {{ svg:download-icon }}
+              <div class="text-properti-{{ color_scheme }}-detail">
+                {{ svg:download-icon }}
+              </div>
             {{ else }}
-              {{ svg:external-link }}
+              <div class="text-properti-{{ color_scheme }}-detail">
+                {{ svg:external-link }}
+              </div>
             {{ /if }}
-            Se Prisliste
+            <a href=""> Se Prisliste</a>
           </li>
-          <li class="flex items-center gap-5">
+          <li class="flex items-center gap-5 text-properti-{{ color_scheme }}-text">
             {{ if downloadable }}
-              {{ svg:download-icon }}
+              <div class="text-properti-{{ color_scheme }}-detail">
+                {{ svg:download-icon }}
+              </div>
             {{ else }}
-              {{ svg:external-link }}
+              <div class="text-properti-{{ color_scheme }}-detail">
+                {{ svg:external-link }}
+              </div>
             {{ /if }}
-            Se Prisliste
+            <a href=""> Se Prisliste</a>
           </li>
         </ul>
       </div>
@@ -225,7 +249,7 @@
 
     <div class="grid grid-cols-4 lg:grid-cols-12 gap-x-5 lg:container lg:mb-40 ">
       <div
-        class="col-start-1 row-span-2  col-end-5 lg:col-start-10 lg:col-end-13 bg-properti-lightBeige px-5 mb-20 py-10">
+        class="col-start-1 row-span-2  col-end-5 lg:col-start-10 lg:col-end-13 bg-properti-lightBlue px-5 mb-20 py-10">
         {{ viewing_details }}
           <div class="px-4">
             <p class="font-bold mb-1">{{ heading }}</p>
@@ -316,8 +340,12 @@
         <img class="w-full" src="{{ glide:large_image width="1370" height="747" }}" alt="">
       </div>
     {{ /if }}
-    {{ if items }}
-      {{ partial:modules/items_teaser }}
+    {{ if list }}
+      {{ list }}
+        {{ if items }}
+          {{ partial:modules/items_teaser }}
+        {{ /if }}
+      {{ /list }}
     {{ /if }}
   </section>
 

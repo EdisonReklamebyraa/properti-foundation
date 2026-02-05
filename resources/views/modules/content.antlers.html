@@ -38,6 +38,10 @@
         {{ partial:fact_box }}
       {{ elseif quote }}
         {{ partial:quote_block }}
+      {{ elseif type == "image_collage" }}
+        <div class="col-start-1 col-end-5 lg:col-end-13">
+          {{ partial:modules/image_collage }}
+        </div>
       {{ /if }}
     {{ /content }}
 
