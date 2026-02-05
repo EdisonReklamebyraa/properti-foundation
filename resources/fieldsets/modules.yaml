@@ -110,3 +110,8 @@ fields:
               fields:
                 -
                   import: cta_box
+            items_teaser:
+              display: 'Items Teaser'
+              fields:
+                -
+                  import: items_teaser

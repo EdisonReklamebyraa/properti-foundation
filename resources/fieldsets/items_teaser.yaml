@@ -1,6 +1,8 @@
 title: 'Items Teaser'
 fields:
   -
+    import: color_theme
+  -
     handle: heading
     field:
       type: text
