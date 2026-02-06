@@ -115,3 +115,8 @@ fields:
               fields:
                 -
                   import: items_teaser
+            split_content_center_image:
+              display: 'Split Content Center Image'
+              fields:
+                -
+                  import: split_content_center_image

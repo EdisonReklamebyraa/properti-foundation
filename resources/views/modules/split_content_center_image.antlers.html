@@ -1,0 +1,49 @@
+{{ detail = "" }}
+{{ if color_theme == "default" }}
+  {{ detail = "text-properti-default-detail group-hover:text-properti-light-detail" }}
+{{ elseif color_theme == "light" }}
+  {{ detail = "text-properti-light-detail group-hover:text-properti-dark-detail" }}
+{{ elseif color_theme == "dark" }}
+  {{ detail = "text-properti-dark-detail group-hover:text-properti-light-detail" }}
+{{ /if }}
+{{ color_scheme = switch(
+                   (color_theme == 'dark') => 'dark',
+                   (color_theme == 'light') => 'light',
+                   () => 'default') }}
+<section id="{{ type }}-{{ id }}" data-bg="{{ color_theme }}"
+  class=" bg-properti-{{ color_scheme }}-background text-properti-{{ color_scheme }}-text {{ if color_theme != 'default' }} rounded py-8 lg:py-24 {{ /if }} mb-8 px-4 lg:mb-16 lg:px-0">
+  <div class="lg:container">
+    <hr class="{{if color_theme == "default"}} bg-properti-black mb-8 {{else}} hidden {{/if}} ">
+    <div class="lg:container px-4 lg:px-0 grid grid-cols-4 lg:grid-cols-12 grid-flow-dense  h-auto items-stretch">
+      <div
+        class="splitContent flex flex-col mb-8 lg:m-0
+             {{ if not text_content }} self-stretch h-full justify-between  {{ else }} self-start {{ /if }} lg:col-start-1 lg:col-end-4 col-start-1 col-end-5">
+        {{ if heading }}
+          <h2 class="mb-4 lg:mb-7.5 font-bold">{{ heading }}</h2>
+        {{ /if }}
+        {{ if buttons }}
+          <div class="{{ if text_content }} mt-8 {{ else }} mt-0 mb-8 lg:mb-0 {{ /if }} flex flex-col gap-4">
+            {{ buttons }}
+              {{ partial:button :label="button_label" :link="button_link" :detail="detail" }}
+            {{ /buttons }}
+          </div>
+        {{ /if }}
+      </div>
+      <div
+        class="splitContentImage self-stretch h-full min-h-[450px] max-h-[815px] col-start-1 col-end-5 lg:col-start-4 lg:col-end-8 rounded-sm">
+
+        <a class="w-full h-full {{if enable_lightbox }} cursor-zoom-in {{/if}} "
+          {{if enable_lightbox }} data-caption="{{ alt ?? caption }}" data-fslightbox="gallery"
+      href="{{ image }} {{/if}}">
+          <img class="w-full h-full object-contain rounded-sm"
+            src="{{ glide:image width='469' height='500' fit='crop_focal' }}" alt="{{ asset:alt }}">
+        </a>
+      </div>
+      {{ if text_content }}
+        <div class="bard lg:col-start-9 lg:col-end-13">
+          {{ text_content }}
+        </div>
+      {{ /if }}
+    </div>
+  </div>
+</section>
