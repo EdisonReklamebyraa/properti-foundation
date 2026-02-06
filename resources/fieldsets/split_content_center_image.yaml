@@ -1,0 +1,43 @@
+title: 'Split Content Center Image'
+fields:
+  -
+    import: color_theme
+  -
+    handle: heading
+    field:
+      type: text
+      display: Heading
+  -
+    handle: buttons
+    field:
+      type: replicator
+      display: Buttons
+      sets:
+        new_set_group:
+          display: 'New Set Group'
+          sets:
+            item:
+              display: Item
+              fields:
+                -
+                  import: button
+  -
+    handle: image
+    field:
+      max_files: 1
+      container: assets
+      type: assets
+      display: Image
+  -
+    handle: text_content
+    field:
+      buttons:
+        - bold
+        - italic
+        - unorderedlist
+        - orderedlist
+        - quote
+        - anchor
+      remove_empty_nodes: false
+      type: bard
+      display: 'Text Content'

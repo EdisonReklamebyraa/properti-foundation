@@ -8,6 +8,7 @@ fields:
     field:
       type: toggle
       display: 'Flip Content'
+      width: 50
   -
     handle: heading
     field:
