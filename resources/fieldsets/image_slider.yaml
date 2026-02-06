@@ -8,6 +8,8 @@ fields:
       type: text
       display: Heading
   -
+    import: button
+  -
     handle: summary
     field:
       remove_empty_nodes: false

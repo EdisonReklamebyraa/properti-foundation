@@ -287,10 +287,10 @@
           </div>
 
           <div class="mb-15 ">
-            {{ partial:button :label="button_label" :link="button_link" background="light" size="small" :detail="detail" width="full" }}
+            {{ partial:button :label="button_label" :link="button_link" color_theme="light" background="light" size="small" :detail="detail" width="full" }}
           </div>
-          <div>
-            {{ if settings:address }}
+          {{ if settings:address }}
+            <div>
               <div id="map{{ index }}" data-address="{{ settings:address }}"
                 class="map text-da h-[200px] w-full bg-light_background md:h-[235px] mb-4"></div>
               <div class="bard mb-4 px-4">
@@ -298,41 +298,41 @@
                   {{ settings:address }}
                 </p>
               </div>
-            {{ /if }}
-            {{ if settings:address }}
-              <div class="px-4">
-                {{ partial:button :label="'Google maps'" :link="" background="light" :detail="detail" }}
-              </div>
-            {{ /if }}
-          </div>
-        {{ /viewing_details }}
+          {{ /if }}
+          {{ if settings:address }}
+            <div class="px-4">
+              {{ partial:button :label="'Google maps'" :link="" background="light" color_theme="light" :detail="detail" }}
+            </div>
       </div>
-      {{ content }}
-        <div class="col-start-1 col-end-5 row-start-1 lg:col-end-8 border-t">
-          <h2 class="my-8 text-balance">{{ heading }}</h2>
-          <div class="bard mb-20">
-            {{ text_content }}
-          </div>
+      {{ /if }}
+      {{ /viewing_details }}
+    </div>
+    {{ content }}
+      <div class="col-start-1 col-end-5 row-start-1 lg:col-end-8 border-t">
+        <h2 class="my-8 text-balance">{{ heading }}</h2>
+        <div class="bard mb-20">
+          {{ text_content }}
         </div>
-        {{ contacts_count = { contacts | count } }}
-        {{ if contacts_count == 1 }}
-          <div class="col-start-1 col-end-5 lg:col-end-7 grid grid-cols-4 lg:grid-cols-7 gap-5">
+      </div>
+      {{ contacts_count = { contacts | count } }}
+      {{ if contacts_count == 1 }}
+        <div class="col-start-1 col-end-5 lg:col-end-7 grid grid-cols-4 lg:grid-cols-7 gap-5">
+          {{ contacts }}
+            {{ partial:contact_person layout="single-contact-property" }}
+          {{ /contacts }}
+        </div>
+      {{ else }}
+        {{ if contacts }}
+          <div class="col-start-1 col-end-5 lg:col-end-7 grid grid-cols-6 gap-5">
             {{ contacts }}
-              {{ partial:contact_person layout="single-contact-property" }}
+              <div class="lg:col-span-3">
+                {{ partial:contact_person }}
+              </div>
             {{ /contacts }}
           </div>
-        {{ else }}
-          {{ if contacts }}
-            <div class="col-start-1 col-end-5 lg:col-end-7 grid grid-cols-6 gap-5">
-              {{ contacts }}
-                <div class="lg:col-span-3">
-                  {{ partial:contact_person }}
-                </div>
-              {{ /contacts }}
-            </div>
-          {{ /if }}
         {{ /if }}
-    </div>
+      {{ /if }}
+      </div>
     {{ /content }}
     </div>
     {{ if large_image }}
