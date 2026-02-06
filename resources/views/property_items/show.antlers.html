@@ -254,12 +254,13 @@
           <div class="px-4">
             <p class="font-bold mb-1">{{ heading }}</p>
             <p class="mb-1 first-letter:uppercase">{{ date iso_format="dddd D MMMM" }}</p>
-            <div class="flex gap-1 mb-4">
-              <p>{{ from_time }}</p>
-              -
-              <p>{{ to_time }}</p>
-            </div>
-
+            {{ if from_time }}
+              <div class="flex gap-1 mb-4">
+                <p>{{ from_time }}</p>
+                -
+                <p>{{ to_time }}</p>
+              </div>
+            {{ /if }}
             <div class="mb-12">
               <p class="mb-1">Legg til i kalender</p>
               <div class="flex gap-1 text-lg text-properti-{{ color_scheme }}-detail">
@@ -285,10 +286,11 @@
               </div>
             </div>
           </div>
-
-          <div class="mb-15 ">
-            {{ partial:button :label="button_label" :link="button_link" color_theme="light" background="light" size="small" :detail="detail" width="full" }}
-          </div>
+          {{ if button_label }}
+            <div class="mb-15 ">
+              {{ partial:button :label="button_label" :link="button_link" color_theme="light" background="light" size="small" :detail="detail" width="full" }}
+            </div>
+          {{ /if }}
           {{ if settings:address }}
             <div>
               <div id="map{{ index }}" data-address="{{ settings:address }}"
