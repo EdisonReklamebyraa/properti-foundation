@@ -1,6 +1,7 @@
 import ContentMediaSwiper from "./modules/ContentMediaSwiper";
 import SplitContentImageResizer from "./modules/SplitContentImageResizer";
 import ArticleTeaserSwiper from "./modules/ArticleTeaserSwiper";
+import ItemTeaserSwiper from "./modules/ItemTeaserSwiper";
 import Accordion from "./modules/Accordion";
 import Timeline from "./modules/Timeline";
 import FormHandler from "./modules/FormHandler";
@@ -23,6 +24,7 @@ window.addEventListener("DOMContentLoaded", () => {
   new ContentMediaSwiper();
   new SplitContentImageResizer();
   new ArticleTeaserSwiper();
+  new ItemTeaserSwiper();
   new Accordion();
   new FormHandler();
   new SunPath();

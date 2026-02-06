@@ -8,10 +8,22 @@ fields:
       type: text
       display: Heading
   -
+    handle: display_type
+    field:
+      type: select
+      display: 'Display Type'
+      default: swiper
+      options:
+        swiper: Swiper
+        list: 'Grid List'
+      instructions: 'Choose how to display the items - as a swiper carousel or as a 3-column grid'
+  -
     handle: lead_text
     field:
       type: textarea
       display: 'Lead Text'
+      if:
+        display_type: 'equals list'
   -
     handle: information
     field:
@@ -24,6 +36,10 @@ fields:
       remove_empty_nodes: false
       type: bard
       display: Information
+      if:
+        display_type: 'equals list'
+  -
+    import: button
   -
     handle: items
     field:
@@ -31,3 +47,4 @@ fields:
         - property_items
       type: entries
       display: Items
+      instructions: 'If none are selected, all will be shown'
