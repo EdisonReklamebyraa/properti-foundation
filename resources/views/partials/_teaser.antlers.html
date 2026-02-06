@@ -7,10 +7,10 @@
       <img class="mb-6 w-full rounded-sm" src="{{ glide:seo_image width='328' height='373' fit='crop_focal' }}"
         width="328" height="373" alt="{{ main_image.alt }}" loading="lazy" />
     {{ else }}
-      {{ image_gallery }}
-        <img class="mb-6 w-full rounded-sm" src="{{ glide:url width='328' height='373' fit='crop_focal' }}" width="328"
-          height="373" alt="{{ url.alt }}" loading="lazy" />
-      {{ /image_gallery }}
+      {{ image_gallery[0] }}
+        <img class="mb-6 w-full rounded-sm" src="{{ glide:url width='328' height='373' fit='crop_focal' }}" width='328'
+          height='373' alt="{{ url.alt }}" loading="lazy" />
+      {{ /image_gallery[0] }}
     {{ /if }}
   {{ else }}
     {{ if main_image }}
@@ -19,6 +19,11 @@
     {{ elseif seo_image }}
       <img class="mb-6 w-full rounded-sm" src="{{ glide:seo_image width='445' height='280' fit='crop_focal' }}"
         width="445" height="280" alt="{{ main_image.alt }}" loading="lazy" />
+    {{ else }}
+      {{ image_gallery[0] }}
+        <img class="mb-6 w-full rounded-sm" src="{{ glide:url width='445' height='280' fit='crop_focal' }}" width='445'
+          height='280' alt="{{ url.alt }}" loading="lazy" />
+      {{ /image_gallery[0] }}
     {{ /if }}
   {{ /if }}
   <h3 class="teaser-heading mb-2.5 text-xl font-medium ">
