@@ -2,7 +2,7 @@
                    (color_theme == 'dark') => 'dark',
                    (color_theme == 'light') => 'light',
                    () => 'default') }}
-<section id="{{ type }}-{{ id }}" data-bg="{{ color_theme }}"
+<section id="{{ type }}-{{ id }}" data-bg="{{ color_theme }}" data-map-zoom="{{ map_zoom ?? 5 }}"
   class="enhancedMap  bg-properti-{{ color_scheme }}-background text-properti-{{ color_scheme }}-text {{ if color_theme != 'default' }} rounded py-8 lg:py-24 {{ /if }} mb-8 px-4 lg:mb-16 lg:px-0 ">
   <div class="lg:container">
     <hr class="mb-8">
