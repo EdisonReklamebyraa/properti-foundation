@@ -331,3 +331,7 @@ h4 {
     opacity 0.2s ease-in,
     margin-top 0.2s ease-in;
 }
+
+body:has(> main > .hero-main:first-child) {
+  margin-top: 0px;
+}
