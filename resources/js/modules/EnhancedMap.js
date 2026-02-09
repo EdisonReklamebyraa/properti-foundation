@@ -4,11 +4,12 @@ class EnhancedMap {
     this.apiKey = "pk.eyJ1IjoicjhlZGdlIiwiYSI6ImNsOWoydXFscDBkMHUzb3Q1Y2UzcmJxODQifQ.po1JQCpZYtVJfaHfXFxluw";
 
     this.mapContainer.forEach((container) => {
+      let mapZoom = parseInt(container.dataset.mapZoom) || 5;
       let map = this.init(container);
       let coordinates = new mapboxgl.LngLatBounds();
-      this.addMarker(container, map, coordinates);
-      this.toggleAddress(container, map, coordinates);
-      this.toggleMarkers(container, map, coordinates);
+      this.addMarker(container, map, coordinates, mapZoom);
+      this.toggleAddress(container, map, coordinates, mapZoom);
+      this.toggleMarkers(container, map, coordinates, mapZoom);
       this.setupZoomToggle(container, map);
       // this.setActiveBackground();
       map.on("load", () => {
@@ -33,7 +34,7 @@ class EnhancedMap {
     return initMap;
   }
 
-  async addMarker(container, map, coordinates) {
+  async addMarker(container, map, coordinates, mapZoom) {
     let addresses = container.querySelectorAll(".enhancedMap__address");
     let marker;
     for (const addressEl of addresses) {
@@ -76,8 +77,8 @@ class EnhancedMap {
         this.flyToAddress(coordinate, defaultStart, map);
       }
     } else {
-      // Default behavior: fit all bounds
-      this.defaultMap(map, coordinates);
+      // Default behavior: fit all bounds with configured zoom
+      this.defaultMap(map, coordinates, mapZoom);
     }
   }
 
@@ -91,7 +92,7 @@ class EnhancedMap {
   //   });
   // }
 
-  toggleAddress(container, map, coordinates) {
+  toggleAddress(container, map, coordinates, mapZoom) {
     const elements = container.querySelectorAll(".enhancedMap__address");
 
     elements.forEach((element) => {
@@ -104,7 +105,7 @@ class EnhancedMap {
           element.classList.remove("is-active");
           this.animateDetailsSection(element, false);
           this.revealFacts("empty", container);
-          this.defaultMap(map, coordinates);
+          this.defaultMap(map, coordinates, mapZoom);
           return;
         }
 
@@ -143,7 +144,7 @@ class EnhancedMap {
     });
   }
 
-  toggleMarkers(container, map, coordinates) {
+  toggleMarkers(container, map, coordinates, mapZoom) {
     const mapEl = container.querySelector(".enhancedMap__map #map");
 
     mapEl.addEventListener("click", async (ev) => {
@@ -164,7 +165,7 @@ class EnhancedMap {
           this.animateDetailsSection(el, false);
         });
         this.revealFacts("empty", container);
-        this.defaultMap(map, coordinates);
+        this.defaultMap(map, coordinates, mapZoom);
         return;
       }
 
@@ -316,7 +317,7 @@ class EnhancedMap {
     }
   }
 
-  defaultMap(map, coordinates) {
+  defaultMap(map, coordinates, mapZoom) {
     document.querySelectorAll(".marker").forEach((mark) => {
       mark.classList.remove("active");
     });
@@ -324,6 +325,7 @@ class EnhancedMap {
       padding: 50,
       linear: false,
       speed: 2,
+      maxZoom: mapZoom,
     });
   }
 
