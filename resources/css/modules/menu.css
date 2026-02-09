@@ -22,6 +22,11 @@
   pointer-events: auto;
 }
 
+.js-header:has(.main-navigation.is-open) nav:not(.main-navigation) {
+  opacity: 0;
+  pointer-events: none;
+}
+
 .main-navigation:not(.is-open) .js-drilldown {
   transform: translateY(-8px);
 }
