@@ -247,7 +247,7 @@
       </div>
     </div>
 
-    <div class="grid grid-cols-4 lg:grid-cols-12 gap-x-5 lg:container lg:mb-40 ">
+    <div class="grid grid-cols-4 lg:grid-cols-12 gap-x-5 lg:container lg:mb-10 ">
       <div
         class="col-start-1 row-span-2 h-fit  col-end-5 lg:col-start-10 lg:col-end-13 bg-properti-lightBlue px-5 mb-20 py-10">
         {{ viewing_details }}
@@ -337,6 +337,27 @@
       </div>
     {{ /content }}
     </div>
+    {{ if property_explorer:explorer }}
+      <div class="container">
+
+        {{ item_slug = slug }}
+        {{ property_explorer }}
+          {{ if heading }}
+            <h2 class="border-b font-bold pb-6 mb-10">{{ heading }}</h2>
+          {{ /if }}
+          {{ if lead_text }}
+            <div class="bard mb-15">
+              {{ lead_text }}
+            </div>
+          {{ /if }}
+          {{ explorer }}
+            {{ estate_explorer_editor }}
+              {{ partial:property_explorers/partials/explorer_map :current_slug="item_slug" }}
+            {{ /estate_explorer_editor }}
+          {{ /explorer }}
+        {{ /property_explorer }}
+      </div>
+    {{ /if }}
     {{ if large_image }}
       <div class="col-start-1 col-end-5 lg:col-end-13 lg:container">
         <img class="w-full" src="{{ glide:large_image width="1370" height="747" }}" alt="">

@@ -42,6 +42,12 @@ class estatePreview {
     const popBox = document.createElement("div");
     popBox.classList.add("preview-box");
     container.append(popBox);
+
+    // Highlight the current property item on load
+    document.querySelectorAll('[data-current="true"]').forEach((el) => {
+      el.classList.add("current");
+    });
+
     let margin = 50;
 
     if (window.matchMedia("(max-width: 600px)").matches) {
