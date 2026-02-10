@@ -207,42 +207,27 @@
       <div class=" col-start-1 col-end-5 lg:col-start-10 lg:col-end-13 mb-16
     bg-properti-{{ color_scheme }}-background text-properti-{{ color_scheme }}-text px-16 py-14 ">
         <ul class="flex flex-col gap-1 bard">
-          <li class="flex items-center gap-5 text-properti-{{ color_scheme }}-text">
-            {{ if downloadable }}
-              <div class="text-properti-{{ color_scheme }}-detail">
-                {{ svg:download-icon }}
-              </div>
-            {{ else }}
-              <div class="text-properti-{{ color_scheme }}-detail">
-                {{ svg:external-link }}
-              </div>
-            {{ /if }}
-            <a href=""> Se Prisliste</a>
-          </li>
-          <li class="flex items-center gap-5 text-properti-{{ color_scheme }}-text">
-            {{ if downloadable }}
-              <div class="text-properti-{{ color_scheme }}-detail">
-                {{ svg:download-icon }}
-              </div>
-            {{ else }}
-              <div class="text-properti-{{ color_scheme }}-detail">
-                {{ svg:external-link }}
-              </div>
-            {{ /if }}
-            <a href=""> Se Prisliste</a>
-          </li>
-          <li class="flex items-center gap-5 text-properti-{{ color_scheme }}-text">
-            {{ if downloadable }}
-              <div class="text-properti-{{ color_scheme }}-detail">
-                {{ svg:download-icon }}
-              </div>
-            {{ else }}
-              <div class="text-properti-{{ color_scheme }}-detail">
-                {{ svg:external-link }}
-              </div>
-            {{ /if }}
-            <a href=""> Se Prisliste</a>
-          </li>
+
+          {{ property_explorer }}
+            {{ explorer }}
+              {{ links }}
+                {{ is_asset = { link | starts_with:'/assets' } }}
+                {{ is_external = { link | starts_with:'http' } }}
+                <li class="flex items-center gap-5 text-properti-{{ color_scheme }}-text">
+                  <div class="text-properti-{{ color_scheme }}-detail">
+                    {{ if is_asset }}
+                      {{ svg:download-icon }}
+                    {{ else }}
+                      {{ svg:external-link }}
+                    {{ /if }}
+                  </div>
+                  <a href="{{ link }}"
+                    {{ if is_asset }}download{{ elseif is_external }}target="_blank" rel="noopener"{{ /if }}>{{ label }}</a>
+                </li>
+              {{ /links }}
+            {{ /explorer }}
+          {{ /property_explorer }}
+
         </ul>
       </div>
     </div>
