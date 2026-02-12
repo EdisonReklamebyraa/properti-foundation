@@ -207,47 +207,32 @@
       <div class=" col-start-1 col-end-5 lg:col-start-10 lg:col-end-13 mb-16
     bg-properti-{{ color_scheme }}-background text-properti-{{ color_scheme }}-text px-16 py-14 ">
         <ul class="flex flex-col gap-1 bard">
-          <li class="flex items-center gap-5 text-properti-{{ color_scheme }}-text">
-            {{ if downloadable }}
-              <div class="text-properti-{{ color_scheme }}-detail">
-                {{ svg:download-icon }}
-              </div>
-            {{ else }}
-              <div class="text-properti-{{ color_scheme }}-detail">
-                {{ svg:external-link }}
-              </div>
-            {{ /if }}
-            <a href=""> Se Prisliste</a>
-          </li>
-          <li class="flex items-center gap-5 text-properti-{{ color_scheme }}-text">
-            {{ if downloadable }}
-              <div class="text-properti-{{ color_scheme }}-detail">
-                {{ svg:download-icon }}
-              </div>
-            {{ else }}
-              <div class="text-properti-{{ color_scheme }}-detail">
-                {{ svg:external-link }}
-              </div>
-            {{ /if }}
-            <a href=""> Se Prisliste</a>
-          </li>
-          <li class="flex items-center gap-5 text-properti-{{ color_scheme }}-text">
-            {{ if downloadable }}
-              <div class="text-properti-{{ color_scheme }}-detail">
-                {{ svg:download-icon }}
-              </div>
-            {{ else }}
-              <div class="text-properti-{{ color_scheme }}-detail">
-                {{ svg:external-link }}
-              </div>
-            {{ /if }}
-            <a href=""> Se Prisliste</a>
-          </li>
+
+          {{ property_explorer }}
+            {{ explorer }}
+              {{ links }}
+                {{ is_asset = { link | starts_with:'/assets' } }}
+                {{ is_external = { link | starts_with:'http' } }}
+                <li class="flex items-center gap-5 text-properti-{{ color_scheme }}-text">
+                  <div class="text-properti-{{ color_scheme }}-detail">
+                    {{ if is_asset }}
+                      {{ svg:download-icon }}
+                    {{ else }}
+                      {{ svg:external-link }}
+                    {{ /if }}
+                  </div>
+                  <a href="{{ link }}"
+                    {{ if is_asset }}download{{ elseif is_external }}target="_blank" rel="noopener"{{ /if }}>{{ label }}</a>
+                </li>
+              {{ /links }}
+            {{ /explorer }}
+          {{ /property_explorer }}
+
         </ul>
       </div>
     </div>
 
-    <div class="grid grid-cols-4 lg:grid-cols-12 gap-x-5 lg:container lg:mb-40 ">
+    <div class="grid grid-cols-4 lg:grid-cols-12 gap-x-5 lg:container lg:mb-10 ">
       <div
         class="col-start-1 row-span-2 h-fit  col-end-5 lg:col-start-10 lg:col-end-13 bg-properti-lightBlue px-5 mb-20 py-10">
         {{ viewing_details }}
@@ -337,6 +322,27 @@
       </div>
     {{ /content }}
     </div>
+    {{ if property_explorer:explorer }}
+      <div class="container">
+
+        {{ item_slug = slug }}
+        {{ property_explorer }}
+          {{ if heading }}
+            <h2 class="border-b font-bold pb-6 mb-10">{{ heading }}</h2>
+          {{ /if }}
+          {{ if lead_text }}
+            <div class="bard mb-15">
+              {{ lead_text }}
+            </div>
+          {{ /if }}
+          {{ explorer }}
+            {{ estate_explorer_editor }}
+              {{ partial:property_explorers/partials/explorer_map :current_slug="item_slug" }}
+            {{ /estate_explorer_editor }}
+          {{ /explorer }}
+        {{ /property_explorer }}
+      </div>
+    {{ /if }}
     {{ if large_image }}
       <div class="col-start-1 col-end-5 lg:col-end-13 lg:container">
         <img class="w-full" src="{{ glide:large_image width="1370" height="747" }}" alt="">

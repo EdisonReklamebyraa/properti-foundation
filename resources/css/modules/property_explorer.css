@@ -21,6 +21,17 @@
       @apply fill-[#000000bb];
     }
   }
+  &.current {
+    & .st0 {
+      @apply fill-[#66BA39CC];
+    }
+  }
+}
+
+.explorer-embedded {
+  & .property_item_svg:not(.current) polygon {
+    @apply fill-transparent;
+  }
 }
 
 .bg-properti-default-background .property_item_row {
