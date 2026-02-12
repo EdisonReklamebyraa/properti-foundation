@@ -6,6 +6,9 @@ fields:
       container: assets
       type: assets
       display: Media
+      width: 66
+  -
+    import: image_format
   -
     handle: caption
     field:
