@@ -16,14 +16,30 @@
                 <a class="w-full h-full {{if enable_lightbox }} cursor-zoom-in {{/if}}"
                   {{if enable_lightbox }} data-caption="{{ alt ?? caption }}" data-fslightbox="gallery"
           href="{{ url }} {{/if}}">
-                  <img class="h-full w-full" src="{{ glide:url height="500" width="560" fit="crop_focal" }}
+                  {{ if format == "crop" }}
+                    <img class="h-full w-full rounded-sm" src="{{ glide:url height="500" width="560" fit="crop_focal" }}
                 " alt="" />
+                  {{ elseif format == "square" }}
+                    <img class="h-full w-full rounded-sm" src="{{ glide:url height="560" width="560" fit="crop_focal" }}
+                " alt="" />
+                  {{ elseif format == "landscape" }}
+                    <img class="h-full w-full rounded-sm" src="{{ glide:url height="315" width="560" fit="crop_focal" }}
+                " alt="" />
+                  {{ elseif format == "portrait" }}
+                    <img class="h-full w-full rounded-sm" src="{{ glide:url height="700" width="560" fit="crop_focal" }}
+                " alt="" />
+                  {{ elseif format == "no_crop" }}
+                    <img class="h-full w-full rounded-sm" src="{{ url }}
+                " alt="" />
+                  {{ else }}
+                    <img class="h-full w-full rounded-sm" src="{{ glide:url height="500" width="560" fit="crop_focal" }}
+                " alt="" />
+                  {{ /if }}
                 </a>
               {{ elseif media_width == "full_width" }}
                 <a class="w-full h-full {{if enable_lightbox }} cursor-zoom-in {{/if}}"
                   {{if enable_lightbox }} data-caption="{{ alt ?? caption }}" data-fslightbox="gallery"
           href="{{ url }} {{/if}}">
-
                   <img class="h-full w-full" src="{{ glide:url height="750" width="1372" fit="crop_focal" }}
                 " alt="" />
                 </a>

@@ -1,0 +1,25 @@
+title: 'Image Format'
+fields:
+  -
+    handle: format
+    field:
+      options:
+        -
+          key: no_crop
+          value: 'No crop'
+        -
+          key: crop
+          value: Crop
+        -
+          key: landscape
+          value: Landscape
+        -
+          key: portrait
+          value: Portrait
+        -
+          key: square
+          value: Square
+      type: select
+      display: Format
+      width: 33
+      default: crop
