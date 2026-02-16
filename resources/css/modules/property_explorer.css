@@ -29,8 +29,8 @@
 }
 
 .explorer-embedded {
-  & .property_item_svg:not(.current) polygon {
-    @apply fill-transparent;
+  & .property_item_svg.current polygon {
+    @apply fill-[#66BA39CC];
   }
 }
 

@@ -1,4 +1,4 @@
-title: 'Article Teaser'
+title: 'Content Teaser'
 fields:
   -
     handle: color_theme
@@ -16,6 +16,8 @@ fields:
       collections:
         - articles
         - property_items
+        - pages
+        - property_explorers
       type: entries
-      display: Articles
+      display: Content
       instructions: 'If none are selected, all will be shown'
