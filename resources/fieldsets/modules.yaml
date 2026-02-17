@@ -25,11 +25,11 @@ fields:
               fields:
                 -
                   import: split_content
-            article_teaser:
-              display: 'Article Teaser'
+            content_teaser:
+              display: 'Content Teaser'
               fields:
                 -
-                  import: article_teaser
+                  import: content_teaser
             image_slider:
               display: 'Image Slider'
               fields:
