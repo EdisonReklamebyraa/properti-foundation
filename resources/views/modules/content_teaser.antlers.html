@@ -52,7 +52,11 @@
             <div class="swiper-wrapper">
               {{ articles }}
                 <div class="swiper-slide">
-                  {{ partial:partials/teaser tall_image="true" }}
+                  {{ if collection:handle == "property_items" }}
+                    {{ partial:partials/item_teaser_card tall_image="true" }}
+                  {{ else }}
+                    {{ partial:partials/teaser tall_image="true" }}
+                  {{ /if }}
                 </div>
               {{ /articles }}
             </div>

@@ -27,7 +27,7 @@
         <div class="bard lg:mb-16 mb-4">
           {{ introduction }}
         </div>
-        <div class="flex flex-col lg:max-h-[550px] lg:overflow-y-auto">
+        <div class="flex flex-col max-h-[350px] lg:max-h-[550px] overflow-y-auto">
           {{ map_points }}
             <div data-id="{{ title | slugify | replace('-', '_') }}" data-address="{{ address }}"
               data-title="{{ title }}" {{ if is_default_start }}data-default-start="true"{{ /if }} class="enhancedMap__address group flex py-4 flex-col cursor-pointer gap-4 border-b 
