@@ -22,7 +22,7 @@
           <h2 class="mb-4 lg:mb-7.5 font-bold">{{ heading }}</h2>
         {{ /if }}
         {{ if buttons }}
-          <div class="{{ if text_content }} mt-8 {{ else }} mt-0 mb-8 lg:mb-0 {{ /if }} flex flex-col gap-4">
+          <div class="{{ if text_content }} lg:mt-8 {{ else }} mt-0 mb-8 lg:mb-0 {{ /if }} flex flex-col gap-4">
             {{ buttons }}
               {{ partial:button :label="button_label" :link="button_link" :detail="detail" }}
             {{ /buttons }}
@@ -30,17 +30,17 @@
         {{ /if }}
       </div>
       <div
-        class="splitContentImage self-stretch h-full min-h-[450px] max-h-[815px] col-start-1 col-end-5 lg:col-start-4 lg:col-end-8 rounded-sm">
+        class="splitContentImage self-stretch h-full min-h-[450px] max-h-[815px] col-start-1 col-end-5 lg:col-start-4 lg:col-end-8 rounded-sm mb-8 lg:mb-0">
 
         <a class="w-full h-full {{if enable_lightbox }} cursor-zoom-in {{/if}} "
           {{if enable_lightbox }} data-caption="{{ alt ?? caption }}" data-fslightbox="gallery"
       href="{{ image }} {{/if}}">
-          <img class="w-full h-full object-contain rounded-sm"
+          <img class="w-full h-full object-cover rounded-sm"
             src="{{ glide:image width='469' height='500' fit='crop_focal' }}" alt="{{ asset:alt }}">
         </a>
       </div>
       {{ if text_content }}
-        <div class="bard lg:col-start-9 lg:col-end-13">
+        <div class="bard col-start-1 col-end-5 lg:col-start-9 lg:col-end-13">
           {{ text_content }}
         </div>
       {{ /if }}

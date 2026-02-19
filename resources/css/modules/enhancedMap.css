@@ -24,6 +24,21 @@
   display: none;
 }
 
+/* Map marker colors — use detail color per theme */
+.enhancedMap[data-bg="default"] .marker,
+.enhancedMap[data-bg=""] .marker,
+.enhancedMap:not([data-bg]) .marker {
+  color: var(--properti-default-detail);
+}
+
+.enhancedMap[data-bg="light"] .marker {
+  color: var(--properti-light-detail);
+}
+
+.enhancedMap[data-bg="dark"] .marker {
+  color: var(--properti-dark-detail);
+}
+
 .enhancedMap__address .enhancedMap__status-icon--inactive,
 .enhancedMap__address .enhancedMap__status-icon--active {
   display: none;
@@ -34,31 +49,35 @@
   display: inline-flex;
 }
 
-@layer components {
-  .enhancedMap[data-bg="default"] .enhancedMap__address.is-active {
-    @apply bg-properti-default-detail/10;
-  }
+/* Zoom toggle active state — uses detail color per theme */
+.enhancedMap[data-bg="default"] .enhancedMap__zoom-toggle.zoom-active,
+.enhancedMap[data-bg=""] .enhancedMap__zoom-toggle.zoom-active,
+.enhancedMap:not([data-bg]) .enhancedMap__zoom-toggle.zoom-active {
+  background-color: var(--properti-default-detail);
+  color: var(--properti-default-background);
+}
 
-  .enhancedMap[data-bg="light"] .enhancedMap__address.is-active {
-    @apply bg-properti-light-detail/10;
-  }
+.enhancedMap[data-bg="light"] .enhancedMap__zoom-toggle.zoom-active {
+  background-color: var(--properti-light-detail);
+  color: var(--properti-light-background);
+}
 
-  .enhancedMap[data-bg="dark"] .enhancedMap__address.is-active {
-    @apply bg-properti-dark-detail/10;
-  }
+.enhancedMap[data-bg="dark"] .enhancedMap__zoom-toggle.zoom-active {
+  background-color: var(--properti-dark-detail);
+  color: var(--properti-dark-background);
+}
 
-  .enhancedMap[data-bg="default"] .enhancedMap__address:hover {
-    @apply bg-properti-default-detail/10;
-    @apply hover:bg-properti-default-detail/10;
-  }
+/* Active address background — outside @layer for higher specificity */
+.enhancedMap[data-bg="default"] .enhancedMap__address.is-active,
+.enhancedMap[data-bg=""] .enhancedMap__address.is-active,
+.enhancedMap:not([data-bg]) .enhancedMap__address.is-active {
+  background-color: color-mix(in srgb, var(--properti-default-detail) 15%, transparent);
+}
 
-  .enhancedMap[data-bg="light"] .enhancedMap__address:hover {
-    @apply bg-properti-light-detail/10;
-    @apply hover:bg-properti-light-detail/10;
-  }
+.enhancedMap[data-bg="light"] .enhancedMap__address.is-active {
+  background-color: color-mix(in srgb, var(--properti-light-detail) 15%, transparent);
+}
 
-  .enhancedMap[data-bg="dark"] .enhancedMap__address:hover {
-    @apply bg-properti-dark-detail/10;
-    @apply hover:bg-properti-dark-detail/10;
-  }
+.enhancedMap[data-bg="dark"] .enhancedMap__address.is-active {
+  background-color: color-mix(in srgb, var(--properti-dark-detail) 15%, transparent);
 }

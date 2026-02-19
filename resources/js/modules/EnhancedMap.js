@@ -217,8 +217,7 @@ class EnhancedMap {
         map.touchZoomRotate.disable();
         toggleButton.dataset.zoomEnabled = 'false';
         toggleText.textContent = 'Enable Zoom';
-        toggleButton.classList.remove('bg-blue-500', 'hover:bg-blue-600', 'text-white');
-        toggleButton.classList.add('bg-white', 'hover:bg-gray-100', 'text-gray-800');
+        toggleButton.classList.remove('zoom-active');
       } else {
         // Enable zoom
         map.scrollZoom.setWheelZoomRate(1/200);
@@ -226,8 +225,7 @@ class EnhancedMap {
         map.touchZoomRotate.enable();
         toggleButton.dataset.zoomEnabled = 'true';
         toggleText.textContent = 'Disable Zoom';
-        toggleButton.classList.remove('bg-white', 'hover:bg-gray-100', 'text-gray-800');
-        toggleButton.classList.add('bg-blue-500', 'hover:bg-blue-600', 'text-white');
+        toggleButton.classList.add('zoom-active');
       }
     });
   }
