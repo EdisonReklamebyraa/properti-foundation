@@ -86,7 +86,7 @@
                         {{ /if }}
                         {{ if current_slug == slug }}data-current="true"{{ /if }}
                         class="property_item_svg {{ if current_slug == slug }}current{{ /if }}"
-                        {{ if usable_area_sqm == '' }}style="display:none;"{{ /if }}>
+>
                         <polygon
                           class="transition-colors {{ if sold }}st1{{ elseif reserved}}st2{{ elseif upcoming }}st3{{ elseif form_of_ownership == 'renttoown'}}st4{{ elseif coming_for_sale }}st5{{ else }}st0{{ /if }}"
                           points="{{ polygon }}"></polygon>

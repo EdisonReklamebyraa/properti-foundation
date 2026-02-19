@@ -1,0 +1,27 @@
+title: 'Property Explorer'
+fields:
+  -
+    handle: heading
+    field:
+      type: text
+      display: Heading
+  -
+    handle: lead_text
+    field:
+      buttons:
+        - bold
+        - italic
+        - unorderedlist
+        - orderedlist
+        - anchor
+      remove_empty_nodes: false
+      type: bard
+      display: 'Lead Text'
+  -
+    handle: explorer
+    field:
+      max_items: 1
+      collections:
+        - property_explorers
+      type: entries
+      display: Explorer

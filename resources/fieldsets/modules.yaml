@@ -120,3 +120,8 @@ fields:
               fields:
                 -
                   import: split_content_center_image
+            property_explorer:
+              display: 'Property Explorer'
+              fields:
+                -
+                  import: property_explorer
