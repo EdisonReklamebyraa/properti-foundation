@@ -2,7 +2,10 @@
 @plugin "@tailwindcss/typography";
 @source "../views";
 @source "../../content";
-@source inline("bg-properti-dark-detail bg-properti-light-detail bg-properti-default-detail");
+@source inline("bg-properti-dark-detail bg-properti-light-detail bg-properti-default-detail bg-properti-dark-detail/20 bg-properti-light-detail/20 bg-properti-default-detail/20 border-properti-dark-detail/20 border-properti-light-detail/20 border-properti-default-detail/20");
+@source inline("bg-properti-dark-detail bg-properti-light-detail bg-properti-default-detail bg-properti-dark-detail/80 bg-properti-light-detail/80 bg-properti-default-detail/80 border-properti-dark-detail/80 border-properti-light-detail/80 border-properti-default-detail/80");
+@source inline("bg-properti-dark-detail bg-properti-light-detail bg-properti-default-detail bg-properti-dark-detail/60 bg-properti-light-detail/60 bg-properti-default-detail/60 border-properti-dark-detail/60 border-properti-light-detail/60 border-properti-default-detail/60");
+@source inline("bg-properti-dark-detail bg-properti-light-detail bg-properti-default-detail bg-properti-dark-detail/40 bg-properti-light-detail/40 bg-properti-default-detail/40 border-properti-dark-detail/40 border-properti-light-detail/40 border-properti-default-detail/40");
 @import "./modules/interior.css";
 @import "./modules/bard.css";
 @import "./modules/lightbox.css";

@@ -1,5 +1,5 @@
 <svg width="32" height="26" viewBox="0 0 32 26" fill="none" xmlns="http://www.w3.org/2000/svg">
-<path d="M0.75 3.15814C0.75 3.15814 7.5229 -2.26018 15.6504 3.15814C23.7779 8.57647 30.5508 3.15814 30.5508 3.15814" stroke="#888E51" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M0.75 12.6401C0.75 12.6401 7.5229 7.22175 15.6504 12.6401C23.7779 18.0584 30.5508 12.6401 30.5508 12.6401" stroke="#888E51" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M0.75 22.122C0.75 22.122 7.5229 16.7037 15.6504 22.122C23.7779 27.5403 30.5508 22.122 30.5508 22.122" stroke="#888E51" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M0.75 3.15814C0.75 3.15814 7.5229 -2.26018 15.6504 3.15814C23.7779 8.57647 30.5508 3.15814 30.5508 3.15814" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M0.75 12.6401C0.75 12.6401 7.5229 7.22175 15.6504 12.6401C23.7779 18.0584 30.5508 12.6401 30.5508 12.6401" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M0.75 22.122C0.75 22.122 7.5229 16.7037 15.6504 22.122C23.7779 27.5403 30.5508 22.122 30.5508 22.122" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

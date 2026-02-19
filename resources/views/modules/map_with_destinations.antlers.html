@@ -12,7 +12,7 @@
         <div class="enhancedMap__map relative h-full w-full">
           <div id="map" class="z-20 aspect-[4/3] h-full lg:h-[750px] w-full "></div>
           <button
-            class="enhancedMap__zoom-toggle absolute bottom-4 right-4 z-30 bg-white hover:bg-gray-100 text-gray-800 font-medium py-2 px-4 rounded-lg shadow-lg transition-colors duration-200 flex items-center gap-2"
+            class="enhancedMap__zoom-toggle absolute bottom-4 right-4 z-30 bg-white  text-properti-{{ color_scheme }}-detail font-medium py-2 px-4 rounded-lg shadow-lg transition-colors duration-200 flex items-center gap-2"
             data-zoom-enabled="false">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -31,18 +31,13 @@
           {{ map_points }}
             <div data-id="{{ title | slugify | replace('-', '_') }}" data-address="{{ address }}"
               data-title="{{ title }}" {{ if is_default_start }}data-default-start="true"{{ /if }} class="enhancedMap__address group flex py-4 flex-col cursor-pointer gap-4 border-b 
-      {{ if color_theme == 'default' }}
-        border-b-properti-{{color_scheme}}-detail hover:bg-properti-{{color_scheme}}-detail/10
-      {{ elseif color_theme == 'light' }}
-        border-b-properti-{{color_scheme}}-detail hover:bg-properti-{{color_scheme}}-detail/10
-      {{ elseif color_theme == 'dark' }}
-        border-b-properti-{{color_scheme}}-detail hover:bg-properti-{{color_scheme}}-detail/10
-      {{ /if }}
+      border-b-properti-{{ color_scheme }}-detail hover:bg-properti-{{ color_scheme }}-detail/20
       transition-colors duration-300 lg:mb-0">
               <div class="flex w-full justify-between ">
                 <div class="flex gap-5 px-2">
                   <div class="w-10 lg:w-14">
-                    <span class="enhancedMap__address--icon pointer-events-none w-full">
+                    <span
+                      class="enhancedMap__address--icon pointer-events-none w-full text-properti-{{ color_scheme }}-detail">
                       {{ icon }}
                     </span>
                   </div>
@@ -53,10 +48,12 @@
                 </div>
                 <div class="flex items-start pr-2">
                   <div class="enhancedMap__active-status">
-                    <span class="enhancedMap__status-icon enhancedMap__status-icon--inactive">
+                    <span
+                      class="enhancedMap__status-icon enhancedMap__status-icon--inactive text-properti-{{ color_scheme }}-detail/20">
                       {{ svg:inactive-circle }}
                     </span>
-                    <span class="enhancedMap__status-icon enhancedMap__status-icon--active">
+                    <span
+                      class="enhancedMap__status-icon enhancedMap__status-icon--active text-properti-{{ color_scheme }}-detail">
                       {{ svg:active-circle }}
                     </span>
                   </div>
