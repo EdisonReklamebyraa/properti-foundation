@@ -1,6 +1,8 @@
 title: 'Property Explorer'
 fields:
   -
+    import: color_theme
+  -
     handle: heading
     field:
       type: text

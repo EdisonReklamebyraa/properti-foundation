@@ -1,0 +1,28 @@
+{{ color_scheme = switch(
+                   (color_theme == 'dark') => 'dark',
+                   (color_theme == 'light') => 'light',
+                   () => 'default') }}
+<section id="{{ type }}-{{ id }}" data-bg="{{ color_theme }}"
+  class=" bg-properti-{{ color_scheme }}-background text-properti-{{ color_scheme }}-text {{ if color_theme != 'default' }} rounded py-8 lg:py-24 {{ /if }} mb-8 px-4 lg:mb-16 lg:px-0">
+  {{# {{ if property_explorer:explorer }} #}}
+  <div class="container px-4">
+
+    {{# {{ item_slug = slug }} #}}
+    {{ explorer }}
+      {{ if heading }}
+        <h2 class="border-b font-bold pb-6 mb-10">{{ heading }}</h2>
+      {{ /if }}
+      {{ if lead_text }}
+        <div class="bard mb-15">
+          {{ lead_text }}
+        </div>
+      {{ /if }}
+      {{ explorer }}
+        {{ estate_explorer_editor }}
+          {{ partial:property_explorers/partials/explorer_map }}
+        {{ /estate_explorer_editor }}
+      {{ /explorer }}
+    {{ /explorer }}
+  </div>
+  {{# {{ /if }} #}}
+</section>
