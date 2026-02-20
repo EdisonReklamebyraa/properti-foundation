@@ -11,6 +11,18 @@ fields:
   -
     import: button
   -
+    handle: display_type
+    field:
+      options:
+        -
+          key: grid
+          value: 'Grid Layout'
+        -
+          key: swiper
+          value: 'Swiper Layout'
+      type: select
+      display: 'Display Type'
+  -
     handle: articles
     field:
       collections:
