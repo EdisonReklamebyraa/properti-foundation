@@ -9,68 +9,95 @@
       <div class="col-start-1 col-end-5 lg:col-end-13 mb-8">
         <div class="flex items-center justify-between w-full">
           <h2 class="">{{ heading }}</h2>
-          <div class=" justify-end gap-4 w-fit flex">
-            <button
-              class="group article-button-prev cursor-pointer rounded-full border px-4 py-4 relative  overflow-hidden inline-flex">
-              <span
-                class="absolute inset-0 {{if color_theme == "light"}} bg-properti-dark-background {{else}} bg-properti-light-background {{/if}} translate-y-full group-hover:translate-y-0 transition-transform duration-300 z-0"></span>
-              <span
-                class="flex gap-2.5 items-center relative z-10 transition-color duration-300 {{if color_theme == "dark"}} group-hover:text-properti-light-text {{elseif color_theme == "light"}}  group-hover:text-properti-white  {{/if}} ">
-                {{ svg:arrow-left class="" }}
-              </span>
-            </button>
-            <button
-              class="group article-button-next cursor-pointer rounded-full border px-4 py-4 relative  overflow-hidden inline-flex">
-              <span
-                class="absolute inset-0 {{if color_theme == "light"}} bg-properti-dark-background {{else}} bg-properti-light-background {{/if}} translate-y-full group-hover:translate-y-0 transition-transform duration-300 z-0"></span>
-              <span
-                class="flex gap-2.5 items-center relative z-10 transition-color duration-300 {{if color_theme == "dark"}} group-hover:text-properti-black {{elseif color_theme == "light"}}  group-hover:text-properti-white  {{/if}} ">
-                {{ svg:arrow-next class="" }}
-              </span>
-            </button>
-          </div>
+          {{ if display_type == 'swiper' }}
+            <div class=" justify-end gap-4 w-fit flex">
+              <button
+                class="group article-button-prev cursor-pointer rounded-full border px-4 py-4 relative  overflow-hidden inline-flex">
+                <span
+                  class="absolute inset-0 {{if color_theme == "light"}} bg-properti-dark-background {{else}} bg-properti-light-background {{/if}} translate-y-full group-hover:translate-y-0 transition-transform duration-300 z-0"></span>
+                <span
+                  class="flex gap-2.5 items-center relative z-10 transition-color duration-300 {{if color_theme == "dark"}} group-hover:text-properti-light-text {{elseif color_theme == "light"}}  group-hover:text-properti-white  {{/if}} ">
+                  {{ svg:arrow-left class="" }}
+                </span>
+              </button>
+              <button
+                class="group article-button-next cursor-pointer rounded-full border px-4 py-4 relative  overflow-hidden inline-flex">
+                <span
+                  class="absolute inset-0 {{if color_theme == "light"}} bg-properti-dark-background {{else}} bg-properti-light-background {{/if}} translate-y-full group-hover:translate-y-0 transition-transform duration-300 z-0"></span>
+                <span
+                  class="flex gap-2.5 items-center relative z-10 transition-color duration-300 {{if color_theme == "dark"}} group-hover:text-properti-black {{elseif color_theme == "light"}}  group-hover:text-properti-white  {{/if}} ">
+                  {{ svg:arrow-next class="" }}
+                </span>
+              </button>
+            </div>
+          {{ /if }}
         </div>
       </div>
       <hr
         class="col-start-1 col-end-5 lg:col-end-13 mb-8 lg:mb-12 {{if color_theme == "light"}} bg-properti-black {{elseif color_theme == "dark"}} bg-properti-white {{else}} bg-properti-black {{/if}}">
-      <div class="col-start-1 col-end-5 lg:col-end-3 buttons mb-8 lg:mb-0">
-        {{ detail = "" }}
-        {{ if color_theme == "default" }}
-          {{ detail = "text-properti-default-detail group-hover:text-properti-light-detail" }}
-        {{ elseif color_theme == "light" }}
-          {{ detail = "text-properti-light-detail group-hover:text-properti-dark-detail" }}
-        {{ elseif color_theme == "dark" }}
-          {{ detail = "text-properti-dark-detail group-hover:text-properti-light-detail" }}
-        {{ /if }}
-        {{ if button_label }}
+      {{ if button_label }}
+        <div class="col-start-1 col-end-5 lg:col-end-3 buttons mb-8 lg:mb-0">
+          {{ detail = "" }}
+          {{ if color_theme == "default" }}
+            {{ detail = "text-properti-default-detail group-hover:text-properti-light-detail" }}
+          {{ elseif color_theme == "light" }}
+            {{ detail = "text-properti-light-detail group-hover:text-properti-dark-detail" }}
+          {{ elseif color_theme == "dark" }}
+            {{ detail = "text-properti-dark-detail group-hover:text-properti-light-detail" }}
+          {{ /if }}
           {{ partial:button :label="button_label" :link="button_link" :detail="detail" }}
-        {{ /if }}
-      </div>
-      <div class="col-start-1 col-end-5 lg:col-start-4 lg:col-end-13">
-        {{ if articles }}
-          <div class="swiper articleSwiper w-full">
-            <div class="swiper-wrapper">
-              {{ articles }}
-                <div class="swiper-slide">
-                  {{ if collection:handle == "property_items" }}
-                    {{ partial:partials/item_teaser_card tall_image="true" }}
-                  {{ else }}
+        </div>
+      {{ /if }}
+      <div
+        class="col-start-1 col-end-5 {{ if button_label }}lg:col-start-4{{ else }}lg:col-start-1{{ /if }} lg:col-end-13">
+        {{ if display_type == 'swiper' }}
+          {{ if articles }}
+            <div class="swiper articleSwiper w-full">
+              <div class="swiper-wrapper">
+                {{ articles }}
+                  <div class="swiper-slide">
+                    {{ if collection:handle == "property_items" }}
+                      {{ partial:partials/item_teaser_card tall_image="true" }}
+                    {{ else }}
+                      {{ partial:partials/teaser tall_image="true" }}
+                    {{ /if }}
+                  </div>
+                {{ /articles }}
+              </div>
+            </div>
+          {{ else }}
+            <div class="swiper articleSwiper w-full">
+              <div class="swiper-wrapper">
+                {{ collection:articles }}
+                  <div class="swiper-slide">
                     {{ partial:partials/teaser tall_image="true" }}
+                  </div>
+                {{ /collection:articles }}
+              </div>
+            </div>
+          {{ /if }}
+        {{ else }}
+          {{ if articles }}
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+              {{ articles }}
+                <div class="col-span-1">
+                  {{ if collection:handle == "property_items" }}
+                    {{ partial:partials/item_teaser_card tall_image="false" }}
+                  {{ else }}
+                    {{ partial:partials/teaser tall_image="false" }}
                   {{ /if }}
                 </div>
               {{ /articles }}
             </div>
-          </div>
-        {{ else }}
-          <div class="swiper articleSwiper w-full">
-            <div class="swiper-wrapper">
+          {{ else }}
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
               {{ collection:articles }}
-                <div class="swiper-slide">
-                  {{ partial:partials/teaser tall_image="true" }}
+                <div class="col-span-1">
+                  {{ partial:partials/teaser tall_image="false" }}
                 </div>
               {{ /collection:articles }}
             </div>
-          </div>
+          {{ /if }}
         {{ /if }}
       </div>
     </div>

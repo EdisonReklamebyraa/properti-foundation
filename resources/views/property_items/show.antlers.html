@@ -349,12 +349,12 @@
         <img class="w-full" src="{{ glide:large_image width="1370" height="747" }}" alt="">
       </div>
     {{ /if }}
-    {{ if list }}
-      {{ list }}
+    {{ if connected_items }}
+      {{ connected_items }}
         {{ if items }}
-          {{ partial:modules/items_teaser }}
+          {{ partial:modules/items_teaser tall_image="false" }}
         {{ /if }}
-      {{ /list }}
+      {{ /connected_items }}
     {{ /if }}
   </section>
 
