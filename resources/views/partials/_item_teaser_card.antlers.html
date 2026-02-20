@@ -37,7 +37,9 @@
   {{ elseif price }}
     <div class="flex  justify-between">
       <div>
-        Pris {{ price | format_number(0, ',', ' ') }}
+        {{ standard_price = page.plot_information.standard_plot_price ?? page.price ?? 0 }}
+        {{ price = price ?? 0 }}
+        Pris {{ price | add(standard_price) | format_number(0, ',', ' ') }}
       </div>
       <div class="flex gap-6">
         {{ if usable_area_sqm }}
