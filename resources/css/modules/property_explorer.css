@@ -211,6 +211,10 @@
   overflow: hidden;
 }
 
+.properti-explorer .bg-cover {
+  touch-action: none;
+}
+
 .preview-box {
   pointer-events: none;
   position: fixed;
