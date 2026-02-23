@@ -198,7 +198,7 @@
     {{ has_community_costs = false }}
     {{ has_parking_spaces = false }}
     {{ entries }}
-      {{ collection:property_items :id:is="value" locale="default" }}
+      {{ collection:property_items :id:is="value" locale="default" status="published" }}
         {{ if usable_area != '' || usable_area != 0 }}
           {{ has_usable_area = true }}
         {{ /if }}
@@ -244,7 +244,7 @@
               {{# Loop through every possible floor #}}
               {{ entryId = value }}
               {{ loop from="1" to="10" }}
-                {{ if ({collection:count from="property_items" locale="default" :id:is="entryId" :floor:is="value"}) != 0 }}
+                {{ if ({collection:count from="property_items" locale="default" :id:is="entryId" :floor:is="value" status="published"}) != 0 }}
                   {{# Show floor heading only once #}}
                   {{ if processed != {value} }}
                     {{ processed = {value} }}
@@ -252,8 +252,8 @@
                       <td class="p-2 pt-8 uppercase text-label-2 font-medium">{{ value }} etasje</td>
                     </tr>
                   {{ /if }}
-                  {{ collection:property_items :id:is="entryId" locale="default" :floor:is="value" sort="slug" }}
-                    {{ if floor == value }}
+                  {{ collection:property_items :id:is="entryId" locale="default" :floor:is="value" sort="slug" status="published" }}
+                    {{ if published && floor == value }}
                       <tr data-slug="{{ slug }}" data-url="{{ url }}" data-sold="{{ sold ?? '0' }}"
                         data-usable_area="{{ usable_area_sqm }}" data-price="{{ price }}" data-rooms="{{ rooms }}"
                         data-floor="{{ floor }}"
@@ -267,13 +267,15 @@
             {{ /entries }}
           {{ else }}
             {{ entries }}
-              {{ collection:property_items :id:is="value" locale="default" }}
-                <tr data-slug="{{ slug }}" data-url="{{ url }}" data-sold="{{ sold ?? '0' }}"
-                  data-usable_area="{{ usable_area_sqm }}" data-price="{{ price }}" data-rooms="{{ rooms }}"
-                  data-floor="{{ floor }}"
-                  class="property_item_row border-b border-gray-200 label-3 font-light hover:bg-accent_1 hover:text-white transition-colors cursor-pointer">
-                  {{ partial:property_explorers/partials/property_selector_row }}
-                </tr>
+              {{ collection:property_items :id:is="value" locale="default" status="published" }}
+                {{ if published }}
+                  <tr data-slug="{{ slug }}" data-url="{{ url }}" data-sold="{{ sold ?? '0' }}"
+                    data-usable_area="{{ usable_area_sqm }}" data-price="{{ price }}" data-rooms="{{ rooms }}"
+                    data-floor="{{ floor }}"
+                    class="property_item_row border-b border-gray-200 label-3 font-light hover:bg-accent_1 hover:text-white transition-colors cursor-pointer">
+                    {{ partial:property_explorers/partials/property_selector_row }}
+                  </tr>
+                {{ /if }}
               {{ /collection:property_items }}
             {{ /entries }}
           {{ /if }}

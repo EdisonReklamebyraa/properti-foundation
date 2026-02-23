@@ -65,7 +65,8 @@
                     {{ /collection:property_explorers }}
                   {{ else }}
                     {{# Render Property Items #}}
-                    {{ collection:property_items :id:is="entryId" locale="default" }}
+                    {{ collection:property_items :id:is="entryId" locale="default" status="published" }}
+                    {{ if published }}
                       <g id="{{ label | lower | underscored }}" data-id="{{ entryId }}" data-slug="{{ slug }}"
                         data-objecttype="{{ type }}" data-sold="{{ if sold }}1{{ else }}0{{ /if }}"
                         data-reserved="{{ if reserved }}true{{ else }}false{{ /if }}"
@@ -91,6 +92,7 @@
                           class="transition-colors {{ if sold }}st1{{ elseif reserved}}st2{{ elseif upcoming }}st3{{ elseif form_of_ownership == 'renttoown'}}st4{{ elseif coming_for_sale }}st5{{ else }}st0{{ /if }}"
                           points="{{ polygon }}"></polygon>
                       </g>
+                    {{ /if }}
                     {{ /collection:property_items }}
                   {{ /if }}
                 {{ /if }}
