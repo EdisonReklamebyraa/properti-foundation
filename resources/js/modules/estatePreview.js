@@ -37,11 +37,96 @@ class estatePreview {
     }
   }
 
+  initTouchZoom() {
+    const container = document.querySelector(".properti-explorer .bg-cover");
+    if (!container) return;
+
+    let scale = 1, tx = 0, ty = 0;
+    let startScale = 1, startTx = 0, startTy = 0, startDist = 0;
+    let pinchLocalX = 0, pinchLocalY = 0;
+    let panStartX = 0, panStartY = 0, panStartTx = 0, panStartTy = 0;
+    const MAX_SCALE = 4;
+    const clamp = (v, a, b) => Math.min(Math.max(v, a), b);
+
+    container.style.transformOrigin = "0 0";
+    container.style.willChange = "transform";
+
+    const applyTransform = () => {
+      container.style.transform = `translate(${tx}px, ${ty}px) scale(${scale})`;
+    };
+
+    const clampPan = () => {
+      const W = container.offsetWidth;
+      const H = container.offsetHeight;
+      tx = clamp(tx, W * (1 - scale), 0);
+      ty = clamp(ty, H * (1 - scale), 0);
+    };
+
+    container.addEventListener("touchstart", (e) => {
+      if (e.touches.length === 2) {
+        e.preventDefault();
+        e.stopPropagation();
+        const rect = container.getBoundingClientRect();
+        pinchLocalX = (e.touches[0].clientX + e.touches[1].clientX) / 2 - rect.left;
+        pinchLocalY = (e.touches[0].clientY + e.touches[1].clientY) / 2 - rect.top;
+        startScale = scale;
+        startTx = tx;
+        startTy = ty;
+        startDist = Math.hypot(
+          e.touches[1].clientX - e.touches[0].clientX,
+          e.touches[1].clientY - e.touches[0].clientY
+        );
+      } else if (e.touches.length === 1 && scale > 1) {
+        e.preventDefault();
+        e.stopPropagation();
+        panStartX = e.touches[0].clientX;
+        panStartY = e.touches[0].clientY;
+        panStartTx = tx;
+        panStartTy = ty;
+      }
+    }, { passive: false });
+
+    container.addEventListener("touchmove", (e) => {
+      if (e.touches.length === 2) {
+        e.preventDefault();
+        e.stopPropagation();
+        const dist = Math.hypot(
+          e.touches[1].clientX - e.touches[0].clientX,
+          e.touches[1].clientY - e.touches[0].clientY
+        );
+        const newScale = clamp(startScale * (dist / startDist), 1, MAX_SCALE);
+        tx = startTx + pinchLocalX * (1 - newScale / startScale);
+        ty = startTy + pinchLocalY * (1 - newScale / startScale);
+        scale = newScale;
+        clampPan();
+        applyTransform();
+      } else if (e.touches.length === 1 && scale > 1) {
+        e.preventDefault();
+        e.stopPropagation();
+        tx = panStartTx + (e.touches[0].clientX - panStartX);
+        ty = panStartTy + (e.touches[0].clientY - panStartY);
+        clampPan();
+        applyTransform();
+      }
+    }, { passive: false });
+
+    container.addEventListener("touchend", () => {
+      if (scale < 1.05) {
+        scale = 1; tx = 0; ty = 0;
+        container.style.transition = "transform 0.25s ease";
+        applyTransform();
+        setTimeout(() => { container.style.transition = ""; }, 250);
+      }
+    });
+  }
+
   init() {
     const container = document.querySelector(".properti-explorer");
     const popBox = document.createElement("div");
     popBox.classList.add("preview-box");
     container.append(popBox);
+
+    this.initTouchZoom();
 
     // Highlight the current property item on load
     document.querySelectorAll('[data-current="true"]').forEach((el) => {
