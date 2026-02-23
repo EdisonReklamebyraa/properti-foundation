@@ -25,7 +25,11 @@
         <div class="col-start-1 col-end-5 lg:col-start-10 lg:col-end-13 flex justify-end items-center  ">
           <div class="lead-bard flex gap-10 ">
             <p>Pris:</p>
-            <p>{{ price | format_number(0, ',', ' ') }} kr</p>
+            {{ if page.plot_information.standard_plot_price }}
+              <p>{{ page.plot_information.standard_plot_price | format_number(0, ',', ' ') }} kr</p>
+            {{ else }}
+              <p>{{ price | format_number(0, ',', ' ') }} kr</p>
+            {{ /if }}
           </div>
         </div>
         <hr class="col-start-1 col-end-5 lg:col-end-13 mb-6">
@@ -35,53 +39,67 @@
         </div>
       {{ /if }}
       <div class="col-start-1 col-end-5 lg:col-end-13 mb-5">
-        <div class="relative overflow-hidden">
-          {{ if image_gallery }}
-            <div
-              class="property-swiper property-swiper--images overflow-hidden opacity-100 transition-opacity duration-300"
-              data-slide-count="{{ image_gallery | count }}">
-              <div class="swiper-wrapper">
-                {{ image_gallery }}
-                  <img class="swiper-slide w-full" src="{{ glide:url width="1369" height="671" }}" alt="">
-                {{ /image_gallery }}
-              </div>
-            </div>
-          {{ /if }}
-          {{ if floor_plans }}
-            <div
-              class="property-swiper property-swiper--plans overflow-hidden opacity-0 pointer-events-none transition-opacity duration-300 absolute inset-0"
-              data-slide-count="{{ floor_plans | count }}">
-              <div class="swiper-wrapper">
-                {{ floor_plans }}
-                  <img class="swiper-slide w-full" src="{{ glide:url width="1369" height="671" }}" alt="">
-                {{ /floor_plans }}
-              </div>
-            </div>
-          {{ /if }}
-          <div
-            class="property-button-prev bg-properti-white-opacity absolute p-6 rounded-full -left-8 bottom-52 text-properti-dark-detail z-5 cursor-pointer">
-            {{ svg:lightbox-arrow-left }}
-          </div>
-          <div
-            class="property-button-next bg-properti-white-opacity absolute p-6 rounded-full -right-8 bottom-52 text-properti-dark-detail z-5 cursor-pointer">
-            {{ svg:lightbox-arrow-right }}
-          </div>
-          {{ if floor_plans }}
-            <div class="absolute top-5 left-5 z-5">
-              <div class="property-toggle relative flex bg-properti-white-opacity backdrop-blur-lg rounded-full">
+        <div class="relative">
+          <div class="overflow-hidden">
+            {{ if image_gallery }}
+              {{ if image_gallery | count > 1 }}
                 <div
-                  class="property-toggle-bg absolute top-1/2 left-0 rounded-full bg-white  transition-all duration-300 ease-out"
-                  style="height: 100%;"></div>
+                  class="property-swiper property-swiper--images overflow-hidden opacity-100 transition-opacity duration-300"
+                  data-slide-count="{{ image_gallery | count }}">
+                  <div class="swiper-wrapper">
+                    {{ image_gallery }}
+                      <img class="swiper-slide w-full" src="{{ glide:url width="1369" height="671" }}" alt="">
+                    {{ /image_gallery }}
+                  </div>
+                </div>
+              {{ else }}
+                <div class=" overflow-hidden opacity-100 transition-opacity duration-300">
 
-                <button class="image-show-button relative z-10 flex-1 py-2 px-6 text-center cursor-pointer"
-                  type="button">
-                  Bilder
-                </button>
-                <button class="floor-plan-show-button relative z-10 flex-1 py-2 px-6 text-center cursor-pointer"
-                  type="button">
-                  Planløsning
-                </button>
+                  {{ image_gallery }}
+                    <img class=" w-full" src="{{ glide:url width="1369" height="671" }}" alt="">
+                  {{ /image_gallery }}
+
+                </div>
+              {{ /if }}
+            {{ /if }}
+            {{ if floor_plans }}
+              <div
+                class="property-swiper property-swiper--plans overflow-hidden opacity-0 pointer-events-none transition-opacity duration-300 absolute inset-0"
+                data-slide-count="{{ floor_plans | count }}">
+                <div class="swiper-wrapper">
+                  {{ floor_plans }}
+                    <img class="swiper-slide w-full" src="{{ glide:url width="1369" height="671" }}" alt="">
+                  {{ /floor_plans }}
+                </div>
               </div>
+            {{ /if }}
+            {{ if floor_plans }}
+              <div class="absolute top-5 left-5 z-5">
+                <div class="property-toggle relative flex bg-properti-white-opacity backdrop-blur-lg rounded-full">
+                  <div
+                    class="property-toggle-bg absolute top-1/2 left-0 rounded-full bg-white  transition-all duration-300 ease-out"
+                    style="height: 100%;"></div>
+
+                  <button class="image-show-button relative z-10 flex-1 py-2 px-6 text-center cursor-pointer"
+                    type="button">
+                    Bilder
+                  </button>
+                  <button class="floor-plan-show-button relative z-10 flex-1 py-2 px-6 text-center cursor-pointer"
+                    type="button">
+                    Planløsning
+                  </button>
+                </div>
+              </div>
+            {{ /if }}
+          </div>
+          {{ if image_gallery | count > 1 }}
+            <div
+              class="property-button-prev bg-properti-white-opacity absolute p-6 rounded-full -left-8 bottom-52 text-properti-dark-detail z-100 cursor-pointer">
+              {{ svg:lightbox-arrow-left }}
+            </div>
+            <div
+              class="property-button-next bg-properti-white-opacity absolute p-6 rounded-full -right-8 bottom-52 text-properti-dark-detail z-100 cursor-pointer">
+              {{ svg:lightbox-arrow-right }}
             </div>
           {{ /if }}
         </div>
@@ -91,13 +109,15 @@
       <!-- Column 1 Box -->
       <div class="col-start-1 col-end-5 lg:col-end-4 bard px-8 py-8 bg-properti-lightBlue mb-16">
         <div class="flex flex-col gap-2">
-          {{ if price_list }}
-            {{ price_list }}
-              <div class="flex items-start justify-between">
-                <div>{{ label }}</div>
-                <div class="text-right ">{{ price | format_number(0, ',', ' ') }},-</div>
-              </div>
-            {{ /price_list }}
+          {{ if type == "plot" }}
+            {{ if settings:standard_plot_prices }}
+              {{ settings:standard_plot_prices }}
+                <div class="flex items-start justify-between">
+                  <div>{{ label }}</div>
+                  <div class="text-right ">{{ price | format_number(0, ',', ' ') }},-</div>
+                </div>
+              {{ /settings:standard_plot_prices }}
+            {{ /if }}
           {{ else }}
             <div class="flex items-start justify-between">
               <div>Pris</div>
