@@ -25,12 +25,32 @@
     & .st0 {
       @apply fill-[#66BA39CC];
     }
+    & .st1 {
+      @apply fill-[#BA3939CC];
+    }
+    & .st2 {
+      @apply fill-[#Ba6600CC];
+    }
+    & .st3 {
+      @apply fill-[#00B7FFCC];
+    }
+    & .st4 {
+      @apply fill-[#00B7FFCC];
+    }
+    & .st5 {
+      @apply fill-[#000000CC];
+    }
+    & polygon {
+      stroke: white;
+      stroke-width: 2;
+    }
   }
 }
 
 .explorer-embedded {
   & .property_item_svg.current polygon {
-    @apply fill-[#66BA39CC];
+    stroke: white;
+    stroke-width: 2;
   }
 }
 

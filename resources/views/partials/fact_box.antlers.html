@@ -1,36 +1,29 @@
-{{ if accordion }}
-  {{ color_scheme = switch(
-                     (color_theme == 'dark') => 'dark',
-                     (color_theme == 'light') => 'light',
-                     () => 'default') }}
-  <details
-    class="fact-box accordion-details {{ if color_theme == 'default' }} bg-properti-dark-background text-properti-dark-text {{ else}} bg-properti-default-background text-properti-default-text {{ /if }} col-start-1 col-end-5 rounded-sm lg:col-start-8 lg:col-end-13 mb-8 lg:mb-12">
-    <summary class="p-12 flex w-full cursor-pointer items-center justify-between">
-      <h2>{{ fact_heading }}</h2>
-      <div class="h-10 w-10 flex items-center justify-center">
-        <div class="accordion-icon border p-4 rounded-full transition-transform ease-in duration-250">
-          <span class="icon-bar horizontal bg-properti-{{ color_scheme }}-detail"></span>
-          <span class="icon-bar vertical bg-properti-{{ color_scheme }}-detail"></span>
-        </div>
-      </div>
-    </summary>
-    <div class="px-12 pb-12">
-      <div class="accordion-content">
-        <div class="bard">
-          {{ fact_content }}
-        </div>
+{{ color_scheme = switch(
+                   (color_theme == 'dark') => 'dark',
+                   (color_theme == 'light') => 'light',
+                   () => 'default') }}
+<details
+  class="fact-box group bg-properti-{{ color_scheme }}-background text-properti-{{ color_scheme }}-text col-start-1 col-end-5 rounded-sm lg:col-start-8 lg:col-end-13 mb-8 lg:mb-12">
+  <summary class="p-12 cursor-pointer list-none">
+    <h2 class="mb-4 font-bold">{{ fact_heading }}</h2>
+    <div class="relative overflow-hidden mb-6 group-open:hidden">
+      <div class="bard line-clamp-4">{{ fact_content }}</div>
+      <div
+        class="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-linear-to-t from-properti-{{ color_scheme }}-background to-transparent">
       </div>
     </div>
-  </details>
-{{ else }}
-  <div
-    class="fact-box col-start-1 col-end-5 mb-8 grid grid-cols-4 gap-x-5 lg:col-end-13 lg:mb-12 lg:grid-cols-12 [&>img]:rounded-sm">
-    <div
-      class="{{ if color_theme == 'default' }} p-12 bg-properti-dark-background text-properti-dark-text {{ else}} p-12 bg-properti-default-background text-properti-default-text {{ /if }} col-start-1 col-end-5 rounded-sm lg:col-start-8 lg:col-end-13">
-      <h2 class="mb-4">{{ fact_heading }}</h2>
-      <div class="bard">
-        {{ fact_content }}
+    <div class="fact-box-expand">
+      <div>
+        <div class="bard mb-6">{{ fact_content }}</div>
       </div>
     </div>
-  </div>
-{{ /if }}
+    <div class="flex justify-center">
+      <span
+        class="py-1 px-4 rounded-full bg-properti-{{ color_scheme }}-text text-properti-{{ color_scheme }}-background group-open:hidden">Vis
+        mer</span>
+      <span
+        class="hidden py-1 px-4 rounded-full bg-properti-{{ color_scheme }}-text text-properti-{{ color_scheme }}-background group-open:inline-block">Vis
+        mindre</span>
+    </div>
+  </summary>
+</details>

@@ -76,7 +76,7 @@ class estatePreview {
       x.addEventListener(
         "click",
         (ev) => {
-          const ele = ev.srcElement;
+          const ele = ev.target;
           if (ele.classList.contains("st0") || ele.classList.contains("st2")) {
             const item = ele.parentElement;
             estate_items.forEach((estate) => {
@@ -104,7 +104,7 @@ class estatePreview {
       popBox.innerHTML = popBox.innerHTML + `<br><p style="margin-top:-1px;margin-bottom: -1.3rem;">${this.reserve}</p>`;
     }
 
-    if (target.dataset.coming_for_sale != "true" && target.dataset.sold == "0") {
+    if (target.dataset.coming_for_sale != "true" && target.dataset.sold == "0" && parseInt(target.dataset.price) > 0) {
       popBox.innerHTML = popBox.innerHTML + `<br><p style="margin-top:.5rem;margin-bottom: -1.6rem;">${this.price}: kr ${new Intl.NumberFormat("nb-NO").format(target.dataset.price)}</p>`;
     }
 
@@ -123,9 +123,13 @@ class estatePreview {
       } else if (target.dataset.type == "semi_detached_house") {
         type = this.semi_detached_house;
       }
-      popBox.innerHTML = popBox.innerHTML + "<br>" + target.dataset.rooms + `-${this.rooms}` + " " + type;
+      if (parseInt(target.dataset.rooms) > 0) {
+        popBox.innerHTML = popBox.innerHTML + "<br>" + target.dataset.rooms + `-${this.rooms}` + " " + type;
+      } else if (type) {
+        popBox.innerHTML = popBox.innerHTML + "<br>" + type;
+      }
     }
-    if (target.dataset.size !== "m<sup>2</sup>") {
+    if (target.dataset.size && parseInt(target.dataset.size) > 0) {
       popBox.innerHTML = popBox.innerHTML + "<br>BRA: " + target.dataset.size;
     }
     popBox.id = "info-" + target.id;

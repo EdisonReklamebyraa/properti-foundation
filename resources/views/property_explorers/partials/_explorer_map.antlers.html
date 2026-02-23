@@ -67,12 +67,19 @@
                     {{# Render Property Items #}}
                     {{ collection:property_items :id:is="entryId" locale="default" status="published" }}
                     {{ if published }}
+                      {{ item_price = plot_information.standard_plot_price ?? price ?? 0 }}
+                      {{ if current_slug && ((page.type == "plot" && type == "leisure_property") || (page.type == "leisure_property" && type == "plot")) }}
+                        {{ page_price = page.plot_information.standard_plot_price ?? page.price ?? 0 }}
+                      {{ else }}
+                        {{ page_price = 0 }}
+                      {{ /if }}
+                      {{ display_price = item_price | add:page_price }}
                       <g id="{{ label | lower | underscored }}" data-id="{{ entryId }}" data-slug="{{ slug }}"
                         data-objecttype="{{ type }}" data-sold="{{ if sold }}1{{ else }}0{{ /if }}"
                         data-reserved="{{ if reserved }}true{{ else }}false{{ /if }}"
                         data-upcoming="{{ if upcoming }}true{{ else }}false{{ /if }}"
                         data-coming_for_sale="{{ coming_for_sale ? 'true' : 'false' }}" data-name="{{ title }}"
-                        data-price="{{ price }}" data-rooms="{{ rooms }}" data-type="{{ type }}"
+                        data-price="{{ display_price }}" data-rooms="{{ rooms }}" data-type="{{ type }}"
                         data-size="{{ usable_area_sqm | round }} {{ trans:properti.sqm }}"
                         data-plot="{{ tomteareal | round }} {{ trans:properti.sqm }}"
                         {{ if site:handle == 'en' }}
