@@ -45,6 +45,8 @@ class estatePreview {
     let startScale = 1, startTx = 0, startTy = 0, startDist = 0;
     let pinchLocalX = 0, pinchLocalY = 0;
     let panStartX = 0, panStartY = 0, panStartTx = 0, panStartTy = 0;
+    let tapStartX = 0, tapStartY = 0, tapStartTime = 0;
+    let isPan = false;
     const MAX_SCALE = 4;
     const clamp = (v, a, b) => Math.min(Math.max(v, a), b);
 
@@ -76,13 +78,19 @@ class estatePreview {
           e.touches[1].clientX - e.touches[0].clientX,
           e.touches[1].clientY - e.touches[0].clientY
         );
-      } else if (e.touches.length === 1 && scale > 1) {
-        e.preventDefault();
-        e.stopPropagation();
-        panStartX = e.touches[0].clientX;
-        panStartY = e.touches[0].clientY;
-        panStartTx = tx;
-        panStartTy = ty;
+      } else if (e.touches.length === 1) {
+        tapStartX = e.touches[0].clientX;
+        tapStartY = e.touches[0].clientY;
+        tapStartTime = Date.now();
+        isPan = false;
+        if (scale > 1) {
+          e.preventDefault();
+          e.stopPropagation();
+          panStartX = e.touches[0].clientX;
+          panStartY = e.touches[0].clientY;
+          panStartTx = tx;
+          panStartTy = ty;
+        }
       }
     }, { passive: false });
 
@@ -103,6 +111,7 @@ class estatePreview {
       } else if (e.touches.length === 1 && scale > 1) {
         e.preventDefault();
         e.stopPropagation();
+        isPan = true;
         tx = panStartTx + (e.touches[0].clientX - panStartX);
         ty = panStartTy + (e.touches[0].clientY - panStartY);
         clampPan();
@@ -110,12 +119,22 @@ class estatePreview {
       }
     }, { passive: false });
 
-    container.addEventListener("touchend", () => {
+    container.addEventListener("touchend", (e) => {
       if (scale < 1.05) {
         scale = 1; tx = 0; ty = 0;
         container.style.transition = "transform 0.25s ease";
         applyTransform();
         setTimeout(() => { container.style.transition = ""; }, 250);
+      }
+
+      // Dispatch synthetic click for taps when zoomed in (preventDefault blocked native click)
+      if (scale > 1 && !isPan && e.changedTouches.length === 1) {
+        const dx = e.changedTouches[0].clientX - tapStartX;
+        const dy = e.changedTouches[0].clientY - tapStartY;
+        if (Math.hypot(dx, dy) < 10 && Date.now() - tapStartTime < 300) {
+          const el = document.elementFromPoint(e.changedTouches[0].clientX, e.changedTouches[0].clientY);
+          if (el) el.click();
+        }
       }
     });
   }
