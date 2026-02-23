@@ -5,8 +5,10 @@ fields:
     field:
       type: textarea
       display: Quote
+      localizable: true
   -
     handle: quotee
     field:
       type: text
       display: Quotee
+      localizable: true

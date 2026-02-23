@@ -7,6 +7,7 @@ fields:
     field:
       type: text
       display: Heading
+      localizable: true
   -
     import: button
   -
@@ -15,6 +16,7 @@ fields:
       remove_empty_nodes: false
       type: bard
       display: Summary
+      localizable: true
   -
     handle: media
     field:
@@ -22,6 +24,7 @@ fields:
       type: assets
       display: Media
       width: 75
+      localizable: true
   -
     import: toggle_lightbox
   -
@@ -29,3 +32,4 @@ fields:
     field:
       type: text
       display: Caption
+      localizable: false

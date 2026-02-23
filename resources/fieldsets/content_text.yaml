@@ -11,6 +11,7 @@ fields:
       remove_empty_nodes: false
       type: bard
       display: Lead
+      localizable: true
   -
     handle: block_content
     field:
@@ -25,6 +26,7 @@ fields:
       remove_empty_nodes: false
       type: bard
       display: Content
+      localizable: true
       sets:
         items:
           display: Items

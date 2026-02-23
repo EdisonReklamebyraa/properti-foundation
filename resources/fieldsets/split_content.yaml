@@ -9,11 +9,13 @@ fields:
       type: toggle
       display: 'Flip Content'
       width: 50
+      localizable: true
   -
     handle: heading
     field:
       type: text
       display: Heading
+      localizable: true
   -
     handle: text_content
     field:
@@ -27,11 +29,13 @@ fields:
       remove_empty_nodes: false
       type: bard
       display: 'Text Content'
+      localizable: true
   -
     handle: buttons
     field:
       type: replicator
       display: Buttons
+      localizable: true
       sets:
         item:
           display: Item
@@ -49,5 +53,6 @@ fields:
       type: assets
       display: Asset
       width: 75
+      localizable: true
   -
     import: toggle_lightbox

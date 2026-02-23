@@ -9,5 +9,6 @@ fields:
       type: assets
       display: Images
       width: 75
+      localizable: true
   -
     import: toggle_lightbox

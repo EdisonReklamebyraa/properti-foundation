@@ -7,11 +7,13 @@ fields:
     field:
       type: text
       display: Heading
+      localizable: true
   -
     handle: buttons
     field:
       type: replicator
       display: Buttons
+      localizable: true
       sets:
         new_set_group:
           display: 'New Set Group'
@@ -28,6 +30,7 @@ fields:
       container: assets
       type: assets
       display: Image
+      localizable: true
   -
     handle: text_content
     field:
@@ -41,3 +44,4 @@ fields:
       remove_empty_nodes: false
       type: bard
       display: 'Text Content'
+      localizable: true
