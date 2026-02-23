@@ -21,23 +21,25 @@
           </div>
         {{ /unless }}
       </div>
-      {{ if type == "plot" }}
-        <div class="col-start-1 col-end-5 lg:col-start-10 lg:col-end-13 flex justify-end items-center  ">
-          <div class="lead-bard flex gap-10 ">
-            <p>Pris:</p>
-            {{ if page.plot_information.standard_plot_price }}
-              <p>{{ page.plot_information.standard_plot_price | format_number(0, ',', ' ') }} kr</p>
-            {{ else }}
-              <p>{{ price | format_number(0, ',', ' ') }} kr</p>
-            {{ /if }}
-          </div>
+      {{# {{ if type == "plot" }} #}}
+      <div class="col-start-1 col-end-5 lg:col-start-10 lg:col-end-13 flex justify-end items-center  ">
+        <div class="lead-bard flex gap-10 ">
+          <p>Pris:</p>
+          {{ if page.plot_information.standard_plot_price }}
+            <p>{{ page.plot_information.standard_plot_price | format_number(0, ',', ' ') }} kr</p>
+          {{ else }}
+            <p>{{ price | format_number(0, ',', ' ') }} kr</p>
+          {{ /if }}
         </div>
-        <hr class="col-start-1 col-end-5 lg:col-end-13 mb-6">
-      {{ else }}
-        <div class="col-start-1 col-end-5 lg:col-start-8 lg:col-end-13 flex justify-end items-center bard lg:mb-18">
-          {{ description }}
-        </div>
-      {{ /if }}
+      </div>
+      <hr class="col-start-1 col-end-5 lg:col-end-13 mb-6">
+      {{#
+        {{ else }}
+                                                                                                                                <div class="col-start-1 col-end-5 lg:col-start-8 lg:col-end-13 flex justify-end items-center bard lg:mb-18">
+                                                                                                                                  {{ description }}
+                                                                                                                                </div>
+                                                                                                                              {{ /if }}
+      #}}
       <div class="col-start-1 col-end-5 lg:col-end-13 mb-5">
         <div class="relative">
           <div class="overflow-hidden">
@@ -315,32 +317,44 @@
       {{ /if }}
       {{ /viewing_details }}
     </div>
-    {{ content }}
-      <div class="col-start-1 col-end-5 row-start-1 lg:col-end-8 border-t">
+    <div class="col-start-1 col-end-5 row-start-1 lg:col-end-8 border-t">
+      {{ content }}
         <h2 class="my-8 text-balance">{{ heading }}</h2>
+      {{ /content }}
+      {{ if description }}
+        <div class="mb-8 text-2xl font-light ">{{ description }}</div>
+      {{ /if }}
+      {{ content }}
         <div class="bard mb-20">
           {{ text_content }}
+            {{ if type == "text" }}
+              {{ text }}
+            {{ /if }}
+            {{ if type == "fact_box" }}
+              {{ partial:fact_box }}
+            {{ /if }}
+          {{ /text_content }}
         </div>
+    </div>
+    {{ contacts_count = { contacts | count } }}
+    {{ if contacts_count == 1 }}
+      <div class="col-start-1 col-end-5 lg:col-end-7 grid grid-cols-4 lg:grid-cols-7 gap-5">
+        {{ contacts }}
+          {{ partial:contact_person layout="single-contact-property" }}
+        {{ /contacts }}
       </div>
-      {{ contacts_count = { contacts | count } }}
-      {{ if contacts_count == 1 }}
-        <div class="col-start-1 col-end-5 lg:col-end-7 grid grid-cols-4 lg:grid-cols-7 gap-5">
+    {{ else }}
+      {{ if contacts }}
+        <div class="col-start-1 col-end-5 lg:col-end-7 grid grid-cols-6 gap-5">
           {{ contacts }}
-            {{ partial:contact_person layout="single-contact-property" }}
+            <div class="lg:col-span-3">
+              {{ partial:contact_person }}
+            </div>
           {{ /contacts }}
         </div>
-      {{ else }}
-        {{ if contacts }}
-          <div class="col-start-1 col-end-5 lg:col-end-7 grid grid-cols-6 gap-5">
-            {{ contacts }}
-              <div class="lg:col-span-3">
-                {{ partial:contact_person }}
-              </div>
-            {{ /contacts }}
-          </div>
-        {{ /if }}
       {{ /if }}
-      </div>
+    {{ /if }}
+    </div>
     {{ /content }}
     </div>
     {{ if property_explorer:explorer }}
@@ -375,6 +389,9 @@
           {{ partial:modules/items_teaser tall_image="false" }}
         {{ /if }}
       {{ /connected_items }}
+    {{ /if }}
+    {{ if fact_box }}
+      {{ partial:fact_box }}
     {{ /if }}
   </section>
 

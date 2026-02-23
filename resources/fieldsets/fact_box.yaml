@@ -1,6 +1,8 @@
 title: 'Fact Box'
 fields:
   -
+    import: color_theme
+  -
     handle: fact_heading
     field:
       type: text

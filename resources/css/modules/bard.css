@@ -105,6 +105,10 @@
     padding-block: 1rem;
   }
 
+  & p + .fact-box {
+    margin-top: 3.125rem;
+  }
+
   & a {
     text-decoration: underline;
     text-underline-offset: 4px;

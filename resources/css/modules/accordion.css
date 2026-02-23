@@ -65,3 +65,17 @@ details.is-open .accordion-icon {
 .accordion-arrow.open {
   transform: rotate(180deg);
 }
+
+.fact-box-expand {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.35s ease;
+}
+
+.fact-box-expand > * {
+  overflow: hidden;
+}
+
+details.fact-box[open] .fact-box-expand {
+  grid-template-rows: 1fr;
+}
