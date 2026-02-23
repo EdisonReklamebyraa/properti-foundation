@@ -9,6 +9,7 @@ fields:
       type: assets
       display: Images
       width: 66
+      localizable: true
   -
     handle: start_time
     field:
@@ -88,8 +89,10 @@ fields:
       type: select
       display: 'Start Time'
       width: 33
+      localizable: true
   -
     handle: date
     field:
       type: date
       display: Date
+      localizable: true

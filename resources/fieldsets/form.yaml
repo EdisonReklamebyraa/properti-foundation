@@ -9,13 +9,16 @@ fields:
       container: assets
       type: assets
       display: Image
+      localizable: true
   -
     handle: heading
     field:
       type: text
       display: Heading
+      localizable: true
   -
     handle: thank_you_message
     field:
       type: textarea
       display: 'Thank You Message'
+      localizable: true

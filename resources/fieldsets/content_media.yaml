@@ -7,6 +7,7 @@ fields:
       type: assets
       display: Media
       width: 66
+      localizable: true
   -
     import: image_format
   -
@@ -14,6 +15,7 @@ fields:
     field:
       type: textarea
       display: Caption
+      localizable: true
   -
     handle: media_width
     field:
@@ -29,3 +31,4 @@ fields:
       display: 'Media Width'
       if:
         media_source: 'custom multipleAssets'
+      localizable: true

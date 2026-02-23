@@ -5,3 +5,4 @@ fields:
     field:
       type: text
       display: Heading
+      localizable: true

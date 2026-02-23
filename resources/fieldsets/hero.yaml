@@ -19,6 +19,7 @@ fields:
       display: Layout
       default: split_panel
       width: 25
+      localizable: true
   -
     handle: darkness_level
     field:
@@ -29,6 +30,7 @@ fields:
       width: 25
       if:
         layout: 'equals overlay'
+      localizable: false
   -
     handle: asset
     field:
@@ -36,11 +38,13 @@ fields:
       container: assets
       type: assets
       display: Image/Video
+      localizable: true
   -
     handle: heading
     field:
       type: text
       display: Heading
+      localizable: true
   -
     handle: summary
     field:
@@ -53,11 +57,13 @@ fields:
       remove_empty_nodes: false
       type: bard
       display: Summary
+      localizable: true
   -
     handle: buttons
     field:
       type: replicator
       display: Buttons
+      localizable: true
       sets:
         new_set_group:
           display: 'New Set Group'

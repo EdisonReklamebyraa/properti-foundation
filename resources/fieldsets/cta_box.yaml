@@ -5,6 +5,7 @@ fields:
     field:
       type: replicator
       display: Boxes
+      localizable: true
       sets:
         new_set_group:
           display: 'New Set Group'

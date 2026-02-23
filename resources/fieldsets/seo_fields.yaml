@@ -5,12 +5,14 @@ fields:
     field:
       type: text
       display: 'SEO Title'
+      localizable: true
   -
     handle: seo_description
     field:
       type: textarea
       display: 'SEO Description'
       character_limit: 150
+      localizable: true
   -
     handle: seo_image
     field:
@@ -18,3 +20,4 @@ fields:
       container: assets
       type: assets
       display: 'SEO Image'
+      localizable: true

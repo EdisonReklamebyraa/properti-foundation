@@ -6,6 +6,7 @@ fields:
       type: replicator
       display: Modules
       collapse: true
+      localizable: true
       sets:
         new_set_group:
           display: 'New Set Group'

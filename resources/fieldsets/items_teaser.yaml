@@ -7,6 +7,7 @@ fields:
     field:
       type: text
       display: Heading
+      localizable: true
   -
     handle: display_type
     field:
@@ -17,6 +18,7 @@ fields:
         swiper: Swiper
         list: 'Grid List'
       instructions: 'Choose how to display the items - as a swiper carousel or as a 3-column grid'
+      localizable: true
   -
     handle: lead_text
     field:
@@ -24,6 +26,7 @@ fields:
       display: 'Lead Text'
       if:
         display_type: 'equals list'
+      localizable: true
   -
     handle: information
     field:
@@ -38,6 +41,7 @@ fields:
       display: Information
       if:
         display_type: 'equals list'
+      localizable: true
   -
     import: button
   -
@@ -48,3 +52,4 @@ fields:
       type: entries
       display: Items
       instructions: 'If none are selected, all will be shown'
+      localizable: true

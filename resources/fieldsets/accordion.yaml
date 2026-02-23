@@ -8,11 +8,13 @@ fields:
     field:
       type: text
       display: Heading
+      localizable: true
   -
     handle: accordion_content
     field:
       type: replicator
       display: 'Accordion Content'
+      localizable: true
       sets:
         item:
           display: Item
