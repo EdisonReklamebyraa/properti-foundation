@@ -14,6 +14,7 @@ fields:
       if:
         color_theme: 'equals default'
       width: 33
+      localizable: false
   -
     import: toggle_lightbox
   -
@@ -22,6 +23,7 @@ fields:
       type: replicator
       display: Content
       collapse: true
+      localizable: true
       sets:
         items:
           display: Items

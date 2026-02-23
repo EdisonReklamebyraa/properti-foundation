@@ -8,6 +8,7 @@ fields:
       type: toggle
       display: 'Split Color'
       width: 50
+      localizable: true
   -
     handle: color_split
     field:
@@ -24,5 +25,6 @@ fields:
       if:
         split_color: 'equals true'
       default: color_top
+      localizable: true
   -
     import: button

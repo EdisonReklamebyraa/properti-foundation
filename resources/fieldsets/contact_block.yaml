@@ -3,12 +3,15 @@ fields:
   -
     handle: color_theme
     field: color_theme.color_theme
+    config:
+      localizable: false
   -
     handle: heading
     field:
       type: text
       display: Heading
       instructions: Optional
+      localizable: true
   -
     handle: contacts
     field:
@@ -17,3 +20,4 @@ fields:
       display: Contacts
       collections:
         - contacts
+      localizable: true

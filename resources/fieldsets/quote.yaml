@@ -12,8 +12,10 @@ fields:
       remove_empty_nodes: false
       type: bard
       display: Quote
+      localizable: true
   -
     handle: quotee
     field:
       type: text
       display: Quotee
+      localizable: true

@@ -7,12 +7,14 @@ fields:
     field:
       type: text
       display: Heading
+      localizable: true
   -
     handle: accordion
     field:
       type: toggle
       display: Accordion
       instructions: 'Will make the heading visible by default, then the rest of the content will display after clicking the box'
+      localizable: false
   -
     handle: fact_content
     field:
@@ -25,3 +27,4 @@ fields:
       remove_empty_nodes: false
       type: bard
       display: 'Fact Content'
+      localizable: true

@@ -7,6 +7,7 @@ fields:
     field:
       type: text
       display: Heading
+      localizable: true
   -
     handle: lead_text
     field:
@@ -19,6 +20,7 @@ fields:
       remove_empty_nodes: false
       type: bard
       display: 'Lead Text'
+      localizable: true
   -
     handle: explorer
     field:
@@ -27,3 +29,4 @@ fields:
         - property_explorers
       type: entries
       display: Explorer
+      localizable: false

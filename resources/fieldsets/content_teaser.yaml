@@ -8,6 +8,7 @@ fields:
     field:
       type: text
       display: Heading
+      localizable: true
   -
     import: button
   -
@@ -22,6 +23,7 @@ fields:
           value: 'Swiper Layout'
       type: select
       display: 'Display Type'
+      localizable: true
   -
     handle: articles
     field:
@@ -33,3 +35,4 @@ fields:
       type: entries
       display: Content
       instructions: 'If none are selected, all will be shown'
+      localizable: true

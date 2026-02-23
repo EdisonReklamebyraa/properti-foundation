@@ -7,11 +7,13 @@ fields:
     field:
       type: text
       display: Heading
+      localizable: true
   -
     handle: logos
     field:
       type: replicator
       display: Logos
+      localizable: true
       sets:
         new_set_group:
           display: 'New Set Group'

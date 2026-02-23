@@ -16,14 +16,17 @@ fields:
       type: select
       display: 'Images Per Row'
       width: 50
+      localizable: true
   -
     handle: heading
     field:
       type: text
       display: Heading
+      localizable: true
   -
     handle: gallery
     field:
       container: assets
       type: assets
       display: Gallery
+      localizable: true
