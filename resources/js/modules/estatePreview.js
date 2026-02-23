@@ -127,16 +127,18 @@ class estatePreview {
         setTimeout(() => { container.style.transition = ""; }, 250);
       }
 
-      // Dispatch synthetic click for taps when zoomed in (preventDefault blocked native click)
-      if (scale > 1 && !isPan && e.changedTouches.length === 1) {
+      // For short taps: suppress browser's own click synthesis and dispatch our own.
+      // This is needed because touch-action:none + SVG is unreliable for native click synthesis.
+      if (!isPan && e.changedTouches.length === 1) {
         const dx = e.changedTouches[0].clientX - tapStartX;
         const dy = e.changedTouches[0].clientY - tapStartY;
         if (Math.hypot(dx, dy) < 10 && Date.now() - tapStartTime < 300) {
+          e.preventDefault();
           const el = document.elementFromPoint(e.changedTouches[0].clientX, e.changedTouches[0].clientY);
           if (el) el.click();
         }
       }
-    });
+    }, { passive: false });
   }
 
   init() {
