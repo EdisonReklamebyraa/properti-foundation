@@ -52,7 +52,7 @@ return [
     "participants" => "Antall deltakere",
     "by-entering-sharing-your-contact-information-you-agree-to-be-contacted-in-accordance-with-our-privacy-policy" => "Ja, jeg godtar at opplysningene jeg gir blir lagret og benyttet til å holde dialog på e-post og mobil.",
     "ja-jeg-godtar-at-opplysningene-jeg-gir-blir-lagret-og-benyttet-til-a-holde-dialog-pa-e-post-og-mobil" => "Ja, jeg godtar at opplysningene jeg gir blir lagret og benyttet til å holde dialog på e-post og mobil.",
-    
+
     "rent" => "Leie",
     "rent_to_rent" => "Leie-til-Leie",
     "deposit" => "Depositum",
@@ -72,4 +72,13 @@ return [
     "more_news" => "Se alle aktueltsaker",
     "directions" => "Veibeskrivelse",
     "get_direction" => "gå til veibeskrivelse",
+
+    "price" => "Pris",
+    "plot_size" => "Tomteareal",
+    "elevation_level" => "Høydenivå",
+    "water_sewage" => "Vann & avløp",
+    "electricity" => "Strøm",
+    "internal_usable_area" => "BRA-i",
+    "terrace_and_balcony" => "Terrasse og balkong",
+    "bathrooms" => "Bad",
 ];

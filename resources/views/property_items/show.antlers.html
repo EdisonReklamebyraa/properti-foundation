@@ -9,7 +9,7 @@
                    (color_theme == 'light') => 'light',
                    () => 'default') }}
   <section data-bg="{{ color_theme }}" class="overflow-x-hidden">
-    <div class=" grid grid-cols-4 lg:grid-cols-12 gap-x-5 px-4 lg:container">
+    <div class=" pt-13 grid grid-cols-4 lg:grid-cols-12 gap-x-5 px-4 lg:container">
       {{ if type == "plot" }}
         <hr class="col-start-1 col-end-5 lg:col-end-13 ">
       {{ /if }}
@@ -17,7 +17,17 @@
         <h1>{{ title }}</h1>
         {{ unless type == "plot" }}
           <div class=" text-4xl font-light lg:mb-18">
-            {{ type }}
+            {{if type == "leisure_property"}}
+              <p>{{trans:properti.leisure_property}}</p>
+            {{elseif type == "apartment"}}
+              <p>{{trans:properti.apartment}}</p>
+            {{elseif type == "detached_house"}}
+              <p>{{trans:properti.detached_house}}</p>
+            {{elseif type == "terraced_house"}}
+              <p>{{trans:properti.terraced_house}}</p>
+            {{elseif type == "semi_detached_house"}}
+              <p>{{trans:properti.semi_detached_house}}</p>
+            {{/if}}
           </div>
         {{ /unless }}
       </div>
@@ -26,7 +36,7 @@
           <div class="lead-bard flex gap-10 ">
             <p>Pris:</p>
             {{ if page.plot_information.standard_plot_price }}
-              <p>{{ page.plot_information.standard_plot_price | format_number(0, ',', ' ') }} kr</p>
+              <p>{{ page.plot_information.standard_plot_price.price | format_number(0, ',', ' ') }} kr</p>
             {{ else }}
               <p>{{ price | format_number(0, ',', ' ') }} kr</p>
             {{ /if }}
@@ -68,7 +78,21 @@
                 data-slide-count="{{ floor_plans | count }}">
                 <div class="swiper-wrapper">
                   {{ floor_plans }}
-                    <img class="swiper-slide w-full" src="{{ glide:url width="1369" height="671" }}" alt="">
+                    {{ if format == "no_crop" }}
+                      <img class="swiper-slide h-full object-contain w-full rounded-sm" src="{{ url }}" alt="" />
+                    {{ elseif format == "square" }}
+                      <img class="swiper-slide h-full w-full rounded-sm"
+                        src="{{ glide:url width="1369" height="1369" fit="crop_focal" }}" alt="" />
+                    {{ elseif format == "landscape" }}
+                      <img class="swiper-slide h-full w-full rounded-sm"
+                        src="{{ glide:url width="1369" height="770" fit="crop_focal" }}" alt="" />
+                    {{ elseif format == "portrait" }}
+                      <img class="swiper-slide h-full w-full object-contain rounded-sm"
+                        src="{{ glide:url width="1369" height="1711" }}" alt="" />
+                    {{ else }}
+                      <img class="swiper-slide h-full w-full rounded-sm"
+                        src="{{ glide:url width="1369" height="671" fit="crop_focal" }}" alt="" />
+                    {{ /if }}
                   {{ /floor_plans }}
                 </div>
               </div>
@@ -107,9 +131,23 @@
 
 
       <!-- Column 1 Box -->
-      <div class="col-start-1 col-end-5 lg:col-end-4 bard px-8 py-8 bg-properti-lightBlue mb-16">
+      <div class="col-start-1 col-end-5 lg:col-end-4 bard px-8 py-8 bg-properti-lightBlue mb-8 lg:mb-16">
         <div class="flex flex-col gap-2">
-          {{ if type == "leisure_property" }}
+          {{ if type == "plot" }}
+            {{ plot_price = plot_information.standard_plot_price ? plot_information.standard_plot_price.price : price }}
+            <div class="flex items-start justify-between">
+              <div>Pris</div>
+              <div class="text-right ">{{ plot_price | format_number(0, ',', ' ') }} kr</div>
+            </div>
+            <div class="flex items-start justify-between">
+              <div>Omkostninger</div>
+              <div class="text-right ">{{ transaction_costs | format_number(0, ',', ' ') }} kr</div>
+            </div>
+            <div class="flex items-start justify-between">
+              <div class="font-bold">Totalpris</div>
+              <div class="text-right font-bold">{{ plot_price | add:transaction_costs | format_number(0, ',', ' ') }} kr</div>
+            </div>
+          {{ elseif type == "leisure_property" }}
             {{ if settings:standard_plot_prices }}
               {{ leisure_price = price }}
               {{ settings:standard_plot_prices }}
@@ -118,6 +156,11 @@
                   <div class="text-right">{{ leisure_price | add:price | format_number(0, ',', ' ') }},-</div>
                 </div>
               {{ /settings:standard_plot_prices }}
+            {{ else }}
+              <div class="flex items-start justify-between">
+                <div>Pris</div>
+                <div class="text-right font-semibold">{{ price | format_number(0, ',', ' ') }} kr</div>
+              </div>
             {{ /if }}
           {{ else }}
             <div class="flex items-start justify-between">
@@ -153,72 +196,153 @@
       <!-- Columns 2 & 3 Box -->
       <div
         class="col-start-1 col-end-5 lg:col-start-4 lg:col-end-10 grid grid-cols-2 gap-x-10 gap-y-1 bard px-8 py-8 bg-properti-lightBlue mb-16">
-        <!-- Column 2 -->
-        <div class="flex flex-col gap-2 pr-5">
-
-          <div class="flex items-start justify-between">
-
-            <div>Boligtype</div>
-            <div class="text-right">{{ type }}</div>
-          </div>
-
-          <div class="flex items-start justify-between">
-
-            <div>Bruksareal</div>
-            <div class="text-right">{{ usable_area_sqm }} m²</div>
-          </div>
-
-          <div class="flex items-start justify-between">
-
-            <div>Rom</div>
-            <div class="text-right">{{ rooms }}</div>
-          </div>
-
-          <div class="flex items-start justify-between">
-            <div>Soverom</div>
-            <div class="text-right">{{ bedrooms }}</div>
-          </div>
-
-          <div class="flex items-start justify-between">
-            <div>Bad</div>
-            <div class="text-right">{{ full_bathrooms }}</div>
-          </div>
-        </div>
-
-        <!-- Column 3 -->
-        <div class="flex flex-col gap-2 pl-5">
-          <div class="flex items-start justify-between">
-
-            <div>Etasje</div>
-            <div class="text-right">{{ floor }}</div>
-          </div>
-
-          <div class="flex items-start justify-between">
-
-            <div>Antall etasjer</div>
-            <div class="text-right">{{ number_of_floors }}</div>
-          </div>
-
-          <div class="flex items-start justify-between">
-
-            <div>Parkeringsplasser</div>
-            <div class="text-right">{{ parking_spaces }}</div>
-          </div>
-
-          <div class="flex items-start justify-between">
-
-            <div>Terrasse</div>
-            <div class="text-right">{{ terrace_sqm }} m²</div>
-          </div>
-
-          <div class="flex items-start justify-between">
-
-            <div>Energimerke</div>
-            <div class="text-right">
-              {{ energy_grade }}
+        {{ if type == "plot" }}
+          <!-- Column 2: Plot details -->
+          <div class="flex flex-col gap-2 pr-5">
+                        <div class="flex items-start justify-between">
+              <div>Boligtype</div>
+              <div class="text-right">
+                 {{if type == "leisure_property"}}
+              <p>{{trans:properti.leisure_property}}</p>
+            {{elseif type == "apartment"}}
+              <p>{{trans:properti.apartment}}</p>
+            {{elseif type == "detached_house"}}
+              <p>{{trans:properti.detached_house}}</p>
+            {{elseif type == "terraced_house"}}
+              <p>{{trans:properti.terraced_house}}</p>
+            {{elseif type == "semi_detached_house"}}
+              <p>{{trans:properti.semi_detached_house}}</p>
+            {{elseif type == "plot"}}
+              <p>{{trans:properti.plot}}</p>
+            {{/if}}
+              </div>
+            </div>
+            <div class="flex items-start justify-between">
+              <div>Tomteareal</div>
+              <div class="text-right">{{ plot_information.plot_size }}{{ if plot_information.plot_size }} m²{{ /if }}</div>
+            </div>
+            <div class="flex items-start justify-between">
+              <div>Høydekote</div>
+              <div class="text-right">{{ plot_information.elevation_level }}</div>
+            </div>
+            <div class="flex items-start justify-between">
+              <div>Maks mønehøyde</div>
+              <div class="text-right">{{ plot_information.max_ridge_height }}{{ if plot_information.max_ridge_height }} m{{ /if }}</div>
+            </div>
+            <div class="flex items-start justify-between">
+              <div>Parkering</div>
+              <div class="text-right">{{ plot_information.parking_type }}</div>
             </div>
           </div>
-        </div>
+
+          <!-- Column 3: Plot services -->
+          <div class="flex flex-col gap-2 pl-5">
+            <div class="flex items-start justify-between">
+              <div>Vann & avløp</div>
+              <div class="text-right">{{ if plot_information.water_sewage }}Ja{{ else }}Nei{{ /if }}</div>
+            </div>
+            <div class="flex items-start justify-between">
+              <div>Strøm</div>
+              <div class="text-right">{{ if plot_information.electricity }}Ja{{ else }}Nei{{ /if }}</div>
+            </div>
+            <div class="flex items-start justify-between">
+              <div>Bredbånd</div>
+              <div class="text-right">{{ if plot_information.broadband }}Ja{{ else }}Nei{{ /if }}</div>
+            </div>
+            <div class="flex items-start justify-between">
+              <div>Vei</div>
+              <div class="text-right">{{ if plot_information.connection_to_public_road }}Ja{{ else }}Nei{{ /if }}</div>
+            </div>
+          </div>
+        {{ elseif type == "leisure_property" }}
+          <!-- Column 2: Leisure property details -->
+          <div class="flex flex-col gap-2 pr-5">
+            <div class="flex items-start justify-between">
+              <div>Boligtype</div>
+              <div class="text-right">{{ trans:properti.leisure_property }}</div>
+            </div>
+            <div class="flex items-start justify-between">
+              <div>Bruksareal</div>
+              <div class="text-right">{{ leisure_property.internal_usable_area }}{{ if leisure_property.internal_usable_area }} m²{{ /if }}</div>
+            </div>
+            <div class="flex items-start justify-between">
+              <div>Soverom</div>
+              <div class="text-right">{{ leisure_property.rooms }}</div>
+            </div>
+            <div class="flex items-start justify-between">
+              <div>Bad</div>
+              <div class="text-right">{{ leisure_property.bathrooms }}</div>
+            </div>
+          </div>
+
+          <!-- Column 3: Leisure property extras -->
+          <div class="flex flex-col gap-2 pl-5">
+            <div class="flex items-start justify-between">
+              <div>Antall etasjer</div>
+              <div class="text-right">{{ leisure_property.floors }}</div>
+            </div>
+            <div class="flex items-start justify-between">
+              <div>Parkeringsplasser</div>
+              <div class="text-right">{{ parking_spaces }}</div>
+            </div>
+            <div class="flex items-start justify-between">
+              <div>Terrasse</div>
+              <div class="text-right">{{ leisure_property.terrace_and_balcony_area }}{{ if leisure_property.terrace_and_balcony_area }} m²{{ /if }}</div>
+            </div>
+            <div class="flex items-start justify-between">
+              <div>Energimerke</div>
+              <div class="text-right">{{ energy_grade }}</div>
+            </div>
+          </div>
+        {{ else }}
+          <!-- Column 2: Default (apartment/house) -->
+          <div class="flex flex-col gap-2 pr-5">
+            <div class="flex items-start justify-between">
+              <div>Boligtype</div>
+              <div class="text-right">{{ type }}</div>
+            </div>
+            <div class="flex items-start justify-between">
+              <div>Bruksareal</div>
+              <div class="text-right">{{ usable_area_sqm }} m²</div>
+            </div>
+            <div class="flex items-start justify-between">
+              <div>Rom</div>
+              <div class="text-right">{{ rooms }}</div>
+            </div>
+            <div class="flex items-start justify-between">
+              <div>Soverom</div>
+              <div class="text-right">{{ bedrooms }}</div>
+            </div>
+            <div class="flex items-start justify-between">
+              <div>Bad</div>
+              <div class="text-right">{{ full_bathrooms }}</div>
+            </div>
+          </div>
+
+          <!-- Column 3: Default -->
+          <div class="flex flex-col gap-2 pl-5">
+            <div class="flex items-start justify-between">
+              <div>Etasje</div>
+              <div class="text-right">{{ floor }}</div>
+            </div>
+            <div class="flex items-start justify-between">
+              <div>Antall etasjer</div>
+              <div class="text-right">{{ number_of_floors }}</div>
+            </div>
+            <div class="flex items-start justify-between">
+              <div>Parkeringsplasser</div>
+              <div class="text-right">{{ parking_spaces }}</div>
+            </div>
+            <div class="flex items-start justify-between">
+              <div>Terrasse</div>
+              <div class="text-right">{{ terrace_sqm }} m²</div>
+            </div>
+            <div class="flex items-start justify-between">
+              <div>Energimerke</div>
+              <div class="text-right">{{ energy_grade }}</div>
+            </div>
+          </div>
+        {{ /if }}
       </div>
       {{ if property_explorer:explorer }}
         <div class=" col-start-1 col-end-5 lg:col-start-10 lg:col-end-13 mb-16
@@ -253,74 +377,79 @@
     <div class="grid grid-cols-4 lg:grid-cols-12 gap-x-5 px-4 lg:container lg:mb-10 ">
       <div
         class="col-start-1 row-span-2 h-fit  col-end-5 lg:col-start-10 lg:col-end-13 bg-properti-lightBlue px-5 mb-20 py-10">
-        {{ viewing_details }}
-          <div class="px-4">
-            <p class="font-bold mb-1">{{ heading }}</p>
-            <p class="mb-1 first-letter:uppercase">{{ date iso_format="dddd D MMMM" }}</p>
-            {{ if from_time }}
-              <div class="flex gap-1 mb-4">
-                <p>{{ from_time }}</p>
-                -
-                <p>{{ to_time }}</p>
+        {{ property_explorer }}
+          {{ explorer }}
+            <div class="px-4">
+              <p class="font-bold mb-1">{{ heading }}</p>
+              <p class="mb-1 first-letter:uppercase">{{ date iso_format="dddd D MMMM" }}</p>
+              {{ if from_time }}
+                <div class="flex gap-1 mb-4">
+                  <p>{{ from_time }}</p>
+                  -
+                  <p>{{ to_time }}</p>
+                </div>
+              {{ /if }}
+              {{if property_explorer.explorer:date}}
+              <div class="mb-5">
+                <p class="mb-1">Legg til i kalender</p>
+                <div class="flex gap-1 text-lg text-properti-{{ color_scheme }}-background">
+                  <div class="w-fit group relative">
+                    <a href="https://outlook.live.com/calendar/0/deeplink/compose?path=/calendar/action/compose&rru=addevent&subject={{ heading }}&startdt={{ date format='Y-m-d' }}T{{ from_time format='H:i' }}&enddt={{ date format='Y-m-d' }}T{{ to_time format='H:i' }}"
+                      target="_blank" rel="noopener">
+                      Outlook
+                    </a>
+                    <div
+                      class=" bg-properti-{{ color_scheme }}-background h-[1px] w-0 group-hover:w-full transition-all duration-500">
+                    </div>
+                  </div>
+                  |
+                  <div class="w-fit group relative">
+                    <a href="https://www.google.com/calendar/render?action=TEMPLATE&text={{ heading }}&dates={{ date format='Ymd' }}T{{ from_time format='His' }}/{{ date format='Ymd' }}T{{ to_time format='His' }}&ctz=Europe/Oslo"
+                      target="_blank" rel="noopener">
+                      Google kalender
+                    </a>
+                    <div
+                      class=" bg-properti-{{ color_scheme }}-background h-[1px] w-0 group-hover:w-full transition-all duration-500">
+                    </div>
+                  </div>
+                </div>
+              </div>
+              {{/if}}
+            </div>
+            {{ if button_label }}
+              <div class="{{ if settings:address }} mb-15 {{/if}} ">
+                {{ partial:button :label="button_label" :link="button_link" color_theme="light" background="light" size="small" :detail="detail" width="full" }}
               </div>
             {{ /if }}
-            <div class="mb-12">
-              <p class="mb-1">Legg til i kalender</p>
-              <div class="flex gap-1 text-lg text-properti-{{ color_scheme }}-detail">
-                <div class="w-fit group relative">
-                  <a href="https://outlook.live.com/calendar/0/deeplink/compose?path=/calendar/action/compose&rru=addevent&subject={{ heading }}&startdt={{ date format='Y-m-d' }}T{{ from_time format='H:i' }}&enddt={{ date format='Y-m-d' }}T{{ to_time format='H:i' }}"
-                    target="_blank" rel="noopener">
-                    Outlook
-                  </a>
-                  <div
-                    class=" bg-properti-{{ color_scheme }}-detail h-[1px] w-0 group-hover:w-full transition-all duration-500">
-                  </div>
+            {{ if settings:address }}
+              <div>
+                <div id="map{{ index }}" data-address="{{ settings:address }}"
+                  class="map text-da h-[200px] w-full bg-light_background md:h-[235px] mb-4"></div>
+                <div class="bard mb-4 px-4">
+                  <p>
+                    {{ settings:address }}
+                  </p>
                 </div>
-                |
-                <div class="w-fit group relative">
-                  <a href="https://www.google.com/calendar/render?action=TEMPLATE&text={{ heading }}&dates={{ date format='Ymd' }}T{{ from_time format='His' }}/{{ date format='Ymd' }}T{{ to_time format='His' }}&ctz=Europe/Oslo"
-                    target="_blank" rel="noopener">
-                    Google kalender
-                  </a>
-                  <div
-                    class=" bg-properti-{{ color_scheme }}-detail h-[1px] w-0 group-hover:w-full transition-all duration-500">
-                  </div>
-                </div>
+            {{ /if }}
+            {{ if settings:address }}
+              <div class="px-4">
+                {{ partial:button :label="'Google maps'" :link="" background="light" color_theme="light" :detail="detail" }}
               </div>
-            </div>
-          </div>
-          {{ if button_label }}
-            <div class="mb-15 ">
-              {{ partial:button :label="button_label" :link="button_link" color_theme="light" background="light" size="small" :detail="detail" width="full" }}
-            </div>
-          {{ /if }}
-          {{ if settings:address }}
-            <div>
-              <div id="map{{ index }}" data-address="{{ settings:address }}"
-                class="map text-da h-[200px] w-full bg-light_background md:h-[235px] mb-4"></div>
-              <div class="bard mb-4 px-4">
-                <p>
-                  {{ settings:address }}
-                </p>
-              </div>
-          {{ /if }}
-          {{ if settings:address }}
-            <div class="px-4">
-              {{ partial:button :label="'Google maps'" :link="" background="light" color_theme="light" :detail="detail" }}
-            </div>
       </div>
       {{ /if }}
-      {{ /viewing_details }}
+      {{ /explorer }}
+      {{ /property_explorer }}
     </div>
     <div class="col-start-1 col-end-5 row-start-1 lg:col-end-8 border-t">
       {{ content }}
         <h2 class="my-8 text-balance">{{ heading }}</h2>
       {{ /content }}
-      {{#
+    {{if type == "plot"}}  
         {{ if description }}
-          <div class="mb-8 text-2xl font-light ">{{ description }}</div>
+          <div class="mb-8 text-lg lg:text-2xl font-light ">{{ description }}</div>
         {{ /if }}
-      #}}
+        {{/if}}
+     
       {{ content }}
         <div class="bard mb-20">
           {{ text_content }}
@@ -344,7 +473,7 @@
       {{ if contacts }}
         <div class="col-start-1 col-end-5 lg:col-end-7 grid grid-cols-6 gap-5">
           {{ contacts }}
-            <div class="lg:col-span-3">
+            <div class="lg:col-span-3 col-span-6 mb-8 lg:mb-0">
               {{ partial:contact_person }}
             </div>
           {{ /contacts }}

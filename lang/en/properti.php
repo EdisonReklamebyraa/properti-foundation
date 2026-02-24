@@ -72,4 +72,13 @@ return [
   "get_direction" => "go to directions",
   "more_news" => "More articles",
   "directions" => "Directions",
+
+  "price" => "Price",
+  "plot_size" => "Plot Size",
+  "elevation_level" => "Elevation Level",
+  "water_sewage" => "Water & Sewage",
+  "electricity" => "Electricity",
+  "internal_usable_area" => "Internal Usable Area",
+  "terrace_and_balcony" => "Terrace & Balcony",
+  "bathrooms" => "Bathrooms",
 ];

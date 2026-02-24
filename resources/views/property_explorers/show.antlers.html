@@ -32,12 +32,12 @@
           </div>
         </div>
       </div>
-      <div class="flex gap-4 font-normal uppercase">
+      {{# <div class="flex gap-4 font-normal uppercase">
         <div class="property_items_filter_toggle flex gap-2 items-center cursor-pointer">
           <div class="leading-none text-label-1">Filter</div>
           <div class="w-6 h-6"><span></span><span></span></div>
         </div>
-      </div>
+      </div> #}}
     </div>
 
     {{# Filter #}}
@@ -218,23 +218,21 @@
         <table class="property_explorer_table w-full table-fixed mt-8 mb-12">
           <thead>
             <tr class="text-label-2 font-medium border-b-2 border-gray-200">
-              <td class="p-2 hidden md:table-cell md:w-[11%]">{{ trans:properti.unit }}</td>
-              <td class="p-2 md:w-[8%]">{{ trans:properti.rooms }}</td>
-              {{ if has_usable_area }}
-                <td class="p-2 md:w-[10%]">{{ trans:properti.usable_area_label }}</td>
+              {{ if table_display_mode == 'leisure_property' }}
+                <td class="p-2 hidden md:table-cell">{{ trans:properti.unit }}</td>
+                <td class="p-2 whitespace-nowrap hidden md:table-cell">{{ trans:properti.price }}</td>
+                <td class="p-2 hidden md:table-cell">{{ trans:properti.internal_usable_area }}</td>
+                <td class="p-2 hidden md:table-cell">{{ trans:properti.terrace_and_balcony }}</td>
+                <td class="p-2">{{ trans:properti.rooms }}</td>
+                <td class="p-2">{{ trans:properti.bathrooms }}</td>
+              {{ else }}
+                <td class="p-2 hidden md:table-cell">{{ trans:properti.unit }}</td>
+                <td class="p-2">{{ trans:properti.plot_size }}</td>
+                <td class="p-2 whitespace-nowrap hidden md:table-cell">{{ trans:properti.price }}</td>
+                <td class="p-2 hidden md:table-cell">{{ trans:properti.elevation_level }}</td>
+                <td class="p-2 hidden md:table-cell">{{ trans:properti.water_sewage }}</td>
+                <td class="p-2 hidden md:table-cell">{{ trans:properti.electricity }}</td>
               {{ /if }}
-              {{ if has_terrace }}
-                <td class="p-2 hidden lg:table-cell lg:w-[11%]">{{ trans:properti.terrace }}</td>
-              {{ /if }}
-              <td class="p-2 whitespace-nowrap hidden md:table-cell md:w-[15%]">{{ trans:properti.price }}</td>
-              {{ if has_community_costs }}
-                <td class="p-2 whitespace-nowrap hidden md:table-cell md:w-[15%]">{{ trans:properti.community_costs }}
-                </td>
-              {{ /if }}
-              {{ if has_joint_debt }}
-                <td class="p-2 whitespace-nowrap hidden md:table-cell md:w-[15%]">{{ trans:properti.joint_debt }}</td>
-              {{ /if }}
-              <td class="p-2 whitespace-nowrap md:w-[15%]">{{ trans:properti.total_price }}</td>
             </tr>
           </thead>
           {{ if contains_apartment }}
