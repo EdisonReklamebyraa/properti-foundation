@@ -13,6 +13,7 @@
   {{ else }}
     <div class="swiper-wrapper">
       {{ images }}
+        {{ if value }}
         <div class="swiper-slide" data-assetid="{{ value }}">
           <div class="bg-cover aspect-video relative"
             style="background-image:url('{{ glide:value width='1920' height='1080' fit='crop_focal' }}');">
@@ -120,6 +121,7 @@
             {{ /if }}
           </div>
         </div>
+        {{ /if }}
       {{ /images }}
     </div>
     <div
