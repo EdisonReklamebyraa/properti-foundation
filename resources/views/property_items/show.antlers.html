@@ -14,10 +14,10 @@
         <hr class="col-start-1 col-end-5 lg:col-end-13 ">
       {{ /if }}
       <div class="col-start-1 col-end-3 lg:col-end-4 {{if type == "plot" }}  py-2.5 {{/if}}">
-        <h1>{{ title }}</h1>
-        {{ unless type == "plot" }}
+        <h1 class="mb-2.5">{{ title }}</h1>
+        {{# {{ unless type == "plot" }} #}}
           <div class=" text-4xl font-light lg:mb-18">
-            {{if type == "leisure_property"}}
+            {{# {{if type == "leisure_property"}}
               <p>{{trans:properti.leisure_property}}</p>
             {{elseif type == "apartment"}}
               <p>{{trans:properti.apartment}}</p>
@@ -27,9 +27,10 @@
               <p>{{trans:properti.terraced_house}}</p>
             {{elseif type == "semi_detached_house"}}
               <p>{{trans:properti.semi_detached_house}}</p>
-            {{/if}}
+            {{/if}} #}}
+            <p class="font-light">{{subtitle}}</p>
           </div>
-        {{ /unless }}
+        {{# {{ /unless }} #}}
       </div>
       {{ if type == "plot" }}
         <div class="col-start-3 col-end-5 lg:col-start-10 lg:col-end-13 flex justify-end items-center  ">
@@ -58,7 +59,9 @@
                   data-slide-count="{{ image_gallery | count }}">
                   <div class="swiper-wrapper">
                     {{ image_gallery }}
+                    <a href="{{url}}" class="swiper-slide" data-fslightbox="gallery">
                       <img class="swiper-slide w-full" src="{{ glide:url width="1369" height="671" }}" alt="">
+                    </a>
                     {{ /image_gallery }}
                   </div>
                 </div>
@@ -66,7 +69,10 @@
                 <div class=" overflow-hidden opacity-100 transition-opacity duration-300">
 
                   {{ image_gallery }}
-                    <img class=" w-full" src="{{ glide:url width="1369" height="671" }}" alt="">
+                                      <a href="{{url}}" class="swiper-slide" data-fslightbox="gallery">
+
+                                        <img class=" w-full" src="{{ glide:url width="1369" height="671" }}" alt="">
+                                      </a>
                   {{ /image_gallery }}
 
                 </div>
@@ -78,21 +84,24 @@
                 data-slide-count="{{ floor_plans | count }}">
                 <div class="swiper-wrapper">
                   {{ floor_plans }}
-                    {{ if format == "no_crop" }}
-                      <img class="swiper-slide h-full object-contain w-full rounded-sm" src="{{ url }}" alt="" />
-                    {{ elseif format == "square" }}
-                      <img class="swiper-slide h-full w-full rounded-sm"
-                        src="{{ glide:url width="1369" height="1369" fit="crop_focal" }}" alt="" />
-                    {{ elseif format == "landscape" }}
-                      <img class="swiper-slide h-full w-full rounded-sm"
-                        src="{{ glide:url width="1369" height="770" fit="crop_focal" }}" alt="" />
-                    {{ elseif format == "portrait" }}
-                      <img class="swiper-slide h-full w-full object-contain rounded-sm"
-                        src="{{ glide:url width="1369" height="1711" }}" alt="" />
-                    {{ else }}
-                      <img class="swiper-slide h-full w-full rounded-sm"
-                        src="{{ glide:url width="1369" height="671" fit="crop_focal" }}" alt="" />
-                    {{ /if }}
+                                      <a href="{{url}}" class="swiper-slide" data-fslightbox="gallery">
+
+                                        {{ if format == "no_crop" }}
+                                        <img class="swiper-slide h-full object-contain w-full rounded-sm" src="{{ url }}" alt="" />
+                                        {{ elseif format == "square" }}
+                                        <img class="swiper-slide h-full w-full rounded-sm"
+                                        src="{{ glide:url width="1369" height="1369" fit="crop_focal" }}" alt="" />
+                                        {{ elseif format == "landscape" }}
+                                        <img class="swiper-slide h-full w-full rounded-sm"
+                                        src="{{ glide:url width="1369" height="770" fit="crop_focal" }}" alt="" />
+                                        {{ elseif format == "portrait" }}
+                                        <img class="swiper-slide h-full w-full object-contain rounded-sm"
+                                        src="{{ glide:url width="1369" height="1711" }}" alt="" />
+                                        {{ else }}
+                                        <img class="swiper-slide h-full w-full rounded-sm"
+                                        src="{{ glide:url width="1369" height="671" fit="crop_focal" }}" alt="" />
+                                        {{ /if }}
+                                      </a>
                   {{ /floor_plans }}
                 </div>
               </div>
@@ -199,6 +208,7 @@
         {{ if type == "plot" }}
           <!-- Column 2: Plot details -->
           <div class="flex flex-col gap-2 pr-5">
+            {{if type}}
                         <div class="flex items-start justify-between">
               <div>Type</div>
               <div class="text-right">
@@ -217,18 +227,26 @@
             {{/if}}
               </div>
             </div>
+            {{/if}}
+            {{ if plot_information.plot_size }}
             <div class="flex items-start justify-between">
               <div>Tomteareal</div>
               <div class="text-right">{{ if plot_information.plot_size }}{{ plot_information.plot_size | format_number(0, ',', ' ') }} m²{{ /if }}</div>
             </div>
+            {{/if}}
+            {{if plot_information.elevation_level}}
             <div class="flex items-start justify-between">
               <div>Høydemeter</div>
               <div class="text-right">{{ plot_information.elevation_level | format_number(1, ',', ' ') }} moh</div>
             </div>
+            {{/if}}
+            {{if plot_information.max_ridge_height}}
             <div class="flex items-start justify-between">
               <div>Maks mønehøyde</div>
               <div class="text-right">{{ plot_information.max_ridge_height | format_number(1, ',', ' ') }}{{ if plot_information.max_ridge_height }} m{{ /if }}</div>
             </div>
+            {{/if}}
+            {{if plot_information.parking_type}}
             <div class="flex items-start justify-between">
               <div>Parkering</div>
               {{if plot_information.parking_type == "private"}}
@@ -237,6 +255,7 @@
               <div class="text-right">{{ trans:properti.shared }}</div>
               {{/if}}
             </div>
+            {{/if}}
           </div>
 
           <!-- Column 3: Plot services -->
@@ -265,38 +284,52 @@
               <div>Type</div>
               <div class="text-right">{{ trans:properti.leisure_property }}</div>
             </div>
+            {{if leisure_property.internal_usable_area}}
             <div class="flex items-start justify-between">
               <div>Bruksareal</div>
               <div class="text-right">{{ leisure_property.internal_usable_area }}{{ if leisure_property.internal_usable_area }} m²{{ /if }}</div>
             </div>
+            {{/if}}
+            {{if leisure_property.rooms}}
             <div class="flex items-start justify-between">
               <div>Soverom</div>
               <div class="text-right">{{ leisure_property.rooms }}</div>
             </div>
+            {{/if}}
+            {{if leisure_property.bathrooms}}
             <div class="flex items-start justify-between">
               <div>Bad</div>
               <div class="text-right">{{ leisure_property.bathrooms }}</div>
             </div>
+            {{/if}}
           </div>
 
           <!-- Column 3: Leisure property extras -->
           <div class="flex flex-col gap-2 pl-5">
+            {{if leisure_property.floors}}
             <div class="flex items-start justify-between">
               <div>Antall etasjer</div>
               <div class="text-right">{{ leisure_property.floors }}</div>
             </div>
+            {{/if}}
+            {{if parking_spaces}}
             <div class="flex items-start justify-between">
               <div>Parkeringsplasser</div>
               <div class="text-right">{{ parking_spaces }}</div>
             </div>
+            {{/if}}
+            {{if leisure_property.terrace_and_balcony_area}}
             <div class="flex items-start justify-between">
               <div>Terrasse</div>
               <div class="text-right">{{ leisure_property.terrace_and_balcony_area }}{{ if leisure_property.terrace_and_balcony_area }} m²{{ /if }}</div>
             </div>
+            {{/if}}
+            {{if energy_grade}}
             <div class="flex items-start justify-between">
               <div>Energimerke</div>
               <div class="text-right">{{ energy_grade }}</div>
             </div>
+            {{/if}}
           </div>
         {{ else }}
           <!-- Column 2: Default (apartment/house) -->
@@ -305,46 +338,64 @@
               <div>Type</div>
               <div class="text-right">{{ type }}</div>
             </div>
+            {{if usable_area_sqm}}
             <div class="flex items-start justify-between">
               <div>Bruksareal</div>
               <div class="text-right">{{ usable_area_sqm }} m²</div>
             </div>
+            {{/if}}
+            {{if rooms}}
             <div class="flex items-start justify-between">
               <div>Rom</div>
               <div class="text-right">{{ rooms }}</div>
             </div>
+            {{/if}}
+            {{if bedrooms}}
             <div class="flex items-start justify-between">
               <div>Soverom</div>
               <div class="text-right">{{ bedrooms }}</div>
             </div>
+            {{/if}}
+            {{if full_bathrooms}}
             <div class="flex items-start justify-between">
               <div>Bad</div>
               <div class="text-right">{{ full_bathrooms }}</div>
             </div>
+            {{/if}}
           </div>
 
           <!-- Column 3: Default -->
           <div class="flex flex-col gap-2 pl-5">
+            {{if floor}}
             <div class="flex items-start justify-between">
               <div>Etasje</div>
               <div class="text-right">{{ floor }}</div>
             </div>
+            {{/if}}
+            {{if number_of_floors}}
             <div class="flex items-start justify-between">
               <div>Antall etasjer</div>
               <div class="text-right">{{ number_of_floors }}</div>
             </div>
+            {{/if}}
+            {{if parking_spaces}}
             <div class="flex items-start justify-between">
               <div>Parkeringsplasser</div>
               <div class="text-right">{{ parking_spaces }}</div>
             </div>
+            {{/if}}
+            {{if terrace_sqm}}
             <div class="flex items-start justify-between">
               <div>Terrasse</div>
               <div class="text-right">{{ terrace_sqm }} m²</div>
             </div>
+            {{/if}}
+            {{if energy_grade}}
             <div class="flex items-start justify-between">
               <div>Energimerke</div>
               <div class="text-right">{{ energy_grade }}</div>
             </div>
+            {{/if}}
           </div>
         {{ /if }}
       </div>
@@ -463,6 +514,9 @@
             {{ if type == "fact_box" }}
               {{ partial:fact_box }}
             {{ /if }}
+                        {{ if type == "button" }}
+           {{ partial:button :label="button_label" :link="button_link" :detail="detail" }}
+            {{ /if }}
           {{ /text_content }}
         </div>
     </div>
@@ -514,11 +568,13 @@
       </div>
     {{ /if }}
     {{ if connected_items }}
-      {{ connected_items }}
-        {{ if items }}
-          {{ partial:modules/items_teaser tall_image="false" }}
-        {{ /if }}
-      {{ /connected_items }}
+<div id="item_teaser">
+  {{ connected_items }}
+  {{# {{ if items }} #}}
+  {{ partial:modules/items_teaser tall_image="false" }}
+  {{# {{ /if }} #}}
+  {{ /connected_items }}
+</div>
     {{ /if }}
     {{ if fact_box }}
       {{ partial:fact_box }}
