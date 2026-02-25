@@ -8,7 +8,7 @@
     <div class="grid grid-cols-4 lg:grid-cols-12 gap-x-5 ">
       <div class="col-start-1 col-end-5 lg:col-end-13 mb-8">
         <div class="flex items-center justify-between w-full">
-          <h2 class="">{{ heading }}</h2>
+          <h2 class="font-bold">{{ heading }}</h2>
           {{ if display_type == 'swiper' }}
             <div class=" justify-end gap-4 w-fit flex">
               <button
@@ -37,12 +37,12 @@
         class="col-start-1 col-end-5 lg:col-end-13 mb-8 lg:mb-12 {{if color_theme == "light"}} bg-properti-black {{elseif color_theme == "dark"}} bg-properti-white {{else}} bg-properti-black {{/if}}">
       {{ if display_type == 'list' }}
         {{ if lead_text }}
-          <div class="col-start-1 col-end-5 lg:col-end-6 bard mb-8 text-2xl bard">
+          <div class="col-start-1 col-end-5 lg:col-end-6 bard mb-8 lg:mb-12 text-2xl bard">
             {{ lead_text }}
           </div>
         {{ /if }}
         {{ if information }}
-          <div class="col-start-1 col-end-5 lg:col-start-8 lg:col-end-13 mb-8 bard">
+          <div class="col-start-1 col-end-5 lg:col-start-8 lg:col-end-13 mb-8 lg:mb-12 bard">
             {{ information }}
           </div>
         {{ /if }}

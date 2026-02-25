@@ -35,12 +35,15 @@ return [
     "thanks" => "Takk",
     "subscribe_msg_part_1" => "for påmelding til",
     "subscribe_msg_part_2" => "sitt nyhetsbrev",
+    "from" => "Fra",
+    "shared" => "Felles",
+    "private" => "Privat",
 
     "plot" => "Tomt",
     "apartment" => "Leilighet",
     "detached_house" => "Enebolig",
     "terraced_house" => "Rekkehus",
-    "leisure_property" => "Fritidsbolig",
+    "leisure_property" => "Hytte",
     "semi_detached_house" => "Tomannsbolig",
 
     "name" => "Navn",

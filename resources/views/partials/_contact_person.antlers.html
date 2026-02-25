@@ -40,8 +40,11 @@
     </div>
   </div>
 {{ else }}
-  <img src="{{ glide:image height="422" width="328" fit="crop_focal" }}" alt="{{ image.alt }}"
-    class="w-full rounded-sm" />
+  <picture>
+    <source media="(max-width: 576px)" srcset="{{ glide:image width='480' height='350' fit='crop_focal' }}">
+    <img src="{{ glide:image height="422" width="328" fit="crop_focal" }}" alt="{{ image.alt }}"
+      class="w-full rounded-sm" />
+  </picture>
   <div class="mt-4">
     <div class="flex flex-col gap-1">
       <p class="font-bold">{{ title }}</p>
@@ -51,14 +54,14 @@
     <div class="flex flex-col gap-1">
       <div class="w-fit group relative">
         <a class="before:absolute before:inset-0 inline-flex items-center gap-1 group" href="mailto:{{ email }}">
-          {{ svg:arrow-right class="text-properti-{{color_scheme}}-detail" }}
+          {{ svg:arrow-right class="text-properti-default-detail" }}
           Mail
         </a>
         <div class=" bg-properti-white h-[1px] w-0 group-hover:w-full transition-all duration-500"></div>
       </div>
       <div class="w-fit group relative">
         <a class="before:absolute before:inset-0 inline-flex items-center gap-1 group" href="tel:{{ phone_number }}">
-          {{ svg:arrow-right class="text-properti-{{color_scheme}}-detail" }}
+          {{ svg:arrow-right class="text-properti-default-detail" }}
           {{ phone_number }}
         </a>
         <div class="bg-properti-white h-[1px] w-0 group-hover:w-full transition-all duration-500"></div>

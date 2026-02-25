@@ -9,11 +9,11 @@
                    (color_theme == 'light') => 'light',
                    () => 'default') }}
   <section data-bg="{{ color_theme }}" class="overflow-x-hidden">
-    <div class=" pt-13 grid grid-cols-4 lg:grid-cols-12 gap-x-5 px-4 lg:container">
+    <div class=" pt-13 grid grid-cols-4 lg:grid-cols-12 gap-x-5 px-4 lg:px-0 lg:container">
       {{ if type == "plot" }}
         <hr class="col-start-1 col-end-5 lg:col-end-13 ">
       {{ /if }}
-      <div class="col-start-1 col-end-5 lg:col-end-4 {{if type == "plot" }}  py-2.5 {{/if}}">
+      <div class="col-start-1 col-end-3 lg:col-end-4 {{if type == "plot" }}  py-2.5 {{/if}}">
         <h1>{{ title }}</h1>
         {{ unless type == "plot" }}
           <div class=" text-4xl font-light lg:mb-18">
@@ -32,7 +32,7 @@
         {{ /unless }}
       </div>
       {{ if type == "plot" }}
-        <div class="col-start-1 col-end-5 lg:col-start-10 lg:col-end-13 flex justify-end items-center  ">
+        <div class="col-start-3 col-end-5 lg:col-start-10 lg:col-end-13 flex justify-end items-center  ">
           <div class="lead-bard flex gap-10 ">
             <p>Pris:</p>
             {{ if page.plot_information.standard_plot_price }}
@@ -165,7 +165,7 @@
           {{ else }}
             <div class="flex items-start justify-between">
               <div>Pris</div>
-              <div class="text-right font-semibold">{{ price | format_number(0, ',', ' ') }} kr</div>
+              <div class="text-right font-semibold">{{ price | format_number(0, ',', ' ') ?? 0 }} kr</div>
             </div>
 
             <div class="flex items-start justify-between">
@@ -195,12 +195,12 @@
 
       <!-- Columns 2 & 3 Box -->
       <div
-        class="col-start-1 col-end-5 lg:col-start-4 lg:col-end-10 grid grid-cols-2 gap-x-10 gap-y-1 bard px-8 py-8 bg-properti-lightBlue mb-16">
+        class="col-start-1 col-end-5 lg:col-start-4 lg:col-end-10 grid grid-cols-2 gap-x-10 gap-y-1 bard px-8 py-8 bg-properti-lightBlue mb-8 lg:mb-16">
         {{ if type == "plot" }}
           <!-- Column 2: Plot details -->
           <div class="flex flex-col gap-2 pr-5">
                         <div class="flex items-start justify-between">
-              <div>Boligtype</div>
+              <div>Type</div>
               <div class="text-right">
                  {{if type == "leisure_property"}}
               <p>{{trans:properti.leisure_property}}</p>
@@ -219,19 +219,23 @@
             </div>
             <div class="flex items-start justify-between">
               <div>Tomteareal</div>
-              <div class="text-right">{{ plot_information.plot_size }}{{ if plot_information.plot_size }} m²{{ /if }}</div>
+              <div class="text-right">{{ if plot_information.plot_size }}{{ plot_information.plot_size | format_number(0, ',', ' ') }} m²{{ /if }}</div>
             </div>
             <div class="flex items-start justify-between">
-              <div>Høydekote</div>
-              <div class="text-right">{{ plot_information.elevation_level }}</div>
+              <div>Høydemeter</div>
+              <div class="text-right">{{ plot_information.elevation_level | format_number(1, ',', ' ') }} moh</div>
             </div>
             <div class="flex items-start justify-between">
               <div>Maks mønehøyde</div>
-              <div class="text-right">{{ plot_information.max_ridge_height }}{{ if plot_information.max_ridge_height }} m{{ /if }}</div>
+              <div class="text-right">{{ plot_information.max_ridge_height | format_number(1, ',', ' ') }}{{ if plot_information.max_ridge_height }} m{{ /if }}</div>
             </div>
             <div class="flex items-start justify-between">
               <div>Parkering</div>
-              <div class="text-right">{{ plot_information.parking_type }}</div>
+              {{if plot_information.parking_type == "private"}}
+              <div class="text-right">{{ trans:properti.private }}</div>
+              {{elseif plot_information.parking_type == "shared"}}
+              <div class="text-right">{{ trans:properti.shared }}</div>
+              {{/if}}
             </div>
           </div>
 
@@ -258,7 +262,7 @@
           <!-- Column 2: Leisure property details -->
           <div class="flex flex-col gap-2 pr-5">
             <div class="flex items-start justify-between">
-              <div>Boligtype</div>
+              <div>Type</div>
               <div class="text-right">{{ trans:properti.leisure_property }}</div>
             </div>
             <div class="flex items-start justify-between">
@@ -298,7 +302,7 @@
           <!-- Column 2: Default (apartment/house) -->
           <div class="flex flex-col gap-2 pr-5">
             <div class="flex items-start justify-between">
-              <div>Boligtype</div>
+              <div>Type</div>
               <div class="text-right">{{ type }}</div>
             </div>
             <div class="flex items-start justify-between">
@@ -344,9 +348,9 @@
           </div>
         {{ /if }}
       </div>
-      {{ if property_explorer:explorer.links}}
+      {{# {{ if property_explorer:explorer.links}} #}}
         <div class=" col-start-1 col-end-5 lg:col-start-10 lg:col-end-13 mb-16
-    bg-properti-{{ color_scheme }}-background text-properti-{{ color_scheme }}-text px-16 py-14 ">
+    bg-properti-dark-background text-properti-dark-text px-8 xl:px-16 py-14 ">
           <ul class="flex flex-col gap-1 bard">
 
             {{ property_explorer }}
@@ -354,8 +358,8 @@
                 {{ links }}
                   {{ is_asset = { link | starts_with:'/assets' } }}
                   {{ is_external = { link | starts_with:'http' } }}
-                  <li class="flex items-center gap-5 text-properti-{{ color_scheme }}-text">
-                    <div class="text-properti-{{ color_scheme }}-detail">
+                  <li class="flex items-center gap-5 text-properti-dark-text">
+                    <div class="text-properti-dark-detail">
                       {{ if is_asset }}
                         {{ svg:download-icon }}
                       {{ else }}
@@ -371,10 +375,10 @@
 
           </ul>
         </div>
-      {{ /if }}
+      {{# {{ /if }} #}}
     </div>
 
-    <div class="grid grid-cols-4 lg:grid-cols-12 gap-x-5 px-4 lg:container lg:mb-10 ">
+    <div class="grid grid-cols-4 lg:grid-cols-12 gap-x-5 px-4 lg:px-0 lg:container lg:mb-10 ">
           {{if property_explorer.explorer:date or settings:address }}
       <div
         class="col-start-1 row-span-2 h-fit  col-end-5 lg:col-start-10 lg:col-end-13 bg-properti-lightBlue px-5 mb-20 py-10">
@@ -393,14 +397,14 @@
               {{if property_explorer.explorer:date}}
               <div class="mb-5">
                 <p class="mb-1">Legg til i kalender</p>
-                <div class="flex gap-1 text-lg text-properti-{{ color_scheme }}-background">
+                <div class="flex gap-1 text-lg text-properti-dark-background">
                   <div class="w-fit group relative">
                     <a href="https://outlook.live.com/calendar/0/deeplink/compose?path=/calendar/action/compose&rru=addevent&subject={{ heading }}&startdt={{ date format='Y-m-d' }}T{{ from_time format='H:i' }}&enddt={{ date format='Y-m-d' }}T{{ to_time format='H:i' }}"
                       target="_blank" rel="noopener">
                       Outlook
                     </a>
                     <div
-                      class=" bg-properti-{{ color_scheme }}-background h-[1px] w-0 group-hover:w-full transition-all duration-500">
+                      class=" bg-properti-dark-background h-[1px] w-0 group-hover:w-full transition-all duration-500">
                     </div>
                   </div>
                   |
@@ -440,7 +444,7 @@
         {{ /if }}
     </div>
     {{/if}}
-    <div class="col-start-1 col-end-5 row-start-1 lg:col-end-8 border-t">
+    <div class="col-start-1 col-end-5 row-start-1 lg:col-end-8">
       {{ content }}
         <h2 class="my-8 text-balance">{{ heading }}</h2>
       {{ /content }}
@@ -473,7 +477,7 @@
       {{ if contacts }}
         <div class="col-start-1 col-end-5 lg:col-end-7 grid grid-cols-6 gap-5">
           {{ contacts }}
-            <div class="lg:col-span-3 col-span-6 mb-8 lg:mb-0">
+            <div class="lg:col-span-3 col-span-6 mb-8 lg:mb-16">
               {{ partial:contact_person }}
             </div>
           {{ /contacts }}
@@ -484,7 +488,7 @@
     {{ /content }}
     </div>
     {{ if property_explorer:explorer }}
-      <div class="container px-4">
+      <div class="container px-4 lg:px-0">
 
         {{ item_slug = slug }}
         {{ property_explorer }}
