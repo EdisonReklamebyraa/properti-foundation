@@ -12,7 +12,7 @@
           </div>
 
           <nav
-            class="{{if settings:navigation_layout == "logo_left"}} lg:col-start-7 lg:col-end-11 {{elseif settings:navigation_layout == "logo_centered"}} lg:col-start-1 lg:col-end-5 {{/if}} hidden lg:flex gap-6 items-center justify-center ">
+            class="{{if settings:navigation_layout == "logo_left"}} lg:col-start-7 lg:col-end-11 justify-end {{elseif settings:navigation_layout == "logo_centered"}} lg:col-start-1 lg:col-end-5 {{/if}} hidden lg:flex gap-6 items-center justify-center ">
             {{ nav:highlight_menu }}
               {{ if total_results > 0 }}
                 <ul class="flex items-center ">
