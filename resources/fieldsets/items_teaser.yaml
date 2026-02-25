@@ -71,7 +71,7 @@ fields:
       instructions: 'Can display all of one type'
       localizable: false
       width: 33
-      default: plot
+      clearable: true
   -
     handle: items
     field:

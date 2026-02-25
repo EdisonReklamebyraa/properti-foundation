@@ -45,6 +45,7 @@ return [
     "terraced_house" => "Rekkehus",
     "leisure_property" => "Hytte",
     "semi_detached_house" => "Tomannsbolig",
+    "cabin_and_plot" => "Innflytningsklare",
 
     "name" => "Navn",
     "phone" => "Telefonnummer",

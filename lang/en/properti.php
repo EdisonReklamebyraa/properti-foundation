@@ -45,6 +45,7 @@ return [
   "terraced_house" => "Terraced House",
   "leisure_property" => "Cabin",
   "semi_detached_house" => "Semi-Detached House",
+  "cabin_and_plot" => "Ready for moving in",
   "participants" => "Participants",
 
   "name" => "Name",
