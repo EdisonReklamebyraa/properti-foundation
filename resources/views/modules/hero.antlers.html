@@ -98,7 +98,7 @@
         {{ /if }}
         {{ if summary }}
           <div
-            class="bard text-base-large {{if layout == "split_panel"}} pt-8 lg:pt-12 {{elseif layout == "bottom_panel"}} {{if heading}} pt-8 lg:pt-12 lg:col-start-6 lg:col-end-10 {{else}} pt-8 lg:pt-12 lg:col-start-1 lg:col-end-5 {{/if}} {{/if}} font-light">
+            class="bard text-base-large {{if layout == "split_panel"}} pt-8 lg:pt-12 {{elseif layout == "bottom_panel"}} {{ unless buttons }} lg:col-start-9 lg:col-end-13  {{/unless}} {{if heading}} pt-8 lg:pt-12 lg:col-start-6 lg:col-end-10 {{else}} pt-8 lg:pt-12 lg:col-start-1 lg:col-end-5 {{/if}} {{/if}} font-light">
             {{ summary }}
           </div>
         {{ /if }}

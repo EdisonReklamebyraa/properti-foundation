@@ -3,22 +3,22 @@
       <section id="{{ type }}-{{ id }}"
         class=" mb-12 lg:mb-24 px-4 lg:px-0 rounded-sm bg-properti-dark-background py-24 text-properti-white">
         <div class="lg:container px-4 ">
-          {{ collection:articles currently_featured:is="true" limit="1" }}
+          {{ collection:articles currently_featured:is="true" limit="1" sort="date:desc" }}
             {{ if total_results == 1 }}
               {{ currently_featured = slug }}
               {{ partial:featured_article :heading="title" :summary="summary" :detail_background="detail_background" :detail_color="detail_color" }}
             {{ else }}
-              {{ collection:articles limit="1" }}
+              {{ collection:articles limit="1" sort="date:desc" }}
                 {{ currently_featured = slug }}
                 {{ partial:featured_article :heading="title" :summary="summary" :detail_background="detail_background" :detail_color="detail_color" }}
-              {{ /collection:articles limit="1" }}
+              {{ /collection:articles }}
             {{ /if }}
           {{ /collection:articles }}
         </div>
       </section>
 
       <div class="container px-4 grid grid-cols-2 lg:grid-cols-3 gap-x-5 gap-y-12 mb-24">
-        {{ collection:articles }}
+        {{ collection:articles sort="date:desc" }}
           {{ if index > 0 }}
             {{ partial:partials/teaser showall="true" }}
           {{ /if }}

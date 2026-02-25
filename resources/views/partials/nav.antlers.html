@@ -12,7 +12,7 @@
           </div>
 
           <nav
-            class="{{if settings:navigation_layout == "logo_left"}} lg:col-start-5 lg:col-end-9 {{elseif settings:navigation_layout == "logo_centered"}} lg:col-start-1 lg:col-end-5 {{/if}} hidden lg:flex gap-6 items-center justify-center ">
+            class="{{if settings:navigation_layout == "logo_left"}} lg:col-start-7 lg:col-end-11 {{elseif settings:navigation_layout == "logo_centered"}} lg:col-start-1 lg:col-end-5 {{/if}} hidden lg:flex gap-6 items-center justify-center ">
             {{ nav:highlight_menu }}
               {{ if total_results > 0 }}
                 <ul class="flex items-center ">
@@ -29,7 +29,7 @@
               {{ /if }}
             {{ /nav:highlight_menu }}
           </nav>
-          <div class="col-start-3 col-end-5 lg:col-start-10 lg:col-end-13 lg:pr-0 flex justify-end gap-4 items-center">
+          <div class="col-start-3 col-end-5 lg:col-start-11 lg:col-end-13 lg:pr-0 flex justify-end gap-4 items-center">
             {{ if settings:button_label }}
               <div class="lg:block hidden">
                 {{ partial:button :label="settings:button_label" :detail="detail" :link="settings:button_link" }}
