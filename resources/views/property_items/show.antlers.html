@@ -16,6 +16,7 @@
       <div class="col-start-1 col-end-3 lg:col-end-4 {{if type == "plot" }}  py-2.5 {{/if}}">
         <h1 class="mb-2.5">{{ title }}</h1>
         {{# {{ unless type == "plot" }} #}}
+        {{if subtitle}}
           <div class=" text-4xl font-light lg:mb-18">
             {{# {{if type == "leisure_property"}}
               <p>{{trans:properti.leisure_property}}</p>
@@ -30,6 +31,7 @@
             {{/if}} #}}
             <p class="font-light">{{subtitle}}</p>
           </div>
+          {{/if}}
         {{# {{ /unless }} #}}
       </div>
       {{ if type == "plot" }}
