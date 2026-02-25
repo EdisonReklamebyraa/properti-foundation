@@ -72,6 +72,7 @@ fields:
       localizable: false
       width: 33
       default: plot
+      clearable: true
   -
     handle: items
     field:
