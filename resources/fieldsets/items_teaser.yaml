@@ -45,6 +45,34 @@ fields:
   -
     import: button
   -
+    handle: item_type
+    field:
+      options:
+        -
+          key: plot
+          value: Plot
+        -
+          key: apartment
+          value: Apartment
+        -
+          key: detached_house
+          value: 'Detached House'
+        -
+          key: terraced_house
+          value: 'Terraced House'
+        -
+          key: leisure_property
+          value: 'Leisure Property'
+        -
+          key: semi_detached_house
+          value: 'Semi-Detached House'
+      type: select
+      display: 'Item Type'
+      instructions: 'Can display all of one type'
+      localizable: false
+      width: 33
+      default: plot
+  -
     handle: items
     field:
       collections:
