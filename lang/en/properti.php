@@ -35,12 +35,15 @@ return [
   "thanks" => "Thanks",
   "subscribe_msg_part_1" => "for subscribing to",
   "subscribe_msg_part_2" => "newsletter",
+  "from" => "From",
+  "shared" => "Shared",
+  "private" => "Private",
 
   "plot" => "Plot",
   "apartment" => "Apartment",
   "detached_house" => "Detached House",
   "terraced_house" => "Terraced House",
-  "leisure_property" => "Leisure Property",
+  "leisure_property" => "Cabin",
   "semi_detached_house" => "Semi-Detached House",
   "participants" => "Participants",
 

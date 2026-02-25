@@ -27,7 +27,7 @@
     {{ /if }}
   {{ /if }}
   <h3
-    class="teaser-heading mb-2.5 text-xl font-medium {{if price}} border-b border-properti-{{ color_scheme }}-text pb-3{{/if}}">
+    class="teaser-heading mb-2.5 text-xl font-bold {{if price}} border-b border-properti-{{ color_scheme }}-text pb-3{{/if}}">
     <a class="before:absolute before:inset-0" href="{{ url }}">
       {{ title }}
     </a>
@@ -39,7 +39,7 @@
       <div>
         {{ if type == 'leisure_property' }}
           {{ min_plot_price = {settings:standard_plot_prices | pluck:'price' | sort | first} }}
-          Fra kr {{ price | add(min_plot_price) | format_number(0, ',', ' ') }}
+          {{ trans:properti.from }} kr {{ price | add(min_plot_price) | format_number(0, ',', ' ') }}
         {{ else }}
           {{ standard_price = page.plot_information.standard_plot_price ?? page.price ?? 0 }}
           {{ item_price = plot_information.standard_plot_price ?? price ?? 0 }}
