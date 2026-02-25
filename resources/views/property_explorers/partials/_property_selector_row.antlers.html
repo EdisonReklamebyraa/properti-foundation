@@ -7,7 +7,11 @@
   {{ elseif coming_for_sale }}
     <td class="p-2 hidden md:table-cell font-medium uppercase">{{ trans:properti.coming_for_sale }}</td>
   {{ else }}
-    <td class="p-2 hidden md:table-cell">{{ price | format_number(0, ',', ' ') }}</td>
+    {{ if plot_information.standard_plot_price }}
+      <td class="p-2 hidden md:table-cell">{{ plot_information.standard_plot_price.price | format_number(0, ',', ' ') }}</td>
+    {{ else }}
+      <td class="p-2 hidden md:table-cell">{{ price | format_number(0, ',', ' ') }}</td>
+    {{ /if }}
   {{ /if }}
   <td class="p-2 hidden md:table-cell">{{ leisure_property.internal_usable_area }}{{ if leisure_property.internal_usable_area }} {{ trans:properti.sqm }}{{ /if }}</td>
   <td class="p-2 hidden md:table-cell">{{ leisure_property.terrace_and_balcony_area }}{{ if leisure_property.terrace_and_balcony_area }} {{ trans:properti.sqm }}{{ /if }}</td>
@@ -23,7 +27,11 @@
   {{ elseif coming_for_sale }}
     <td class="p-2 hidden md:table-cell font-medium uppercase">{{ trans:properti.coming_for_sale }}</td>
   {{ else }}
-    <td class="p-2 hidden md:table-cell">{{ price | format_number(0, ',', ' ') }}</td>
+    {{ if plot_information.standard_plot_price }}
+      <td class="p-2 hidden md:table-cell">{{ plot_information.standard_plot_price.price | format_number(0, ',', ' ') }}</td>
+    {{ else }}
+      <td class="p-2 hidden md:table-cell">{{ price | format_number(0, ',', ' ') }}</td>
+    {{ /if }}
   {{ /if }}
   <td class="p-2 hidden md:table-cell">{{ plot_information.elevation_level }}</td>
   <td class="p-2 hidden md:table-cell">{{ if plot_information.water_sewage }}{{ trans:properti.yes }}{{ else }}{{ trans:properti.no }}{{ /if }}</td>
