@@ -344,7 +344,7 @@
           </div>
         {{ /if }}
       </div>
-      {{ if property_explorer:explorer }}
+      {{ if property_explorer:explorer.links}}
         <div class=" col-start-1 col-end-5 lg:col-start-10 lg:col-end-13 mb-16
     bg-properti-{{ color_scheme }}-background text-properti-{{ color_scheme }}-text px-16 py-14 ">
           <ul class="flex flex-col gap-1 bard">
@@ -375,6 +375,7 @@
     </div>
 
     <div class="grid grid-cols-4 lg:grid-cols-12 gap-x-5 px-4 lg:container lg:mb-10 ">
+          {{if property_explorer.explorer:date or settings:address }}
       <div
         class="col-start-1 row-span-2 h-fit  col-end-5 lg:col-start-10 lg:col-end-13 bg-properti-lightBlue px-5 mb-20 py-10">
         {{ property_explorer }}
@@ -421,25 +422,24 @@
                 {{ partial:button :label="button_label" :link="button_link" color_theme="light" background="light" size="small" :detail="detail" width="full" }}
               </div>
             {{ /if }}
-            {{ if settings:address }}
-              <div>
-                <div id="map{{ index }}" data-address="{{ settings:address }}"
-                  class="map text-da h-[200px] w-full bg-light_background md:h-[235px] mb-4"></div>
-                <div class="bard mb-4 px-4">
-                  <p>
-                    {{ settings:address }}
-                  </p>
-                </div>
-            {{ /if }}
-            {{ if settings:address }}
-              <div class="px-4">
-                {{ partial:button :label="'Google maps'" :link="" background="light" color_theme="light" :detail="detail" }}
-              </div>
-      </div>
-      {{ /if }}
-      {{ /explorer }}
-      {{ /property_explorer }}
+          {{ /explorer }}
+        {{ /property_explorer }}
+        {{ if settings:address }}
+          <div>
+            <div id="map" data-address="{{ settings:address }}"
+              class="map text-da h-[200px] w-full bg-light_background md:h-[235px] mb-4"></div>
+            <div class="bard mb-4 px-4">
+              <p>{{ settings:address }}</p>
+            </div>
+          </div>
+          {{ site_address = settings:address }}
+          {{ maps_url = 'https://www.google.com/maps/search/?api=1&query=' ~ site_address }}
+          <div class="px-4">
+            {{ partial:button :label="'Google maps'" :link="maps_url" background="light" color_theme="light" :detail="detail" }}
+          </div>
+        {{ /if }}
     </div>
+    {{/if}}
     <div class="col-start-1 col-end-5 row-start-1 lg:col-end-8 border-t">
       {{ content }}
         <h2 class="my-8 text-balance">{{ heading }}</h2>
