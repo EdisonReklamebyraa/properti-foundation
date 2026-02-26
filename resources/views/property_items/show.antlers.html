@@ -572,18 +572,20 @@
     {{ /content }}
     </div>
     {{ if property_explorer:explorer }}
-      <div class="container px-4 lg:px-0">
-
-        {{ item_slug = slug }}
-        {{ property_explorer }}
+      <div class="container px-4 lg:px-0 ">
+        <div class="grid grid-cols-4 lg:grid-cols-12">
+          {{ item_slug = slug }}
+          {{ property_explorer }}
           {{ if heading }}
-            <h2 class="border-b font-bold pb-6 mb-10">{{ heading }}</h2>
+          <h2 class=" font-bold pb-6 col-start-1 col-end-5 lg:col-end-6">{{ heading }}</h2>
+          <hr class="lg:col-start-1 lg:col-end-13 col-end-5 mb-10" >
           {{ /if }}
           {{ if lead_text }}
-            <div class="bard mb-15">
-              {{ lead_text }}
-            </div>
+          <div class="bard mb-15 col-start-1 col-end-5 lg:col-end-6">
+            {{ lead_text }}
+          </div>
           {{ /if }}
+        </div>
           {{ explorer }}
             {{ estate_explorer_editor }}
               {{ partial:property_explorers/partials/explorer_map :current_slug="item_slug" }}
