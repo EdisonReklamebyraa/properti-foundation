@@ -3,7 +3,7 @@
   Accepts optional `current_slug` variable to highlight the current property item
 #}}
 <div
-  class="container  lg:px-0 explorer- overflow-hidden relative properti-explorer mb-20 {{ if current_slug }}explorer-embedded{{ /if }}">
+  class="container  lg:px-0 explorer-swiper overflow-hidden relative properti-explore mb-20 {{ if current_slug }}explorer-embedded{{ /if }}">
   {{ if qispace_building_id }}
     {{ push:scripts }}
       <script src="https://flow.qispace.com/iframeLoader.js"></script>
@@ -11,16 +11,15 @@
     <div id="qispace-building-container" data-project_id="{{ qispace_project_id }}"
       data-building_id="{{ qispace_building_id }}"></div>
   {{ else }}
-    <div class="swiper-">
+    <div class="swiper-wrapper">
       {{ images }}
         {{ if value }}
-          <div class="sper-slide" data-assetid="{{ value }}">
+          <div class="swiper-slide" data-assetid="{{ value }}">
             <div class="bg-cover aspect-video relative"
               style="background-image:url('{{ glide:value width='1920' height='1080' fit='crop_focal' }}');">
               <svg class="have-swiper property_explorer_svg w-full" version="1.1" width="100%" height="100%"
                 xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
                 preserveAspectRatio="xMidYMid slice" viewBox="0 0 {{ asset :url="value" }}
-
 
 
 {{ width }}
