@@ -20,7 +20,7 @@
 <div class="grid grid-cols-4 lg:grid-cols-12 gap-5 lg:container">
   <div class="col-start-1 col-end-5">
     {{ if settings:address }}
-      <h2 class="mb-4 lg:mb-8 text-balance">{{ settings:address }}</h2>
+      <h2 class="mb-4 lg:mb-8 text-balance">{{ settings:label ?? settings:address }}</h2>
     {{ /if }}
     {{ if button_link }}
       <div class="">
