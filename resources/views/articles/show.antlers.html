@@ -5,16 +5,18 @@
 <section id="{{ type }}-{{ id }}" data-bg="{{ color_theme }}"
   class=" bg-properti-{{ color_scheme }}-background text-properti-{{ color_scheme }}-text {{ if color_theme != 'default' }} rounded py-8 lg:py-24 {{ /if }} mb-8 px-4 lg:mb-16 lg:px-0">
   <div class="lg:container pt-13 ">
-    <div class="lg:px-0 grid-cols-12 grid mb-16">
+    <div class="lg:px-0 grid-cols-4 lg:grid-cols-12 grid mb-16">
       {{ if border_top }}
         <hr class=" col-start-1 col-end-5 lg:col-end-13 mb-14">
       {{ /if }}
       <h2 class="mb-8 col-start-1 col-end-5 lg:col-end-8 ">{{ title }}</h2>
       {{ if summary }}
-        <div class="lg:col-start-8 lg:col-end-13 {{if main_image}} lg:mb-[54px] {{/if}} bard">{{ summary }}</div>
+        <div class="col-start-1 col-end-5 lg:col-start-8 lg:col-end-13 {{if main_image}} lg:mb-[54px] {{/if}} bard">
+          {{ summary }}
+        </div>
       {{ /if }}
       {{ if main_image }}
-        <div class="col-start-1 lg:col-end-13">
+        <div class="col-start-1 col-end-5 lg:col-end-13 row-start-2  mb-4">
           <img class="w-full" src="{{ glide:main_image height="750" width="1372" }}" alt="">
         </div>
       {{ /if }}
