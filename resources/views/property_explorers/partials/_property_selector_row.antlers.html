@@ -1,39 +1,65 @@
 {{ if table_display_mode == 'leisure_property' }}
-  <td class="p-2 hidden md:table-cell">{{ title }}</td>
+  <td class="p-2 whitespace-nowrap">{{ title }}</td>
   {{ if sold }}
-    <td class="p-2 hidden md:table-cell font-medium uppercase">{{ trans:properti.sold }}</td>
+    <td class="p-2 whitespace-nowrap font-medium uppercase">{{ trans:properti.sold }}</td>
   {{ elseif reserved }}
-    <td class="p-2 hidden md:table-cell font-medium uppercase">{{ trans:properti.reserve }}</td>
+    <td class="p-2 whitespace-nowrap font-medium uppercase">{{ trans:properti.reserve }}</td>
   {{ elseif coming_for_sale }}
-    <td class="p-2 hidden md:table-cell font-medium uppercase">{{ trans:properti.coming_for_sale }}</td>
+    <td class="p-2 whitespace-nowrap font-medium uppercase">{{ trans:properti.coming_for_sale }}</td>
   {{ else }}
     {{ if plot_information.standard_plot_price }}
-      <td class="p-2 hidden md:table-cell">{{ plot_information.standard_plot_price.price | format_number(0, ',', ' ') }}</td>
+      <td class="p-2 whitespace-nowrap">
+        {{ plot_information.standard_plot_price.price | format_number(0, ',', ' ') }}</td>
     {{ else }}
-      <td class="p-2 hidden md:table-cell">{{ price | format_number(0, ',', ' ') }}</td>
+      <td class="p-2 whitespace-nowrap">{{ price | format_number(0, ',', ' ') }}</td>
     {{ /if }}
   {{ /if }}
-  <td class="p-2 hidden md:table-cell">{{ leisure_property.internal_usable_area }}{{ if leisure_property.internal_usable_area }} {{ trans:properti.sqm }}{{ /if }}</td>
-  <td class="p-2 hidden md:table-cell">{{ leisure_property.terrace_and_balcony_area }}{{ if leisure_property.terrace_and_balcony_area }} {{ trans:properti.sqm }}{{ /if }}</td>
+  <td class="p-2 whitespace-nowrap">{{ leisure_property.internal_usable_area }}
+    {{ if leisure_property.internal_usable_area }}
+      {{ trans:properti.sqm }}
+    {{ /if }}
+  </td>
+  <td class="p-2 whitespace-nowrap">{{ leisure_property.terrace_and_balcony_area }}
+    {{ if leisure_property.terrace_and_balcony_area }}
+      {{ trans:properti.sqm }}
+    {{ /if }}
+  </td>
   <td class="p-2">{{ leisure_property.rooms }}</td>
   <td class="p-2">{{ leisure_property.bathrooms }}</td>
 {{ else }}
-  <td class="p-2 hidden md:table-cell">{{ title }}</td>
-  <td class="p-2">{{ plot_information.plot_size }}{{ if plot_information.plot_size }} {{ trans:properti.sqm }}{{ /if }}</td>
+  <td class="p-2 whitespace-nowrap">{{ title }}</td>
+  <td class="p-2">{{ plot_information.plot_size }}
+    {{ if plot_information.plot_size }}
+      {{ trans:properti.sqm }}
+    {{ /if }}
+  </td>
   {{ if sold }}
-    <td class="p-2 hidden md:table-cell font-medium uppercase">{{ trans:properti.sold }}</td>
+    <td class="p-2 whitespace-nowrap font-medium uppercase">{{ trans:properti.sold }}</td>
   {{ elseif reserved }}
-    <td class="p-2 hidden md:table-cell font-medium uppercase">{{ trans:properti.reserve }}</td>
+    <td class="p-2 whitespace-nowrap font-medium uppercase">{{ trans:properti.reserve }}</td>
   {{ elseif coming_for_sale }}
-    <td class="p-2 hidden md:table-cell font-medium uppercase">{{ trans:properti.coming_for_sale }}</td>
+    <td class="p-2 whitespace-nowrap font-medium uppercase">{{ trans:properti.coming_for_sale }}</td>
   {{ else }}
     {{ if plot_information.standard_plot_price }}
-      <td class="p-2 hidden md:table-cell">{{ plot_information.standard_plot_price.price | format_number(0, ',', ' ') }}</td>
+      <td class="p-2 whitespace-nowrap">
+        {{ plot_information.standard_plot_price.price | format_number(0, ',', ' ') }}</td>
     {{ else }}
-      <td class="p-2 hidden md:table-cell">{{ price | format_number(0, ',', ' ') }}</td>
+      <td class="p-2 whitespace-nowrap">{{ price | format_number(0, ',', ' ') }}</td>
     {{ /if }}
   {{ /if }}
-  <td class="p-2 hidden md:table-cell">{{ plot_information.elevation_level }}</td>
-  <td class="p-2 hidden md:table-cell">{{ if plot_information.water_sewage }}{{ trans:properti.yes }}{{ else }}{{ trans:properti.no }}{{ /if }}</td>
-  <td class="p-2 hidden md:table-cell">{{ if plot_information.electricity }}{{ trans:properti.yes }}{{ else }}{{ trans:properti.no }}{{ /if }}</td>
+  <td class="p-2 whitespace-nowrap">{{ plot_information.elevation_level }}</td>
+  <td class="p-2 whitespace-nowrap">
+    {{ if plot_information.water_sewage }}
+      {{ trans:properti.yes }}
+    {{ else }}
+      {{ trans:properti.no }}
+    {{ /if }}
+  </td>
+  <td class="p-2 whitespace-nowrap">
+    {{ if plot_information.electricity }}
+      {{ trans:properti.yes }}
+    {{ else }}
+      {{ trans:properti.no }}
+    {{ /if }}
+  </td>
 {{ /if }}

@@ -215,23 +215,23 @@
     {{ /entries }}
     <div class="container px-4">
       <div class="overflow-x-auto">
-        <table class="property_explorer_table w-full table-fixed mt-8 mb-12">
+        <table class="property_explorer_table min-w-max w-full mt-8 mb-12">
           <thead>
             <tr class="text-label-2 font-medium border-b-2 border-gray-200">
               {{ if table_display_mode == 'leisure_property' }}
-                <td class="p-2 hidden md:table-cell">{{ trans:properti.unit }}</td>
-                <td class="p-2 whitespace-nowrap hidden md:table-cell">{{ trans:properti.price }}</td>
-                <td class="p-2 hidden md:table-cell">{{ trans:properti.internal_usable_area }}</td>
-                <td class="p-2 hidden md:table-cell">{{ trans:properti.terrace_and_balcony }}</td>
+                <td class="p-2">{{ trans:properti.unit }}</td>
+                <td class="p-2 whitespace-nowrap">{{ trans:properti.price }}</td>
+                <td class="p-2">{{ trans:properti.internal_usable_area }}</td>
+                <td class="p-2">{{ trans:properti.terrace_and_balcony }}</td>
                 <td class="p-2">{{ trans:properti.rooms }}</td>
                 <td class="p-2">{{ trans:properti.bathrooms }}</td>
               {{ else }}
-                <td class="p-2 hidden md:table-cell">{{ trans:properti.unit }}</td>
+                <td class="p-2">{{ trans:properti.unit }}</td>
                 <td class="p-2">{{ trans:properti.plot_size }}</td>
-                <td class="p-2 whitespace-nowrap hidden md:table-cell">{{ trans:properti.price }}</td>
-                <td class="p-2 hidden md:table-cell">{{ trans:properti.elevation_level }}</td>
-                <td class="p-2 hidden md:table-cell">{{ trans:properti.water_sewage }}</td>
-                <td class="p-2 hidden md:table-cell">{{ trans:properti.electricity }}</td>
+                <td class="p-2 whitespace-nowrap">{{ trans:properti.price }}</td>
+                <td class="p-2">{{ trans:properti.elevation_level }}</td>
+                <td class="p-2">{{ trans:properti.water_sewage }}</td>
+                <td class="p-2">{{ trans:properti.electricity }}</td>
               {{ /if }}
             </tr>
           </thead>
