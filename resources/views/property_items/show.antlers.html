@@ -514,7 +514,7 @@
             <div id="map" data-address="{{ settings:address }}"
               class="map text-da h-[200px] w-full bg-light_background md:h-[235px] mb-4"></div>
             <div class="bard mb-4 px-4">
-              <p>{{ settings:address }}</p>
+              <p>{{ settings:label ?? settings:address }}</p>
             </div>
           </div>
           {{ site_address = settings:address }}
