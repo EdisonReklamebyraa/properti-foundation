@@ -66,6 +66,9 @@ fields:
         -
           key: semi_detached_house
           value: 'Semi-Detached House'
+        -
+          key: cabin_and_plot
+          value: 'Cabin and Plot'
       type: select
       display: 'Item Type'
       instructions: 'Can display all of one type'
