@@ -46,6 +46,18 @@
           </div>
         </div>
         <hr class="col-start-1 col-end-5 lg:col-end-13 mb-6">
+              {{ elseif type == "cabin_and_plot" }}
+        <div class="col-start-3 col-end-5 lg:col-start-10 lg:col-end-13 flex justify-end items-center  ">
+          <div class="lead-bard flex gap-10 ">
+            <p>Pris:</p>
+            {{ if page.plot_information.standard_plot_price }}
+              <p>{{ page.plot_information.standard_plot_price.price | format_number(0, ',', ' ') }} kr</p>
+            {{ else }}
+              <p>{{ price | format_number(0, ',', ' ') }} kr</p>
+            {{ /if }}
+          </div>
+        </div>
+        <hr class="col-start-1 col-end-5 lg:col-end-13 mb-6">
       {{ else }}
         <div class="col-start-1 col-end-5 lg:col-start-8 lg:col-end-13 flex justify-end items-center bard lg:mb-18">
           {{ description }}
@@ -144,7 +156,7 @@
       <!-- Column 1 Box -->
       <div class="col-start-1 col-end-5 lg:col-end-4 bard px-8 py-8 bg-properti-lightBlue mb-8 lg:mb-16">
         <div class="flex flex-col gap-2">
-          {{ if type == "plot" }}
+          {{ if type == "plot" || type == "cabin_and_plot" }}
             {{ plot_price = plot_information.standard_plot_price ? plot_information.standard_plot_price.price : price }}
             <div class="flex items-start justify-between">
               <div>Pris</div>
@@ -179,10 +191,10 @@
               <div class="text-right font-semibold">{{ price | format_number(0, ',', ' ') ?? 0 }} kr</div>
             </div>
 
-            <div class="flex items-start justify-between">
+            {{# <div class="flex items-start justify-between">
               <div>Fellesgjeld</div>
               <div class="text-right font-semibold">{{ joint_debt | format_number(0, ',', ' ') }} kr</div>
-            </div>
+            </div> #}}
 
             <div class="flex items-start justify-between">
               <div>Omkostninger</div>
@@ -196,10 +208,10 @@
               </div>
             </div>
 
-            <div class="flex items-start justify-between">
+            {{# <div class="flex items-start justify-between">
               <div>Felleskostnader</div>
               <div class="text-right font-semibold">{{ community_costs | format_number(0, ',', ' ') }} kr</div>
-            </div>
+            </div> #}}
           {{ /if }}
         </div>
       </div>
@@ -207,7 +219,7 @@
       <!-- Columns 2 & 3 Box -->
       <div
         class="col-start-1 col-end-5 lg:col-start-4 lg:col-end-10 grid grid-cols-2 gap-x-10 gap-y-1 bard px-8 py-8 bg-properti-lightBlue mb-8 lg:mb-16">
-        {{ if type == "plot" }}
+        {{ if type == "plot" || type == "cabin_and_plot" }}
           <!-- Column 2: Plot details -->
           <div class="flex flex-col gap-2 pr-5">
             {{if type}}
@@ -588,9 +600,7 @@
     {{ if connected_items }}
 <div id="item_teaser">
   {{ connected_items }}
-  {{# {{ if items }} #}}
-  {{ partial:modules/items_teaser tall_image="false" }}
-  {{# {{ /if }} #}}
+    {{ partial:modules/items_teaser tall_image="false" }}
   {{ /connected_items }}
 </div>
     {{ /if }}
