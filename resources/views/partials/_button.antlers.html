@@ -1,6 +1,6 @@
 {{ if type == "submit" }}
   <button type="submit"
-    class="button group relative items-center gap-2.5
+    class="button group relative items-center gap-2.5 button-partial
          border border-properti-black
          {{if width == "full"}} w-full flex justify-center {{else}} w-fit inline-flex {{/if}}
           px-3.75 py-2.5 text-base-normal font-light rounded-4xl
@@ -20,7 +20,7 @@
   </button>
 {{ else }}
   <a {{ if link | is_external_url }} target="_blank" {{ /if }}
-    class="button group relative items-center gap-2.5 z-1
+    class="button group relative items-center gap-2.5 z-1 button-partial
          border border-properti-black
          {{if width == "full"}} w-full flex justify-center  {{else}} w-fit inline-flex {{/if}}
           px-3.75 py-2.5
