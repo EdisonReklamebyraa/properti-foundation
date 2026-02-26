@@ -130,4 +130,12 @@
     display: block;
     margin-top: 1.5rem;
   }
+  h3 + a.button-partial {
+    display: block;
+    margin-top: 1.5rem;
+  }
+  a.button-partial + h3 {
+    display: block;
+    margin-top: 1.5rem;
+  }
 }
