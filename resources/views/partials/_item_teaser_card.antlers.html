@@ -40,6 +40,8 @@
         {{ if type == 'leisure_property' }}
           {{ min_plot_price = {settings:standard_plot_prices | pluck:'price' | sort | first} }}
           {{ trans:properti.from }} kr {{ price | add(min_plot_price) | format_number(0, ',', ' ') }}
+        {{ elseif type == "cabin_and_plot" }}
+          Pris {{ price | format_number(0, ',', ' ') }}
         {{ else }}
           {{ standard_price = page.plot_information.standard_plot_price ?? page.price ?? 0 }}
           {{ item_price = plot_information.standard_plot_price ?? price ?? 0 }}
