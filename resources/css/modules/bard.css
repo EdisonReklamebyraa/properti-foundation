@@ -1,4 +1,4 @@
-.bard a {
+.bard a:not(.button-partial) {
   text-decoration: underline;
   text-underline-offset: 2px;
 }
@@ -109,11 +109,25 @@
     margin-top: 3.125rem;
   }
 
-  & a {
+  & a:not(.button-partial) {
     text-decoration: underline;
     text-underline-offset: 4px;
+    color: var(--color-gb-blue);
+
+    .bg-gb-blue & {
+      color: white;
+    }
+
     &:hover {
       text-decoration: underline;
     }
+  }
+  p + a.button-partial {
+    display: block;
+    margin-top: 1.5rem;
+  }
+  a.button-partial + p {
+    display: block;
+    margin-top: 1.5rem;
   }
 }
