@@ -35,7 +35,7 @@
         {{# {{ /unless }} #}}
       </div>
       {{ if type == "plot" }}
-        <div class="col-start-3 col-end-5 lg:col-start-10 lg:col-end-13 flex justify-end items-center  ">
+        <div class="col-start-1 col-end-5 lg:col-start-10 lg:col-end-13 flex lg:justify-end items-center mb-3 lg:mb-0  ">
           <div class="lead-bard flex gap-10 ">
             <p>Pris:</p>
             {{ if page.plot_information.standard_plot_price }}
@@ -141,11 +141,11 @@
           </div>
           {{ if image_gallery | count > 1 }}
             <div
-              class="property-button-prev bg-properti-white-opacity absolute p-6 rounded-full -left-8 bottom-52 text-properti-dark-detail z-100 cursor-pointer">
+              class="property-button-prev bg-properti-white-opacity absolute p-6 rounded-full -left-8 bottom-10 lg:bottom-52 text-properti-dark-detail z-100 cursor-pointer">
               {{ svg:lightbox-arrow-left }}
             </div>
             <div
-              class="property-button-next bg-properti-white-opacity absolute p-6 rounded-full -right-8 bottom-52 text-properti-dark-detail z-100 cursor-pointer">
+              class="property-button-next bg-properti-white-opacity absolute p-6 rounded-full -right-8 bottom-10 lg:bottom-52 text-properti-dark-detail z-100 cursor-pointer">
               {{ svg:lightbox-arrow-right }}
             </div>
           {{ /if }}
