@@ -135,7 +135,10 @@ class estatePreview {
         if (Math.hypot(dx, dy) < 10 && Date.now() - tapStartTime < 300) {
           e.preventDefault();
           const el = document.elementFromPoint(e.changedTouches[0].clientX, e.changedTouches[0].clientY);
-          if (el) el.click();
+          if (el) {
+            const target = el.closest('[data-slug]') || el;
+            target.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true }));
+          }
         }
       }
     }, { passive: false });
