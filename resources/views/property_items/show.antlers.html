@@ -80,15 +80,14 @@
                   </div>
                 </div>
               {{ else }}
-                <div class=" overflow-hidden opacity-100 transition-opacity duration-300">
-
-                  {{ image_gallery }}
-                                      <a href="{{url}}" class="swiper-slide" data-fslightbox="gallery">
-
-                                        <img class=" w-full" src="{{ glide:url width="1369" height="671" }}" alt="">
-                                      </a>
-                  {{ /image_gallery }}
-
+                <div class="property-swiper property-swiper--images overflow-hidden opacity-100 transition-opacity duration-300">
+                  <div class="swiper-wrapper">
+                    {{ image_gallery }}
+                    <a href="{{url}}" class="swiper-slide" data-fslightbox="gallery">
+                      <img class="swiper-slide w-full" src="{{ glide:url width="1369" height="671" }}" alt="">
+                    </a>
+                    {{ /image_gallery }}
+                  </div>
                 </div>
               {{ /if }}
             {{ /if }}
@@ -139,13 +138,13 @@
               </div>
             {{ /if }}
           </div>
-          {{ if image_gallery | count > 1 }}
+          {{ if (image_gallery | count > 1) || (floor_plans | count > 1) }}
             <div
-              class="property-button-prev bg-properti-white-opacity absolute p-6 rounded-full -left-8 bottom-10 lg:bottom-52 text-properti-dark-detail z-100 cursor-pointer">
+              class="property-button-prev opacity-0 pointer-events-none bg-properti-white-opacity absolute p-6 rounded-full -left-8 bottom-10 lg:bottom-52 text-properti-dark-detail z-100 cursor-pointer">
               {{ svg:lightbox-arrow-left }}
             </div>
             <div
-              class="property-button-next bg-properti-white-opacity absolute p-6 rounded-full -right-8 bottom-10 lg:bottom-52 text-properti-dark-detail z-100 cursor-pointer">
+              class="property-button-next opacity-0 pointer-events-none bg-properti-white-opacity absolute p-6 rounded-full -right-8 bottom-10 lg:bottom-52 text-properti-dark-detail z-100 cursor-pointer">
               {{ svg:lightbox-arrow-right }}
             </div>
           {{ /if }}
