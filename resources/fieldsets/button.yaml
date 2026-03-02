@@ -7,12 +7,12 @@ fields:
       display: 'Button Label'
       width: 50
       character_limit: 20
-      localizable: false
+      localizable: true
   -
     handle: button_link
     field:
       type: link
       display: 'Button Link'
       width: 50
-      localizable: false
+      localizable: true
       container: assets
