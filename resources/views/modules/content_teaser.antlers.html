@@ -55,13 +55,15 @@
             <div class="swiper articleSwiper w-full">
               <div class="swiper-wrapper">
                 {{ articles }}
-                  <div class="swiper-slide">
-                    {{ if collection:handle == "property_items" }}
-                      {{ partial:partials/item_teaser_card tall_image="true" }}
-                    {{ else }}
-                      {{ partial:partials/teaser tall_image="true" }}
-                    {{ /if }}
-                  </div>
+                  {{ if collection:handle != "property_items" || show_sold || !sold }}
+                    <div class="swiper-slide">
+                      {{ if collection:handle == "property_items" }}
+                        {{ partial:partials/item_teaser_card tall_image="true" }}
+                      {{ else }}
+                        {{ partial:partials/teaser tall_image="true" }}
+                      {{ /if }}
+                    </div>
+                  {{ /if }}
                 {{ /articles }}
               </div>
             </div>
@@ -80,13 +82,15 @@
           {{ if articles }}
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
               {{ articles }}
-                <div class="col-span-1">
-                  {{ if collection:handle == "property_items" }}
-                    {{ partial:partials/item_teaser_card tall_image="false" }}
-                  {{ else }}
-                    {{ partial:partials/teaser tall_image="false" }}
-                  {{ /if }}
-                </div>
+                {{ if collection:handle != "property_items" || show_sold || !sold }}
+                  <div class="col-span-1">
+                    {{ if collection:handle == "property_items" }}
+                      {{ partial:partials/item_teaser_card tall_image="false" }}
+                    {{ else }}
+                      {{ partial:partials/teaser tall_image="false" }}
+                    {{ /if }}
+                  </div>
+                {{ /if }}
               {{ /articles }}
             </div>
           {{ else }}

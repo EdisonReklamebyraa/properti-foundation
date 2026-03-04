@@ -76,6 +76,13 @@ fields:
       width: 33
       clearable: true
   -
+    handle: show_sold
+    field:
+      type: toggle
+      display: 'Show Sold?'
+      localizable: false
+      width: 33
+  -
     handle: items
     field:
       collections:

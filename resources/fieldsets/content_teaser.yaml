@@ -25,6 +25,14 @@ fields:
       display: 'Display Type'
       localizable: true
   -
+    handle: show_sold
+    field:
+      type: toggle
+      display: 'Show Sold?'
+      localizable: false
+      width: 33
+      instructions: 'Will show the sold items if on'
+  -
     handle: articles
     field:
       collections:

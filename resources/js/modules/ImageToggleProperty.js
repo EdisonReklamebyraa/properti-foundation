@@ -14,7 +14,7 @@ class ImageToggleProperty {
     const updateNavVisibility = (activeSwiper) => {
       if (!activeSwiper || !prevBtn || !nextBtn) return;
 
-      const slides = activeSwiper.querySelectorAll(".swiper-slide");
+      const slides = activeSwiper.querySelectorAll(".swiper-wrapper > .swiper-slide:not(.swiper-slide-duplicate)");
       const showNav = slides.length > 1;
 
       [prevBtn, nextBtn].forEach((btn) => {

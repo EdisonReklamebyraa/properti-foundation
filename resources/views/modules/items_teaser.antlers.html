@@ -67,9 +67,11 @@
             <div class="swiper itemSwiper w-full">
               <div class="swiper-wrapper">
                 {{ items }}
-                  <div class="swiper-slide">
-                    {{ partial:partials/item_teaser_card tall_image="true" }}
-                  </div>
+                  {{ if show_sold || !sold }}
+                    <div class="swiper-slide">
+                      {{ partial:partials/item_teaser_card tall_image="true" }}
+                    </div>
+                  {{ /if }}
                 {{ /items }}
               </div>
             </div>
@@ -77,17 +79,33 @@
             <div class="swiper itemSwiper w-full">
               <div class="swiper-wrapper">
                 {{ if item_type }}
-                  {{ collection:property_items :type:is="item_type" }}
-                    <div class="swiper-slide">
-                      {{ partial:partials/item_teaser_card tall_image="true" }}
-                    </div>
-                  {{ /collection:property_items }}
+                  {{ if show_sold }}
+                    {{ collection:property_items :type:is="item_type" }}
+                      <div class="swiper-slide">
+                        {{ partial:partials/item_teaser_card tall_image="true" }}
+                      </div>
+                    {{ /collection:property_items }}
+                  {{ else }}
+                    {{ collection:property_items :type:is="item_type" sold:isnt="true" }}
+                      <div class="swiper-slide">
+                        {{ partial:partials/item_teaser_card tall_image="true" }}
+                      </div>
+                    {{ /collection:property_items }}
+                  {{ /if }}
                 {{ else }}
-                  {{ collection:property_items }}
-                    <div class="swiper-slide">
-                      {{ partial:partials/item_teaser_card tall_image="true" }}
-                    </div>
-                  {{ /collection:property_items }}
+                  {{ if show_sold }}
+                    {{ collection:property_items }}
+                      <div class="swiper-slide">
+                        {{ partial:partials/item_teaser_card tall_image="true" }}
+                      </div>
+                    {{ /collection:property_items }}
+                  {{ else }}
+                    {{ collection:property_items sold:isnt="true" }}
+                      <div class="swiper-slide">
+                        {{ partial:partials/item_teaser_card tall_image="true" }}
+                      </div>
+                    {{ /collection:property_items }}
+                  {{ /if }}
                 {{ /if }}
               </div>
             </div>
@@ -96,25 +114,43 @@
           {{ if items }}
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
               {{ items }}
-                <div class="col-span-1">
-                  {{ partial:partials/item_teaser_card tall_image="false" }}
-                </div>
+                {{ if show_sold || !sold }}
+                  <div class="col-span-1">
+                    {{ partial:partials/item_teaser_card tall_image="false" }}
+                  </div>
+                {{ /if }}
               {{ /items }}
             </div>
           {{ else }}
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
               {{ if item_type }}
-                {{ collection:property_items :type:is="item_type" }}
-                  <div class="col-span-1">
-                    {{ partial:partials/item_teaser_card tall_image="false" }}
-                  </div>
-                {{ /collection:property_items }}
+                {{ if show_sold }}
+                  {{ collection:property_items :type:is="item_type" }}
+                    <div class="col-span-1">
+                      {{ partial:partials/item_teaser_card tall_image="false" }}
+                    </div>
+                  {{ /collection:property_items }}
+                {{ else }}
+                  {{ collection:property_items :type:is="item_type" sold:isnt="true" }}
+                    <div class="col-span-1">
+                      {{ partial:partials/item_teaser_card tall_image="false" }}
+                    </div>
+                  {{ /collection:property_items }}
+                {{ /if }}
               {{ else }}
-                {{ collection:property_items }}
-                  <div class="col-span-1">
-                    {{ partial:partials/item_teaser_card tall_image="false" }}
-                  </div>
-                {{ /collection:property_items }}
+                {{ if show_sold }}
+                  {{ collection:property_items }}
+                    <div class="col-span-1">
+                      {{ partial:partials/item_teaser_card tall_image="false" }}
+                    </div>
+                  {{ /collection:property_items }}
+                {{ else }}
+                  {{ collection:property_items sold:isnt="true" }}
+                    <div class="col-span-1">
+                      {{ partial:partials/item_teaser_card tall_image="false" }}
+                    </div>
+                  {{ /collection:property_items }}
+                {{ /if }}
               {{ /if }}
             </div>
           {{ /if }}
