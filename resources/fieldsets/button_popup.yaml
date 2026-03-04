@@ -1,0 +1,30 @@
+title: 'Button Popup'
+fields:
+  -
+    handle: button_label
+    field:
+      type: text
+      display: 'Button Label'
+      localizable: false
+  -
+    handle: form
+    field:
+      max_items: 1
+      type: form
+      display: Form
+      localizable: false
+  -
+    handle: thank_you_message
+    field:
+      buttons:
+        - h3
+        - bold
+        - italic
+        - unorderedlist
+        - orderedlist
+        - anchor
+        - image
+      remove_empty_nodes: false
+      type: bard
+      display: 'Thank You Message'
+      localizable: false

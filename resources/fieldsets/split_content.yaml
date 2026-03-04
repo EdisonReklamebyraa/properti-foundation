@@ -45,6 +45,11 @@ fields:
               fields:
                 -
                   import: button
+            button_popup:
+              display: 'Button Popup'
+              fields:
+                -
+                  import: button_popup
   -
     handle: asset
     field:
