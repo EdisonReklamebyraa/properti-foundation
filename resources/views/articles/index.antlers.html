@@ -5,11 +5,11 @@
         <div class="lg:container px-4 ">
           {{ collection:articles currently_featured:is="true" limit="1" sort="date:desc" }}
             {{ if total_results == 1 }}
-              {{ currently_featured = slug }}
+              {{ featured_slug = slug }}
               {{ partial:featured_article :heading="title" :summary="summary" :detail_background="detail_background" :detail_color="detail_color" }}
             {{ else }}
               {{ collection:articles limit="1" sort="date:desc" }}
-                {{ currently_featured = slug }}
+                {{ featured_slug = slug }}
                 {{ partial:featured_article :heading="title" :summary="summary" :detail_background="detail_background" :detail_color="detail_color" }}
               {{ /collection:articles }}
             {{ /if }}
@@ -19,7 +19,7 @@
 
       <div class="container px-4 grid grid-cols-2 lg:grid-cols-3 gap-x-5 gap-y-12 mb-24">
         {{ collection:articles sort="date:desc" }}
-          {{ if index > 0 }}
+          {{ if slug != featured_slug }}
             {{ partial:partials/teaser showall="true" }}
           {{ /if }}
         {{ /collection:articles }}
