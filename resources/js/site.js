@@ -18,8 +18,10 @@ import PinPointInterior from "./modules/PinPointInterior";
 import Nav from "./modules/Nav";
 import ImageSlider from "./modules/ImageSlider";
 import ImageParralax from "./modules/ImageParralax";
+import DialogHandler from "./modules/DialogHandler";
 
 window.addEventListener("DOMContentLoaded", () => {
+  new DialogHandler();
   new Timeline();
   new ContentMediaSwiper();
   new SplitContentImageResizer();

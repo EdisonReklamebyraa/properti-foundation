@@ -31,7 +31,11 @@
         {{ if buttons }}
           <div class="{{ if text_content }} mt-8 {{ else }} mt-0 mb-8 lg:mb-0 {{ /if }} flex flex-col gap-4">
             {{ buttons }}
-              {{ partial:button :label="button_label" :link="button_link" :detail="detail" }}
+              {{ if type == "button_popup" }}
+                {{ partial:button_popup :label="button_label" }}
+              {{ else }}
+                {{ partial:button :label="button_label" :link="button_link" :detail="detail" }}
+              {{ /if }}
             {{ /buttons }}
           </div>
         {{ /if }}
