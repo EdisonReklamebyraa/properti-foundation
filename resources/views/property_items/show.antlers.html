@@ -13,11 +13,11 @@
       {{ if type == "plot" }}
         <hr class="col-start-1 col-end-5 lg:col-end-13 ">
       {{ /if }}
-      <div class="col-start-1 col-end-5 lg:col-end-4 {{if type == "plot" }}  py-2.5 {{/if}}">
+      <div class="col-start-1 col-end-5 lg:col-end-4 {{if type == "plot" }}  pt-2.5 {{/if}}">
         <h1 class="mb-2.5">{{ title }}</h1>
         {{# {{ unless type == "plot" }} #}}
         {{if subtitle}}
-          <div class=" text-4xl font-light {{if type == "leisure_property"}} lg:mb-18 {{else}} mb-10 {{/if}}">
+          <div class=" text-4xl font-light {{if type == "leisure_property"}} lg:mb-6 {{else}} mb-6 {{/if}}">
             {{# {{if type == "leisure_property"}}
               <p>{{trans:properti.leisure_property}}</p>
             {{elseif type == "apartment"}}
@@ -35,7 +35,7 @@
         {{# {{ /unless }} #}}
       </div>
       {{ if type == "plot" }}
-        <div class="col-start-1 col-end-5 lg:col-start-10 lg:col-end-13 flex lg:justify-end items-center mb-3 lg:mb-0  ">
+        <div class="col-start-1 col-end-5 lg:col-start-10 lg:col-end-13 flex lg:justify-end items-end justify-end mb-3 lg:mb-6  ">
           <div class="lead-bard flex gap-5 lg:gap-10 ">
             <p>Pris:</p>
             {{ if page.plot_information.standard_plot_price }}
@@ -47,8 +47,8 @@
         </div>
         <hr class="col-start-1 col-end-5 lg:col-end-13 mb-6">
               {{ elseif type == "cabin_and_plot" }}
-        <div class="col-start-1 col-end-5 lg:col-start-10 lg:col-end-13 flex mb-3 lg:mb-0 items-center  ">
-          <div class="lead-bard flex gap-10 ">
+        <div class="col-start-1 col-end-5 lg:col-start-10 lg:col-end-13 flex mb-3 lg:mb-0 items-end justify-end  ">
+          <div class="lead-bard flex gap-10 mb-6 ">
             <p>Pris:</p>
             {{ if page.plot_information.standard_plot_price }}
               <p>{{ page.plot_information.standard_plot_price.price | format_number(0, ',', ' ') }} kr</p>
