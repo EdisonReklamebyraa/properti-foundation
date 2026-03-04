@@ -62,7 +62,7 @@
                       {{# Render Property Explorers #}}
                       {{ collection:property_explorers :id:is="entryId" locale="default" }}
                         <g id="{{ label | lower | underscored }}" data-id="{{ entryId }}" data-slug="{{ slug }}"
-                          data-objecttype="explorer" data-name="{{ title }}" data-url="{{ url }}" data-sold="0"
+                          data-objecttype="explorer" data-name="{{ title }}" data-url="{{ if site != 'default' }}/{{ site }}{{ /if }}{{ url }}" data-sold="0"
                           class="property_explorer_svg_item">
                           <polygon class="transition-colors st0" points="{{ polygon }}"></polygon>
                         </g>
@@ -86,16 +86,7 @@
                             data-price="{{ display_price }}" data-rooms="{{ rooms }}" data-type="{{ type }}"
                             data-size="{{ usable_area_sqm | round }} {{ trans:properti.sqm }}"
                             data-plot="{{ tomteareal | round }} {{ trans:properti.sqm }}"
-                            {{ if site:handle == 'en' }}
-                        {{ current_id = id }}
-                        {{ collection:property_items locale="en" }}
-                          {{ if current_id == origin_id }}
-                            data-url="{{ url }}"
-                          {{ /if }}
-                        {{ /collection:property_items }}
-                        {{ else }}
-                          data-url="{{ url }}"
-                        {{ /if }}
+                            data-url="{{ if site != 'default' }}/{{ site }}{{ /if }}{{ url }}"
                             {{ if current_slug == slug }}data-current="true"{{ /if }}
                             class="property_item_svg {{ if current_slug == slug }}current{{ /if }}">
                             <polygon
