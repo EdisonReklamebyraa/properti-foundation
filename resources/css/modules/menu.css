@@ -81,3 +81,12 @@
   background: var(--color-property-nav-opacity);
   backdrop-filter: blur(10px);
 }
+
+.locale-switcher .locale-arrow {
+  transform: rotate(180deg);
+  transition: transform 300ms ease;
+}
+
+details[open].locale-switcher .locale-arrow {
+  transform: rotate(0deg);
+}

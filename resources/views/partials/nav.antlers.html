@@ -2,17 +2,17 @@
       {{ detail = "text-properti-default-detail " }}
       <header class="js-header bg-white fixed top-0 left-0 right-0 z-999">
         <div
-          class="grid lg:grid-cols-12 lg:grid-rows-1 grid-cols-4 gap-5 py-3 max-w-full px-4 lg:px-0 lg:container overflow-hidden relative">
+          class="grid lg:grid-cols-12 grid-rows-1 grid-cols-4 gap-5 py-3 max-w-full px-4 lg:px-0 lg:container relative">
 
           <div
             class=" {{if settings:navigation_layout == "logo_left"}} col-start-1 col-end-3 {{elseif settings:navigation_layout == "logo_centered"}} flex justify-center col-start-1 col-end-3 lg:col-start-6 lg:col-end-8 {{/if}} flex justify-center items-center lg:row-start-1">
-            <a class="w-full" href="/">
+            <a class="w-full" href="{{ settings:logo_link }}">
               <img class="max-w-full" src="{{ settings:site_logo }}" alt="">
             </a>
           </div>
 
           <nav
-            class="{{if settings:navigation_layout == "logo_left"}} lg:col-start-7 lg:col-end-11 justify-end {{elseif settings:navigation_layout == "logo_centered"}} lg:col-start-1 lg:col-end-5 {{/if}} hidden lg:flex gap-6 items-center justify-center ">
+            class="{{if settings:navigation_layout == "logo_left"}} lg:col-start-4 lg:col-end-9 justify-end {{elseif settings:navigation_layout == "logo_centered"}} lg:col-start-1 lg:col-end-5 justify-start {{/if}} hidden lg:flex gap-6 items-center justify-center ">
             {{ nav:highlight_menu }}
               {{ if total_results > 0 }}
                 <ul class="flex items-center ">
@@ -29,12 +29,87 @@
               {{ /if }}
             {{ /nav:highlight_menu }}
           </nav>
-          <div class="col-start-3 col-end-5 lg:col-start-11 lg:col-end-13 lg:pr-0 flex justify-end gap-4 items-center">
-            {{ if settings:button_label }}
-              <div class="lg:block hidden">
-                {{ partial:button :label="settings:button_label" :detail="detail" :link="settings:button_link" }}
+          {{#
+            <div class="flex items-center justify-start col-start-3 col-end-5 lg:col-start-9 lg:col-end-9">
+            
+            </div>
+          #}}
+          <div
+            class="col-start-3 col-end-5 md:col-start-9 2xl:col-start-11 lg:col-end-13 lg:pr-0 flex justify-end gap-4 items-center">
+            {{#
+              {{ if settings:button_label }}
+                <div class="lg:block hidden">
+                  {{ partial:button :label="settings:button_label" :detail="detail" :link="settings:button_link" }}
+                </div>
+              {{ /if }}
+            #}}
+            <details class="locale-switcher relative">
+              <summary
+                class="list-none cursor-pointer flex items-center gap-2 border border-properti-black rounded-4xl px-3.75 py-2.5 font-light select-none">
+                <span class="flex items-center">{{ svg:globe }}</span>
+                <span class="text-base">
+                  {{ if site == 'default' }}
+                    {{ site.name }}
+                  {{ elseif site == 'en' }}
+                    {{ site.name }}
+                  {{ elseif site == 'de' }}
+                    {{ site.name }}
+                  {{ /if }}
+                </span>
+                <span class="locale-arrow">{{ svg:accordion-arrow }}</span>
+              </summary>
+              <div
+                class="absolute top-full left-0 mt-2 bg-white border border-properti-black rounded-lg py-1 z-50 shadow-md min-w-full">
+                {{ if site != 'default' }}
+                  <a href="{{ locales:default }}
+
+
+
+
+
+
+
+
+
+
+{{ url }}
+{{ /locales:default }}
+" class="block px-4 py-2  hover:bg-gray-50 no-underline whitespace-nowrap">Norsk</a>
+                {{ /if }}
+                {{ if site != 'en' }}
+                  <a href="{{ locales:en }}
+
+
+
+
+
+
+
+
+
+
+{{ url }}
+{{ /locales:en }}
+" class="block px-4 py-2  hover:bg-gray-50 no-underline whitespace-nowrap">English</a>
+                {{ /if }}
+                {{ if site != 'de' }}
+                  <a href="{{ locales:de }}
+
+
+
+
+
+
+
+
+
+
+{{ url }}
+{{ /locales:de }}
+" class="block px-4 py-2  hover:bg-gray-50 no-underline whitespace-nowrap">German</a>
+                {{ /if }}
               </div>
-            {{ /if }}
+            </details>
             <div
               class="menu-opener border rounded-full flex flex-col gap-1.5 px-3.25 h-fit py-4  w-fit cursor-pointer group relative z-1 overflow-hidden">
               <span class="menu-line menu-line--top h-0.25 w-5 bg-black z-2"></span>
