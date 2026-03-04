@@ -36,13 +36,11 @@
           #}}
           <div
             class="col-start-3 col-end-5 md:col-start-9 2xl:col-start-11 lg:col-end-13 lg:pr-0 flex justify-end gap-4 items-center">
-            {{#
-              {{ if settings:button_label }}
-                <div class="lg:block hidden">
-                  {{ partial:button :label="settings:button_label" :detail="detail" :link="settings:button_link" }}
-                </div>
-              {{ /if }}
-            #}}
+            {{ if settings:button_label }}
+              <div class="nav-cta-button lg:block hidden">
+                {{ partial:button :label="settings:button_label" :detail="detail" :link="settings:button_link" }}
+              </div>
+            {{ /if }}
             <details class="locale-switcher relative">
               <summary
                 class="list-none cursor-pointer flex items-center gap-2 border border-properti-black rounded-4xl px-3.75 py-2.5 font-light select-none">
@@ -63,6 +61,12 @@
                 {{ if site != 'default' }}
                   <a href="{{ locales:default }}
 
+
+
+
+
+
+
 {{ url }}
 {{ /locales:default }}
 " class="block px-4 py-2  hover:bg-gray-50 no-underline whitespace-nowrap">Norsk</a>
@@ -70,12 +74,14 @@
                 {{ if site != 'en' }}
                   <a href="{{ locales:en }}
 
+
 {{ url }}
 {{ /locales:en }}
 " class="block px-4 py-2  hover:bg-gray-50 no-underline whitespace-nowrap">English</a>
                 {{ /if }}
                 {{ if site != 'de' }}
                   <a href="{{ locales:de }}
+
 
 {{ url }}
 {{ /locales:de }}

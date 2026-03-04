@@ -82,6 +82,19 @@
   backdrop-filter: blur(10px);
 }
 
+.locale-switcher {
+  display: none;
+}
+
+.js-header:has(.main-navigation.is-open) .nav-cta-button {
+  display: none;
+}
+
+.js-header:has(.main-navigation.is-open) .locale-switcher {
+  display: flex;
+  align-items: center;
+}
+
 .locale-switcher .locale-arrow {
   transform: rotate(180deg);
   transition: transform 300ms ease;
