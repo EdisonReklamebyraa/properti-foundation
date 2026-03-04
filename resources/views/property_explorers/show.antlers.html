@@ -252,7 +252,20 @@
                   {{ /if }}
                   {{ collection:property_items :id:is="entryId" locale="default" :floor:is="value" sort="slug" status="published" }}
                     {{ if published && floor == value }}
-                      <tr data-slug="{{ slug }}" data-url="{{ if site != 'default' }}/{{ site }}{{ /if }}{{ url }}" data-sold="{{ sold ?? '0' }}"
+                      {{ item_slug = slug }}
+                      {{ item_url = url }}
+                      {{ item_is_localized = false }}
+                      {{ default_item_id = id }}
+                      {{ if site != 'default' }}
+                        {{ collection:property_items :locale="site" }}
+                          {{ if origin_id == default_item_id }}
+                            {{ item_slug = slug }}
+                            {{ item_url = url }}
+                            {{ item_is_localized = true }}
+                          {{ /if }}
+                        {{ /collection:property_items }}
+                      {{ /if }}
+                      <tr data-slug="{{ item_slug }}" data-url="{{ if !item_is_localized && site != 'default' }}/{{ site }}{{ /if }}{{ item_url }}" data-sold="{{ sold ?? '0' }}"
                         data-usable_area="{{ usable_area_sqm }}" data-price="{{ price }}" data-rooms="{{ rooms }}"
                         data-floor="{{ floor }}"
                         class="property_item_row border-b border-gray-200 label-3 font-light hover:bg-accent_1 hover:text-white transition-colors cursor-pointer">
@@ -267,7 +280,20 @@
             {{ entries }}
               {{ collection:property_items :id:is="value" locale="default" status="published" }}
                 {{ if published }}
-                  <tr data-slug="{{ slug }}" data-url="{{ if site != 'default' }}/{{ site }}{{ /if }}{{ url }}" data-sold="{{ sold ?? '0' }}"
+                  {{ item_slug = slug }}
+                  {{ item_url = url }}
+                  {{ item_is_localized = false }}
+                  {{ default_item_id = id }}
+                  {{ if site != 'default' }}
+                    {{ collection:property_items :locale="site" }}
+                      {{ if origin_id == default_item_id }}
+                        {{ item_slug = slug }}
+                        {{ item_url = url }}
+                        {{ item_is_localized = true }}
+                      {{ /if }}
+                    {{ /collection:property_items }}
+                  {{ /if }}
+                  <tr data-slug="{{ item_slug }}" data-url="{{ if !item_is_localized && site != 'default' }}/{{ site }}{{ /if }}{{ item_url }}" data-sold="{{ sold ?? '0' }}"
                     data-usable_area="{{ usable_area_sqm }}" data-price="{{ price }}" data-rooms="{{ rooms }}"
                     data-floor="{{ floor }}"
                     class="property_item_row border-b border-gray-200 label-3 font-light hover:bg-accent_1 hover:text-white transition-colors cursor-pointer">

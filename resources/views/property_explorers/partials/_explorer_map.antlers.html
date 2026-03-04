@@ -78,7 +78,20 @@
                             {{ page_price = 0 }}
                           {{ /if }}
                           {{ display_price = item_price | add:page_price }}
-                          <g id="{{ label | lower | underscored }}" data-id="{{ entryId }}" data-slug="{{ slug }}"
+                          {{ item_slug = slug }}
+                          {{ item_url = url }}
+                          {{ item_is_localized = false }}
+                          {{ default_item_id = id }}
+                          {{ if site != 'default' }}
+                            {{ collection:property_items :locale="site" }}
+                              {{ if origin_id == default_item_id }}
+                                {{ item_slug = slug }}
+                                {{ item_url = url }}
+                                {{ item_is_localized = true }}
+                              {{ /if }}
+                            {{ /collection:property_items }}
+                          {{ /if }}
+                          <g id="{{ label | lower | underscored }}" data-id="{{ entryId }}" data-slug="{{ item_slug }}"
                             data-objecttype="{{ type }}" data-sold="{{ if sold }}1{{ else }}0{{ /if }}"
                             data-reserved="{{ if reserved }}true{{ else }}false{{ /if }}"
                             data-upcoming="{{ if upcoming }}true{{ else }}false{{ /if }}"
@@ -86,9 +99,9 @@
                             data-price="{{ display_price }}" data-rooms="{{ rooms }}" data-type="{{ type }}"
                             data-size="{{ usable_area_sqm | round }} {{ trans:properti.sqm }}"
                             data-plot="{{ tomteareal | round }} {{ trans:properti.sqm }}"
-                            data-url="{{ if site != 'default' }}/{{ site }}{{ /if }}{{ url }}"
-                            {{ if current_slug == slug }}data-current="true"{{ /if }}
-                            class="property_item_svg {{ if current_slug == slug }}current{{ /if }}">
+                            data-url="{{ if !item_is_localized && site != 'default' }}/{{ site }}{{ /if }}{{ item_url }}"
+                            {{ if current_slug == item_slug }}data-current="true"{{ /if }}
+                            class="property_item_svg {{ if current_slug == item_slug }}current{{ /if }}">
                             <polygon
                               class="transition-colors {{ if sold }}st1{{ elseif reserved}}st2{{ elseif upcoming }}st3{{ elseif form_of_ownership == 'renttoown'}}st4{{ elseif coming_for_sale }}st5{{ else }}st0{{ /if }}"
                               points="{{ polygon }}"></polygon>
