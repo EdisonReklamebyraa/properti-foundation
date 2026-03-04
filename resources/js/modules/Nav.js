@@ -27,13 +27,13 @@ class Nav {
   setHeaderHeight() {
     const headerEl = document.querySelector(".js-header");
 
-    const setHeaderHeightVar = () => {
+    this.updateHeaderHeight = () => {
       if (!headerEl) return;
       document.documentElement.style.setProperty("--header-h", `${headerEl.offsetHeight}px`);
     };
 
-    setHeaderHeightVar();
-    window.addEventListener("resize", setHeaderHeightVar);
+    this.updateHeaderHeight();
+    window.addEventListener("resize", this.updateHeaderHeight);
   }
 
   setupMenuToggle() {
@@ -54,6 +54,7 @@ class Nav {
     this.menuOpener?.classList.add("is-open");
     this.header?.classList.add("bg-property-nav-opacity");
     this.body.classList.add("overflow-hidden");
+    requestAnimationFrame(() => this.updateHeaderHeight());
   }
 
   closeMenu() {
@@ -63,6 +64,7 @@ class Nav {
     this.drilldownInstances.forEach((d) => d.reset());
     this.header?.classList.remove("bg-property-nav-opacity");
     this.body.classList.remove("overflow-hidden");
+    requestAnimationFrame(() => this.updateHeaderHeight());
   }
 
   setupDrilldown(navEl) {
