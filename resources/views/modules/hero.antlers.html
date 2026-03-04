@@ -7,83 +7,85 @@
          {{elseif layout == "bottom_panel"}}
          lg:ml-[calc(((100vw-var(--container))/2*-1)+1rem)]
          lg:mr-[calc(((100vw-var(--container))/2*-1)+1rem)]
-         lg:rounded-sm lg:pb-20 pb-16 
+         lg:rounded-sm lg:pb-20 pb-16
          px-4 3xl:px-0 relative overflow-hidden
          {{elseif layout == "overlay"}}
          lg:ml-[calc(((100vw-var(--container))/2*-1)+1rem)]
          lg:mr-[calc(((100vw-var(--container))/2*-1)+1rem)]
-         lg:rounded-sm relative h-screen w-screen
-         {{/if}} {{if color_theme == "default"}} bg-properti-default-background text-properti-default-text 
+         lg:rounded-sm relative {{ if asset }}h-screen w-screen{{ /if }}
+         {{/if}} {{if color_theme == "default"}} bg-properti-default-background text-properti-default-text
          {{elseif color_theme == "light"}} {{if layout == "bottom_panel"}} bg-properti-white {{elseif layout == "overlay"}} bg-transparent {{/if}} bg-properti-light-background text-properti-light-text
          {{elseif color_theme == "dark"}} {{if layout == "bottom_panel"}} bg-properti-white {{elseif layout == "overlay"}} bg-transparent {{/if}} bg-properti-dark-background text-properti-dark-text
          {{/if}} grid h-full w-full grid-cols-4 lg:w-auto lg:grid-cols-12">
     {{ if layout == "bottom_panel" }}
       {{ if color_theme == "dark" }}
         <div aria-hidden="true"
-          class="bg-properti-dark-background pointer-events-none absolute inset-x-0 bottom-0 z-0 h-[80%] rounded-t-[5px] lg:h-[70%]">
+          class="bg-properti-dark-background pointer-events-none absolute inset-x-0 bottom-0 z-0 {{ if asset }}h-[80%] lg:h-[70%]{{ else }}h-full{{ /if }} rounded-t-sm">
         </div>
       {{ elseif color_theme == "light" }}
         <div aria-hidden="true"
-          class="bg-properti-light-background pointer-events-none absolute inset-x-0 bottom-0 z-0 h-[80%] rounded-t-[5px] lg:h-[70%]">
+          class="bg-properti-light-background pointer-events-none absolute inset-x-0 bottom-0 z-0 {{ if asset }}h-[80%] lg:h-[70%]{{ else }}h-full{{ /if }} rounded-t-sm">
         </div>
       {{ /if }}
     {{ /if }}
-    <div
-      class="{{if layout == "split_panel"}} col-start-1 col-end-5 lg:col-end-7 xl:col-end-8 bg-red-500/10
-                {{elseif layout == "bottom_panel"}} lg:aspect-2/1 col-start-1 col-end-13 lg:container relative z-10
-                {{elseif layout == "overlay"}}  col-start-1 col-end-13 relative
-                {{/if}} h-full pt-1 lg:pt-0">
-      {{ if layout == "split_panel" }}
-        {{ if asset }}
-          <picture>
-            <source media="(max-width: 768px)" srcset="{{ glide:asset height="290" width="385" fit="crop_focal" }}" />
-            <img class="h-full w-full rounded-sm object-cover lg:rounded-none" height="950" width="864"
-              src="{{ glide:asset height="940" width="862" fit="crop_focal" }} " alt="" />
-          </picture>
-        {{ /if }}
-      {{ elseif layout == "overlay" }}
-        <div class="absolute inset-0 h-full rounded-sm lg:hidden"
-          style="background-image: url(&quot;{{ glide:asset height="700" width="385" fit="crop_focal" }}&quot;); background-size: cover; background-position: center">
-        </div>
-
-        <div class="absolute inset-0 hidden rounded-sm lg:block"
-          style="background-image: url(&quot;{{ glide:asset height="1000" width="1500" fit="crop_focal" }}&quot;); background-size: cover; background-position: center">
-        </div>
-
-        <div class="absolute inset-0 z-0 rounded-sm" style="background-color: rgb(0 0 0 / {{ darkness_level }}%)">
-        </div>
-        <div class="absolute inset-0 z-10 flex items-center px-4 lg:px-0">
-          <div class="text-properti-white grid grid-cols-4 lg:container lg:grid-cols-12">
-            <h1
-              class="col-start-1 col-end-5 text-center font-bold lg:col-start-4 lg:col-end-10 xl:col-start-5 xl:col-end-9">
-              {{ heading }}
-            </h1>
-            {{ if summary }}
-              <div
-                class="bard text-base-large col-start-1 col-end-5 mt-6 text-center font-light lg:col-start-3 lg:col-end-11 xl:col-start-4 xl:col-end-10">
-                {{ summary }}
-              </div>
-            {{ /if }}
-            {{ if buttons }}
-              <div
-                class="col-start-1 col-end-5 mt-8 flex flex-col items-center justify-center gap-4 lg:col-start-4 lg:col-end-10 lg:flex-row lg:gap-2 xl:col-start-5 xl:col-end-9">
-                {{ buttons }}
-                  {{ partial:button :label="button_label" :link="button_link" size="small" :detail="detail" border="white" }}
-                {{ /buttons }}
-              </div>
-            {{ /if }}
+    {{ if layout == "overlay" || asset }}
+      <div
+        class="{{if layout == "split_panel"}} col-start-1 col-end-5 lg:col-end-7 xl:col-end-8
+                  {{elseif layout == "bottom_panel"}} {{ if asset }} lg:aspect-2/1 {{/if}} col-start-1 col-end-13 lg:container relative z-10
+                  {{elseif layout == "overlay"}} col-start-1 col-end-13 relative
+                  {{/if}} h-full pt-1 lg:pt-0">
+        {{ if layout == "split_panel" }}
+          {{ if asset }}
+            <picture>
+              <source media="(max-width: 768px)" srcset="{{ glide:asset height="290" width="385" fit="crop_focal" }}" />
+              <img class="h-full w-full rounded-sm object-cover lg:rounded-none" height="950" width="864"
+                src="{{ glide:asset height="940" width="862" fit="crop_focal" }} " alt="" />
+            </picture>
+          {{ /if }}
+        {{ elseif layout == "overlay" }}
+          {{ if asset }}
+            <div class="absolute inset-0 h-full rounded-sm lg:hidden"
+              style="background-image: url(&quot;{{ glide:asset height="700" width="385" fit="crop_focal" }}&quot;); background-size: cover; background-position: center">
+            </div>
+            <div class="absolute inset-0 hidden rounded-sm lg:block"
+              style="background-image: url(&quot;{{ glide:asset height="1000" width="1500" fit="crop_focal" }}&quot;); background-size: cover; background-position: center">
+            </div>
+          {{ /if }}
+          <div class="absolute inset-0 z-0 rounded-sm" style="background-color: rgb(0 0 0 / {{ darkness_level }}%)">
           </div>
-        </div>
-      {{ else }}
-        {{ if asset }}
-          <picture>
-            <source media="(max-width: 768px)" srcset="{{ glide:asset height="253" width="364" fit="crop_focal" }}" />
-            <img class="h-full w-full rounded-sm object-cover" height="675" width="1400"
-              src="{{ glide:asset height="675" width="1400" fit="crop_focal" }}" alt="" />
-          </picture>
+          <div class="absolute inset-0 z-10 flex items-center px-4 lg:px-0">
+            <div class="{{ if asset }}text-properti-white{{ elseif color_theme == 'light' }}text-properti-light-text{{ elseif color_theme == 'dark' }}text-properti-dark-text{{ else }}text-properti-default-text{{ /if }} grid grid-cols-4 lg:container lg:grid-cols-12">
+              <h1
+                class="col-start-1 col-end-5 text-center font-bold lg:col-start-4 lg:col-end-10 xl:col-start-5 xl:col-end-9">
+                {{ heading }}
+              </h1>
+              {{ if summary }}
+                <div
+                  class="bard text-base-large col-start-1 col-end-5 mt-6 text-center font-light lg:col-start-3 lg:col-end-11 xl:col-start-4 xl:col-end-10">
+                  {{ summary }}
+                </div>
+              {{ /if }}
+              {{ if buttons }}
+                <div
+                  class="col-start-1 col-end-5 mt-8 flex flex-col items-center justify-center gap-4 lg:col-start-4 lg:col-end-10 lg:flex-row lg:gap-2 xl:col-start-5 xl:col-end-9">
+                  {{ buttons }}
+                    {{ partial:button :label="button_label" :link="button_link" size="small" :detail="detail" border="white" }}
+                  {{ /buttons }}
+                </div>
+              {{ /if }}
+            </div>
+          </div>
+        {{ else }}
+          {{ if asset }}
+            <picture>
+              <source media="(max-width: 768px)" srcset="{{ glide:asset height="253" width="364" fit="crop_focal" }}" />
+              <img class="h-full w-full rounded-sm object-cover" height="675" width="1400"
+                src="{{ glide:asset height="675" width="1400" fit="crop_focal" }}" alt="" />
+            </picture>
+          {{ /if }}
         {{ /if }}
-      {{ /if }}
-    </div>
+      </div>
+    {{ /if }}
     {{ if layout != "overlay" }}
       <div
         class="{{if layout == "split_panel"}} lg:col-start-8 lg:col-end-12 xl:col-start-9 xl:col-end-12
@@ -114,7 +116,7 @@
           <div
             class="{{if layout == "split_panel"}} pt-8 lg:pt-12 flex flex-col lg:items-start {{elseif layout == "bottom_panel"}} flex flex-col lg:items-end pt-8 lg:pt-12 lg:col-start-11 lg:col-end-13 {{/if}}">
             <div
-              class="{{if layout == "split_panel"}}  flex flex-col gap-2 lg:gap-4 lg:items-start {{elseif layout == "bottom_panel"}} flex flex-col gap-2 lg:gap-4 lg:items-start {{/if}}">
+              class="{{if layout == "split_panel"}} flex flex-col gap-2 lg:gap-4 lg:items-start {{elseif layout == "bottom_panel"}} flex flex-col gap-2 lg:gap-4 lg:items-start {{/if}} pb-5">
               {{ buttons }}
                 {{ partial:button :label="button_label" :link="button_link" :detail="detail" }}
               {{ /buttons }}
