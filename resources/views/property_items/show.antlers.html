@@ -517,9 +517,9 @@
             </div>
           </div>
           {{ site_address = settings:address }}
-          {{ maps_url = 'https://www.google.com/maps/search/?api=1&query=' ~ site_address }}
+          {{ maps_url = 'https://www.google.com/maps/search/?api=1&query=' + site_address }}
           <div class="px-4">
-            {{ partial:button :label="'Google maps'" :link="maps_url" background="light" color_theme="light" :detail="detail" }}
+            {{ partial:button :label="'Google maps'" target="blank" :link="maps_url" background="light" color_theme="light" :detail="detail" }}
           </div>
         {{ /if }}
     </div>
