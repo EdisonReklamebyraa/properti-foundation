@@ -88,6 +88,9 @@ return [
   "bathrooms" => "Badezimmer",
   "broadband" => "Breitband",
   "road" => "Straße",
+  "road_public" => "Öffentlich",
+  "road_private" => "Privat",
+  "road_none" => "Keine",
   "images" => "Bilder",
   "floor_plan" => "Grundriss",
 ];

@@ -88,6 +88,9 @@ return [
     "bathrooms" => "Bad",
     "broadband" => "Bredbånd",
     "road" => "Vei",
+    "road_public" => "Offentlig",
+    "road_private" => "Privat",
+    "road_none" => "Ingen",
     "images" => "Bilder",
     "floor_plan" => "Planløsning",
 ];
