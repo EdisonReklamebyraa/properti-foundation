@@ -44,32 +44,36 @@
             {{# {{ page:type }} #}}
             {{ if page:type == 'plot' }}
               {{ page_plot_price = page.plot_information.standard_plot_price.price }}
-              nok {{ price | add(page_plot_price) | format_number(0, ',', ' ') }}
+              NOK {{ price | add(page_plot_price) | format_number(0, ',', ' ') }}
             {{ else }}
               {{ min_plot_price = {settings:standard_plot_prices | pluck:'price' | sort | first} }}
-              {{ trans:properti.from }} nok {{ price | add(min_plot_price) | format_number(0, ',', ' ') }}
+              {{ trans:properti.from }} NOK {{ price | add(min_plot_price) | format_number(0, ',', ' ') }}
             {{ /if }}
           {{ elseif type == "cabin_and_plot" }}
-            Pris {{ price | format_number(0, ',', ' ') }} nok
+            {{ tc = transaction_costs ? transaction_costs : 0 }}
+            NOK {{ price | add(tc) | format_number(0, ',', ' ') }}
           {{ else }}
             {{ standard_price = page.plot_information.standard_plot_price ?? page.price ?? 0 }}
             {{ item_price = plot_information.standard_plot_price ?? price ?? 0 }}
-            Pris {{ item_price | add(standard_price) | format_number(0, ',', ' ') }} nok
+            {{ tc = transaction_costs ? transaction_costs : 0 }}
+            NOK {{ item_price | add(standard_price) | add(tc) | format_number(0, ',', ' ') }} NOK
           {{ /if }}
         {{ /if }}
       </div>
-      <div class="flex gap-6">
-        {{ if usable_area_sqm }}
-          <div>
-            BRA {{ usable_area_sqm }} m2
-          </div>
-        {{ /if }}
-        {{ if bedrooms }}
-          <div>
-            Soverom {{ bedrooms }}
-          </div>
-        {{ /if }}
-      </div>
+      {{#
+        <div class="flex gap-6">
+          {{ if usable_area_sqm }}
+            <div>
+              BRA {{ usable_area_sqm }} m2
+            </div>
+          {{ /if }}
+          {{ if bedrooms }}
+            <div>
+              Soverom {{ bedrooms }}
+            </div>
+          {{ /if }}
+        </div>
+      #}}
     </div>
   {{ /if }}
 </div>
