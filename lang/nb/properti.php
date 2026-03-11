@@ -86,4 +86,8 @@ return [
     "internal_usable_area" => "BRA-i",
     "terrace_and_balcony" => "Terrasse og balkong",
     "bathrooms" => "Bad",
+    "broadband" => "Bredbånd",
+    "road" => "Vei",
+    "images" => "Bilder",
+    "floor_plan" => "Planløsning",
 ];
