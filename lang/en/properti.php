@@ -82,6 +82,7 @@ return [
   "elevation_level" => "Elevation Level",
   "water_sewage" => "Water & Sewage",
   "electricity" => "Electricity",
+  "max_ridge_height" => "Max Ridge Height",
   "internal_usable_area" => "Internal Usable Area",
   "terrace_and_balcony" => "Terrace & Balcony",
   "bathrooms" => "Bathrooms",

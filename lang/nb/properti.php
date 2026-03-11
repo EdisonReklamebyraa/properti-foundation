@@ -82,6 +82,7 @@ return [
     "elevation_level" => "Høydenivå",
     "water_sewage" => "Vann & avløp",
     "electricity" => "Strøm",
+    "max_ridge_height" => "Maks mønehøyde",
     "internal_usable_area" => "BRA-i",
     "terrace_and_balcony" => "Terrasse og balkong",
     "bathrooms" => "Bad",

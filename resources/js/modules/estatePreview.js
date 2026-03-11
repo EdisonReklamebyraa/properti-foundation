@@ -170,7 +170,10 @@ class estatePreview {
       popBox.style.left = ev.clientX + margin + "px";
       // console.log(popBox);
       if (ev.target.parentElement.classList.contains("property_item_svg")) {
-        console.log(ev);
+        if (ev.target.parentElement.dataset.localized == "false") {
+          popBox.style.display = "none";
+          return;
+        }
         if (ev.target.parentElement.dataset.slug) {
           this.setContent(ev.target.parentElement, popBox);
         }
@@ -186,7 +189,7 @@ class estatePreview {
         "click",
         (ev) => {
           const ele = ev.target;
-          if (ele.classList.contains("st0") || ele.classList.contains("st2")) {
+          if (ele.classList.contains("st0")) {
             const item = ele.parentElement;
             estate_items.forEach((estate) => {
               if (estate.id == item.dataset.id) {

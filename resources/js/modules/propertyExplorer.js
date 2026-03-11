@@ -37,6 +37,11 @@ class propertyExplorer {
       });
 
       item.addEventListener("click", () => {
+        // Don't navigate for reserved items or items not translated to the current language
+        if (item.dataset.reserved == "true" || item.dataset.localized == "false") {
+          return;
+        }
+
         // For explorer mode, always navigate
         if (this.is_explorer_mode || item.dataset.objecttype == "explorer") {
           window.location = item.dataset.url;
