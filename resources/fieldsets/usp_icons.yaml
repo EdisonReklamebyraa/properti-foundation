@@ -38,15 +38,17 @@ fields:
                 -
                   handle: icon
                   field:
-                    max_files: 1
-                    container: assets
-                    type: assets
+                    directory: resources/svg
+                    folder: /icons
+                    type: icon
                     display: Icon
+                    localizable: false
                 -
                   handle: name
                   field:
                     type: text
                     display: Name
+                    localizable: false
                 -
                   handle: summary
                   field:
@@ -57,3 +59,4 @@ fields:
                     remove_empty_nodes: false
                     type: bard
                     display: Summary
+                    localizable: false

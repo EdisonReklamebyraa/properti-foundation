@@ -51,24 +51,28 @@ fields:
                   field:
                     type: text
                     display: Title
+                    localizable: false
                 -
                   handle: icon
                   field:
                     directory: resources/svg
-                    folder: /map-icons
+                    folder: /icons
                     type: icon
                     display: Icon
+                    localizable: false
                 -
                   handle: subtitle
                   field:
                     type: text
                     display: Subtitle
+                    localizable: false
                 -
                   handle: address
                   field:
                     type: text
                     display: Address/Coordinate
                     width: 50
+                    localizable: false
                 -
                   handle: is_default_start
                   field:
@@ -76,3 +80,4 @@ fields:
                     display: 'Set as default starting point'
                     instructions: 'When enabled, the map will center on this point when first loaded. Only enable this for one point.'
                     width: 50
+                    localizable: false
