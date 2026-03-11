@@ -40,6 +40,8 @@
             <p>Pris:</p>
             {{ if page.plot_information.standard_plot_price }}
               <p>{{ page.plot_information.standard_plot_price.price | format_number(0, ',', ' ') }} kr</p>
+              {{elseif transaction_costs}}
+             <p> {{ price | add:transaction_costs | format_number(0, ',', ' ') }}</p>
             {{ else }}
               <p>{{ price | format_number(0, ',', ' ') }} kr</p>
             {{ /if }}
@@ -52,6 +54,8 @@
             <p>Pris:</p>
             {{ if page.plot_information.standard_plot_price }}
               <p>{{ page.plot_information.standard_plot_price.price | format_number(0, ',', ' ') }} kr</p>
+              {{elseif transaction_costs}}
+             <p> {{ price | add:transaction_costs | format_number(0, ',', ' ') }}</p>
             {{ else }}
               <p>{{ price | format_number(0, ',', ' ') }} kr</p>
             {{ /if }}
