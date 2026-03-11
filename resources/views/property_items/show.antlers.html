@@ -284,10 +284,17 @@
               <div>{{ trans:properti.broadband }}</div>
               <div class="text-right">{{ if plot_information.broadband }}{{ trans:properti.yes }}{{ else }}{{ trans:properti.no }}{{ /if }}</div>
             </div>
+            {{ if plot_information.road }}
             <div class="flex items-start justify-between">
               <div>{{ trans:properti.road }}</div>
-              <div class="text-right">{{ if plot_information.connection_to_public_road }}{{ trans:properti.yes }}{{ else }}{{ trans:properti.no }}{{ /if }}</div>
+              <div class="text-right">
+                {{ if plot_information.road == "public" }}{{ trans:properti.road_public }}
+                {{ elseif plot_information.road == "private" }}{{ trans:properti.road_private }}
+                {{ elseif plot_information.road == "none" }}{{ trans:properti.road_none }}
+                {{ /if }}
+              </div>
             </div>
+            {{ /if }}
           </div>
         {{ elseif type == "leisure_property" }}
           <!-- Column 2: Leisure property details -->

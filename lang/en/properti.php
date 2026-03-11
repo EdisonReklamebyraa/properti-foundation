@@ -88,6 +88,9 @@ return [
   "bathrooms" => "Bathrooms",
   "broadband" => "Broadband",
   "road" => "Road",
+  "road_public" => "Public",
+  "road_private" => "Private",
+  "road_none" => "None",
   "images" => "Images",
   "floor_plan" => "Floor plan",
 ];
