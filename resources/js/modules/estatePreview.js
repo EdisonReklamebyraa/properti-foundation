@@ -21,6 +21,19 @@ class estatePreview {
       this.semi_detached_house = "tomannsbolig";
       this.rooms = "roms";
       this.price = "Pris";
+    } else if (document.documentElement.lang == "de") {
+      this.sold = "VERKAUFT";
+      this.reserve = "Reserviert";
+      this.coming_to_sale = "Demnächst zum Verkauf";
+      // type
+      this.plot = "Grundstück";
+      this.apartment = "Wohnung";
+      this.detached_house = "Einfamilienhaus";
+      this.terraced_house = "Reihenhaus";
+      this.leisure_property = "Ferienhaus";
+      this.semi_detached_house = "Doppelhaus";
+      this.rooms = "Zimmer";
+      this.price = "Preis";
     } else {
       this.sold = "SOLD";
       this.reserve = "Reserved";
@@ -217,7 +230,7 @@ class estatePreview {
     }
 
     if (target.dataset.coming_for_sale != "true" && target.dataset.sold == "0" && parseInt(target.dataset.price) > 0) {
-      popBox.innerHTML = popBox.innerHTML + `<br><p style="margin-top:.5rem;margin-bottom: -1.6rem;">${this.price}: kr ${new Intl.NumberFormat("nb-NO").format(target.dataset.price)}</p>`;
+      popBox.innerHTML = popBox.innerHTML + `<br><p style="margin-top:.5rem;margin-bottom: -1.6rem;">${this.price}: NOK ${new Intl.NumberFormat("nb-NO").format(target.dataset.price)}</p>`;
     }
 
     if (target.dataset.type) {
