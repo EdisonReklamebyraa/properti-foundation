@@ -3,6 +3,12 @@
   {{ contains_apartment = true }}
 {{ /if }}
 
+{{if explorer_heading}}
+<div class="container mb-6 lg:mb-12 px-4 mt-4">
+  <h1>{{explorer_heading}}</h1>
+</div>
+{{/if}}
+
 {{# Determine if we're using explorers or items by checking the first entry #}}
 {{ using_explorers = false }}
 {{ estate_explorer_editor }}
@@ -227,11 +233,10 @@
                 <td class="p-2">{{ trans:properti.bathrooms }}</td>
               {{ else }}
                 <td class="p-2">{{ trans:properti.unit }}</td>
-                <td class="p-2">{{ trans:properti.plot_size }}</td>
                 <td class="p-2 whitespace-nowrap">{{ trans:properti.price }}</td>
+                <td class="p-2">{{ trans:properti.plot_size }}</td>
                 <td class="p-2">{{ trans:properti.elevation_level }}</td>
-                <td class="p-2">{{ trans:properti.water_sewage }}</td>
-                <td class="p-2">{{ trans:properti.electricity }}</td>
+                <td class="p-2">{{ trans:properti.max_ridge_height }}</td>
               {{ /if }}
             </tr>
           </thead>
