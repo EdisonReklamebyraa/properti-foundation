@@ -54,6 +54,10 @@
                   .st5 {
                     fill: rgba(0, 0, 0, 0.33);
                   }
+
+                  .st6 {
+                    fill: rgba(128, 128, 128, 0.33);
+                  }
                 </style>
                 {{ items }}
                   {{ if value == assetId }}
@@ -100,10 +104,11 @@
                             data-size="{{ usable_area_sqm | round }} {{ trans:properti.sqm }}"
                             data-plot="{{ tomteareal | round }} {{ trans:properti.sqm }}"
                             data-url="{{ if !item_is_localized && site != 'default' }}/{{ site }}{{ /if }}{{ item_url }}"
+                            data-localized="{{ if site != 'default' && !item_is_localized }}false{{ else }}true{{ /if }}"
                             {{ if current_slug == item_slug }}data-current="true"{{ /if }}
                             class="property_item_svg {{ if current_slug == item_slug }}current{{ /if }}">
                             <polygon
-                              class="transition-colors {{ if sold }}st1{{ elseif reserved}}st2{{ elseif upcoming }}st3{{ elseif form_of_ownership == 'renttoown'}}st4{{ elseif coming_for_sale }}st5{{ else }}st0{{ /if }}"
+                              class="transition-colors {{ if site != 'default' && !item_is_localized }}st6{{ elseif sold }}st1{{ elseif reserved}}st2{{ elseif upcoming }}st3{{ elseif form_of_ownership == 'renttoown'}}st4{{ elseif coming_for_sale }}st5{{ else }}st0{{ /if }}"
                               points="{{ polygon }}"></polygon>
                           </g>
                         {{ /if }}
