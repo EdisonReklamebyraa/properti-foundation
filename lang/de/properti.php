@@ -86,4 +86,8 @@ return [
   "internal_usable_area" => "Interne Nutzfläche",
   "terrace_and_balcony" => "Terrasse & Balkon",
   "bathrooms" => "Badezimmer",
+  "broadband" => "Breitband",
+  "road" => "Straße",
+  "images" => "Bilder",
+  "floor_plan" => "Grundriss",
 ];

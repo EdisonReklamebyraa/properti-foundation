@@ -86,4 +86,8 @@ return [
   "internal_usable_area" => "Internal Usable Area",
   "terrace_and_balcony" => "Terrace & Balcony",
   "bathrooms" => "Bathrooms",
+  "broadband" => "Broadband",
+  "road" => "Road",
+  "images" => "Images",
+  "floor_plan" => "Floor plan",
 ];
