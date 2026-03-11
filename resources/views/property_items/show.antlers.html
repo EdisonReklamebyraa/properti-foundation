@@ -15,28 +15,13 @@
       {{ /if }}
       <div class="col-start-1 col-end-5 lg:col-end-4 {{if type == "plot" }}  pt-2.5 {{/if}}">
         <h1 class="mb-2.5">{{ title }}</h1>
-        {{# {{ unless type == "plot" }} #}}
-        {{if subtitle}}
-          <div class=" text-4xl font-light {{if type == "leisure_property"}} lg:mb-6 {{else}} mb-6 {{/if}}">
-            {{# {{if type == "leisure_property"}}
-              <p>{{trans:properti.leisure_property}}</p>
-            {{elseif type == "apartment"}}
-              <p>{{trans:properti.apartment}}</p>
-            {{elseif type == "detached_house"}}
-              <p>{{trans:properti.detached_house}}</p>
-            {{elseif type == "terraced_house"}}
-              <p>{{trans:properti.terraced_house}}</p>
-            {{elseif type == "semi_detached_house"}}
-              <p>{{trans:properti.semi_detached_house}}</p>
-            {{/if}} #}}
-            <p class="font-light">{{subtitle}}</p>
-          </div>
-          {{/if}}
-        {{# {{ /unless }} #}}
       </div>
       {{ if type == "plot" }}
-        <div class="col-start-1 col-end-5 lg:col-start-10 lg:col-end-13 flex lg:justify-end items-end justify-end mb-3 lg:mb-6  ">
+        <div class="col-start-1 col-end-5 lg:col-start-10 lg:col-end-13 flex lg:justify-end items-end justify-start mb-3 lg:mb-6  ">
           <div class="lead-bard flex gap-5 lg:gap-10 ">
+      {{if sold}}
+            <p>{{trans:properti.sold}}</p>
+      {{else}}
             <p>{{ trans:properti.price }}:</p>
             {{ if page.plot_information.standard_plot_price }}
               <p>{{ page.plot_information.standard_plot_price.price | format_number(0, ',', ' ') }} NOK</p>
@@ -45,12 +30,16 @@
             {{ else }}
               <p>{{ price | format_number(0, ',', ' ') }} NOK</p>
             {{ /if }}
+            {{/if}}
           </div>
         </div>
         <hr class="col-start-1 col-end-5 lg:col-end-13 mb-6">
               {{ elseif type == "cabin_and_plot" }}
         <div class="col-start-1 col-end-5 lg:col-start-10 lg:col-end-13 flex mb-3 lg:mb-0 items-end justify-end  ">
           <div class="lead-bard flex gap-10 mb-6 ">
+                  {{if sold}}
+            <p>{{trans:properti.sold}}</p>
+      {{else}}
             <p>{{ trans:properti.price }}:</p>
             {{ if page.plot_information.standard_plot_price }}
               <p>{{ page.plot_information.standard_plot_price.price | format_number(0, ',', ' ') }} NOK</p>
@@ -59,6 +48,7 @@
             {{ else }}
               <p>{{ price | format_number(0, ',', ' ') }} NOK</p>
             {{ /if }}
+            {{/if}}
           </div>
         </div>
         <hr class="col-start-1 col-end-5 lg:col-end-13 mb-6">
@@ -165,14 +155,16 @@
               <div>{{ trans:properti.price }}</div>
               <div class="text-right ">{{ plot_price | format_number(0, ',', ' ') }} NOK</div>
             </div>
-            <div class="flex items-start justify-between">
-              <div>{{ trans:properti.transaction_costs }}</div>
-              <div class="text-right ">{{ transaction_costs | format_number(0, ',', ' ') }} NOK</div>
-            </div>
-            <div class="flex items-start justify-between">
-              <div class="font-bold">{{ trans:properti.total_price }}</div>
-              <div class="text-right font-bold">{{ plot_price | add:transaction_costs | format_number(0, ',', ' ') }} NOK</div>
-            </div>
+            {{ if transaction_costs }}
+              <div class="flex items-start justify-between">
+                <div>{{ trans:properti.transaction_costs }}</div>
+                <div class="text-right ">{{ transaction_costs | format_number(0, ',', ' ') }} NOK</div>
+              </div>
+              <div class="flex items-start justify-between">
+                <div class="font-bold">{{ trans:properti.total_price }}</div>
+                <div class="text-right font-bold">{{ plot_price | add:transaction_costs | format_number(0, ',', ' ') }} NOK</div>
+              </div>
+            {{ /if }}
           {{ elseif type == "leisure_property" }}
             {{ if settings:standard_plot_prices }}
               {{ leisure_price = price }}
@@ -199,17 +191,18 @@
               <div class="text-right font-semibold">{{ joint_debt | format_number(0, ',', ' ') }} NOK</div>
             </div> #}}
 
-            <div class="flex items-start justify-between">
-              <div>{{ trans:properti.transaction_costs }}</div>
-              <div class="text-right font-semibold">{{ transaction_costs | format_number(0, ',', ' ') }} NOK</div>
-            </div>
-
-            <div class="flex items-start justify-between">
-              <div class="font-semibold">{{ trans:properti.total_price }}</div>
-              <div class="text-right font-bold">
-                {{ price | add:joint_debt | add:transaction_costs | format_number(0, ',', ' ') }} NOK
+            {{ if transaction_costs }}
+              <div class="flex items-start justify-between">
+                <div>{{ trans:properti.transaction_costs }}</div>
+                <div class="text-right font-semibold">{{ transaction_costs | format_number(0, ',', ' ') }} NOK</div>
               </div>
-            </div>
+              <div class="flex items-start justify-between">
+                <div class="font-semibold">{{ trans:properti.total_price }}</div>
+                <div class="text-right font-bold">
+                  {{ price | add:joint_debt | add:transaction_costs | format_number(0, ',', ' ') }} NOK
+                </div>
+              </div>
+            {{ /if }}
 
             {{# <div class="flex items-start justify-between">
               <div>Felleskostnader</div>
