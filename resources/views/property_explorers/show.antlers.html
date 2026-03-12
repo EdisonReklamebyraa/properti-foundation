@@ -1,10 +1,11 @@
+<main id="main-content" class=" pt-6 lg:pt-12">
 {{# Check property types used in this explorer #}}
 {{ if ({contains_property_type type="apartment"} == true ) }}
   {{ contains_apartment = true }}
 {{ /if }}
 
 {{if explorer_heading}}
-<div class="container mb-6 lg:mb-12 px-4 mt-4">
+<div class="container mb-6 lg:mb-12 px-4 mt-4 lg:mt-0">
   <h1>{{explorer_heading}}</h1>
 </div>
 {{/if}}
@@ -334,3 +335,4 @@
   {{ /if }}
   {{ /estate_explorer_editor }}
 {{ /collection:property_explorers }}
+</main>
