@@ -3,7 +3,7 @@
                    (color_theme == 'light') => 'light',
                    () => 'default') }}
 <section id="{{ type }}-{{ id }}" data-bg="{{ color_theme }}"
-  class=" bg-properti-{{ color_scheme }}-background text-properti-{{ color_scheme }}-text {{ if color_theme != 'default' }} rounded py-8 lg:py-24 {{ /if }} mb-8 px-4 lg:mb-16 lg:px-0">
+  class=" bg-properti-{{ color_scheme }}-background text-properti-{{ color_scheme }}-text {{ if color_theme != 'default' }} rounded {{ if not first }}pt-8 lg:pt-24{{ /if }} pb-8 lg:pb-24 {{ /if }} mb-8 px-4 lg:mb-16 lg:px-0">
   <div class="grid grid-cols-4 lg:grid-cols-12  lg:container">
     <h2 class="mb-8 col-start-1 col-end-5 lg:col-end-13">{{ heading }}</h2>
     <hr class="mb-8 col-start-1 col-end-5 lg:col-end-13">

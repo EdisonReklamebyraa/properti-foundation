@@ -1,4 +1,4 @@
-<main id="main-content">
+<main id="main-content" class="{{ if modules:0:type != 'hero' }} pt-6 lg:pt-12{{ /if }}">
   {{ modules }}
     {{ partial src="modules/{type}" }}
   {{ /modules }}

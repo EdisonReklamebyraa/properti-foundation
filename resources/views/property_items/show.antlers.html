@@ -1,3 +1,4 @@
+<main id="main-content" class=" pt-6 lg:pt-12">
   {{ detail = " text-properti-default-detail" }}
   {{ if color_theme == "light" }}
     {{ detail = " text-properti-light-detail" }}
@@ -9,7 +10,7 @@
                    (color_theme == 'light') => 'light',
                    () => 'default') }}
   <section data-bg="{{ color_theme }}" class="overflow-x-hidden">
-    <div class=" pt-13 grid grid-cols-4 lg:grid-cols-12 gap-x-5 px-4 lg:px-0 lg:container">
+    <div class=" grid grid-cols-4 lg:grid-cols-12 gap-x-5 px-4 lg:px-0 lg:container">
       {{ if type == "plot" }}
         <hr class="col-start-1 col-end-5 lg:col-end-13 ">
       {{ /if }}
@@ -622,3 +623,4 @@
       <script defer src="https://api.mapbox.com/mapbox-gl-js/v2.15.0/mapbox-gl.js"></script>
     {{ /push:head_scripts }}
   {{ /once }}
+</main>

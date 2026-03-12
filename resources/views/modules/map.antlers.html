@@ -8,7 +8,7 @@
 {{ /if }}
 {{ if split_color }}
   <section id="{{ type }}-{{ set_id }}" data-bg="{{ color_theme }}"
-    class=" {{ if color_split == 'color_top' }} pt-8 pb-16 lg:pt-24 lg:pb-24 from-properti-dark-background to-properti-default-background  text-properti-dark-text bg-linear-to-b  from-50% to-50% lg:from-70% lg:to-30% bg-linear-70 {{else}} pt-8 pb-16 lg:pt-24 lg:pb-24 from-properti-default-background  to-properti-dark-background   text-properti-default-text bg-linear-to-b  from-50% to-50% lg:from-40% lg:to-40%  {{ /if }}  mb-8 rounded-sm px-4 lg:mb-16 lg:px-0">
+    class=" {{ if color_split == 'color_top' }} {{ if not first }}pt-8 lg:pt-24{{ /if }} pb-16 lg:pb-24 from-properti-dark-background to-properti-default-background  text-properti-dark-text bg-linear-to-b  from-50% to-50% lg:from-70% lg:to-30% bg-linear-70 {{else}} {{ if not first }}pt-8 lg:pt-24{{ /if }} pb-16 lg:pb-24 from-properti-default-background  to-properti-dark-background   text-properti-default-text bg-linear-to-b  from-50% to-50% lg:from-40% lg:to-40%  {{ /if }}  mb-8 rounded-sm px-4 lg:mb-16 lg:px-0">
 {{ else }}
   {{ color_scheme = switch(
                    (color_theme == 'dark') => 'dark',
