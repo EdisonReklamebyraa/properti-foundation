@@ -6,7 +6,7 @@
 {{ /if }}
 {{ contacts_count = { contacts | count } }}
 <section id="{{ type }}-{{ id }}" data-bg="{{ color_theme }}"
-  class="{{ ['mb-8 lg:mb-16 px-4 lg:px-0 js-timeline' => true , 'rounded py-8 lg:py-24 bg-properti-dark-background text-properti-dark-text' => color_theme == 'dark', 'rounded py-8 lg:py-24 bg-properti-light-background text-properti-light-text' => color_theme == 'light', 'bg-properti-default-background text-properti-default-text' => color_theme != 'dark' && color_theme != 'light'
+  class="{{ ['mb-8 lg:mb-16 px-4 lg:px-0 js-timeline' => true , 'rounded pb-8 lg:pb-24 bg-properti-dark-background text-properti-dark-text' => color_theme == 'dark', 'rounded pb-8 lg:pb-24 bg-properti-light-background text-properti-light-text' => color_theme == 'light', 'bg-properti-default-background text-properti-default-text' => color_theme != 'dark' && color_theme != 'light'
  ] | classes }}">
   <div class="grid grid-cols-4 lg:grid-cols-12 gap-5 lg:container">
     {{ if contacts_count == 1 }}

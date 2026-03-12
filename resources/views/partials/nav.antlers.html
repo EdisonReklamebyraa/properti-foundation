@@ -7,12 +7,12 @@
           <div
             class=" {{if settings:navigation_layout == "logo_left"}} col-start-1 col-end-3 {{elseif settings:navigation_layout == "logo_centered"}} flex justify-center col-start-1 col-end-3 lg:col-start-6 lg:col-end-8 {{/if}} flex justify-center items-center lg:row-start-1">
             <a class="w-full" href="{{ settings:logo_link }}">
-              <img class="max-w-full" src="{{ settings:site_logo }}" alt="">
+              <img class="max-w-full max-h-32" src="{{ settings:site_logo }}" alt="">
             </a>
           </div>
 
           <nav
-            class="{{if settings:navigation_layout == "logo_left"}} lg:col-start-4 lg:col-end-11 justify-end {{elseif settings:navigation_layout == "logo_centered"}} lg:col-start-1 lg:col-end-5 justify-start {{/if}} hidden lg:flex gap-6 items-center justify-center ">
+            class="{{if settings:navigation_layout == "logo_left"}} lg:col-start-4 md:col-end-8 lg:col-end-9 2xl:col-end-11 justify-end {{elseif settings:navigation_layout == "logo_centered"}} lg:col-start-1 lg:col-end-5 justify-start {{/if}} hidden lg:flex gap-6 items-center justify-center ">
             {{ nav:highlight_menu }}
               {{ if total_results > 0 }}
                 <ul class="flex items-center ">
@@ -35,7 +35,7 @@
             </div>
           #}}
           <div
-            class="col-start-3 col-end-5 md:col-start-9 2xl:col-start-11 lg:col-end-13 lg:pr-0 flex justify-end gap-4 items-center">
+            class="col-start-3 col-end-5 lg:col-start-10 2xl:col-start-11 lg:col-end-13 lg:pr-0 flex justify-end gap-4 items-center">
             {{ if settings:button_label }}
               <div class="nav-cta-button lg:block hidden">
                 {{ partial:button :label="settings:button_label" :detail="detail" :link="settings:button_link" }}
@@ -67,6 +67,8 @@
 
 
 
+
+
 {{ url }}
 {{ /locales:default }}
 " class="block px-4 py-2  hover:bg-gray-50 no-underline whitespace-nowrap">Norsk</a>
@@ -75,12 +77,26 @@
                   <a href="{{ locales:en }}
 
 
+
+
+
+
+
+
+
 {{ url }}
 {{ /locales:en }}
 " class="block px-4 py-2  hover:bg-gray-50 no-underline whitespace-nowrap">English</a>
                 {{ /if }}
                 {{ if site != 'de' }}
                   <a href="{{ locales:de }}
+
+
+
+
+
+
+
 
 
 {{ url }}

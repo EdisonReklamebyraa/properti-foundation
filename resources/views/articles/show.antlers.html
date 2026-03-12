@@ -1,36 +1,38 @@
-{{ color_scheme = switch(
+<main id="main-content" class=" pt-6 lg:pt-12">
+  {{ color_scheme = switch(
                    (color_theme == 'dark') => 'dark',
                    (color_theme == 'light') => 'light',
                    () => 'default') }}
-<section id="{{ type }}-{{ id }}" data-bg="{{ color_theme }}"
-  class=" bg-properti-{{ color_scheme }}-background text-properti-{{ color_scheme }}-text {{ if color_theme != 'default' }} rounded py-8 lg:py-24 {{ /if }} mb-8 px-4 lg:mb-16 lg:px-0">
-  <div class="lg:container pt-13 ">
-    <div class="lg:px-0 grid-cols-4 lg:grid-cols-12 grid mb-16">
-      {{ if border_top }}
-        <hr class=" col-start-1 col-end-5 lg:col-end-13 mb-14">
-      {{ /if }}
-      <h2 class="mb-8 col-start-1 col-end-5 lg:col-end-8 ">{{ title }}</h2>
-      {{ if summary }}
-        <div class="col-start-1 col-end-5 lg:col-start-8 lg:col-end-13 {{if main_image}} lg:mb-[54px] {{/if}} bard">
-          {{ summary }}
-        </div>
-      {{ /if }}
-      {{ if main_image }}
-        <div class="col-start-1 col-end-5 lg:col-end-13 row-start-2  mb-4">
-          <img class="w-full" src="{{ glide:main_image height="750" width="1372" }}" alt="">
-        </div>
-      {{ /if }}
-      {{ if main_image_caption }}
-        <figcaption class="col-start-1 col-end-5 row-start-3 mb-5  flex gap-4 w-full items-baseline">
-          <span class="shrink-0 text-properti-{{ color_scheme }}-detail">
-            {{ svg:arrow-right class=" w-2.5 h-auto inline-block" }}
-          </span>
-          {{ main_image_caption }}
-        </figcaption>
+  <section id="{{ type }}-{{ id }}" data-bg="{{ color_theme }}"
+    class=" bg-properti-{{ color_scheme }}-background text-properti-{{ color_scheme }}-text {{ if color_theme != 'default' }} rounded py-8 lg:py-24 {{ /if }} mb-8 px-4 lg:mb-16 lg:px-0">
+    <div class="lg:container pt-13 ">
+      <div class="lg:px-0 grid-cols-4 lg:grid-cols-12 grid mb-16">
+        {{ if border_top }}
+          <hr class=" col-start-1 col-end-5 lg:col-end-13 mb-14">
+        {{ /if }}
+        <h2 class="mb-8 col-start-1 col-end-5 lg:col-end-8 ">{{ title }}</h2>
+        {{ if summary }}
+          <div class="col-start-1 col-end-5 lg:col-start-8 lg:col-end-13 {{if main_image}} lg:mb-[54px] {{/if}} bard">
+            {{ summary }}
+          </div>
+        {{ /if }}
+        {{ if main_image }}
+          <div class="col-start-1 col-end-5 lg:col-end-13 row-start-2  mb-4">
+            <img class="w-full" src="{{ glide:main_image height="750" width="1372" }}" alt="">
+          </div>
+        {{ /if }}
+        {{ if main_image_caption }}
+          <figcaption class="col-start-1 col-end-5 row-start-3 mb-5  flex gap-4 w-full items-baseline">
+            <span class="shrink-0 text-properti-{{ color_scheme }}-detail">
+              {{ svg:arrow-right class=" w-2.5 h-auto inline-block" }}
+            </span>
+            {{ main_image_caption }}
+          </figcaption>
+        {{ /if }}
+      </div>
+      {{ if content }}
+        {{ partial:modules/content :border_top="false" }}
       {{ /if }}
     </div>
-    {{ if content }}
-      {{ partial:modules/content :border_top="false" }}
-    {{ /if }}
-  </div>
-</section>
+  </section>
+</main>
