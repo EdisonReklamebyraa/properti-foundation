@@ -4,7 +4,11 @@
     {{ if buttons }}
       <div class="buttons {{if not last}} my-8 {{else}} mt-8 {{/if}} flex flex-col gap-4">
         {{ buttons }}
-          {{ partial:button :label="button_label" :link="button_link" :detail="detail" }}
+          {{ if type == "button_popup" }}
+            {{ partial:_button_popup :label="button_label" }}
+          {{ else }}
+            {{ partial:button :label="button_label" :link="button_link" :detail="detail" }}
+          {{ /if }}
         {{ /buttons }}
       </div>
     {{ /if }}
