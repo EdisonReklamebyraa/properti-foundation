@@ -6,8 +6,9 @@
 
           <div
             class=" {{if settings:navigation_layout == "logo_left"}} col-start-1 col-end-3 {{elseif settings:navigation_layout == "logo_centered"}} flex justify-center col-start-1 col-end-3 lg:col-start-6 lg:col-end-8 {{/if}} flex justify-center items-center lg:row-start-1">
-            <a class="w-full" href="{{ settings:logo_link }}">
-              <img class="max-w-full max-h-32" src="{{ settings:site_logo }}" alt="">
+            <a class="w-full max-h-16 block" href="{{ settings:logo_link }}">
+              <img class="max-w-full h-full" width="{{ settings:site_logo.width }}"
+                height="{{ settings:site_logo.height }}" src="{{ settings:site_logo }}" alt="">
             </a>
           </div>
 
@@ -69,6 +70,11 @@
 
 
 
+
+
+
+
+
 {{ url }}
 {{ /locales:default }}
 " class="block px-4 py-2  hover:bg-gray-50 no-underline whitespace-nowrap">Norsk</a>
@@ -84,12 +90,22 @@
 
 
 
+
+
+
+
+
 {{ url }}
 {{ /locales:en }}
 " class="block px-4 py-2  hover:bg-gray-50 no-underline whitespace-nowrap">English</a>
                 {{ /if }}
                 {{ if site != 'de' }}
                   <a href="{{ locales:de }}
+
+
+
+
+
 
 
 
