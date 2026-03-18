@@ -549,8 +549,10 @@
             {{ if type == "fact_box" }}
               {{ partial:fact_box }}
             {{ /if }}
-                        {{ if type == "button" }}
-           {{ partial:button :label="button_label" :link="button_link" :detail="detail" }}
+                        {{ if type == "button_popup" }}
+              {{ partial:_button_popup :label="button_label" }}
+            {{ elseif type == "button" }}
+              {{ partial:button :label="button_label" :link="button_link" :detail="detail" }}
             {{ /if }}
           {{ /text_content }}
         </div>
