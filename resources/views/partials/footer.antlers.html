@@ -4,27 +4,26 @@
                    () => 'default') }}
 <footer data-bg="{{ color_theme }}"
   class=" py-12 lg:py-16 rounded-sm bg-properti-{{ color_scheme }}-background text-properti-{{ color_scheme }}-text ">
-  <div
-    class="grid grid-cols-4 lg:grid-cols-12 px-4 lg:px-0 lg:container lg:grid-rows-1 place-content-center items-center">
+  <div class="grid grid-cols-4 lg:grid-cols-12 px-4 lg:px-0 lg:container lg:grid-rows-1  ">
 
-    <div class="col-start-1 col-end-5 lg:col-start-6 lg:col-end-9 bard mb-6 lg:mb-0 underline-offset-4">
+    <div class="col-start-1 col-end-5 lg:col-start-6 lg:col-end-9 bard mb-6 lg:mb-0 mt-5 underline-offset-4">
       {{ settings:information }}
     </div>
 
-    <div class="col-start-1 col-end-5 lg:col-start-10 lg:col-end-12 flex flex-col mb-8 lg:mb-16 ">
+    <div class="col-start-1 col-end-5 lg:col-start-10 lg:col-end-12 flex flex-col mt-5 mb-8 lg:mb-16 ">
       {{ settings:links }}
         <div class="w-fit group relative">
           <a {{if link | is_external_url}} target="_blank" {{/if}}
             class="before:absolute before:inset-0 inline-flex items-center gap-3 text-body "
             href="{{ link }}">{{ link_label }} <span
               class="w-2.5 text-properti-{{ color_scheme }}-detail">{{ svg:arrow-right }}</span></a>
-          <div class=" bg-properti-black h-[1px] w-0 group-hover:w-full transition-all duration-500"></div>
+          <div class=" bg-properti-{{ color_scheme }}-text h-[1px] w-0 group-hover:w-full transition-all duration-500"></div>
         </div>
       {{ /settings:links }}
     </div>
 
     <div
-      class="col-start-1 col-end-5 max-w-95 max-h-32.5 lg:col-start-1 lg:col-end-5 lg:row-start-1 lg:row-span-2 self-center mb-8 lg:mb-0">
+      class="col-start-1 col-end-5 max-w-95 max-h-32.5 lg:col-start-1 lg:col-end-5 lg:row-start-1 lg:row-span-2  mb-8 lg:mb-0">
       <img class="w-full h-full" src="{{ settings:footer_logo }}" alt="">
     </div>
 

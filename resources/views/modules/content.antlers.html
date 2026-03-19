@@ -3,7 +3,7 @@
                    (color_theme == 'light') => 'light',
                    () => 'default') }}
 <section id="{{ type }}-{{ id }}" data-bg="{{ color_theme }}"
-  class=" bg-properti-{{ color_scheme }}-background text-properti-{{ color_scheme }}-text {{ if color_theme != 'default' }} rounded {{ if not first }}pt-8 lg:pt-24{{ /if }} pb-8 lg:pb-24 {{ /if }} mb-8 px-4 lg:mb-16 lg:px-0">
+  class=" bg-properti-{{ color_scheme }}-background text-properti-{{ color_scheme }}-text {{ if color_theme != 'default' }} rounded pt-10 {{ if not first }}pt-8 lg:pt-24{{ /if }} pb-8 lg:pb-24 {{ /if }} mb-8 px-4 lg:mb-16 lg:px-0">
   <div
     class=" grid grid-cols-4 gap-x-5 lg:grid-cols-12 lg:container {{ if border_top == true }} border-t pt-8 border-properti-black {{ /if }}">
     {{ content }}
