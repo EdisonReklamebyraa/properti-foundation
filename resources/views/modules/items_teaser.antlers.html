@@ -4,7 +4,7 @@
                    () => 'default') }}
 <section id="{{ type }}-{{ id }}" data-bg="{{ color_theme }}"
   class="js-timeline bg-properti-{{ color_scheme }}-background text-properti-{{ color_scheme }}-text {{ if color_theme != 'default' }} rounded px-4 lg:px-8 {{ if not first }}pt-8 lg:pt-24{{ /if }} pb-8 lg:pb-24 {{ /if }} mb-8 lg:mb-16">
-  <div class="lg:container px-4 lg:px-0 ">
+  <div class="lg:container  lg:px-0 ">
     <div class="grid grid-cols-4 lg:grid-cols-12 gap-x-5 ">
       <div
         class="col-start-1 col-end-5 lg:col-end-13 mb-8 {{if color_theme == "dark"}} md:px-4 xl:px-0 {{elseif color_theme == "light"}} md:px-4 xl:px-0 {{else}} md:px-0 {{/if}} ">
@@ -35,7 +35,7 @@
         </div>
       </div>
       <hr
-        class="col-start-1 col-end-5 lg:col-end-13 mb-8 lg:mb-12 {{if color_theme == "light"}} bg-properti-black mx-4 xl:mx-0 {{elseif color_theme == "dark"}} mx-4 xl:mx-0 bg-properti-white {{else}} bg-properti-black {{/if}} ">
+        class="col-start-1 col-end-5 lg:col-end-13 mb-8 lg:mb-12 {{if color_theme == "light"}} bg-properti-black md:mx-4 xl:mx-0 {{elseif color_theme == "dark"}} md:mx-4 xl:mx-0 bg-properti-white {{else}} bg-properti-black {{/if}} ">
       {{ if display_type == 'list' }}
         {{ if lead_text }}
           <div class="col-start-1 col-end-5 lg:col-end-6 bard mb-8 lg:mb-12 text-2xl bard">
