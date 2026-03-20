@@ -15,7 +15,7 @@
         <hr class="col-start-1 col-end-5 lg:col-end-13 ">
       {{ /if }}
       <div class="col-start-1 col-end-5 lg:col-end-4 {{if type == "plot" }}  pt-2.5 {{/if}}">
-        <h1 class="mb-2.5">{{ title }}</h1>
+        <h1 class=" mb-4 lg:mb-2.5 ">{{ title }}</h1>
       </div>
       {{ if type == "plot" }}
         <div class="col-start-1 col-end-5 lg:col-start-10 lg:col-end-13 flex lg:justify-end items-end justify-start mb-3 lg:mb-6  ">
@@ -54,7 +54,7 @@
         </div>
         <hr class="col-start-1 col-end-5 lg:col-end-13 mb-6">
       {{ else }}
-        <div class="col-start-1 col-end-5 lg:col-start-8 lg:col-end-13 flex justify-end items-center bard lg:mb-18">
+        <div class="col-start-1 col-end-5 lg:col-start-8 lg:col-end-13 flex justify-end items-center bard mb-4 lg:mb-18">
           <div>{{ description }}</div>
         </div>
       {{ /if }}
@@ -115,17 +115,17 @@
               </div>
             {{ /if }}
             {{ if floor_plans }}
-              <div class="absolute top-5 left-5 z-5">
+              <div class="absolute top-1 left-1 lg:top-5 lg:left-5 z-5">
                 <div class="property-toggle relative flex bg-gray-200 shadow rounded-full">
                   <div
                     class="property-toggle-bg absolute top-1/2 left-0 rounded-full bg-white  transition-all duration-300 ease-out"
                     style="height: 100%;"></div>
 
-                  <button class="image-show-button relative z-10 flex-1 py-2 px-6 text-center cursor-pointer"
+                  <button class="image-show-button relative z-10 flex-1 py-1 lg:py-2 px-3 lg:px-6 text-center cursor-pointer"
                     type="button">
                     {{ trans:properti.images }}
                   </button>
-                  <button class="floor-plan-show-button relative z-10 flex-1 py-2 px-6 text-center cursor-pointer"
+                  <button class="floor-plan-show-button relative z-10 flex-1 py-1 lg:py-2 px-3 lg:px-6 text-center cursor-pointer"
                     type="button">
                     {{ trans:properti.floor_plan }}
                   </button>
