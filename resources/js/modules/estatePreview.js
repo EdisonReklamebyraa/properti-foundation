@@ -133,6 +133,20 @@ class estatePreview {
     }, { passive: false });
 
     container.addEventListener("touchend", (e) => {
+      // Transitioning from 2-finger pinch to 1-finger pan: re-anchor pan origin
+      // to the remaining touch so the next move doesn't jump.
+      if (e.touches.length === 1 && scale > 1) {
+        panStartX = e.touches[0].clientX;
+        panStartY = e.touches[0].clientY;
+        panStartTx = tx;
+        panStartTy = ty;
+        isPan = false;
+        tapStartX = e.touches[0].clientX;
+        tapStartY = e.touches[0].clientY;
+        tapStartTime = Date.now();
+        return;
+      }
+
       if (scale < 1.05) {
         scale = 1; tx = 0; ty = 0;
         container.style.transition = "transform 0.25s ease";
