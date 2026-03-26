@@ -53,4 +53,9 @@
       m
     {{ /if }}
   </td>
+  <td class="p-2 whitespace-nowrap">
+    {{ if plot_information.parking_type == "private" }}{{ trans:properti.private }}
+    {{ elseif plot_information.parking_type == "shared" }}{{ trans:properti.shared }}
+    {{ /if }}
+  </td>
 {{ /if }}
