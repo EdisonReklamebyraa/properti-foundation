@@ -232,10 +232,11 @@ class estatePreview {
 
   setContent(target, popBox) {
     popBox.classList.add("estate-popup");
-    popBox.innerHTML = "<strong>" + target.dataset.name + "</strong>";
     if (target.dataset.sold == "1") {
-      popBox.innerHTML = popBox.innerHTML + `<br>(${this.sold})`;
+      popBox.innerHTML = this.sold;
+      return;
     }
+    popBox.innerHTML = "<strong>" + target.dataset.name + "</strong>";
     if (target.dataset.coming_for_sale == "true") {
       popBox.innerHTML = popBox.innerHTML + `<br><p style="margin-top:-1px;margin-bottom: -1.3rem;">${this.coming_to_sale}</p>`;
     }
