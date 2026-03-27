@@ -150,7 +150,9 @@
       <!-- Column 1 Box -->
       <div class="col-start-1 col-end-5 lg:col-end-4 bard px-8 py-8 bg-properti-lightBlue mb-8 lg:mb-16">
         <div class="flex flex-col gap-2">
-          {{ if type == "plot" || type == "cabin_and_plot" }}
+          {{ if sold }}
+            <div>{{ trans:properti.sold }}</div>
+          {{ elseif type == "plot" || type == "cabin_and_plot" }}
             {{ plot_price = plot_information.standard_plot_price ? plot_information.standard_plot_price.price : price }}
             <div class="flex items-start justify-between">
               <div>{{ trans:properti.price }}</div>
