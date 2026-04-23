@@ -4,7 +4,7 @@ fields:
     handle: images
     field:
       max_files: 4
-      min_files: 3
+      min_files: 2
       container: assets
       type: assets
       display: Images
