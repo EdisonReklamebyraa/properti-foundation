@@ -25,27 +25,32 @@
 
 {{ collection:property_explorers :id:is="id" }}
   {{ estate_explorer_editor }}
-  {{# Property Explorer #}}
-  {{ partial:property_explorers/partials/explorer_map }}
+  {{# Property Explorer + sticky settings bar (mobile only) #}}
+  <div class="sticky top-(--header-h) z-20 bg-white lg:static lg:bg-transparent">
+    {{ partial:property_explorers/partials/explorer_map }}
 
-  {{# Only show settings and filters if NOT using explorers #}}
-  {{ if !using_explorers }}
-    {{# Settings #}}
-    <div class="container px-4 flex justify-end gap-14 my-4">
-      <div class="flex gap-4 font-normal uppercase">
-        <div class="flex gap-2 items-center">
-          <div class="leading-none text-label-1">{{ trans:properti.hide_sold }}</div>
-          <div class="property_items_sold_toggle w-6 h-6 border-2 border-accent_1 transition-colors rounded-[5px]">
+    {{# Only show settings bar if NOT using explorers #}}
+    {{ if !using_explorers }}
+      <div class="container px-4 flex justify-end gap-14 my-4">
+        <div class="flex gap-4 font-normal uppercase">
+          <div class="flex gap-2 items-center">
+            <div class="leading-none text-label-1">{{ trans:properti.hide_sold }}</div>
+            <div class="property_items_sold_toggle w-6 h-6 border-2 border-accent_1 transition-colors rounded-sm">
+            </div>
           </div>
         </div>
+        {{# <div class="flex gap-4 font-normal uppercase">
+          <div class="property_items_filter_toggle flex gap-2 items-center cursor-pointer">
+            <div class="leading-none text-label-1">Filter</div>
+            <div class="w-6 h-6"><span></span><span></span></div>
+          </div>
+        </div> #}}
       </div>
-      {{# <div class="flex gap-4 font-normal uppercase">
-        <div class="property_items_filter_toggle flex gap-2 items-center cursor-pointer">
-          <div class="leading-none text-label-1">Filter</div>
-          <div class="w-6 h-6"><span></span><span></span></div>
-        </div>
-      </div> #}}
-    </div>
+    {{ /if }}
+  </div>
+
+  {{# Only show filters and table if NOT using explorers #}}
+  {{ if !using_explorers }}
 
     {{# Filter #}}
     <div class="properti_items_filter_container container px-4 overflow-y-hidden grid">

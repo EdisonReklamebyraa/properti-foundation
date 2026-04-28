@@ -15,11 +15,11 @@
         <hr class="col-start-1 col-end-5 lg:col-end-13 ">
       {{ /if }}
       <div class="col-start-1 col-end-5 lg:col-end-4 {{if type == "plot" }}  pt-2.5 {{/if}}">
-        <h1 class=" mb-4 lg:mb-2.5 ">{{ title }}</h1>
+        <h1 class=" lg:mb-2.5 ">{{ title }}</h1>
       </div>
       {{ if type == "plot" }}
         <div class="col-start-1 col-end-5 lg:col-start-10 lg:col-end-13 flex lg:justify-end items-end justify-start mb-3 lg:mb-6  ">
-          <div class="lead-bard flex gap-5 lg:gap-10 ">
+          <div class="lead-bard gap-5 lg:gap-10 hidden lg:flex ">
       {{if sold}}
             <p>{{trans:properti.sold}}</p>
       {{else}}
@@ -29,7 +29,7 @@
               {{elseif transaction_costs}}
              <p> {{ price | add:transaction_costs | format_number(0, ',', ' ') }}</p>
             {{ else }}
-              <p>{{ price | format_number(0, ',', ' ') }} NOK</p>
+              <p >{{ price | format_number(0, ',', ' ') }} NOK</p>
             {{ /if }}
             {{/if}}
           </div>
@@ -37,7 +37,7 @@
         <hr class="col-start-1 col-end-5 lg:col-end-13 mb-6">
               {{ elseif type == "cabin_and_plot" }}
         <div class="col-start-1 col-end-5 lg:col-start-10 lg:col-end-13 flex mb-3 lg:mb-0 items-end justify-start lg:justify-end  ">
-          <div class="lead-bard flex gap-10 mb-6 ">
+          <div class="lead-bard flex gap-10 mb-6 hidden lg:flex ">
                   {{if sold}}
             <p>{{trans:properti.sold}}</p>
       {{else}}
@@ -54,7 +54,7 @@
         </div>
         <hr class="col-start-1 col-end-5 lg:col-end-13 mb-6">
       {{ else }}
-        <div class="col-start-1 col-end-5 lg:col-start-8 lg:col-end-13 flex justify-end items-center bard mb-4 lg:mb-18">
+        <div class="col-start-1 col-end-5 lg:col-start-8 lg:col-end-13 flex justify-end items-center bard mb-4 lg:mb-18 mt-5 lg:mt-0">
           <div>{{ description }}</div>
         </div>
       {{ /if }}
