@@ -4,7 +4,8 @@
                    () => 'default') }}
 <section id="{{ type }}-{{ id }}" data-bg="{{ color_theme }}"
   class="  bg-properti-{{ color_scheme }}-background text-properti-{{ color_scheme }}-text {{ if color_theme != 'default' }} rounded {{ if not first }}pt-8 lg:pt-24{{ /if }} pb-8 lg:pb-24 {{ /if }} mb-8  lg:mb-16 lg:px-0">
-  <div class="grid grid-cols-4 lg:grid-cols-12 lg:grid-rows-2 gap-2 lg:gap-16 px-4 lg:container">
+  <div
+    class="grid grid-cols-4 lg:grid-cols-12 lg:grid-rows-2 gap-2 lg:gap-16 {{if padding-x == false}} {{else}} px-4 {{/if}} lg:container">
     {{ images[0] }}
       <div class="col-start-1 col-end-3 lg:col-end-6 lg:row-span-2 lg:py-12">
         <a class="w-full h-full {{if enable_lightbox }} cursor-zoom-in {{/if}}"
