@@ -21,6 +21,8 @@ class propertyExplorer {
       this.property_items_filter.parentElement.style.gridTemplateRows = "0fr";
     }
 
+    this.table_selected_slug = null;
+
     this.property_items.forEach((item) => {
       item.addEventListener("mouseenter", () => {
         let highlightEls = document.querySelectorAll('[data-slug="' + item.dataset.slug + '"]');
@@ -64,7 +66,26 @@ class propertyExplorer {
               }
             }
           } else {
-            window.location = item.dataset.url;
+            const isMobile = window.matchMedia("(pointer: coarse)").matches;
+            const isTableRow = item.classList.contains("property_item_row");
+
+            if (isMobile && isTableRow) {
+              if (this.table_selected_slug === item.dataset.slug) {
+                window.location = item.dataset.url;
+              } else {
+                if (this.table_selected_slug) {
+                  document.querySelectorAll('[data-slug="' + this.table_selected_slug + '"]').forEach((node) => {
+                    node.classList.remove("highlight");
+                  });
+                }
+                document.querySelectorAll('[data-slug="' + item.dataset.slug + '"]').forEach((node) => {
+                  node.classList.add("highlight");
+                });
+                this.table_selected_slug = item.dataset.slug;
+              }
+            } else {
+              window.location = item.dataset.url;
+            }
           }
         }
       });
