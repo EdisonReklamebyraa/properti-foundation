@@ -79,7 +79,7 @@ return [
 
     "price" => "Pris",
     "plot_size" => "Tomteareal",
-    "elevation_level" => "Høydenivå",
+    "elevation_level" => "Gulvhøyde 1. etg.",
     "water_sewage" => "Vann & avløp",
     "electricity" => "Strøm",
     "max_ridge_height" => "Maks mønehøyde",
@@ -101,4 +101,13 @@ return [
     "road_none" => "Ingen",
     "images" => "Bilder",
     "floor_plan" => "Planløsning",
+
+    "form_of_ownership" => "Eierform",
+    "equity" => "Selveier",
+    "cooperative" => "Borettslag",
+    "bond" => "Andel",
+    "rent_to_own" => "Leie-til-eie",
+    "freehold" => "Selveier",
+    "leasehold" => "Festetomter",
+    "other" => "Annet",
 ];
