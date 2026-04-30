@@ -40,6 +40,14 @@ fields:
       display: Image/Video
       localizable: true
   -
+    handle: embedded_video
+    field:
+      type: video
+      display: 'Embedded Video'
+      instructions: 'Will override video field'
+      localizable: false
+      instructions_position: below
+  -
     handle: heading
     field:
       type: text
