@@ -17,14 +17,22 @@
             class="before:absolute before:inset-0 inline-flex items-center gap-3 text-body "
             href="{{ link }}">{{ link_label }} <span
               class="w-2.5 text-properti-{{ color_scheme }}-detail">{{ svg:arrow-right }}</span></a>
-          <div class=" bg-properti-{{ color_scheme }}-text h-[1px] w-0 group-hover:w-full transition-all duration-500"></div>
+          <div class=" bg-properti-{{ color_scheme }}-text h-[1px] w-0 group-hover:w-full transition-all duration-500">
+          </div>
         </div>
       {{ /settings:links }}
     </div>
 
     <div
       class="col-start-1 col-end-5 max-w-95 max-h-32.5 lg:col-start-1 lg:col-end-5 lg:row-start-1 lg:row-span-2  mb-8 lg:mb-0">
-      <img class="w-full h-full" src="{{ settings:footer_logo }}" alt="">
+      {{ if settings:footer_logo_link }}
+        <a {{if settings:footer_logo_link | is_external_url}} target="_blank" {{/if}}
+          href="{{ settings:footer_logo_link }}">
+          <img class="w-full h-full" src="{{ settings:footer_logo }}" alt="">
+        </a>
+      {{ else }}
+        <img class="w-full h-full" src="{{ settings:footer_logo }}" alt="">
+      {{ /if }}
     </div>
 
     {{#
