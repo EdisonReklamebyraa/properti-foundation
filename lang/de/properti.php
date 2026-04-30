@@ -79,7 +79,7 @@ return [
 
   "price" => "Preis",
   "plot_size" => "Grundstücksgröße",
-  "elevation_level" => "Höhenlage",
+  "elevation_level" => "Fußbodenhöhe",
   "water_sewage" => "Wasser & Abwasser",
   "electricity" => "Strom",
   "max_ridge_height" => "Max. Firsthöhe",
@@ -101,4 +101,13 @@ return [
   "road_none" => "Keine",
   "images" => "Bilder",
   "floor_plan" => "Grundriss",
+
+  "form_of_ownership" => "Eigentumsform",
+  "equity" => "Eigentum",
+  "cooperative" => "Genossenschaft",
+  "bond" => "Anleihe",
+  "rent_to_own" => "Mietkauf",
+  "freehold" => "Freies Eigentum",
+  "leasehold" => "Erbbaurecht",
+  "other" => "Sonstige",
 ];

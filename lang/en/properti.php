@@ -79,7 +79,7 @@ return [
 
   "price" => "Price",
   "plot_size" => "Plot Size",
-  "elevation_level" => "Elevation Level",
+  "elevation_level" => "Floor height",
   "water_sewage" => "Water & Sewage",
   "electricity" => "Electricity",
   "max_ridge_height" => "Max Ridge Height",
@@ -101,4 +101,13 @@ return [
   "road_none" => "None",
   "images" => "Images",
   "floor_plan" => "Floor plan",
+
+  "form_of_ownership" => "Form of Ownership",
+  "equity" => "Equity",
+  "cooperative" => "Cooperative",
+  "bond" => "Bond",
+  "rent_to_own" => "Rent-to-Own",
+  "freehold" => "Freehold",
+  "leasehold" => "Leasehold",
+  "other" => "Other",
 ];
