@@ -42,7 +42,7 @@
             </div>
           {{ elseif asset }}
             {{ if asset:is_video }}
-              <video class="h-full w-full rounded-sm object-cover lg:rounded-none" autoplay muted loop playsinline>
+              <video class="h-full w-full rounded-sm object-cover lg:rounded-none" autoplay muted loop playsinline webkit-playsinline>
                 <source src="{{ asset:url }}" type="{{ asset:mime_type }}" />
               </video>
             {{ else }}
@@ -60,7 +60,7 @@
             </div>
           {{ elseif asset }}
             {{ if asset:is_video }}
-              <video class="absolute inset-0 h-full w-full rounded-sm object-cover" autoplay muted loop playsinline>
+              <video class="absolute inset-0 h-full w-full rounded-sm object-cover" autoplay muted loop playsinline webkit-playsinline>
                 <source src="{{ asset:url }}" type="{{ asset:mime_type }}" />
               </video>
             {{ else }}
@@ -104,7 +104,7 @@
             </div>
           {{ elseif asset }}
             {{ if asset:is_video }}
-              <video class="h-full w-full rounded-sm object-cover" height="675" width="1400" autoplay muted loop playsinline>
+              <video class="h-full w-full rounded-sm object-cover" height="675" width="1400" autoplay muted loop playsinline webkit-playsinline>
                 <source src="{{ asset:url }}" type="{{ asset:mime_type }}" />
               </video>
             {{ else }}
@@ -161,7 +161,10 @@
   <script>
     document.querySelectorAll('#{{ type }}-{{ id }} video[autoplay]').forEach(function(v) {
       v.muted = true;
-      v.play && v.play().catch(function() {});
+      v.volume = 0;
+      var tryPlay = function() { v.play && v.play().catch(function() {}); };
+      v.addEventListener('canplay', tryPlay, { once: true });
+      v.load();
     });
   </script>
 </section>
