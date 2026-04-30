@@ -65,6 +65,7 @@ class estatePreview {
 
     container.style.transformOrigin = "0 0";
     container.style.willChange = "transform";
+    container.style.touchAction = "none";
 
     const applyTransform = () => {
       container.style.transform = `translate(${tx}px, ${ty}px) scale(${scale})`;
@@ -78,9 +79,9 @@ class estatePreview {
     };
 
     container.addEventListener("touchstart", (e) => {
+      e.preventDefault();
+      e.stopPropagation();
       if (e.touches.length === 2) {
-        e.preventDefault();
-        e.stopPropagation();
         const rect = container.getBoundingClientRect();
         pinchLocalX = (e.touches[0].clientX + e.touches[1].clientX) / 2 - rect.left;
         pinchLocalY = (e.touches[0].clientY + e.touches[1].clientY) / 2 - rect.top;
@@ -97,8 +98,6 @@ class estatePreview {
         tapStartTime = Date.now();
         isPan = false;
         if (scale > 1) {
-          e.preventDefault();
-          e.stopPropagation();
           panStartX = e.touches[0].clientX;
           panStartY = e.touches[0].clientY;
           panStartTx = tx;
