@@ -37,7 +37,11 @@
         {{ if layout == "split_panel" }}
           {{ if embedded_video }}
             <div class="relative w-full aspect-video rounded-sm lg:rounded-none overflow-hidden">
-              <iframe class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 aspect-video min-w-full min-h-full w-auto h-auto yt-embed" style="opacity:0" onload="setTimeout(()=>{this.style.transition='opacity 0.5s';this.style.opacity='1'},1000)" src="{{ if embedded_video | contains:'vimeo' }}{{ embedded_video | embed_url }}?autoplay=1&muted=1&loop=1&background=1&playsinline=1{{ else }}{{ embedded_video | embed_url }}?autoplay=1&mute=1&loop=1&controls=0&playlist={{ embedded_video | embed_url | explode:'/' | last }}{{ /if }}" frameborder="0" allow="autoplay; fullscreen" allowfullscreen></iframe>
+              {{ if embedded_video | contains:'vimeo' }}
+                <div class="vimeo-bg absolute inset-0" data-vimeo-url="{{ embedded_video }}" style="opacity:0"></div>
+              {{ else }}
+                <iframe class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 aspect-video min-w-full min-h-full w-auto h-auto yt-embed" style="opacity:0" onload="setTimeout(()=>{this.style.transition='opacity 0.5s';this.style.opacity='1'},1000)" src="{{ embedded_video | embed_url }}?autoplay=1&mute=1&loop=1&controls=0&playlist={{ embedded_video | embed_url | explode:'/' | last }}" frameborder="0" allow="autoplay; fullscreen" allowfullscreen></iframe>
+              {{ /if }}
               <div class="absolute inset-0"></div>
             </div>
           {{ elseif asset }}
@@ -56,7 +60,11 @@
         {{ elseif layout == "overlay" }}
           {{ if embedded_video }}
             <div class="absolute inset-0 overflow-hidden rounded-sm">
-              <iframe class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 aspect-video min-w-full min-h-full w-auto h-auto yt-embed pointer-events-none" style="opacity:0" onload="setTimeout(()=>{this.style.transition='opacity 0.5s';this.style.opacity='1'},1000)" src="{{ if embedded_video | contains:'vimeo' }}{{ embedded_video | embed_url }}?autoplay=1&muted=1&loop=1&background=1&playsinline=1{{ else }}{{ embedded_video | embed_url }}?autoplay=1&mute=1&loop=1&controls=0&playlist={{ embedded_video | embed_url | explode:'/' | last }}{{ /if }}" frameborder="0" allow="autoplay; fullscreen" allowfullscreen></iframe>
+              {{ if embedded_video | contains:'vimeo' }}
+                <div class="vimeo-bg absolute inset-0 pointer-events-none" data-vimeo-url="{{ embedded_video }}" style="opacity:0"></div>
+              {{ else }}
+                <iframe class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 aspect-video min-w-full min-h-full w-auto h-auto yt-embed pointer-events-none" style="opacity:0" onload="setTimeout(()=>{this.style.transition='opacity 0.5s';this.style.opacity='1'},1000)" src="{{ embedded_video | embed_url }}?autoplay=1&mute=1&loop=1&controls=0&playlist={{ embedded_video | embed_url | explode:'/' | last }}" frameborder="0" allow="autoplay; fullscreen" allowfullscreen></iframe>
+              {{ /if }}
             </div>
           {{ elseif asset }}
             {{ if asset:is_video }}
@@ -99,7 +107,11 @@
         {{ else }}
           {{ if embedded_video }}
             <div class="relative h-full w-full rounded-sm overflow-hidden">
-              <iframe class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 aspect-video min-w-full min-h-full w-auto h-auto yt-embed" style="opacity:0" onload="setTimeout(()=>{this.style.transition='opacity 0.5s';this.style.opacity='1'},1000)" src="{{ if embedded_video | contains:'vimeo' }}{{ embedded_video | embed_url }}?autoplay=1&muted=1&loop=1&background=1&playsinline=1{{ else }}{{ embedded_video | embed_url }}?autoplay=1&mute=1&loop=1&controls=0&playlist={{ embedded_video | embed_url | explode:'/' | last }}{{ /if }}" frameborder="0" allow="autoplay; fullscreen" allowfullscreen></iframe>
+              {{ if embedded_video | contains:'vimeo' }}
+                <div class="vimeo-bg absolute inset-0" data-vimeo-url="{{ embedded_video }}" style="opacity:0"></div>
+              {{ else }}
+                <iframe class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 aspect-video min-w-full min-h-full w-auto h-auto yt-embed" style="opacity:0" onload="setTimeout(()=>{this.style.transition='opacity 0.5s';this.style.opacity='1'},1000)" src="{{ embedded_video | embed_url }}?autoplay=1&mute=1&loop=1&controls=0&playlist={{ embedded_video | embed_url | explode:'/' | last }}" frameborder="0" allow="autoplay; fullscreen" allowfullscreen></iframe>
+              {{ /if }}
               <div class="absolute inset-0"></div>
             </div>
           {{ elseif asset }}
@@ -167,18 +179,39 @@
       v.load();
     });
     (function() {
-      var frames = document.querySelectorAll('#{{ type }}-{{ id }} iframe[src*="vimeo"]');
-      if (!frames.length) return;
-      function initPlayers() {
-        frames.forEach(function(frame) {
-          var p = new Vimeo.Player(frame);
-          p.setMuted(true).then(function() { return p.play(); }).catch(function(){});
+      var els = document.querySelectorAll('#{{ type }}-{{ id }} .vimeo-bg');
+      if (!els.length) return;
+      function init() {
+        els.forEach(function(el) {
+          var match = (el.dataset.vimeoUrl || '').match(/vimeo\.com\/(\d+)/);
+          if (!match) return;
+          var player = new Vimeo.Player(el, {
+            id: parseInt(match[1], 10),
+            background: true,
+            controls: false,
+            title: false,
+            byline: false,
+            portrait: false,
+            loop: true,
+            muted: true,
+            autoplay: true,
+            playsinline: true,
+            dnt: true
+          });
+          player.ready().then(function() {
+            var wrap = el.firstElementChild;
+            if (wrap) wrap.style.cssText = 'position:absolute;top:0;left:0;width:100%;height:100%;padding:0;';
+            var iframe = el.querySelector('iframe');
+            if (iframe) iframe.style.cssText = 'position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);min-width:100%;min-height:100%;width:auto;height:auto;aspect-ratio:16/9;';
+            player.play().catch(function(){});
+            setTimeout(function() { el.style.transition = 'opacity 0.5s'; el.style.opacity = '1'; }, 300);
+          });
         });
       }
-      if (typeof Vimeo !== 'undefined') { initPlayers(); return; }
+      if (typeof Vimeo !== 'undefined') { init(); return; }
       var s = document.createElement('script');
       s.src = 'https://player.vimeo.com/api/player.js';
-      s.onload = initPlayers;
+      s.onload = init;
       document.head.appendChild(s);
     })();
   </script>
