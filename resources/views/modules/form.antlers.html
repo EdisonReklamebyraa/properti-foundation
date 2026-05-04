@@ -4,7 +4,7 @@
                    (color_theme == 'light') => 'light',
                    () => 'default') }}
 <section id="{{ type }}-{{ id }}" data-bg="{{ color_theme }}"
-  class=" bg-properti-{{ color_scheme }}-background text-properti-{{ color_scheme }}-text {{ if color_theme != 'default' }} rounded {{ if not first }}pt-8 lg:pt-24{{ /if }} pb-8 lg:pb-24 {{ /if }} mb-8 px-4 lg:mb-16 lg:px-0">
+  class="js-form-module bg-properti-{{ color_scheme }}-background text-properti-{{ color_scheme }}-text {{ if color_theme != 'default' }} rounded {{ if not first }}pt-8 lg:pt-24{{ /if }} pb-8 lg:pb-24 {{ /if }} mb-8 px-4 lg:mb-16 lg:px-0">
   <div class="grid grid-cols-4 lg:grid-cols-12 gap-5 lg:container">
     {{ if image }}
       <div class="col-start-1 col-end-5 lg:col-end-7 row-span-2">
@@ -18,26 +18,22 @@
         <h2 class="lg:mb-12">{{ heading }}</h2>
       </div>
     </div>
-    <div class="lg:col-start-8 lg:col-end-13 col-start-1 col-end-5  ">
+    <div class="lg:col-start-8 lg:col-end-13 col-start-1 col-end-5 bard  ">
       {{ form:form }}
-        <input type="hidden" name="_redirect" value="{{ current_url }}#{{ type }}-{{ id }}">
-        <input type="hidden" name="_error_redirect" value="{{ current_url }}#{{ type }}-{{ id }}">
-        <div id="thank-you-message" style="{{ if not success }}display:none;{{ /if }}">
-          <h3 class="text-3xl font-semibold text-seagreen ">{{ thank_you_message }}</h3>
+        <div data-form-thank-you class="hidden">
+          {{ thank_you_message }}
         </div>
-        <div class="grid grid-cols-2 gap-4 mb-8 form-container"
-          style="{{ if success }}display:none;
-            {{ /if }}">
+        <div data-form-fields class="grid grid-cols-2 gap-4 mb-8 form-container">
           {{ fields }}
             {{ if type == "textarea" }}
               <div class="relative w-full col-span-2">
                 <textarea id="{{ handle }}" name="{{ handle }}" placeholder=" "
-                  class="peer w-full border-b focus:outline-none focus:ring-0 {{if color_theme == "dark"}} border-properti-dark-text {{elseif color_theme == "light"}} border-properti-light-text {{else}} border-properti-default-text {{/if}} bg-transparent pt-6 pb-2 "
+                  class="peer w-full border-b focus:outline-none focus:ring-0 {{if color_theme == "dark"}} border-properti-dark-text {{elseif color_theme == "light"}} border-properti-light-text {{else}} border-properti-default-text {{/if}} bg-transparent pt-6 pb-2"
                   rows="4"></textarea>
             {{ else }}
               <div class="relative w-full col-span-1">
                 <input type="text" id="{{ handle }}" name="{{ handle }}" placeholder=" "
-                  class="peer w-full border-b focus:outline-none focus:ring-0 {{if color_theme == "dark"}} border-properti-dark-text {{elseif color_theme == "light"}} border-properti-light-text {{else}} border-properti-default-text {{/if}} bg-transparent pt-6 pb-2  ">
+                  class="peer w-full border-b focus:outline-none focus:ring-0 {{if color_theme == "dark"}} border-properti-dark-text {{elseif color_theme == "light"}} border-properti-light-text {{else}} border-properti-default-text {{/if}} bg-transparent pt-6 pb-2">
             {{ /if }}
             <label for="{{ handle }}" class="
     pointer-events-none absolute left-0 transition-all duration-300
@@ -46,13 +42,12 @@
     peer-placeholder-shown:bg-transparent peer-placeholder-shown:px-0
     peer-focus:top-2 peer-focus:text-xs peer-focus:bg-properti-{{ color_scheme }}-background peer-focus:px-0
   ">
-
               {{ display }}
             </label>
         </div>
         {{ /fields }}
     </div>
-    <div class="flex w-full justify-end " style="{{ if  success }}display:none;{{ /if }}">
+    <div data-form-submit class="flex w-full justify-end">
       {{ if color_scheme == "dark" }}
         {{ partial:button :label="'Send'" :detail="detail" type="submit" border="white" }}
       {{ else }}
