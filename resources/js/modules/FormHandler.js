@@ -4,6 +4,7 @@ class FormHandler {
     this.hash = window.location.hash.replace("#", "");
 
     this.instances.forEach((root) => this.setup(root));
+    this.setupModules();
   }
 
   setup(root) {
@@ -29,6 +30,46 @@ class FormHandler {
       const form = root.querySelector("form");
       form?.reset();
     }, 7000);
+  }
+
+  setupModules() {
+    document.querySelectorAll(".js-form-module").forEach((root) => {
+      const form = root.querySelector("form");
+      if (!form) return;
+
+      const thankYou = root.querySelector("[data-form-thank-you]");
+      const fields = root.querySelector("[data-form-fields]");
+      const submit = root.querySelector("[data-form-submit]");
+
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+
+        try {
+          const response = await fetch(form.action, {
+            method: "POST",
+            headers: { "X-Requested-With": "XMLHttpRequest" },
+            body: new FormData(form),
+          });
+
+          const data = await response.json();
+
+          if (data.success) {
+            thankYou.classList.remove("hidden");
+            fields.classList.add("hidden");
+            submit.classList.add("hidden");
+
+            setTimeout(() => {
+              thankYou.classList.add("hidden");
+              fields.classList.remove("hidden");
+              submit.classList.remove("hidden");
+              form.reset();
+            }, 7000);
+          }
+        } catch (err) {
+          console.error("Form submission error", err);
+        }
+      });
+    });
   }
 }
 

@@ -17,8 +17,24 @@ fields:
       display: Heading
       localizable: true
   -
+    handle: form
+    field:
+      max_items: 1
+      type: form
+      display: Form
+      localizable: false
+  -
     handle: thank_you_message
     field:
-      type: textarea
+      buttons:
+        - h3
+        - bold
+        - italic
+        - unorderedlist
+        - orderedlist
+        - anchor
+        - image
+      remove_empty_nodes: false
+      type: bard
       display: 'Thank You Message'
       localizable: true
