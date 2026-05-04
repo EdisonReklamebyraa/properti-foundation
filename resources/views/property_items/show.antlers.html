@@ -601,19 +601,64 @@
             {{ property_explorer }}
               {{ explorer }}
                 {{ links }}
-                  {{ is_asset = { link | starts_with:'/assets' } }}
-                  {{ is_external = { link | starts_with:'http' } }}
-                  <li class="flex items-center gap-5 text-properti-dark-text">
-                    <div class="text-properti-dark-detail">
-                      {{ if is_asset }}
-                        {{ svg:download-icon }}
-                      {{ else }}
+                  {{ if type == "item" }}
+                    {{ is_asset = { link | starts_with:'/assets' } }}
+                    {{ is_external = { link | starts_with:'http' } }}
+                    <li class="flex items-center gap-5 text-properti-dark-text">
+                      <div class="text-properti-dark-detail">
+                        {{ if is_asset }}
+                          {{ svg:download-icon }}
+                        {{ else }}
+                          {{ svg:external-link }}
+                        {{ /if }}
+                      </div>
+                      <a href="{{ link }}"
+                        {{ if is_asset }}download{{ elseif is_external }}target="_blank" rel="noopener"{{ /if }}>{{ label }}</a>
+                    </li>
+                  {{ elseif type == "popup_form" }}
+                    <li class="flex items-center gap-5 text-properti-dark-text">
+                      <div class="text-properti-dark-detail">
                         {{ svg:external-link }}
+                      </div>
+                      <button type="button" class="js-dialog-open cursor-pointer">{{ button_label }}</button>
+                      {{ if form }}
+                        <dialog class="js-dialog fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-xl rounded-sm p-0 shadow-2xl backdrop:bg-black/60">
+                          <div class="bg-properti-default-background text-properti-default-text p-8 lg:p-12">
+                            <div class="flex justify-end mb-6">
+                              <button type="button" data-dialog-close class="cursor-pointer opacity-60 hover:opacity-100 transition-opacity">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+                                  <line x1="4" y1="4" x2="20" y2="20" /><line x1="20" y1="4" x2="4" y2="20" />
+                                </svg>
+                              </button>
+                            </div>
+                            {{ form:form }}
+                              <input type="hidden" name="_redirect" value="{{ current_url }}">
+                              <input type="hidden" name="_error_redirect" value="{{ current_url }}">
+                              <div data-dialog-thank-you class="hidden">
+                                <p class="text-xl font-light">{{ thank_you_message }}</p>
+                              </div>
+                              <div data-dialog-fields class="grid grid-cols-2 gap-4 mb-8 form-container">
+                                {{ fields }}
+                                  {{ if type == "textarea" }}
+                                    <div class="relative w-full col-span-2">
+                                      <textarea id="{{ handle }}" name="{{ handle }}" placeholder=" " class="peer w-full border-b border-properti-default-text focus:outline-none focus:ring-0 bg-transparent pt-6 pb-2" rows="4"></textarea>
+                                  {{ else }}
+                                    <div class="relative w-full col-span-1">
+                                      <input type="text" id="{{ handle }}" name="{{ handle }}" placeholder=" " class="peer w-full border-b border-properti-default-text focus:outline-none focus:ring-0 bg-transparent pt-6 pb-2">
+                                  {{ /if }}
+                                  <label for="{{ handle }}" class="pointer-events-none absolute left-0 transition-all duration-300 top-2 text-xs px-0 peer-placeholder-shown:top-6 peer-placeholder-shown:text-sm peer-focus:top-2 peer-focus:text-xs">{{ display }}</label>
+                                </div>
+                                {{ /fields }}
+                              </div>
+                              <div data-dialog-submit class="flex w-full justify-end">
+                                {{ partial:button :label="'Send'" type="submit" }}
+                              </div>
+                            {{ /form:form }}
+                          </div>
+                        </dialog>
                       {{ /if }}
-                    </div>
-                    <a href="{{ link }}"
-                      {{ if is_asset }}download{{ elseif is_external }}target="_blank" rel="noopener"{{ /if }}>{{ label }}</a>
-                  </li>
+                    </li>
+                  {{ /if }}
                 {{ /links }}
               {{ /explorer }}
             {{ /property_explorer }}
