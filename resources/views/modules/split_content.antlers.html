@@ -48,7 +48,7 @@
 
         <a class="w-full h-full  {{if enable_lightbox }} cursor-zoom-in {{/if}}"
           {{if enable_lightbox }} data-caption="{{ alt ?? caption }}" data-fslightbox="gallery"
-          href="{{ asset }} {{/if}}">
+          href="{{ glide:asset width="1920" }} {{/if}}">
           <img class="w-full h-full object-cover rounded-sm" src="{{ glide:asset width='644' fit='crop_focal' }}"
             alt="{{ asset:alt }}">
         </a>

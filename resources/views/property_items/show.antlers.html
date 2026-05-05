@@ -68,7 +68,7 @@
                   data-slide-count="{{ image_gallery | count }}">
                   <div class="swiper-wrapper">
                     {{ image_gallery }}
-                    <a href="{{url}}" class="swiper-slide" data-fslightbox="gallery">
+                    <a href="{{ glide:url width="1920" }}" class="swiper-slide" data-fslightbox="gallery">
                       <img class="swiper-slide w-full" src="{{ glide:url width="1369" height="671" }}" alt="">
                     </a>
                     {{ /image_gallery }}
@@ -78,7 +78,7 @@
                 <div class="property-swiper property-swiper--images overflow-hidden opacity-100 transition-opacity duration-300">
                   <div class="swiper-wrapper">
                     {{ image_gallery }}
-                    <a href="{{url}}" class="swiper-slide" data-fslightbox="gallery">
+                    <a href="{{ glide:url width="1920" }}" class="swiper-slide" data-fslightbox="gallery">
                       <img class="swiper-slide w-full" src="{{ glide:url width="1369" height="671" }}" alt="">
                     </a>
                     {{ /image_gallery }}
@@ -92,7 +92,7 @@
                 data-slide-count="{{ floor_plans | count }}">
                 <div class="swiper-wrapper">
                   {{ floor_plans }}
-                                      <a href="{{url}}" class="swiper-slide" data-fslightbox="gallery">
+                                      <a href="{{ glide:url width="1920" }}" class="swiper-slide" data-fslightbox="gallery">
 
                                         {{ if format == "no_crop" }}
                                         <img class="swiper-slide h-full object-contain w-full rounded-sm" src="{{ url }}" alt="" />
