@@ -1,1 +1,44 @@
-<p>404 Page not found.</p>
+<div
+  class="errorPage w-full flex flex-col {{if error:layout == "dark_background"}} min-h-[calc(100dvh-var(--nav-height,80px)-var(--header-height,0px))] {{elseif error:layout == "gradient_background"}} min-h-[calc(100dvh-var(--nav-height,80px)-var(--header-height,0px))] text-black {{else}} h-full {{/if}}"
+  {{ if error:layout == "dark_background" }}style="background-color: {{ settings:dark_background }}; color: {{ settings:dark_textcolor }};"{{ elseif error:layout == "gradient_background" }}style="background: linear-gradient(to top, {{ settings:dark_background }}, #ffffff);"{{ /if }}>
+  <div
+    class=" flex justify-center {{ unless error:layout == "with_image" }} pt-64 {{else}} py-16 lg:py-32 {{/if}} flex-col items-center lg:grid lg:grid-cols-12 container px-4 lg:px-0">
+    {{ if error:layout == "with_image" }}
+      <div
+        class="text-lg font-bold lg:col-start-6 lg:col-end-8 text-center bg-white rounded-sm lg:rounded-lg py-4 px-8 mb-12 lg:mb-16 w-fit place-self-center flex items-center gap-4">
+        <span class="h-6 w-6">{{ svg:closed class="w-full h-full" }}</span>
+        <p class="">{{ error:error_type }}</p>
+      </div>
+    {{ /if }}
+    <div
+      class="{{ unless error:layout == "with_image" }} lg:text-3xl font-bold {{else}} lg:text-9xl {{/unless}} lg:col-start-3 lg:col-end-11 text-center mb-3 lg:mb-8 ">
+      {{ error:heading }}
+    </div>
+    <div
+      class=" lg:col-start-3 lg:col-end-11 col-start-1 col-end-5 text-center  {{ unless error:layout == "with_image" }}  text-base mb-12 {{else}} text-2xl mb-8 {{/if}}  ">
+      {{ error:text_content }}
+    </div>
+    <div
+      class="lg:col-start-6 lg:col-end-8 col-start-1 col-end-5 flex justify-center {{ unless error:layout == "with_image" }} mb-72 {{/unless}}">
+      {{ if error:button_label }}
+        {{ if error:layout == "dark_background" }}
+          {{ partial:button :label="error:button_label" :link="error:button_link" :detail="detail" background="dark" }}
+        {{ else }}
+          {{ partial:button :label="error:button_label" :link="error:button_link" :detail="detail" }}
+        {{ /if }}
+      {{ /if }}
+    </div>
+  </div>
+  {{#
+    {{ unless error:layout == "with_image" }}
+      <div class="col-start-1 col-end-5 lg:col-end-13 container px-4 lg:px-0 pb-12 mt-auto">
+        <div class="w-full overflow-hidden [&>svg]:w-full [&>svg]:h-auto">{{ svg:oops }}</div>
+      </div>
+    {{ /unless }}
+  #}}
+  {{ if error:layout == "with_image" }}
+    <div class="w-full {{unless error:wide_image}} h-[600px] {{/unless}}">
+      <img class="w-full" src="{{ glide:error:wide_image height="665" width="1728" fit="crop_focal" }}" alt="">
+    </div>
+  {{ /if }}
+</div>
