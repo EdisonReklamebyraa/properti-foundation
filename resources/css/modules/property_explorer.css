@@ -229,4 +229,9 @@
   max-width: 250px;
   width: max-content;
   min-width: max-content;
+  height: auto;
+}
+
+.preview-box p {
+  margin: 0;
 }

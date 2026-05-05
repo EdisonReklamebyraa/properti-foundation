@@ -237,40 +237,16 @@ class estatePreview {
     }
     popBox.innerHTML = "<strong>" + target.dataset.name + "</strong>";
     if (target.dataset.coming_for_sale == "true") {
-      popBox.innerHTML = popBox.innerHTML + `<br><p style="margin-top:-1px;margin-bottom: -1.3rem;">${this.coming_to_sale}</p>`;
+      popBox.innerHTML = popBox.innerHTML + `<br><p>${this.coming_to_sale}</p>`;
     }
     if (target.dataset.reserved == "true") {
-      popBox.innerHTML = popBox.innerHTML + `<br><p style="margin-top:-1px;margin-bottom: -1.3rem;">${this.reserve}</p>`;
+      popBox.innerHTML = popBox.innerHTML + `<br><p>${this.reserve}</p>`;
     }
 
     if (target.dataset.coming_for_sale != "true" && target.dataset.sold == "0" && parseInt(target.dataset.price) > 0) {
-      popBox.innerHTML = popBox.innerHTML + `<br><p style="margin-top:.5rem;margin-bottom: -1.6rem;">${this.price}: NOK ${new Intl.NumberFormat("nb-NO").format(target.dataset.price)}</p>`;
+      popBox.innerHTML = popBox.innerHTML + `<br><p>${this.price}: NOK ${new Intl.NumberFormat("nb-NO").format(target.dataset.price)}</p>`;
     }
 
-    if (target.dataset.type) {
-      let type;
-      if (target.dataset.type == "apartment") {
-        type = this.apartment;
-      } else if (target.dataset.type == "plot") {
-        type = this.plot;
-      } else if (target.dataset.type == "detached_house") {
-        type = this.detached_house;
-      } else if (target.dataset.type == "terraced_house") {
-        type = this.terraced_house;
-      } else if (target.dataset.type == "leisure_property") {
-        type = this.leisure_property;
-      } else if (target.dataset.type == "semi_detached_house") {
-        type = this.semi_detached_house;
-      }
-      if (parseInt(target.dataset.rooms) > 0) {
-        popBox.innerHTML = popBox.innerHTML + "<br>" + target.dataset.rooms + `-${this.rooms}` + " " + type;
-      } else if (type) {
-        popBox.innerHTML = popBox.innerHTML + "<br>" + type;
-      }
-    }
-    if (target.dataset.size && parseInt(target.dataset.size) > 0) {
-      popBox.innerHTML = popBox.innerHTML + "<br>BRA: " + target.dataset.size;
-    }
     popBox.id = "info-" + target.id;
   }
 }
