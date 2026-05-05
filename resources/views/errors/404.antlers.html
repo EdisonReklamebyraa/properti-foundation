@@ -10,12 +10,12 @@
         <p class="">{{ error:error_type }}</p>
       </div>
     {{ /if }}
-    <div
+    <h1
       class="{{ unless error:layout == "with_image" }} lg:text-3xl font-bold {{else}} lg:text-9xl {{/unless}} lg:col-start-3 lg:col-end-11 text-center mb-3 lg:mb-8 ">
       {{ error:heading }}
-    </div>
+    </h1>
     <div
-      class=" lg:col-start-3 lg:col-end-11 col-start-1 col-end-5 text-center  {{ unless error:layout == "with_image" }}  text-base mb-12 {{else}} text-2xl mb-8 {{/if}}  ">
+      class="bard lg:col-start-3 lg:col-end-11 col-start-1 col-end-5 text-center  {{ unless error:layout == "with_image" }}  text-base mb-12 {{else}} text-2xl mb-8 {{/if}}  ">
       {{ error:text_content }}
     </div>
     <div
