@@ -139,3 +139,9 @@
     margin-top: 1.5rem;
   }
 }
+
+.lead-bard {
+  p + p {
+    padding-top: 1rem;
+  }
+}
