@@ -88,7 +88,7 @@
                         {{ if is_image }}
                           <a class="w-full h-full {{if enable_lightbox }} cursor-zoom-in {{/if}}"
                             {{if enable_lightbox }} data-caption="{{ alt ?? caption }}" data-fslightbox="gallery" draggable="false"
-          href="{{ url }} {{/if}}">
+          href="{{ glide:url width="1920" }} {{/if}}">
                             <img width="{{ width }}" height="{{ height }}" draggable="false"
                               class="block h-full w-auto max-w-full rounded-sm object-cover" src="{{ url }}" alt="" />
                           </a>

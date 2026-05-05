@@ -15,7 +15,7 @@
               {{ if media_width == "text_width" }}
                 <a class="w-full h-full {{if enable_lightbox }} cursor-zoom-in {{/if}}"
                   {{if enable_lightbox }} data-caption="{{ alt ?? caption }}" data-fslightbox="gallery"
-          href="{{ url }} {{/if}}">
+          href="{{ glide:url width="1920" }} {{/if}}">
                   {{ if format == "crop" }}
                     <img class="h-full w-full rounded-sm" src="{{ glide:url height="500" width="560" fit="crop_focal" }}
                 " alt="" />
@@ -39,7 +39,7 @@
               {{ elseif media_width == "full_width" }}
                 <a class="w-full h-full {{if enable_lightbox }} cursor-zoom-in {{/if}}"
                   {{if enable_lightbox }} data-caption="{{ alt ?? caption }}" data-fslightbox="gallery"
-          href="{{ url }} {{/if}}">
+          href="{{ glide:url width="1920" }} {{/if}}">
                   <img class="h-full w-full" src="{{ glide:url height="750" width="1372" fit="crop_focal" }}
                 " alt="" />
                 </a>
@@ -51,7 +51,7 @@
             <div class="col-start-1 col-end-5 mb-4 lg:col-end-8 lg:mb-0 ">
               <a class="w-full h-full {{if enable_lightbox }} cursor-zoom-in {{/if}}"
                 {{if enable_lightbox }} data-caption="{{ alt ?? caption }}" data-fslightbox="gallery"
-          href="{{ url }} {{/if}}">
+          href="{{ glide:url width="1920" }} {{/if}}">
                 <img class="h-full w-full rounded-sm" src="{{ glide:url height="527" width="790" fit="crop_focal" }}
                 " alt="" />
               </a>
@@ -61,7 +61,7 @@
             <div class="col-start-1 col-end-5 lg:col-start-8 lg:col-end-13">
               <a class="w-full h-full {{if enable_lightbox }} cursor-zoom-in {{/if}}"
                 {{if enable_lightbox }} data-caption="{{ alt ?? caption }}" data-fslightbox="gallery"
-          href="{{ url }} {{/if}}">
+          href="{{ glide:url width="1920" }} {{/if}}">
                 <img class="h-full w-full rounded-sm" src="{{ glide:url height="527" width="563" fit="crop_focal" }}
                 " alt="" />
               </a>
@@ -76,7 +76,7 @@
                     {{ if is_image }}
                       <a class="w-full h-full {{if enable_lightbox }} cursor-zoom-in {{/if}}"
                         {{if enable_lightbox }} data-caption="{{ alt ?? caption }}" data-fslightbox="gallery" draggable="false"
-          href="{{ url }} {{/if}}">
+          href="{{ glide:url width="1920" }} {{/if}}">
                         <img width="{{ width }}" height="{{ height }}" draggable="false"
                           class="block h-full w-auto max-w-full rounded-sm object-cover" src="{{ url }}" alt="" />
                       </a>

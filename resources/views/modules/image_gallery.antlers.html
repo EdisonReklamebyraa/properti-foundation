@@ -7,7 +7,7 @@
     {{ gallery }}
       <a class="w-full h-full {{if enable_lightbox }} cursor-zoom-in {{/if}}"
         {{if enable_lightbox }} data-caption="{{ alt}}" data-fslightbox="gallery"
-  href="{{ url }} {{/if}}">
+  href="{{ glide:url width="1920" }} {{/if}}">
         <img class="w-full h-fit rounded-sm" src="{{ glide:url height="381" width="676" fit="crop_focal" }}" alt="">
       </a>
     {{ /gallery }}
