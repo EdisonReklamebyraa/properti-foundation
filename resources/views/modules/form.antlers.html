@@ -19,7 +19,7 @@
       </div>
     </div>
     <div class="lg:col-start-8 lg:col-end-13 col-start-1 col-end-5 bard  ">
-      {{ form:form }}
+      {{ form :handle="form" }}
         <div data-form-thank-you class="hidden">
           {{ thank_you_message }}
         </div>
@@ -54,7 +54,7 @@
         {{ partial:button :label="'Send'" :detail="detail" type="submit" }}
       {{ /if }}
     </div>
-    {{ /form:form }}
+    {{ /form }}
   </div>
   </div>
 
