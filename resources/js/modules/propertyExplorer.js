@@ -25,6 +25,7 @@ class propertyExplorer {
 
     this.property_items.forEach((item) => {
       item.addEventListener("mouseenter", () => {
+        if (item.dataset.sold != "0" && window.matchMedia("(pointer: coarse)").matches) return;
         let highlightEls = document.querySelectorAll('[data-slug="' + item.dataset.slug + '"]');
         highlightEls.forEach((node) => {
           node.classList.add("highlight");
@@ -47,6 +48,17 @@ class propertyExplorer {
         // For explorer mode, always navigate
         if (this.is_explorer_mode || item.dataset.objecttype == "explorer") {
           window.location = item.dataset.url;
+          return;
+        }
+
+        // Sold items are non-interactive: clear any stale selection so the next tap on a non-sold item always marks first
+        if (item.dataset.sold != "0") {
+          if (this.table_selected_slug) {
+            document.querySelectorAll('[data-slug="' + this.table_selected_slug + '"]').forEach((node) => {
+              node.classList.remove("highlight");
+            });
+            this.table_selected_slug = null;
+          }
           return;
         }
 
