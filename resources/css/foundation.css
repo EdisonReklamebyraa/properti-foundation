@@ -172,6 +172,15 @@ h4 {
   }
 }
 
+.lead-bard-content {
+  p {
+    @apply text-ingress;
+  }
+  p + p {
+    padding-top: 1rem;
+  }
+}
+
 .article-summary {
   @apply text-large-body;
   & p + p {
