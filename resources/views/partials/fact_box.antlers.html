@@ -2,28 +2,16 @@
                    (color_theme == 'dark') => 'dark',
                    (color_theme == 'light') => 'light',
                    () => 'default') }}
-<details
-  class="fact-box group bg-properti-{{ color_scheme }}-background text-properti-{{ color_scheme }}-text col-start-1 col-end-5 rounded-sm lg:col-start-8 lg:col-end-13 mb-8 lg:mb-12">
-  <summary class="p-12 cursor-pointer list-none">
-    <h2 class="mb-4 font-bold">{{ fact_heading }}</h2>
-    <div class="relative overflow-hidden mb-6 group-open:hidden">
-      <div class="bard line-clamp-4">{{ fact_content }}</div>
-      <div
-        class="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-linear-to-t from-properti-{{ color_scheme }}-background to-transparent">
-      </div>
+<details class="fact-box group bg-properti-{{ color_scheme }}-background text-properti-{{ color_scheme }}-text col-start-1 col-end-5 mb-8 rounded-sm lg:col-start-8 lg:col-end-13 lg:mb-12">
+  <summary class="list-none p-12" onclick="if(!this.querySelector('.fact-box-toggle').contains(event.target))event.preventDefault()">
+    <h2 class="mb-4 text-2xl font-bold">{{ fact_heading }}</h2>
+    <div class="fact-box-preview relative mb-6">
+      <div class="bard fact-box-content">{{ fact_content }}</div>
+      <div class="fact-box-gradient from-properti-{{ color_scheme }}-background pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-linear-to-t to-transparent"></div>
     </div>
-    <div class="fact-box-expand">
-      <div>
-        <div class="bard mb-6">{{ fact_content }}</div>
-      </div>
-    </div>
-    <div class="flex justify-center">
-      <span
-        class="py-1 px-4 rounded-full bg-properti-{{ color_scheme }}-text text-properti-{{ color_scheme }}-background group-open:hidden">Vis
-        mer</span>
-      <span
-        class="hidden py-1 px-4 rounded-full bg-properti-{{ color_scheme }}-text text-properti-{{ color_scheme }}-background group-open:inline-block">Vis
-        mindre</span>
+    <div class="fact-box-toggle flex justify-center">
+      <span class="fact-box-btn-open bg-properti-{{ color_scheme }}-text text-properti-{{ color_scheme }}-background cursor-pointer rounded-full px-4 py-1 font-light">Vis mer</span>
+      <span class="fact-box-btn-close bg-properti-{{ color_scheme }}-text text-properti-{{ color_scheme }}-background cursor-pointer rounded-full px-4 py-1">Vis mindre</span>
     </div>
   </summary>
 </details>

@@ -83,7 +83,8 @@
 }
 
 .locale-switcher {
-  display: none;
+  display: flex;
+  align-items: center;
 }
 
 .js-header:has(.main-navigation.is-open) .nav-cta-button {
