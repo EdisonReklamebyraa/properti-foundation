@@ -25,9 +25,7 @@
       {{ seo_title ?? title }}
     </a>
   </h3>
-  {{ if seo_description || description || summary }}
-    <div class="mb-4 line-clamp-4">{{ seo_description ?? description ?? summary }}</div>
-  {{ elseif price || plot_information.standard_plot_price }}
+  {{ if price || plot_information.standard_plot_price }}
     <div class="flex justify-between">
       <div>
         {{ if sold }}
@@ -50,7 +48,7 @@
             {{ standard_price = page.plot_information.standard_plot_price ?? page.price ?? 0 }}
             {{ item_price = plot_information.standard_plot_price ?? price ?? 0 }}
             {{ tc = transaction_costs ? transaction_costs : 0 }}
-            NOK {{ item_price | add(standard_price) | add(tc) | format_number(0, ',', ' ') }} NOK
+            NOK {{ item_price | add(standard_price) | add(tc) | format_number(0, ',', ' ') }}
           {{ /if }}
         {{ /if }}
       </div>
@@ -65,5 +63,7 @@
         </div>
       #}}
     </div>
+  {{ elseif seo_description || description || summary }}
+    <div class="mb-4 line-clamp-4">{{ seo_description ?? description ?? summary }}</div>
   {{ /if }}
 </div>
