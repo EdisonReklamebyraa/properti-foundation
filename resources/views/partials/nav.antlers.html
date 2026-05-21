@@ -31,8 +31,8 @@
         </div>
       {{ /if }}
       <details class="locale-switcher relative">
-        <summary class="border-properti-black flex cursor-pointer list-none items-center rounded-full border px-3.75 py-2.5 font-light select-none">
-          <span class="flex items-center">{{ svg:globe height="24" width="24" }}</span>
+        <summary class="border-properti-black flex cursor-pointer list-none items-center rounded-full border px-2.5 py-2.5 font-light select-none">
+          <span class="flex items-center">{{ svg:globe-logo }}</span>
           {{#
             <span class="text-base">
               {{ if site == 'default' }}
@@ -51,6 +51,11 @@
             <a
               href="{{ locales:default }}
 
+
+
+
+
+
 {{ url }}
 {{ /locales:default }}
 "
@@ -61,6 +66,11 @@
           {{ if site != 'en' }}
             <a
               href="{{ locales:en }}
+
+
+
+
+
 
 {{ url }}
 {{ /locales:en }}
@@ -73,6 +83,11 @@
             <a
               href="{{ locales:de }}
 
+
+
+
+
+
 {{ url }}
 {{ /locales:de }}
 "
@@ -82,7 +97,7 @@
           {{ /if }}
         </div>
       </details>
-      <div class="menu-opener group relative z-1 flex h-fit w-fit cursor-pointer flex-col gap-1.5 overflow-hidden rounded-full border px-3.25 py-4">
+      <div class="menu-opener group relative z-1 flex h-fit w-fit cursor-pointer flex-col gap-1.5 overflow-hidden rounded-full border px-3.25 py-3.75">
         <span class="menu-line menu-line--top z-2 h-0.25 w-5 bg-black"></span>
         <span class="menu-line menu-line--mid z-2 h-0.25 w-5 bg-black"></span>
         <span class="menu-line menu-line--bot z-2 h-0.25 w-5 bg-black"></span>
