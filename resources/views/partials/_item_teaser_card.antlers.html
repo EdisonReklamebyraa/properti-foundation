@@ -1,41 +1,34 @@
 <div class="relative">
   {{ if tall_image == "true" }}
     {{ if main_image }}
-      <img class="mb-6 w-full rounded-sm" src="{{ glide:main_image width='328' height='373' fit='crop_focal' }}"
-        width="328" height="373" alt="{{ main_image.alt }}" loading="lazy" />
+      <img class="mb-6 w-full rounded-sm" src="{{ glide:main_image width='328' height='373' fit='crop_focal' }}" width="328" height="373" alt="{{ main_image.alt }}" loading="lazy" />
     {{ elseif seo_image }}
-      <img class="mb-6 w-full rounded-sm" src="{{ glide:seo_image width='328' height='373' fit='crop_focal' }}"
-        width="328" height="373" alt="{{ main_image.alt }}" loading="lazy" />
+      <img class="mb-6 w-full rounded-sm" src="{{ glide:seo_image width='328' height='373' fit='crop_focal' }}" width="328" height="373" alt="{{ main_image.alt }}" loading="lazy" />
     {{ else }}
       {{ image_gallery[0] }}
-        <img class="mb-6 w-full rounded-sm" src="{{ glide:url width='328' height='373' fit='crop_focal' }}" width="328"
-          height="373" alt="{{ url.alt }}" loading="lazy" />
+        <img class="mb-6 w-full rounded-sm" src="{{ glide:url width='328' height='373' fit='crop_focal' }}" width="328" height="373" alt="{{ url.alt }}" loading="lazy" />
       {{ /image_gallery[0] }}
     {{ /if }}
   {{ else }}
     {{ if main_image }}
-      <img class="mb-6 w-full rounded-sm" src="{{ glide:main_image width='445' height='280' fit='crop_focal' }}"
-        width="445" height="280" alt="{{ main_image.alt }}" loading="lazy" />
+      <img class="mb-6 w-full rounded-sm" src="{{ glide:main_image width='445' height='280' fit='crop_focal' }}" width="445" height="280" alt="{{ main_image.alt }}" loading="lazy" />
     {{ elseif seo_image }}
-      <img class="mb-6 w-full rounded-sm" src="{{ glide:seo_image width='445' height='280' fit='crop_focal' }}"
-        width="445" height="280" alt="{{ main_image.alt }}" loading="lazy" />
+      <img class="mb-6 w-full rounded-sm" src="{{ glide:seo_image width='445' height='280' fit='crop_focal' }}" width="445" height="280" alt="{{ main_image.alt }}" loading="lazy" />
     {{ else }}
       {{ image_gallery[0] }}
-        <img class="mb-6 w-full rounded-sm" src="{{ glide:url width='445' height='280' fit='crop_focal' }}" width='445'
-          height='280' alt="{{ url.alt }}" loading="lazy" />
+        <img class="mb-6 w-full rounded-sm" src="{{ glide:url width='445' height='280' fit='crop_focal' }}" width="445" height="280" alt="{{ url.alt }}" loading="lazy" />
       {{ /image_gallery[0] }}
     {{ /if }}
   {{ /if }}
-  <h3
-    class="teaser-heading mb-2.5 text-xl font-bold {{if price}} border-b border-properti-{{ color_scheme }}-text pb-3{{/if}}">
+  <h3 class="teaser-heading {{if price}} border-b border-properti-{{ color_scheme }}-text pb-3{{/if}} mb-2.5 text-xl font-bold">
     <a class="before:absolute before:inset-0" href="{{ url }}">
-      {{ title }}
+      {{ seo_title ?? title }}
     </a>
   </h3>
-  {{ if summary }}
-    <div class="mb-4 line-clamp-4">{{ summary }}</div>
+  {{ if seo_description || description || summary }}
+    <div class="mb-4 line-clamp-4">{{ seo_description ?? description ?? summary }}</div>
   {{ elseif price || plot_information.standard_plot_price }}
-    <div class="flex  justify-between">
+    <div class="flex justify-between">
       <div>
         {{ if sold }}
           {{ trans:properti.sold }}
@@ -47,7 +40,8 @@
               NOK {{ price | add(page_plot_price) | format_number(0, ',', ' ') }}
             {{ else }}
               {{ min_plot_price = {settings:standard_plot_prices | pluck:'price' | sort | first} }}
-              {{ trans:properti.from }} NOK {{ price | add(min_plot_price) | format_number(0, ',', ' ') }}
+              {{ trans:properti.from }}
+              NOK {{ price | add(min_plot_price) | format_number(0, ',', ' ') }}
             {{ /if }}
           {{ elseif type == "cabin_and_plot" }}
             {{ tc = transaction_costs ? transaction_costs : 0 }}
@@ -63,14 +57,10 @@
       {{#
         <div class="flex gap-6">
           {{ if usable_area_sqm }}
-            <div>
-              BRA {{ usable_area_sqm }} m2
-            </div>
+            <div>BRA {{ usable_area_sqm }} m2</div>
           {{ /if }}
           {{ if bedrooms }}
-            <div>
-              Soverom {{ bedrooms }}
-            </div>
+            <div>Soverom {{ bedrooms }}</div>
           {{ /if }}
         </div>
       #}}

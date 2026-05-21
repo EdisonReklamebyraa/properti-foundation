@@ -1,184 +1,166 @@
-      {{ detail = "" }}
-      {{ detail = "text-properti-default-detail " }}
-      <header class="js-header bg-white fixed top-0 left-0 right-0 z-999">
-        <div
-          class="grid lg:grid-cols-12 grid-rows-1 grid-cols-4 gap-2 lg:gap-5 py-3 max-w-full px-4 lg:px-0 lg:container relative">
+{{ detail = "" }}
+{{ detail = "text-properti-default-detail " }}
+<header class="js-header fixed top-0 right-0 left-0 z-999 bg-white">
+  <div class="relative grid max-w-full grid-cols-4 grid-rows-1 gap-2 px-4 py-3 md:grid-cols-12 lg:container lg:gap-5 lg:px-0">
+    <div class="{{if settings:navigation_layout == "logo_left"}} col-start-1 col-end-3 md:col-end-4 lg:col-end-3  {{elseif settings:navigation_layout == "logo_centered"}} flex justify-center col-start-1 col-end-3 lg:col-start-6 lg:col-end-8 {{/if}} flex max-h-16 items-center justify-center lg:row-start-1">
+      <a class="h-full w-full" href="{{ settings:logo_link }}">
+        <img class="h-full w-full object-contain" width="{{ settings:site_logo.width }}" height="{{ settings:site_logo.height }}" src="{{ settings:site_logo }}" alt="" />
+      </a>
+    </div>
 
-          <div
-            class=" {{if settings:navigation_layout == "logo_left"}} col-start-1 col-end-3 {{elseif settings:navigation_layout == "logo_centered"}} flex justify-center col-start-1 col-end-3 lg:col-start-6 lg:col-end-8 {{/if}} max-h-16 flex justify-center items-center lg:row-start-1">
-            <a class="w-full h-full " href="{{ settings:logo_link }}">
-              <img class="w-full h-full object-contain" width="{{ settings:site_logo.width }}"
-                height="{{ settings:site_logo.height }}" src="{{ settings:site_logo }}" alt="">
-            </a>
-          </div>
-
-          <nav
-            class="{{if settings:navigation_layout == "logo_left"}} lg:col-start-4 md:col-end-8 lg:col-end-9 2xl:col-end-11 justify-end {{elseif settings:navigation_layout == "logo_centered"}} lg:col-start-1 lg:col-end-5 justify-start {{/if}} hidden lg:flex gap-6 items-center justify-center ">
-            {{ nav:highlight_menu }}
-              {{ if total_results > 0 }}
-                <ul class="flex items-center ">
-                  <li>
-                    <div class="w-fit group relative">
-                      <a class="before:absolute before:inset-0 inline-flex items-center gap-1 group text-lg"
-                        href="{{ url }}">
-                        {{ title }}
-                      </a>
-                      <div class=" bg-properti-black h-[1px] w-0 group-hover:w-full transition-all duration-500"></div>
-                    </div>
-                  </li>
-                </ul>
-              {{ /if }}
-            {{ /nav:highlight_menu }}
-          </nav>
-          {{#
-            <div class="flex items-center justify-start col-start-3 col-end-5 lg:col-start-9 lg:col-end-9">
-            
-            </div>
-          #}}
-          <div
-            class="col-start-3 col-end-5 lg:col-start-10 2xl:col-start-11 lg:col-end-13 lg:pr-0 flex justify-end gap-2 lg:gap-4 items-center">
-            {{ if settings:button_label }}
-              <div class="nav-cta-button lg:block hidden">
-                {{ partial:button :label="settings:button_label" :detail="detail" :link="settings:button_link" }}
+    <nav class="{{if settings:navigation_layout == "logo_left"}} lg:col-start-4 md:col-end-8 lg:col-end-9 xl:col-end-8 2xl:col-end-10 justify-end {{elseif settings:navigation_layout == "logo_centered"}} lg:col-start-1 lg:col-end-5 justify-start {{/if}} hidden items-center justify-center gap-6 lg:flex">
+      {{ nav:highlight_menu }}
+        {{ if total_results > 0 }}
+          <ul class="flex items-center">
+            <li>
+              <div class="group relative w-fit">
+                <a class="group inline-flex items-center gap-1 text-lg before:absolute before:inset-0" href="{{ url }}">
+                  {{ title }}
+                </a>
+                <div class="bg-properti-black h-[1px] w-0 transition-all duration-500 group-hover:w-full"></div>
               </div>
-            {{ /if }}
-            <details class="locale-switcher relative">
-              <summary
-                class="list-none cursor-pointer flex items-center gap-2 border border-properti-black rounded-4xl px-3.75 py-2.5 font-light select-none">
-                <span class="flex items-center">{{ svg:globe }}</span>
-                <span class="text-base">
-                  {{ if site == 'default' }}
-                    {{ site.name }}
-                  {{ elseif site == 'en' }}
-                    {{ site.name }}
-                  {{ elseif site == 'de' }}
-                    {{ site.name }}
-                  {{ /if }}
-                </span>
-                <span class="locale-arrow">{{ svg:accordion-arrow }}</span>
-              </summary>
-              <div
-                class="absolute top-full left-0 mt-2 bg-white border border-properti-black rounded-lg py-1 z-50 shadow-md min-w-full">
-                {{ if site != 'default' }}
-                  <a href="{{ locales:default }}
-
-
+            </li>
+          </ul>
+        {{ /if }}
+      {{ /nav:highlight_menu }}
+    </nav>
+    <div class="col-start-3 col-end-5 flex items-center justify-end gap-2 md:col-start-9 md:col-end-13 lg:gap-4 lg:pr-0 xl:col-start-10 2xl:col-start-10">
+      {{ if settings:button_label }}
+        <div class="nav-cta-button hidden lg:block">
+          {{ partial:button :label="settings:button_label" :detail="detail" :link="settings:button_link" }}
+        </div>
+      {{ /if }}
+      <details class="locale-switcher relative">
+        <summary class="border-properti-black flex cursor-pointer list-none items-center rounded-full border px-3.75 py-2.5 font-light select-none">
+          <span class="flex items-center">{{ svg:globe height="24" width="24" }}</span>
+          {{#
+            <span class="text-base">
+              {{ if site == 'default' }}
+                {{ site.name }}
+              {{ elseif site == 'en' }}
+                {{ site.name }}
+              {{ elseif site == 'de' }}
+                {{ site.name }}
+              {{ /if }}
+            </span>
+          #}}
+          {{# <span class="locale-arrow">{{ svg:accordion-arrow }}</span> #}}
+        </summary>
+        <div class="border-properti-black absolute top-full left-0 z-50 mt-2 min-w-full rounded-lg border bg-white py-1 shadow-md">
+          {{ if site != 'default' }}
+            <a
+              href="{{ locales:default }}
 
 {{ url }}
 {{ /locales:default }}
-" class="block px-4 py-2  hover:bg-gray-50 no-underline whitespace-nowrap">Norsk</a>
-                {{ /if }}
-                {{ if site != 'en' }}
-                  <a href="{{ locales:en }}
-
-
+"
+              class="block px-4 py-2 whitespace-nowrap no-underline hover:bg-gray-50">
+              Norsk
+            </a>
+          {{ /if }}
+          {{ if site != 'en' }}
+            <a
+              href="{{ locales:en }}
 
 {{ url }}
 {{ /locales:en }}
-" class="block px-4 py-2  hover:bg-gray-50 no-underline whitespace-nowrap">English</a>
-                {{ /if }}
-                {{ if site != 'de' }}
-                  <a href="{{ locales:de }}
-
-
-
+"
+              class="block px-4 py-2 whitespace-nowrap no-underline hover:bg-gray-50">
+              English
+            </a>
+          {{ /if }}
+          {{ if site != 'de' }}
+            <a
+              href="{{ locales:de }}
 
 {{ url }}
 {{ /locales:de }}
-" class="block px-4 py-2  hover:bg-gray-50 no-underline whitespace-nowrap">Deutsch</a>
-                {{ /if }}
-              </div>
-            </details>
-            <div
-              class="menu-opener border rounded-full flex flex-col gap-1.5 px-3.25 h-fit py-4  w-fit cursor-pointer group relative z-1 overflow-hidden">
-              <span class="menu-line menu-line--top h-0.25 w-5 bg-black z-2"></span>
-              <span class="menu-line menu-line--mid h-0.25 w-5 bg-black z-2"></span>
-              <span class="menu-line menu-line--bot h-0.25 w-5 bg-black z-2"></span>
-              <span
-                class="absolute inset-0 {{if color_theme == "light" || background == "light"}}  bg-properti-dark-background {{else}} bg-properti-light-background {{/if}} translate-y-full group-hover:translate-y-0 transition-transform duration-300 z-0"></span>
-            </div>
-          </div>
+"
+              class="block px-4 py-2 whitespace-nowrap no-underline hover:bg-gray-50">
+              Deutsch
+            </a>
+          {{ /if }}
         </div>
+      </details>
+      <div class="menu-opener group relative z-1 flex h-fit w-fit cursor-pointer flex-col gap-1.5 overflow-hidden rounded-full border px-3.25 py-4">
+        <span class="menu-line menu-line--top z-2 h-0.25 w-5 bg-black"></span>
+        <span class="menu-line menu-line--mid z-2 h-0.25 w-5 bg-black"></span>
+        <span class="menu-line menu-line--bot z-2 h-0.25 w-5 bg-black"></span>
+        <span class="{{if color_theme == "light" || background == "light"}}  bg-properti-dark-background {{else}} bg-properti-light-background {{/if}} absolute inset-0 z-0 translate-y-full transition-transform duration-300 group-hover:translate-y-0"></span>
+      </div>
+    </div>
+  </div>
 
-        <div class="main-navigation bg-property-nav-opacity z-40  fixed inset-0 w-full min-h-screen grid grid-cols-4 lg:grid-cols-12 gap-5
-  opacity-0 -translate-y-2 pointer-events-none transition-all duration-300 ease-out">
+  <div class="main-navigation bg-property-nav-opacity pointer-events-none fixed inset-0 z-40 grid min-h-screen w-full -translate-y-2 grid-cols-4 gap-5 opacity-0 transition-all duration-300 ease-out lg:grid-cols-12">
+    <div class="js-drilldown col-start-1 col-end-5 mt-18 max-h-[calc(100svh-8rem)] overflow-y-auto px-4 pb-26 transition-transform duration-300 lg:col-start-4 lg:col-end-10 lg:mt-32 lg:px-0">
+      <div class="h-10">
+        <button type="button" class="js-back mb-4 hidden cursor-pointer items-center gap-2 text-xl" aria-label="Back">
+          <span class="js-back-arrow">←</span>
+          <span class="js-back-label"></span>
+        </button>
+      </div>
 
-          <div
-            class="lg:col-start-4  lg:col-end-10 col-start-1 px-4 lg:px-0 col-end-5 mt-18 lg:mt-32 js-drilldown transition-transform duration-300 overflow-y-auto max-h-[calc(100svh-8rem)] pb-26">
-            <div class="h-10">
-              <button type="button" class="js-back hidden text-xl mb-4 items-center gap-2 cursor-pointer "
-                aria-label="Back">
-                <span class="js-back-arrow">←</span>
-                <span class="js-back-label"></span>
-              </button>
-            </div>
+      <div class="js-stage"></div>
 
-            <div class="js-stage"></div>
-
-            <ul class="js-list" data-root="true">
-              {{ nav:main_navigation }}
-                {{ if total_results > 0 }}
-                  <li>
-                    <a class="text-2xl border-b border-black/20 py-4 flex items-center justify-between group hover:border-b-black duration-300"
-                      href="{{ url }}" {{ if children }} data-has-children="1" {{ /if }}>
-                      {{ title }}
+      <ul class="js-list" data-root="true">
+        {{ nav:main_navigation }}
+          {{ if total_results > 0 }}
+            <li>
+              <a class="group flex items-center justify-between border-b border-black/20 py-4 text-2xl duration-300 hover:border-b-black" href="{{ url }}" {{ if children }} data-has-children="1" {{ /if }}>
+                {{ title }}
+                {{ if children }}
+                  <span class="mr-5 duration-300 group-hover:mr-0">
+                    {{ svg:arrow-right-long }}
+                  </span>
+                {{ /if }}
+              </a>
+              {{ if children }}
+                <ul class="js-list hidden" data-parent-title="{{ title }}">
+                  {{ children }}
+                    <li>
+                      <a class="group flex items-center justify-between border-b border-black/20 py-4 text-2xl duration-300 hover:border-b-black" href="{{ url }}" {{ if children }}data-has-children="1"{{ /if }}>
+                        {{ title }}
+                        {{ if children }}
+                          <span class="mr-5 duration-300 group-hover:mr-0">
+                            {{ svg:arrow-right-long }}
+                          </span>
+                        {{ /if }}
+                      </a>
                       {{ if children }}
-                        <span class="mr-5 group-hover:mr-0 duration-300">
-                          {{ svg:arrow-right-long }}
-                        </span>
-                      {{ /if }}
-                    </a>
-                    {{ if children }}
-                      <ul class="js-list hidden" data-parent-title="{{ title }}">
-                        {{ children }}
-                          <li>
-                            <a class="text-2xl border-b border-black/20 py-4 flex items-center justify-between group hover:border-b-black duration-300"
-                              href="{{ url }}" {{ if children }}data-has-children="1"{{ /if }}>
-                              {{ title }}
+                        <ul class="js-list hidden" data-parent-title="{{ title }}">
+                          {{ children }}
+                            <li>
+                              <a class="group flex items-center justify-between border-b border-black/20 py-4 text-2xl duration-300 hover:border-b-black" href="{{ url }}" {{ if children }}data-has-children="1"{{ /if }}>
+                                {{ title }}
+                                {{ if children }}
+                                  <span class="mr-5 duration-300 group-hover:mr-0">
+                                    {{ svg:arrow-right-long }}
+                                  </span>
+                                {{ /if }}
+                              </a>
                               {{ if children }}
-                                <span class="mr-5 group-hover:mr-0 duration-300">
-                                  {{ svg:arrow-right-long }}
-                                </span>
+                                <ul class="js-list hidden" data-parent-title="{{ title }}">
+                                  {{ children }}
+                                    <li>
+                                      <a class="group flex items-center justify-between border-b border-black/20 py-4 text-2xl duration-300 hover:border-b-black" href="{{ url }}">
+                                        {{ title }}
+                                      </a>
+                                    </li>
+                                  {{ /children }}
+                                </ul>
                               {{ /if }}
-                            </a>
-                            {{ if children }}
-                              <ul class="js-list hidden" data-parent-title="{{ title }}">
-                                {{ children }}
-                                  <li>
-                                    <a class="text-2xl border-b border-black/20 py-4 flex items-center justify-between group hover:border-b-black duration-300"
-                                      href="{{ url }}" {{ if children }}data-has-children="1"{{ /if }}>
-                                      {{ title }}
-                                      {{ if children }}
-                                        <span class="mr-5 group-hover:mr-0 duration-300">
-                                          {{ svg:arrow-right-long }}
-                                        </span>
-                                      {{ /if }}
-                                    </a>
-                                    {{ if children }}
-                                      <ul class="js-list hidden" data-parent-title="{{ title }}">
-                                        {{ children }}
-                                          <li>
-                                            <a class="text-2xl border-b border-black/20 py-4 flex items-center justify-between group hover:border-b-black duration-300"
-                                              href="{{ url }}">
-                                              {{ title }}
-                                            </a>
-                                          </li>
-                                        {{ /children }}
-                                      </ul>
-                                    {{ /if }}
-                                  </li>
-                                {{ /children }}
-                              </ul>
-                            {{ /if }}
-                          </li>
-                        {{ /children }}
-                      </ul>
-                    {{ /if }}
-                  </li>
-                {{ /if }}
-              {{ /nav:main_navigation }}
-            </ul>
-
-          </div>
-        </div>
-      </header>
+                            </li>
+                          {{ /children }}
+                        </ul>
+                      {{ /if }}
+                    </li>
+                  {{ /children }}
+                </ul>
+              {{ /if }}
+            </li>
+          {{ /if }}
+        {{ /nav:main_navigation }}
+      </ul>
+    </div>
+  </div>
+</header>

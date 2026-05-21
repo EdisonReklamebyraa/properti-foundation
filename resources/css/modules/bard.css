@@ -103,6 +103,7 @@
   ul,
   ol {
     padding-block: 1rem;
+    padding-inline: 0.2rem;
   }
 
   & p + .fact-box {
