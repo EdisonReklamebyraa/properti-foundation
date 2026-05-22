@@ -110,4 +110,7 @@ return [
     "freehold" => "Selveier",
     "leasehold" => "Festetomter",
     "other" => "Annet",
+
+    "show_more" => "Vis mer",
+    "show_less" => "Vis mindre",
 ];

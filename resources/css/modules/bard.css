@@ -91,6 +91,9 @@
     list-style: disc;
     margin-left: 1rem;
   }
+  & ul li::marker {
+    color: var(--color-properti-default-detail);
+  }
   & li > p {
     font-style: normal;
     font-weight: 300;
@@ -139,4 +142,11 @@
     display: block;
     margin-top: 1.5rem;
   }
+}
+
+.bg-properti-light-background .bard ul li::marker {
+  color: var(--color-properti-light-detail);
+}
+.bg-properti-dark-background .bard ul li::marker {
+  color: var(--color-properti-dark-detail);
 }

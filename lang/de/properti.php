@@ -110,4 +110,7 @@ return [
   "freehold" => "Freies Eigentum",
   "leasehold" => "Erbbaurecht",
   "other" => "Sonstige",
+
+  "show_more" => "Mehr anzeigen",
+  "show_less" => "Weniger anzeigen",
 ];

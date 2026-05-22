@@ -110,4 +110,7 @@ return [
   "freehold" => "Freehold",
   "leasehold" => "Leasehold",
   "other" => "Other",
+
+  "show_more" => "Show more",
+  "show_less" => "Show less",
 ];
