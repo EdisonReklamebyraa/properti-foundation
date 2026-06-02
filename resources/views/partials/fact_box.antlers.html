@@ -5,11 +5,11 @@
 <details class="fact-box group bg-properti-{{ color_scheme }}-background text-properti-{{ color_scheme }}-text col-start-1 col-end-5 mb-8 rounded-sm lg:col-start-8 lg:col-end-13 lg:mb-12">
   <summary class="list-none px-12 pt-12" onclick="if(!this.querySelector('.fact-box-toggle').contains(event.target))event.preventDefault()">
     <h3 class="mb-4 text-2xl font-bold">{{ fact_heading }}</h3>
-    <div class="fact-box-preview relative mb-6">
+    <div class="fact-box-preview relative mb-2">
       <div class="bard fact-box-content">{{ fact_content }}</div>
       <div class="fact-box-gradient from-properti-{{ color_scheme }}-background pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-linear-to-t to-transparent"></div>
     </div>
-    <div class="fact-box-toggle flex justify-center pb-4">
+    <div class="fact-box-toggle flex justify-center pb-4 lg:pb-8">
       <span class="fact-box-btn-open bg-properti-{{ color_scheme }}-text text-properti-{{ color_scheme }}-background cursor-pointer rounded-full px-4 py-1 text-base font-light">{{ trans:properti.show_more }}</span>
       <span class="fact-box-btn-close bg-properti-{{ color_scheme }}-text text-properti-{{ color_scheme }}-background cursor-pointer rounded-full px-4 py-1 text-base font-light">{{ trans:properti.show_less }}</span>
     </div>
