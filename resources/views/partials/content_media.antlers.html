@@ -40,7 +40,7 @@
                 <a class="w-full h-full {{if enable_lightbox }} cursor-zoom-in {{/if}}"
                   {{if enable_lightbox }} data-caption="{{ alt ?? caption }}" data-fslightbox="gallery"
           href="{{ glide:url width="1920" }} {{/if}}">
-                  <img class="h-full w-full" src="{{ glide:url height="750" width="1372" fit="crop_focal" }}
+                  <img class="h-full w-full rounded-sm" src="{{ glide:url height="750" width="1372" fit="crop_focal" }}
                 " alt="" />
                 </a>
               {{ /if }}
