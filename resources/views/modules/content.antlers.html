@@ -21,7 +21,7 @@
     #}}
     {{ content }}
       {{ if type == "text_content" }}
-        {{ if not summary && lead }}
+        {{ if lead }}
           <div class="lead-bard-content col-start-1 col-end-5 mb-8 antialiased lg:col-end-6 lg:mb-0 lg:text-2xl">
             {{ lead }}
           </div>
