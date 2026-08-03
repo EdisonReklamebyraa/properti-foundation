@@ -2,30 +2,23 @@
                    (color_theme == 'dark') => 'dark',
                    (color_theme == 'light') => 'light',
                    () => 'default') }}
-<section id="{{ type }}-{{ id }}" data-bg="{{ color_theme }}"
-  class="js-timeline bg-properti-{{ color_scheme }}-background text-properti-{{ color_scheme }}-text {{ if color_theme != 'default' }} rounded {{ if not first }}pt-8 lg:pt-24{{ /if }} pb-8 lg:pb-24 {{ /if }} mb-8 px-4 lg:mb-16 lg:px-0">
-  <div class="lg:container px-4 lg:px-0">
-    <div class="grid grid-cols-4 lg:grid-cols-12 gap-x-5 ">
-      <div class="col-start-1 col-end-5 lg:col-end-13 mb-8">
-        <div class="flex items-center justify-between w-full">
+<section id="{{ type }}-{{ id }}" data-bg="{{ color_theme }}" class="js-timeline bg-properti-{{ color_scheme }}-background text-properti-{{ color_scheme }}-text {{ if color_theme != 'default' }} rounded {{ if not first }}pt-8 lg:pt-24{{ /if }} pb-8 lg:pb-24 {{ /if }} mb-8 px-4 lg:mb-16 lg:px-0">
+  <div class="px-4 lg:container lg:px-0">
+    <div class="grid grid-cols-4 gap-x-5 lg:grid-cols-12">
+      <div class="col-start-1 col-end-5 mb-8 lg:col-end-13">
+        <div class="flex w-full items-center justify-between">
           <h2 class="">{{ heading }}</h2>
           {{ if display_type == 'swiper' }}
-            <div class=" justify-end gap-4 w-fit flex">
-              <button
-                class="group article-button-prev cursor-pointer rounded-full border px-4 py-4 relative  overflow-hidden inline-flex">
-                <span
-                  class="absolute inset-0 {{if color_theme == "light"}} bg-properti-dark-background {{else}} bg-properti-light-background {{/if}} translate-y-full group-hover:translate-y-0 transition-transform duration-300 z-0"></span>
-                <span
-                  class="flex gap-2.5 items-center relative z-10 transition-color duration-300 {{if color_theme == "dark"}} group-hover:text-properti-light-text {{elseif color_theme == "light"}}  group-hover:text-properti-white  {{/if}} ">
+            <div class="flex w-fit justify-end gap-4">
+              <button class="group article-button-prev relative inline-flex cursor-pointer overflow-hidden rounded-full border px-4 py-4">
+                <span class="{{if color_theme == "light"}} bg-properti-dark-background {{else}} bg-properti-light-background {{/if}} absolute inset-0 z-0 translate-y-full transition-transform duration-300 group-hover:translate-y-0"></span>
+                <span class="transition-color {{if color_theme == "dark"}} group-hover:text-properti-light-text {{elseif color_theme == "light"}}  group-hover:text-properti-white  {{/if}} relative z-10 flex items-center gap-2.5 duration-300">
                   {{ svg:arrow-left class="" }}
                 </span>
               </button>
-              <button
-                class="group article-button-next cursor-pointer rounded-full border px-4 py-4 relative  overflow-hidden inline-flex">
-                <span
-                  class="absolute inset-0 {{if color_theme == "light"}} bg-properti-dark-background {{else}} bg-properti-light-background {{/if}} translate-y-full group-hover:translate-y-0 transition-transform duration-300 z-0"></span>
-                <span
-                  class="flex gap-2.5 items-center relative z-10 transition-color duration-300 {{if color_theme == "dark"}} group-hover:text-properti-black {{elseif color_theme == "light"}}  group-hover:text-properti-white  {{/if}} ">
+              <button class="group article-button-next relative inline-flex cursor-pointer overflow-hidden rounded-full border px-4 py-4">
+                <span class="{{if color_theme == "light"}} bg-properti-dark-background {{else}} bg-properti-light-background {{/if}} absolute inset-0 z-0 translate-y-full transition-transform duration-300 group-hover:translate-y-0"></span>
+                <span class="transition-color {{if color_theme == "dark"}} group-hover:text-properti-black {{elseif color_theme == "light"}}  group-hover:text-properti-white  {{/if}} relative z-10 flex items-center gap-2.5 duration-300">
                   {{ svg:arrow-next class="" }}
                 </span>
               </button>
@@ -33,10 +26,9 @@
           {{ /if }}
         </div>
       </div>
-      <hr
-        class="col-start-1 col-end-5 lg:col-end-13 mb-8 lg:mb-12 {{if color_theme == "light"}} bg-properti-black {{elseif color_theme == "dark"}} bg-properti-white {{else}} bg-properti-black {{/if}}">
+      <hr class="{{if color_theme == "light"}} bg-properti-black {{elseif color_theme == "dark"}} bg-properti-white {{else}} bg-properti-black {{/if}} col-start-1 col-end-5 mb-8 lg:col-end-13 lg:mb-12" />
       {{ if button_label }}
-        <div class="col-start-1 col-end-5 lg:col-end-3 buttons mb-8 lg:mb-0">
+        <div class="buttons col-start-1 col-end-5 mb-8 lg:col-end-3 lg:mb-0">
           {{ detail = "" }}
           {{ if color_theme == "default" }}
             {{ detail = "text-properti-default-detail group-hover:text-properti-light-detail" }}
@@ -48,13 +40,12 @@
           {{ partial:button :label="button_label" :link="button_link" :detail="detail" }}
         </div>
       {{ /if }}
-      <div
-        class="col-start-1 col-end-5 {{ if button_label }}lg:col-start-4{{ else }}lg:col-start-1{{ /if }} lg:col-end-13">
+      <div class="{{ if button_label }}lg:col-start-4{{ else }}lg:col-start-1{{ /if }} col-start-1 col-end-5 lg:col-end-13">
         {{ if display_type == 'swiper' }}
           {{ if articles }}
             <div class="swiper articleSwiper w-full">
               <div class="swiper-wrapper">
-                {{ articles }}
+                {{ articles sort="title:asc" }}
                   {{ if collection:handle != "property_items" || show_sold || !sold }}
                     <div class="swiper-slide">
                       {{ if collection:handle == "property_items" }}
@@ -70,7 +61,7 @@
           {{ else }}
             <div class="swiper articleSwiper w-full">
               <div class="swiper-wrapper">
-                {{ collection:articles }}
+                {{ collection:articles sort="title:asc" }}
                   <div class="swiper-slide">
                     {{ partial:partials/teaser tall_image="true" }}
                   </div>
@@ -80,8 +71,8 @@
           {{ /if }}
         {{ else }}
           {{ if articles }}
-            <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
-              {{ articles }}
+            <div class="grid grid-cols-1 gap-5 lg:grid-cols-3">
+              {{ articles sort="title:asc" }}
                 {{ if collection:handle != "property_items" || show_sold || !sold }}
                   <div class="col-span-1">
                     {{ if collection:handle == "property_items" }}
@@ -94,8 +85,8 @@
               {{ /articles }}
             </div>
           {{ else }}
-            <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
-              {{ collection:articles }}
+            <div class="grid grid-cols-1 gap-5 lg:grid-cols-3">
+              {{ collection:articles sort="title:asc" }}
                 <div class="col-span-1">
                   {{ partial:partials/teaser tall_image="false" }}
                 </div>
