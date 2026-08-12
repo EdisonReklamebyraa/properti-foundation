@@ -58,3 +58,8 @@ fields:
               fields:
                 -
                   import: image_collage
+            content_teaser:
+              display: 'Content Teaser'
+              fields:
+                -
+                  import: content_teaser

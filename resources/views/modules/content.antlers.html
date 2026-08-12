@@ -35,6 +35,10 @@
         {{ partial:fact_box }}
       {{ elseif quote }}
         {{ partial:quote_block }}
+      {{ elseif type == "content_teaser" }}
+        <div class="col-start-1 col-end-5 mt-8 lg:col-end-13">
+          {{ partial:modules/content_teaser }}
+        </div>
       {{ elseif type == "image_collage" }}
         <div class="col-start-1 col-end-5 mt-8 lg:col-end-13">
           {{ partial:modules/image_collage padding-x="false" }}

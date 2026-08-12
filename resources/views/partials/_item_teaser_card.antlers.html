@@ -1,23 +1,23 @@
 <div class="relative">
   {{ if tall_image == "true" }}
-    {{ if main_image }}
-      <img class="mb-6 w-full rounded-sm" src="{{ glide:main_image width='328' height='373' fit='crop_focal' }}" width="328" height="373" alt="{{ main_image.alt }}" loading="lazy" />
-    {{ elseif seo_image }}
-      <img class="mb-6 w-full rounded-sm" src="{{ glide:seo_image width='328' height='373' fit='crop_focal' }}" width="328" height="373" alt="{{ main_image.alt }}" loading="lazy" />
-    {{ else }}
+    {{ if seo_image }}
+      <img class="mb-6 w-full rounded-sm" src="{{ glide:seo_image width='328' height='373' fit='crop_focal' }}" width="328" height="373" alt="{{ seo_image.alt }}" loading="lazy" />
+    {{ elseif image_gallery }}
       {{ image_gallery[0] }}
         <img class="mb-6 w-full rounded-sm" src="{{ glide:url width='328' height='373' fit='crop_focal' }}" width="328" height="373" alt="{{ url.alt }}" loading="lazy" />
       {{ /image_gallery[0] }}
+    {{ elseif main_image }}
+      <img class="mb-6 w-full rounded-sm" src="{{ glide:main_image width='328' height='373' fit='crop_focal' }}" width="328" height="373" alt="{{ main_image.alt }}" loading="lazy" />
     {{ /if }}
   {{ else }}
-    {{ if main_image }}
-      <img class="mb-6 w-full rounded-sm" src="{{ glide:main_image width='445' height='280' fit='crop_focal' }}" width="445" height="280" alt="{{ main_image.alt }}" loading="lazy" />
-    {{ elseif seo_image }}
-      <img class="mb-6 w-full rounded-sm" src="{{ glide:seo_image width='445' height='280' fit='crop_focal' }}" width="445" height="280" alt="{{ main_image.alt }}" loading="lazy" />
-    {{ else }}
+    {{ if seo_image }}
+      <img class="mb-6 w-full rounded-sm" src="{{ glide:seo_image width='445' height='280' fit='crop_focal' }}" width="445" height="280" alt="{{ seo_image.alt }}" loading="lazy" />
+    {{ elseif image_gallery }}
       {{ image_gallery[0] }}
         <img class="mb-6 w-full rounded-sm" src="{{ glide:url width='445' height='280' fit='crop_focal' }}" width="445" height="280" alt="{{ url.alt }}" loading="lazy" />
       {{ /image_gallery[0] }}
+    {{ elseif main_image }}
+      <img class="mb-6 w-full rounded-sm" src="{{ glide:main_image width='445' height='280' fit='crop_focal' }}" width="445" height="280" alt="{{ main_image.alt }}" loading="lazy" />
     {{ /if }}
   {{ /if }}
   <h3 class="teaser-heading {{if price}} border-b border-properti-{{ color_scheme }}-text pb-3{{/if}} mb-2.5 text-xl font-bold">
