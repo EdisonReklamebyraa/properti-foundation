@@ -16,11 +16,10 @@ use Throwable;
  * change that needs existing content reshaped can't ride along in the commit
  * — it has to run against the real data on each environment. These are the
  * flat-file equivalent of database/migrations: dated files in
- * database/content-migrations/, discovered and run by `content:migrate`,
- * recorded per-environment in [[ContentMigrationLog]].
+ * database/content-migrations/, run by `content:migrate`, recorded
+ * per-environment by ContentMigrationLog.
  *
- * Write one by dropping a file in database/content-migrations/ that returns
- * an anonymous subclass:
+ * Add one by dropping a file there that returns an anonymous subclass:
  *
  *     return new class extends ContentMigration
  *     {
@@ -33,8 +32,10 @@ use Throwable;
  *     };
  *
  * Always make the transform idempotent — only ever touch data still in the
- * old shape. The log keeps a normal deploy from re-scanning, but --force,
- * a wiped storage dir, or a half-failed run can all mean a second pass.
+ * old shape. The log keeps a normal deploy from re-scanning, but --force or
+ * a half-failed run can both mean a second pass.
+ *
+ * @see \App\Console\Commands\ContentMigrate
  */
 abstract class ContentMigration
 {

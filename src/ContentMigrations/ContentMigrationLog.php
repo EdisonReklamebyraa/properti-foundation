@@ -14,21 +14,6 @@ class ContentMigrationLog
 {
     private const PATH = 'content-migrations-log.json';
 
-    /**
-     * Transitional: the first version of this tooling was a single
-     * purpose-built command that logged itself by command name to its own
-     * file. Map that entry onto the migration file it became, so environments
-     * that already ran it don't re-scan on the deploy that introduces the
-     * generic runner. Safe to delete once every environment has deployed
-     * past this — the migrations are idempotent, so the worst a lost entry
-     * costs is one wasted scan.
-     */
-    private const LEGACY_PATH = 'content-modifications-log.json';
-
-    private const LEGACY_NAMES = [
-        'content:migrate-2026-09-article-blueprint' => '2026_09_01_article_blueprint.php',
-    ];
-
     public static function hasRun(string $migration): bool
     {
         return in_array($migration, static::executed(), true);
@@ -50,34 +35,15 @@ class ContentMigrationLog
     /**
      * @return array<string>
      */
-    public static function executed(): array
+    private static function executed(): array
     {
         $path = static::path();
-
-        if (! file_exists($path)) {
-            return static::legacyExecuted();
-        }
-
-        return json_decode(file_get_contents($path), true) ?: [];
-    }
-
-    /**
-     * @return array<string>
-     */
-    private static function legacyExecuted(): array
-    {
-        $path = storage_path('app/'.self::LEGACY_PATH);
 
         if (! file_exists($path)) {
             return [];
         }
 
-        $legacy = json_decode(file_get_contents($path), true) ?: [];
-
-        return array_values(array_unique(array_map(
-            fn ($name) => self::LEGACY_NAMES[$name] ?? $name,
-            $legacy
-        )));
+        return json_decode(file_get_contents($path), true) ?: [];
     }
 
     private static function path(): string
@@ -85,6 +51,9 @@ class ContentMigrationLog
         return storage_path('app/'.self::PATH);
     }
 
+    /**
+     * @param  array<string>  $executed
+     */
     private static function write(array $executed): void
     {
         $path = static::path();

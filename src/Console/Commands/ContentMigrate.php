@@ -29,17 +29,13 @@ class ContentMigrate extends Command
 
     protected $description = 'Runs pending content migrations against this environment\'s content files';
 
+    private const DIRECTORY = 'content-migrations';
+
     public function handle(): int
     {
-        $migrations = $this->discover();
-
-        if ($migrations->isEmpty()) {
-            $this->components->info('No content migrations found.');
-
-            return self::SUCCESS;
-        }
-
-        $pending = $migrations->filter(fn (string $file) => $this->shouldRun($file))->values();
+        $pending = $this->discover()
+            ->filter(fn (string $file) => $this->shouldRun($file))
+            ->values();
 
         if ($pending->isEmpty()) {
             $this->components->info('Nothing to migrate.');
@@ -80,7 +76,7 @@ class ContentMigrate extends Command
      */
     private function discover(): Collection
     {
-        $files = glob(database_path('content-migrations/*.php')) ?: [];
+        $files = glob(database_path(self::DIRECTORY.'/*.php')) ?: [];
 
         // Sorted by filename so the date prefixes give a deterministic order,
         // the same way Laravel orders database migrations.
@@ -111,7 +107,7 @@ class ContentMigrate extends Command
         $start = microtime(true);
 
         try {
-            $migration = require database_path("content-migrations/{$file}");
+            $migration = require database_path(self::DIRECTORY."/{$file}");
 
             if (! $migration instanceof ContentMigration) {
                 throw new RuntimeException(
