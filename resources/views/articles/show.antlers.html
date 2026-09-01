@@ -5,19 +5,14 @@
                    () => 'default') }}
   <section id="{{ type }}-{{ id }}" data-bg="{{ color_theme }}" class="bg-properti-{{ color_scheme }}-background text-properti-{{ color_scheme }}-text {{ if color_theme != 'default' }} rounded py-8 lg:py-24 {{ /if }} mb-8 px-4 lg:mb-16 lg:px-0">
     <div class="pt-13 lg:container">
-      <div class="mb-16 grid grid-cols-4 lg:grid-cols-12 lg:px-0">
-        {{ if border_top }}
-          <hr class="col-start-1 col-end-5 mb-14 lg:col-end-13" />
-        {{ /if }}
-        <h2 class="col-start-1 col-end-5 mb-8 lg:col-end-8">{{ title }}</h2>
-        {{ if summary }}
-          <div class="{{if main_image}} lg:mb-[54px] {{/if}} bard bard col-start-1 col-end-5 lg:col-start-8 lg:col-end-13">
-            {{ summary }}
-          </div>
-        {{ /if }}
+      <div class="{{ if border_top }} border-t border-properti-black pt-8 {{ /if }} mb-16 grid grid-cols-4 lg:grid-cols-12 lg:px-0">
+        <h1 class="col-start-1 col-end-5 mb-8 lg:col-end-8 lg:text-[34px] lg:font-medium lg:leading-[120%]">{{ title }}</h1>
         {{ if main_image }}
           <div class="col-start-1 col-end-5 row-start-2 mb-4 lg:col-end-13">
-            <img class="w-full" src="{{ glide:main_image height="750" width="1372" fit="crop_focal" }}" alt="" />
+            <a class="{{ if enable_lightbox }} cursor-zoom-in {{ /if }} block w-full" {{ if enable_lightbox }} data-caption="{{ main_image_caption }}" data-fslightbox="gallery"
+              href="{{ glide:main_image width="1920" }}" {{ /if }}>
+              <img class="w-full" src="{{ glide:main_image height="750" width="1372" fit="crop_focal" }}" alt="" />
+            </a>
           </div>
         {{ /if }}
         {{ if main_image_caption }}

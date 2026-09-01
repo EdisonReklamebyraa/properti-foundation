@@ -3,19 +3,37 @@ fields:
   -
     handle: media_source
     field:
-      container: assets
-      type: assets
+      type: replicator
       display: Media
-      width: 66
+      collapse: true
       localizable: true
+      sets:
+        items:
+          display: Items
+          sets:
+            image:
+              display: Image
+              fields:
+                -
+                  handle: image
+                  field:
+                    max_files: 1
+                    container: assets
+                    type: assets
+                    display: Image
+                    localizable: true
+                -
+                  handle: caption
+                  field:
+                    type: text
+                    display: Caption
+                    localizable: true
   -
     import: image_format
-  -
-    handle: caption
-    field:
-      type: textarea
-      display: Caption
-      localizable: true
+    config:
+      format:
+        if:
+          media_source.length: '< 2'
   -
     handle: media_width
     field:
@@ -30,5 +48,5 @@ fields:
       type: select
       display: 'Media Width'
       if:
-        media_source: 'custom multipleAssets'
+        media_source.length: '< 2'
       localizable: true

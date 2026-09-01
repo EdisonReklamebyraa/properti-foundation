@@ -14,35 +14,43 @@
               class="{{if media_width == "full_width"}} lg:col-start-1 col-end-5  lg:col-end-13 {{elseif media_width == "text_width" }}  col-end-5  lg:col-end-13 lg:col-start-8 {{/if}} col-start-1 [&>img]:rounded-sm">
               {{ if media_width == "text_width" }}
                 <a class="w-full h-full {{if enable_lightbox }} cursor-zoom-in {{/if}}"
-                  {{if enable_lightbox }} data-caption="{{ alt ?? caption }}" data-fslightbox="gallery"
-          href="{{ glide:url width="1920" }} {{/if}}">
+                  {{if enable_lightbox }} data-caption="{{ caption }}" data-fslightbox="gallery"
+          href="{{ glide:image width="1920" }} {{/if}}">
                   {{ if format == "crop" }}
-                    <img class="h-full w-full rounded-sm" src="{{ glide:url height="500" width="560" fit="crop_focal" }}
+                    <img class="h-full w-full rounded-sm" src="{{ glide:image height="500" width="560" fit="crop_focal" }}
                 " alt="" />
                   {{ elseif format == "square" }}
-                    <img class="h-full w-full rounded-sm" src="{{ glide:url height="560" width="560" fit="crop_focal" }}
+                    <img class="h-full w-full rounded-sm" src="{{ glide:image height="560" width="560" fit="crop_focal" }}
                 " alt="" />
                   {{ elseif format == "landscape" }}
-                    <img class="h-full w-full rounded-sm" src="{{ glide:url height="315" width="560" fit="crop_focal" }}
+                    <img class="h-full w-full rounded-sm" src="{{ glide:image height="315" width="560" fit="crop_focal" }}
                 " alt="" />
                   {{ elseif format == "portrait" }}
-                    <img class="h-full w-full rounded-sm" src="{{ glide:url height="700" width="560" fit="crop_focal" }}
+                    <img class="h-full w-full rounded-sm" src="{{ glide:image height="700" width="560" fit="crop_focal" }}
                 " alt="" />
                   {{ elseif format == "no_crop" }}
-                    <img class="h-full w-full rounded-sm" src="{{ url }}
+                    <img class="h-full w-full rounded-sm" src="{{ image }}
                 " alt="" />
                   {{ else }}
-                    <img class="h-full w-full rounded-sm" src="{{ glide:url height="500" width="560" fit="crop_focal" }}
+                    <img class="h-full w-full rounded-sm" src="{{ glide:image height="500" width="560" fit="crop_focal" }}
                 " alt="" />
                   {{ /if }}
                 </a>
               {{ elseif media_width == "full_width" }}
                 <a class="w-full h-full {{if enable_lightbox }} cursor-zoom-in {{/if}}"
-                  {{if enable_lightbox }} data-caption="{{ alt ?? caption }}" data-fslightbox="gallery"
-          href="{{ glide:url width="1920" }} {{/if}}">
-                  <img class="h-full w-full rounded-sm" src="{{ glide:url height="750" width="1372" fit="crop_focal" }}
+                  {{if enable_lightbox }} data-caption="{{ caption }}" data-fslightbox="gallery"
+          href="{{ glide:image width="1920" }} {{/if}}">
+                  <img class="h-full w-full rounded-sm" src="{{ glide:image height="750" width="1372" fit="crop_focal" }}
                 " alt="" />
                 </a>
+              {{ /if }}
+              {{ if caption }}
+                <figcaption class="flex w-full items-baseline gap-4 pt-4">
+                  <span class="{{ detail }} shrink-0">
+                    {{ svg:arrow-right class=" w-2.5 h-auto inline-block" }}
+                  </span>
+                  {{ caption }}
+                </figcaption>
               {{ /if }}
             </div>
           {{ /media_source }}
@@ -50,92 +58,89 @@
           {{ media_source[0] }}
             <div class="col-start-1 col-end-5 mb-4 lg:col-end-8 lg:mb-0 ">
               <a class="w-full h-full {{if enable_lightbox }} cursor-zoom-in {{/if}}"
-                {{if enable_lightbox }} data-caption="{{ alt ?? caption }}" data-fslightbox="gallery"
-          href="{{ glide:url width="1920" }} {{/if}}">
-                <img class="h-full w-full rounded-sm" src="{{ glide:url height="527" width="790" fit="crop_focal" }}
+                {{if enable_lightbox }} data-caption="{{ caption }}" data-fslightbox="gallery"
+          href="{{ glide:image width="1920" }} {{/if}}">
+                <img class="h-full w-full rounded-sm" src="{{ glide:image height="527" width="790" fit="crop_focal" }}
                 " alt="" />
               </a>
+              {{ if caption }}
+                <figcaption class="flex w-full items-baseline gap-4 pt-4">
+                  <span class="{{ detail }} shrink-0">
+                    {{ svg:arrow-right class=" w-2.5 h-auto inline-block" }}
+                  </span>
+                  {{ caption }}
+                </figcaption>
+              {{ /if }}
             </div>
           {{ /media_source[0] }}
           {{ media_source[1] }}
             <div class="col-start-1 col-end-5 lg:col-start-8 lg:col-end-13">
               <a class="w-full h-full {{if enable_lightbox }} cursor-zoom-in {{/if}}"
-                {{if enable_lightbox }} data-caption="{{ alt ?? caption }}" data-fslightbox="gallery"
-          href="{{ glide:url width="1920" }} {{/if}}">
-                <img class="h-full w-full rounded-sm" src="{{ glide:url height="527" width="563" fit="crop_focal" }}
+                {{if enable_lightbox }} data-caption="{{ caption }}" data-fslightbox="gallery"
+          href="{{ glide:image width="1920" }} {{/if}}">
+                <img class="h-full w-full rounded-sm" src="{{ glide:image height="527" width="563" fit="crop_focal" }}
                 " alt="" />
               </a>
+              {{ if caption }}
+                <figcaption class="flex w-full items-baseline gap-4 pt-4">
+                  <span class="{{ detail }} shrink-0">
+                    {{ svg:arrow-right class=" w-2.5 h-auto inline-block" }}
+                  </span>
+                  {{ caption }}
+                </figcaption>
+              {{ /if }}
             </div>
           {{ /media_source[1] }}
         {{ elseif media_source | count >= 3 }}
-          <div class="relative col-start-1 col-end-5 w-full lg:col-end-13">
-            <div class="swiper contentSwiper h-[500px]">
-              <div class="swiper-wrapper">
-                {{ media_source }}
-                  <div class="swiper-slide cursor-pointer !w-auto">
-                    {{ if is_image }}
-                      <a class="w-full h-full {{if enable_lightbox }} cursor-zoom-in {{/if}}"
-                        {{if enable_lightbox }} data-caption="{{ alt ?? caption }}" data-fslightbox="gallery" draggable="false"
-          href="{{ glide:url width="1920" }} {{/if}}">
-                        <img width="{{ width }}" height="{{ height }}" draggable="false"
-                          class="block h-full w-auto max-w-full rounded-sm object-cover" src="{{ url }}" alt="" />
-                      </a>
-                    {{ elseif is_video }}
+          <div class="content-media-slider col-start-1 col-end-5 w-full lg:col-end-13">
+            <div class="relative w-full">
+              <div class="swiper contentSwiper h-[500px]">
+                <div class="swiper-wrapper">
+                  {{ media_source }}
+                    <div class="swiper-slide cursor-pointer !w-auto">
                       <a class="w-full h-full {{if enable_lightbox }} cursor-zoom-in {{/if}}" draggable="false"
-                        {{if enable_lightbox }} data-caption="{{ alt ?? caption }}" data-fslightbox="gallery"
-          href="{{ url }} {{/if}}">
-                        <video class="block h-full w-auto max-w-full rounded-sm" autoplay loop muted
-                          src="{{ url }}"></video>
+                        {{if enable_lightbox }} data-caption="{{ caption }}" data-fslightbox="gallery"
+          href="{{ glide:image width="1920" }} {{/if}}">
+                        <img draggable="false"
+                          class="block h-full w-auto max-w-full rounded-sm object-cover" src="{{ glide:image height="500" }}" alt="" />
                       </a>
-                    {{ /if }}
-                  </div>
-                {{ /media_source }}
+                    </div>
+                  {{ /media_source }}
+                </div>
               </div>
             </div>
-          </div>
-          <div class="col-start-1 col-end-5 flex w-full items-center justify-between lg:col-end-13">
-            {{ if caption }}
-              <figcaption
-                class="{{ if media_width == 'full_width' }} {{ elseif media_width == 'text_width' }} lg:col-end-13 lg:col-start-8 {{ /if }} col-start-1 col-end-5 flex w-full items-baseline gap-4 pt-4 lg:col-end-8">
+            <div class="flex w-full items-center justify-between">
+              <figcaption class="flex w-full items-baseline gap-4 pt-4">
                 <span class="{{ detail }} shrink-0">
                   {{ svg:arrow-right class=" w-2.5 h-auto inline-block" }}
                 </span>
-                {{ caption }}
+                {{ media_source }}
+                  <span class="content-media-caption {{ if not first }}hidden{{ /if }}" data-caption-index="{{ index }}">{{ caption }}</span>
+                {{ /media_source }}
               </figcaption>
-            {{ /if }}
-            <div class="col-start-1 col-end-5 hidden w-full lg:pt-4 justify-end gap-4 lg:col-end-13 lg:flex">
-              <button
-                class="group content-button-prev cursor-pointer rounded-full border px-4 py-4 relative  overflow-hidden inline-flex">
-                <span
-                  class="absolute inset-0 {{if color_theme == "light"}} bg-properti-dark-background {{else}} bg-properti-light-background {{/if}} translate-y-full group-hover:translate-y-0 transition-transform duration-300 z-0"></span>
-                <span
-                  class="flex gap-2.5 items-center relative z-10 transition-color duration-300 {{if color_theme == "dark"}} group-hover:text-properti-light-text {{elseif color_theme == "light"}}  group-hover:text-properti-white  {{/if}} ">
-                  {{ svg:arrow-left class="" }}
-                </span>
-              </button>
+              <div class="hidden w-full pt-4 justify-end gap-4 lg:flex">
+                <button
+                  class="group content-button-prev cursor-pointer rounded-full border px-4 py-4 relative  overflow-hidden inline-flex">
+                  <span
+                    class="absolute inset-0 {{if color_theme == "light"}} bg-properti-dark-background {{else}} bg-properti-light-background {{/if}} translate-y-full group-hover:translate-y-0 transition-transform duration-300 z-0"></span>
+                  <span
+                    class="flex gap-2.5 items-center relative z-10 transition-color duration-300 {{if color_theme == "dark"}} group-hover:text-properti-light-text {{elseif color_theme == "light"}}  group-hover:text-properti-white  {{/if}} ">
+                    {{ svg:arrow-left class="" }}
+                  </span>
+                </button>
 
 
-              <button
-                class="group content-button-next cursor-pointer rounded-full border px-4 py-4 relative  overflow-hidden inline-flex">
-                <span
-                  class="absolute inset-0 {{if color_theme == "light"}} bg-properti-dark-background {{else}} bg-properti-light-background {{/if}} translate-y-full group-hover:translate-y-0 transition-transform duration-300 z-0"></span>
-                <span
-                  class="flex gap-2.5 items-center relative z-10 transition-color duration-300 {{if color_theme == "dark"}} group-hover:text-properti-black {{elseif color_theme == "light"}}  group-hover:text-properti-white  {{/if}} ">
-                  {{ svg:arrow-next class="" }}
-                </span>
-              </button>
+                <button
+                  class="group content-button-next cursor-pointer rounded-full border px-4 py-4 relative  overflow-hidden inline-flex">
+                  <span
+                    class="absolute inset-0 {{if color_theme == "light"}} bg-properti-dark-background {{else}} bg-properti-light-background {{/if}} translate-y-full group-hover:translate-y-0 transition-transform duration-300 z-0"></span>
+                  <span
+                    class="flex gap-2.5 items-center relative z-10 transition-color duration-300 {{if color_theme == "dark"}} group-hover:text-properti-black {{elseif color_theme == "light"}}  group-hover:text-properti-white  {{/if}} ">
+                    {{ svg:arrow-next class="" }}
+                  </span>
+                </button>
+              </div>
             </div>
           </div>
-        {{ /if }}
-        {{ if media_source | count < 3 }}
-          {{ if caption }}
-            <figcaption
-              class="{{ if media_width == 'full_width' }} {{ elseif media_width == 'text_width' }} lg:col-end-13 lg:col-start-8 {{ /if }} col-start-1 col-end-5 flex items-baseline gap-4 pt-4 lg:col-end-5">
-              <span class="{{ detail }} shrink-0">
-                {{ svg:arrow-right class=" w-2.5 h-auto inline-block  " }}
-              </span>
-              {{ caption }}
-            </figcaption>
-          {{ /if }}
         {{ /if }}
       </div>

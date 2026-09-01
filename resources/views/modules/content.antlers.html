@@ -2,23 +2,21 @@
                    (color_theme == 'dark') => 'dark',
                    (color_theme == 'light') => 'light',
                    () => 'default') }}
+{{ detail = "" }}
+{{ if color_theme == "default" }}
+  {{ detail = "text-properti-default-detail group-hover:text-properti-light-detail" }}
+{{ elseif color_theme == "light" }}
+  {{ detail = "text-properti-light-detail group-hover:text-properti-dark-detail" }}
+{{ elseif color_theme == "dark" }}
+  {{ detail = "text-properti-dark-detail group-hover:text-properti-light-detail" }}
+{{ /if }}
 <section id="{{ type }}-{{ id }}" data-bg="{{ color_theme }}" class="bg-properti-{{ color_scheme }}-background text-properti-{{ color_scheme }}-text {{ if color_theme != 'default' }} rounded pt-10 {{ if not first }}pt-8 lg:pt-24{{ /if }} pb-8 lg:pb-24 {{ /if }} mb-8 px-4 lg:mb-16 lg:px-0">
   <div class="{{ if border_top == true }} border-t pt-8 border-properti-black {{ /if }} grid grid-cols-4 gap-x-5 lg:container lg:grid-cols-12">
-    {{ content }}
-      {{ if heading }}
-        <div class="{{ if color_theme == 'default' }}   {{ if not summary && lead }} mt-4  lg:mt-8 {{/if}} {{ /if }} col-start-1 col-end-5 lg:col-end-6">
-          <h2 class="mb-8">{{ heading }}</h2>
-        </div>
-        {{ break }}
-      {{ /if }}
-    {{ /content }}
-    {{#
-      {{ if summary }}
-        <div class="lead-bard col-start-1 col-end-5 mb-8 antialiased lg:col-end-6 lg:mb-0">
-          {{ summary }}
-        </div>
-      {{ /if }}
-    #}}
+    {{ if summary }}
+      <div class="lead-bard-content col-start-1 col-end-5 mb-8 antialiased lg:col-end-6 lg:mb-0 lg:text-2xl">
+        {{ summary }}
+      </div>
+    {{ /if }}
     {{ content }}
       {{ if type == "text_content" }}
         {{ if lead }}
@@ -29,6 +27,10 @@
         {{ if block_content }}
           {{ partial:block_content }}
         {{ /if }}
+      {{ elseif type == "text" }}
+        <div class="bard text-base-normal col-start-1 col-end-5 mb-4 lg:col-start-8 lg:col-end-13 lg:mb-16">
+          {{ text }}
+        </div>
       {{ elseif media_source }}
         {{ partial:content_media }}
       {{ elseif fact_content }}
@@ -42,6 +44,18 @@
       {{ elseif type == "image_collage" }}
         <div class="col-start-1 col-end-5 mt-8 lg:col-end-13">
           {{ partial:modules/image_collage padding-x="false" }}
+        </div>
+      {{ elseif type == "buttons" }}
+        <div class="col-start-1 col-end-5 mb-4 lg:col-start-8 lg:col-end-13 lg:mb-16">
+          <div class="buttons flex flex-col gap-4">
+            {{ buttons }}
+              {{ if type == "button_popup" }}
+                {{ partial:_button_popup :label="button_label" }}
+              {{ else }}
+                {{ partial:button :label="button_label" :link="button_link" :detail="detail" }}
+              {{ /if }}
+            {{ /buttons }}
+          </div>
         </div>
       {{ /if }}
     {{ /content }}

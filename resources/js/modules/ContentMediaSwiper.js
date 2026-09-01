@@ -21,6 +21,15 @@ function alignActiveToLeft(swiper) {
   swiper.updateProgress();
 }
 
+function updateActiveCaption(swiper, container) {
+  const wrapper = container.closest(".content-media-slider");
+  if (!wrapper) return;
+
+  wrapper.querySelectorAll(".content-media-caption").forEach((el) => {
+    el.classList.toggle("hidden", Number(el.dataset.captionIndex) !== swiper.activeIndex);
+  });
+}
+
 export default function ContentMediaSwiper() {
   document.querySelectorAll(".contentSwiper").forEach((container) => {
     if (container.__contentMediaSwiper) return;
@@ -41,9 +50,11 @@ export default function ContentMediaSwiper() {
       on: {
         init(swiper) {
           alignActiveToLeft(swiper);
+          updateActiveCaption(swiper, container);
         },
         slideChangeTransitionEnd(swiper) {
           alignActiveToLeft(swiper);
+          updateActiveCaption(swiper, container);
         },
         resize(swiper) {
           alignActiveToLeft(swiper);
