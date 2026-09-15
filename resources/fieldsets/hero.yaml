@@ -53,6 +53,8 @@ fields:
       type: text
       display: 'Super Title'
       localizable: true
+      if:
+        layout: 'equals bottom_panel'
   -
     handle: heading
     field:
