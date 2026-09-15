@@ -122,13 +122,23 @@
       <div
         class="{{if layout == "split_panel"}} lg:col-start-8 lg:col-end-12 xl:col-start-9 xl:col-end-12
                    {{elseif layout == "bottom_panel"}} lg:col-start-1 lg:col-end-13 lg:grid lg:grid-cols-12 container relative z-10 {{/if}} col-start-1 col-end-5 content-center lg:mt-0">
+                   
         {{ if heading }}
-          <h1
-            class="{{if layout == "split_panel"}} pt-8 lg:pt-12
-                   {{elseif layout == "bottom_panel"}} pt-8 lg:pt-12 lg:col-start-1 lg:col-end-5
-                   {{/if}}">
-            {{ heading }}
-          </h1>
+        <div class="{{if layout == "split_panel"}} pt-8 lg:pt-12
+                     {{elseif layout == "bottom_panel"}}  pt-8 lg:pt-12 lg:col-start-1 lg:col-end-5
+                     {{/if}}">
+
+                     {{if super_title}}
+                     <div class="mb-2">{{super_title}}</div>
+                     {{/if}}
+                     <div>
+                       
+                       <h1
+                       class="">
+                       {{ heading }}
+                      </h1>
+                    </div>
+                  </div>
         {{ /if }}
         {{ if summary }}
           <div
