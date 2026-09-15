@@ -37,7 +37,10 @@
               {{ page_plot_price = page.plot_information.standard_plot_price.price }}
               NOK {{ price | add(page_plot_price) | format_number(0, ',', ' ') }}
             {{ else }}
-              {{ min_plot_price = {settings:standard_plot_prices | pluck:'price' | sort | first} }}
+              {{ min_plot_price = {settings:standard_plot_prices | pluck:'price' | filter_empty | sort | first} }}
+              {{ unless min_plot_price | is_numeric }}
+                {{ min_plot_price = 0 }}
+              {{ /unless }}
               {{ trans:properti.from }}
               NOK {{ price | add(min_plot_price) | format_number(0, ',', ' ') }}
             {{ /if }}

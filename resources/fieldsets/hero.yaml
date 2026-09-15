@@ -48,6 +48,14 @@ fields:
       localizable: false
       instructions_position: below
   -
+    handle: super_title
+    field:
+      type: text
+      display: 'Super Title'
+      localizable: false
+      if:
+        layout: 'equals bottom_panel'
+  -
     handle: heading
     field:
       type: text
