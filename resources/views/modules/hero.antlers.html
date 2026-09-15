@@ -123,16 +123,17 @@
         class="{{if layout == "split_panel"}} lg:col-start-8 lg:col-end-12 xl:col-start-9 xl:col-end-12
                    {{elseif layout == "bottom_panel"}} lg:col-start-1 lg:col-end-13 lg:grid lg:grid-cols-12 container relative z-10 {{/if}} col-start-1 col-end-5 content-center lg:mt-0">
                    
+        {{ if layout == "bottom_panel" }}
+          {{ if super_title }}
+            <div class="pt-8 lg:pt-12 mb-2 lg:col-start-1 lg:col-end-5 lg:row-start-1">{{ super_title }}</div>
+          {{ /if }}
+        {{ /if }}
         {{ if heading }}
         <div class="{{if layout == "split_panel"}} pt-8 lg:pt-12
-                     {{elseif layout == "bottom_panel"}}  pt-8 lg:pt-12 lg:col-start-1 lg:col-end-5
+                     {{elseif layout == "bottom_panel"}} {{ unless super_title }}pt-8 lg:pt-12{{ /unless }} lg:col-start-1 lg:col-end-5 lg:row-start-2
                      {{/if}}">
-
-                     {{if super_title}}
-                     <div class="mb-2">{{super_title}}</div>
-                     {{/if}}
                      <div>
-                       
+
                        <h1
                        class="">
                        {{ heading }}
@@ -142,7 +143,7 @@
         {{ /if }}
         {{ if summary }}
           <div
-            class="bard text-base-large {{if layout == "split_panel"}} pt-8 lg:pt-12 {{elseif layout == "bottom_panel"}} {{ unless buttons }} lg:col-start-9 lg:col-end-13  {{/unless}} {{if heading}} pt-8 lg:pt-12 lg:col-start-6 lg:col-end-10 {{else}} pt-8 lg:pt-12 lg:col-start-1 lg:col-end-5 {{/if}} {{/if}} font-light">
+            class="bard text-base-large {{if layout == "split_panel"}} pt-8 lg:pt-12 {{elseif layout == "bottom_panel"}} lg:row-start-2 {{ unless buttons }} lg:col-start-9 lg:col-end-13  {{/unless}} {{if heading}} {{ unless super_title }}pt-8 lg:pt-12 {{else}} pt-8 lg:pt-0 {{ /unless }} lg:col-start-6 lg:col-end-10 {{else}} pt-8 lg:pt-12 lg:col-start-1 lg:col-end-5 {{/if}} {{/if}} font-light">
             {{ summary }}
           </div>
         {{ /if }}
@@ -156,7 +157,7 @@
             {{ detail = "text-properti-dark-detail group-hover:text-properti-light-detail" }}
           {{ /if }}
           <div
-            class="{{if layout == "split_panel"}} pt-8 lg:pt-12 flex flex-col lg:items-start {{elseif layout == "bottom_panel"}} flex flex-col lg:items-end pt-8 lg:pt-12 lg:col-start-11 lg:col-end-13 {{/if}}">
+            class="{{if layout == "split_panel"}} pt-8 lg:pt-12 flex flex-col lg:items-start {{elseif layout == "bottom_panel"}} flex flex-col lg:items-end {{ unless super_title }}pt-8 lg:pt-12 {{else}} pt-8 lg:pt-0 {{ /unless }} lg:col-start-11 lg:col-end-13 lg:row-start-2 {{/if}}">
             <div
               class="{{if layout == "split_panel"}} flex flex-col gap-2 lg:gap-4 lg:items-start {{elseif layout == "bottom_panel"}} flex flex-col gap-2 lg:gap-4 lg:items-start {{/if}} pb-5">
               {{ buttons }}
