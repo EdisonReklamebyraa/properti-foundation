@@ -5,13 +5,12 @@
   {{ detail = "bg-properti-dark-detail text-properti-dark-detail" }}
 {{ /if }}
 {{ contacts_count = { contacts | count } }}
-<section id="{{ type }}-{{ id }}" data-bg="{{ color_theme }}"
-  class="{{ ['mb-8 lg:mb-16 px-4 lg:px-0 js-timeline' => true , 'rounded pb-8 lg:pb-24 bg-properti-dark-background text-properti-dark-text pt-12 lg:pt-24' => color_theme == 'dark', 'rounded pb-8 lg:pb-24 bg-properti-light-background text-properti-light-text pt-12 lg:pt-24' => color_theme == 'light', 'bg-properti-default-background text-properti-default-text' => color_theme != 'dark' && color_theme != 'light'
+<section id="{{ type }}-{{ id }}" data-bg="{{ color_theme }}" class="{{ ['mb-8 lg:mb-16 px-4 lg:px-0 js-timeline' => true , 'rounded pb-8 lg:pb-24 bg-properti-dark-background text-properti-dark-text pt-12 lg:pt-24' => color_theme == 'dark', 'rounded pb-8 lg:pb-24 bg-properti-light-background text-properti-light-text pt-12 lg:pt-24' => color_theme == 'light', 'bg-properti-default-background text-properti-default-text' => color_theme != 'dark' && color_theme != 'light'
  ] | classes }}">
-  <div class="grid grid-cols-4 lg:grid-cols-12 gap-5 lg:container">
+  <div class="grid grid-cols-4 gap-5 px-4 sm:grid-cols-12 lg:container">
     {{ if contacts_count == 1 }}
       {{ if heading }}
-        <h2 class="col-start-1 col-end-5 lg:col-end-5 text-2xl font-light text-balance">
+        <h2 class="col-start-1 col-end-5 text-2xl font-light text-balance lg:col-end-5">
           {{ heading }}
         </h2>
       {{ /if }}
@@ -20,13 +19,12 @@
       {{ /contacts }}
     {{ elseif contacts_count == 2 }}
       {{ if heading }}
-        <h2 class="text-2xl font-light col-start-1 col-end-5 lg:col-end-6">
+        <h2 class="col-start-1 col-end-5 text-2xl font-light lg:col-end-6">
           {{ heading }}
         </h2>
       {{ /if }}
-      <div
-        class="{{ ['col-start-1 col-end-5' => true , 'lg:col-start-7 lg:col-end-13' => heading, 'lg:col-start-4 lg:col-end-10' => heading == null ] | classes }}">
-        <div class="grid lg:grid-cols-6 gap-5">
+      <div class="{{ ['col-start-1 col-end-5' => true , 'lg:col-start-7 lg:col-end-13' => heading, 'lg:col-start-4 lg:col-end-10' => heading == null ] | classes }}">
+        <div class="grid gap-5 lg:grid-cols-6">
           {{ contacts }}
             <div class="lg:col-span-3">
               {{ partial:contact_person }}
@@ -37,14 +35,13 @@
     {{ /elseif }}
     {{ elseif contacts_count > 2 }}
       {{ if heading }}
-        <div class="col-start-1 col-end-5 lg:col-end-8 mb-7">
+        <div class="col-start-1 col-end-5 mb-7 lg:col-end-8">
           <h2 class="text-2xl font-light">{{ heading }}</h2>
         </div>
       {{ /if }}
-      <div
-        class="{{ ['col-start-1 col-end-5 lg:grid w-full gap-5' => true , 'lg:col-start-4 lg:col-end-13 lg:grid-cols-9' => contacts_count == 3 && heading, 'lg:col-start-3 lg:col-end-11 lg:grid-cols-9' => contacts_count == 3 && !heading, 'lg:col-start-1 lg:col-end-13 lg:grid-cols-12' => contacts_count > 3, ] | classes }}">
+      <div class="{{ ['col-start-1 col-end-5 lg:grid w-full gap-5' => true , 'lg:col-start-4 lg:col-end-13 lg:grid-cols-9' => contacts_count == 3 && heading, 'lg:col-start-3 lg:col-end-11 lg:grid-cols-9' => contacts_count == 3 && !heading, 'lg:col-start-1 lg:col-end-13 lg:grid-cols-12' => contacts_count > 3, ] | classes }}">
         {{ contacts }}
-          <div class="lg:col-span-3 mb-8 lg:mb-0">
+          <div class="mb-8 lg:col-span-3 lg:mb-0">
             {{ partial:contact_person }}
           </div>
         {{ /contacts }}
