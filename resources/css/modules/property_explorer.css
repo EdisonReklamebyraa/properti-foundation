@@ -66,10 +66,22 @@
   background-color: var(--color-properti-dark-detail) !important;
 }
 
+.property_explorer_table .property_item_row:not(.highlight) {
+  background-color: transparent !important;
+}
+
 .property_item_row {
   &.highlight {
     @apply bg-properti-default-detail text-white;
   }
+}
+
+.bg-properti-light-background .property_item_row.highlight {
+  @apply bg-properti-light-detail text-white;
+}
+
+.bg-properti-dark-background .property_item_row.highlight {
+  @apply bg-properti-dark-detail text-white;
 }
 
 .property_items_sold_toggle {
