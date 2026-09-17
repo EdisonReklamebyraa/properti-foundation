@@ -74,7 +74,7 @@
           {{ /if }}
           <div class="absolute inset-0 z-0 rounded-sm" style="background-color: rgb(0 0 0 / {{ darkness_level }}%)">
           </div>
-          <div class="absolute inset-0 z-10 flex items-center px-4 lg:px-0">
+          <div class="{{ if asset || embedded_video }}absolute inset-0{{ else }}relative pt-16 pb-12 lg:pt-24 lg:pb-16{{ /if }} z-10 flex items-center px-4 lg:px-0">
             <div class="{{ if asset || embedded_video }}text-properti-white{{ elseif color_theme == 'light' }}text-properti-light-text{{ elseif color_theme == 'dark' }}text-properti-dark-text{{ else }}text-properti-default-text{{ /if }} grid grid-cols-4 lg:container lg:grid-cols-12">
               <h1
                 class="col-start-1 col-end-5 text-center font-bold lg:col-start-4 lg:col-end-10 xl:col-start-5 xl:col-end-9">
