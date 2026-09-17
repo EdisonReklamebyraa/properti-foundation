@@ -789,6 +789,7 @@
         <div class="grid grid-cols-4 lg:grid-cols-12">
           {{ item_slug = slug }}
           {{ property_explorer }}
+          {{ heading = heading ?? explorer:explorer_heading }}
           {{ if heading }}
           <h2 class=" font-bold pb-6 col-start-1 col-end-5 lg:col-end-6">{{ heading }}</h2>
           <hr class="col-start-1 lg:col-end-13 col-end-5 mb-10" >
