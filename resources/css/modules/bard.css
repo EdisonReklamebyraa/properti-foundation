@@ -113,6 +113,17 @@
     margin-top: 3.125rem;
   }
 
+  & a.button-partial + .fact-box,
+  & .button-popup + .fact-box,
+  & .button-popup + dialog + .fact-box {
+    margin-top: 3.125rem;
+  }
+
+  & .fact-box + a.button-partial,
+  & .fact-box + .button-popup {
+    margin-top: 3.125rem;
+  }
+
   & a:not(.button-partial) {
     text-decoration: underline;
     text-underline-offset: 4px;
@@ -134,11 +145,42 @@
     display: block;
     margin-top: 1.5rem;
   }
+
+  p + .button-popup {
+    display: block;
+    margin-top: 1.5rem;
+  }
+  .button-popup + p,
+  .button-popup + dialog + p {
+    display: block;
+    margin-top: 1.5rem;
+  }
+
+  .button-popup + a.button-partial,
+  .button-popup + dialog + a.button-partial {
+    display: block;
+    margin-top: 1.5rem;
+  }
+
+  a.button-partial + .button-popup {
+    display: block;
+    margin-top: 1.5rem;
+  }
+
   h3 + a.button-partial {
     display: block;
     margin-top: 1.5rem;
   }
   a.button-partial + h3 {
+    display: block;
+    margin-top: 1.5rem;
+  }
+  h3 + .button-popup {
+    display: block;
+    margin-top: 1.5rem;
+  }
+  .button-popup + h3,
+  .button-popup + dialog + h3 {
     display: block;
     margin-top: 1.5rem;
   }
