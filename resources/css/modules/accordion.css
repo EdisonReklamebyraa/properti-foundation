@@ -73,7 +73,8 @@ details.is-open .accordion-icon {
   overflow: hidden;
 }
 
-details.fact-box[open] .fact-box-content {
+details.fact-box[open] .fact-box-content,
+.fact-box:not(details) .fact-box-content {
   display: block;
   overflow: visible;
 }
