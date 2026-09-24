@@ -2,6 +2,17 @@
                    (color_theme == 'dark') => 'dark',
                    (color_theme == 'light') => 'light',
                    () => 'default') }}
+{{ item_type = item_type }}
+{{ show_sold = show_sold }}
+{{ explorer_item_ids_csv = "" }}
+{{ explorer }}
+  {{ estate_explorer_editor }}
+    {{ entries }}
+      {{ explorer_item_ids_csv = explorer_item_ids_csv + value + "," }}
+    {{ /entries }}
+  {{ /estate_explorer_editor }}
+{{ /explorer }}
+{{ explorer_item_ids = explorer_item_ids_csv | explode(',') | filter_empty }}
 <section id="{{ type }}-{{ id }}" data-bg="{{ color_theme }}"
   class="js-timeline bg-properti-{{ color_scheme }}-background text-properti-{{ color_scheme }}-text {{ if color_theme != 'default' }} rounded px-4 lg:px-8 {{ if not first }}pt-8 lg:pt-24{{ /if }} pb-8 lg:pb-24 {{ /if }} mb-8 lg:mb-16">
   <div class="lg:container  lg:px-0 ">
@@ -76,6 +87,40 @@
                 {{ /items }}
               </div>
             </div>
+          {{ elseif explorer_item_ids }}
+            <div class="swiper itemSwiper w-full">
+              <div class="swiper-wrapper">
+                {{ if item_type }}
+                  {{ if show_sold }}
+                    {{ collection:property_items :id:in="explorer_item_ids" :type:is="item_type" status="published" }}
+                      <div class="swiper-slide">
+                        {{ partial:partials/item_teaser_card tall_image="true" }}
+                      </div>
+                    {{ /collection:property_items }}
+                  {{ else }}
+                    {{ collection:property_items :id:in="explorer_item_ids" :type:is="item_type" sold:isnt="true" status="published" }}
+                      <div class="swiper-slide">
+                        {{ partial:partials/item_teaser_card tall_image="true" }}
+                      </div>
+                    {{ /collection:property_items }}
+                  {{ /if }}
+                {{ else }}
+                  {{ if show_sold }}
+                    {{ collection:property_items :id:in="explorer_item_ids" status="published" }}
+                      <div class="swiper-slide">
+                        {{ partial:partials/item_teaser_card tall_image="true" }}
+                      </div>
+                    {{ /collection:property_items }}
+                  {{ else }}
+                    {{ collection:property_items :id:in="explorer_item_ids" sold:isnt="true" status="published" }}
+                      <div class="swiper-slide">
+                        {{ partial:partials/item_teaser_card tall_image="true" }}
+                      </div>
+                    {{ /collection:property_items }}
+                  {{ /if }}
+                {{ /if }}
+              </div>
+            </div>
           {{ else }}
             <div class="swiper itemSwiper w-full">
               <div class="swiper-wrapper">
@@ -121,6 +166,38 @@
                   </div>
                 {{ /if }}
               {{ /items }}
+            </div>
+          {{ elseif explorer_item_ids }}
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+              {{ if item_type }}
+                {{ if show_sold }}
+                  {{ collection:property_items :id:in="explorer_item_ids" :type:is="item_type" status="published" }}
+                    <div class="col-span-1">
+                      {{ partial:partials/item_teaser_card tall_image="false" }}
+                    </div>
+                  {{ /collection:property_items }}
+                {{ else }}
+                  {{ collection:property_items :id:in="explorer_item_ids" :type:is="item_type" sold:isnt="true" status="published" }}
+                    <div class="col-span-1">
+                      {{ partial:partials/item_teaser_card tall_image="false" }}
+                    </div>
+                  {{ /collection:property_items }}
+                {{ /if }}
+              {{ else }}
+                {{ if show_sold }}
+                  {{ collection:property_items :id:in="explorer_item_ids" status="published" }}
+                    <div class="col-span-1">
+                      {{ partial:partials/item_teaser_card tall_image="false" }}
+                    </div>
+                  {{ /collection:property_items }}
+                {{ else }}
+                  {{ collection:property_items :id:in="explorer_item_ids" sold:isnt="true" status="published" }}
+                    <div class="col-span-1">
+                      {{ partial:partials/item_teaser_card tall_image="false" }}
+                    </div>
+                  {{ /collection:property_items }}
+                {{ /if }}
+              {{ /if }}
             </div>
           {{ else }}
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">

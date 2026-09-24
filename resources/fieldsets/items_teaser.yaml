@@ -76,6 +76,16 @@ fields:
       width: 33
       clearable: true
   -
+    handle: explorer
+    field:
+      max_items: 1
+      collections:
+        - property_explorers
+      type: entries
+      display: Explorer
+      localizable: false
+      width: 33
+  -
     handle: show_sold
     field:
       type: toggle
