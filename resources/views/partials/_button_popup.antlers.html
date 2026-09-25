@@ -29,7 +29,7 @@
         </button>
       </div>
 
-      {{ form:form }}
+      {{ form :handle="form" }}
         <input type="hidden" name="_redirect" value="{{ current_url }}">
         <input type="hidden" name="_error_redirect" value="{{ current_url }}">
 
@@ -62,7 +62,7 @@
     <div data-dialog-submit class="flex w-full justify-end">
       {{ partial:button :label="'Send'" type="submit" }}
     </div>
-    {{ /form:form }}
+    {{ /form }}
     </div>
   </dialog>
 {{ /if }}
