@@ -45,7 +45,7 @@ return [
   "terraced_house" => "Terraced House",
   "leisure_property" => "Cabin",
   "semi_detached_house" => "Semi-Detached House",
-  "cabin_and_plot" => "Move-in ready cabin",
+  "cabin_and_plot" => "Cabin and plot",
   "participants" => "Participants",
 
   "name" => "Name",
@@ -95,6 +95,7 @@ return [
   "terrace_and_balcony" => "Terrace & Balcony",
   "bathrooms" => "Bathrooms",
   "broadband" => "Broadband",
+  "move_in_ready" => "Move-in ready",
   "road" => "Road",
   "road_public" => "Public",
   "road_private" => "Private",

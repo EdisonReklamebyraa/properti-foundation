@@ -93,6 +93,16 @@ fields:
       localizable: false
       width: 33
   -
+    handle: move_in_ready_only
+    field:
+      type: toggle
+      display: 'Show Move-in Ready items'
+      instructions: 'Only show cabins and plots marked as move-in ready'
+      localizable: false
+      width: 33
+      if:
+        item_type: 'equals cabin_and_plot'
+  -
     handle: items
     field:
       collections:

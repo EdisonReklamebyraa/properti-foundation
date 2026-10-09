@@ -45,7 +45,7 @@ return [
     "terraced_house" => "Rekkehus",
     "leisure_property" => "Hytte",
     "semi_detached_house" => "Tomannsbolig",
-    "cabin_and_plot" => "Innflytningsklar hytte",
+    "cabin_and_plot" => "Hytte og tomt",
 
     "name" => "Navn",
     "phone" => "Telefonnummer",
@@ -95,6 +95,7 @@ return [
     "terrace_and_balcony" => "Terrasse og balkong",
     "bathrooms" => "Bad",
     "broadband" => "Bredbånd",
+    "move_in_ready" => "Innflyttingsklar",
     "road" => "Vei",
     "road_public" => "Offentlig",
     "road_private" => "Privat",
