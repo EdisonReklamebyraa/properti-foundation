@@ -45,7 +45,7 @@ return [
   "terraced_house" => "Reihenhaus",
   "leisure_property" => "Ferienhaus",
   "semi_detached_house" => "Doppelhaus",
-  "cabin_and_plot" => "Einzugsfertiges Ferienhaus",
+  "cabin_and_plot" => "Ferienhaus mit Grundstück",
   "participants" => "Teilnehmer",
 
   "name" => "Name",
@@ -95,6 +95,7 @@ return [
   "terrace_and_balcony" => "Terrasse & Balkon",
   "bathrooms" => "Badezimmer",
   "broadband" => "Breitband",
+  "move_in_ready" => "Einzugsbereit",
   "road" => "Straße",
   "road_public" => "Öffentlich",
   "road_private" => "Privat",
