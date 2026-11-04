@@ -116,6 +116,11 @@ fields:
               fields:
                 -
                   import: items_teaser
+            article_list:
+              display: 'Article List'
+              fields:
+                -
+                  import: article_list
             split_content_center_image:
               display: 'Split Content Center Image'
               fields:
