@@ -1,0 +1,57 @@
+title: 'Article List'
+fields:
+  -
+    import: color_theme
+  -
+    handle: heading
+    field:
+      type: text
+      display: Heading
+      localizable: true
+  -
+    handle: source
+    field:
+      type: button_group
+      display: 'Select Articles By'
+      default: category
+      options:
+        -
+          key: category
+          value: Category
+        -
+          key: manual
+          value: Manual
+      localizable: false
+  -
+    handle: categories
+    field:
+      taxonomies:
+        - blogg_kategori
+      type: terms
+      display: 'Blogg Kategori'
+      instructions: 'If none are selected, all articles will be shown'
+      create: false
+      localizable: false
+      width: 66
+      if:
+        source: 'equals category'
+  -
+    handle: limit
+    field:
+      type: integer
+      display: Limit
+      instructions: 'Leave empty to show all'
+      localizable: false
+      width: 33
+      if:
+        source: 'equals category'
+  -
+    handle: articles
+    field:
+      collections:
+        - articles
+      type: entries
+      display: Articles
+      localizable: true
+      if:
+        source: 'equals manual'

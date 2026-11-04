@@ -1,0 +1,40 @@
+{{ color_scheme = switch(
+                   (color_theme == 'dark') => 'dark',
+                   (color_theme == 'light') => 'light',
+                   () => 'default') }}
+{{ category_slugs = categories | pluck('slug') | join('|') }}
+<section id="{{ type }}-{{ id }}" data-bg="{{ color_theme }}" class="js-timeline bg-properti-{{ color_scheme }}-background text-properti-{{ color_scheme }}-text {{ if color_theme != 'default' }} rounded {{ if not first }}pt-8 lg:pt-24{{ /if }} pb-8 lg:pb-24 {{ /if }} mb-8 px-4 lg:mb-16 lg:px-0">
+  <div class="px-4 lg:container lg:px-0">
+    <div class="grid grid-cols-4 gap-x-5 lg:grid-cols-12">
+      {{ if heading }}
+        <div class="col-start-1 col-end-5 mb-8 lg:col-end-13">
+          <h2 class="">{{ heading }}</h2>
+        </div>
+        <hr class="{{if color_theme == "dark"}} bg-properti-white {{else}} bg-properti-black {{/if}} col-start-1 col-end-5 mb-8 lg:col-end-13 lg:mb-12" />
+      {{ /if }}
+      <div class="col-start-1 col-end-5 lg:col-end-13">
+        <div class="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {{ if source == 'manual' }}
+            {{ articles }}
+              <div class="col-span-1">
+                {{ partial:partials/teaser tall_image="false" }}
+              </div>
+            {{ /articles }}
+          {{ elseif category_slugs }}
+            {{ collection:articles :taxonomy:blogg_kategori:any="category_slugs" :id:not="page:id" :limit="limit" sort="date:desc" }}
+              <div class="col-span-1">
+                {{ partial:partials/teaser tall_image="false" }}
+              </div>
+            {{ /collection:articles }}
+          {{ else }}
+            {{ collection:articles :id:not="page:id" :limit="limit" sort="date:desc" }}
+              <div class="col-span-1">
+                {{ partial:partials/teaser tall_image="false" }}
+              </div>
+            {{ /collection:articles }}
+          {{ /if }}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
