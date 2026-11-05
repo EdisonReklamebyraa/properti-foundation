@@ -1,15 +1,16 @@
 <main id="main-content" class=" pt-6 lg:pt-12">
   {{ detail_background = "bg-properti-default-detail " }}
   {{ detail_color = "text-properti-default-detail " }}
+  {{ category_slugs = article_categories | pluck('slug') | join('|') }}
   <section id="{{ type }}-{{ id }}"
     class=" mb-12 lg:mb-24 px-4 lg:px-0 rounded-sm bg-properti-dark-background py-24 text-properti-white">
     <div class="lg:container px-4 ">
-      {{ collection:articles currently_featured:is="true" limit="1" sort="date:desc" }}
+      {{ collection:articles :taxonomy:blogg_kategori:any="category_slugs" currently_featured:is="true" limit="1" sort="date:desc" }}
         {{ if total_results == 1 }}
           {{ featured_slug = slug }}
           {{ partial:featured_article :heading="title" :summary="summary" :detail_background="detail_background" :detail_color="detail_color" }}
         {{ else }}
-          {{ collection:articles limit="1" sort="date:desc" }}
+          {{ collection:articles :taxonomy:blogg_kategori:any="category_slugs" limit="1" sort="date:desc" }}
             {{ featured_slug = slug }}
             {{ partial:featured_article :heading="title" :summary="summary" :detail_background="detail_background" :detail_color="detail_color" }}
           {{ /collection:articles }}
@@ -19,10 +20,8 @@
   </section>
 
   <div class="container px-4 grid grid-cols-2 lg:grid-cols-3 gap-x-5 gap-y-12 mb-24">
-    {{ collection:articles sort="date:desc" }}
-      {{ if slug != featured_slug }}
-        {{ partial:partials/teaser showall="true" }}
-      {{ /if }}
+    {{ collection:articles :taxonomy:blogg_kategori:any="category_slugs" :slug:not="featured_slug" :limit="article_limit" sort="date:desc" }}
+      {{ partial:partials/teaser showall="true" }}
     {{ /collection:articles }}
   </div>
 </main>
