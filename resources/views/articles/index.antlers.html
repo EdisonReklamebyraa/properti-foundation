@@ -11,8 +11,10 @@
           {{ partial:featured_article :heading="title" :summary="summary" :detail_background="detail_background" :detail_color="detail_color" }}
         {{ else }}
           {{ collection:articles :taxonomy:blogg_kategori:any="category_slugs" limit="1" sort="date:desc" }}
-            {{ featured_slug = slug }}
-            {{ partial:featured_article :heading="title" :summary="summary" :detail_background="detail_background" :detail_color="detail_color" }}
+            {{ unless no_results }}
+              {{ featured_slug = slug }}
+              {{ partial:featured_article :heading="title" :summary="summary" :detail_background="detail_background" :detail_color="detail_color" }}
+            {{ /unless }}
           {{ /collection:articles }}
         {{ /if }}
       {{ /collection:articles }}
@@ -21,7 +23,9 @@
 
   <div class="container px-4 grid grid-cols-2 lg:grid-cols-3 gap-x-5 gap-y-12 mb-24">
     {{ collection:articles :taxonomy:blogg_kategori:any="category_slugs" :slug:not="featured_slug" :limit="article_limit" sort="date:desc" }}
-      {{ partial:partials/teaser showall="true" }}
+      {{ unless no_results }}
+        {{ partial:partials/teaser showall="true" }}
+      {{ /unless }}
     {{ /collection:articles }}
   </div>
 </main>
