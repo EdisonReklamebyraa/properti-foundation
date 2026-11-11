@@ -117,7 +117,7 @@ fields:
                 -
                   import: items_teaser
             article_list:
-              display: 'Article List'
+              display: 'Article List (legacy)'
               fields:
                 -
                   import: article_list
@@ -131,3 +131,8 @@ fields:
               fields:
                 -
                   import: property_explorer
+            model_viewer:
+              display: '3D Model'
+              fields:
+                -
+                  import: model_viewer

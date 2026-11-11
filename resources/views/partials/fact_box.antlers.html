@@ -10,7 +10,7 @@
         <div class="bard fact-box-content">
           {{ fact_content }}
             {{ if type == "image" }}
-              <img class="w-full rounded-sm" src="{{ glide:image height="576" width="1025" fit="crop_focal" }}" alt="">
+              <img class="my-6 w-full rounded-sm first:mt-0 last:mb-0" src="{{ glide:image height="576" width="1025" fit="crop_focal" }}" alt="">
             {{ else }}
               {{ text }}
             {{ /if }}
@@ -30,7 +30,7 @@
     <div class="bard fact-box-content">
       {{ fact_content }}
         {{ if type == "image" }}
-          <img class="w-full rounded-sm" src="{{ glide:image height="576" width="1025" fit="crop_focal" }}" alt="">
+          <img class="my-6 w-full rounded-sm first:mt-0 last:mb-0" src="{{ glide:image height="576" width="1025" fit="crop_focal" }}" alt="">
         {{ else }}
           {{ text }}
         {{ /if }}

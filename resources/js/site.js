@@ -19,6 +19,7 @@ import Nav from "./modules/Nav";
 import ImageSlider from "./modules/ImageSlider";
 import ImageParralax from "./modules/ImageParralax";
 import DialogHandler from "./modules/DialogHandler";
+import ModelViewer from "./modules/ModelViewer";
 
 window.addEventListener("DOMContentLoaded", () => {
   new DialogHandler();
@@ -42,4 +43,5 @@ window.addEventListener("DOMContentLoaded", () => {
   new Nav();
   new ImageSlider();
   new ImageParralax();
+  new ModelViewer();
 });
