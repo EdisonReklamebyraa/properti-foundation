@@ -1,9 +1,9 @@
-<main id="main-content" class="pt-6 lg:pt-12">
+<main id="main-content" class="">
   {{ color_scheme = switch(
                    (color_theme == 'dark') => 'dark',
                    (color_theme == 'light') => 'light',
                    () => 'default') }}
-  <section id="{{ type }}-{{ id }}" data-bg="{{ color_theme }}" class="bg-properti-{{ color_scheme }}-background text-properti-{{ color_scheme }}-text {{ if color_theme != 'default' }} rounded py-8 lg:py-24 {{ /if }} mb-8 px-4 lg:mb-16 lg:px-0">
+  <section id="{{ type }}-{{ id }}" data-bg="{{ color_theme }}" class="bg-properti-{{ color_scheme }}-background text-properti-{{ color_scheme }}-text {{ if color_theme != 'default' }} rounded py-8 lg:py-16 {{ /if }} mb-8 px-4 lg:mb-16 lg:px-0">
     <div class="pt-13 lg:container">
       <div class="{{ if border_top }} border-t border-properti-black pt-8 {{ /if }} mb-16 grid grid-cols-4 lg:grid-cols-12 lg:px-0">
         <h1 class="col-start-1 col-end-5 mb-8 lg:col-end-8 lg:text-[34px] lg:leading-[120%] lg:font-medium">{{ title }}</h1>
