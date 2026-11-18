@@ -114,4 +114,5 @@ return [
 
   "show_more" => "Show more",
   "show_less" => "Show less",
+  "explore" => "Explore",
 ];

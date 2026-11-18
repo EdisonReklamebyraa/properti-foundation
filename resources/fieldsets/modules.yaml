@@ -136,3 +136,8 @@ fields:
               fields:
                 -
                   import: model_viewer
+            entrances:
+              display: Entrances
+              fields:
+                -
+                  import: entrances
