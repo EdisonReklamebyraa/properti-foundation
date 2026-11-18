@@ -13,7 +13,7 @@
         {{ /if }}
           <picture class="contents">
             <source media="(max-width: 1023px)" srcset="{{ glide:background_image width="393" height="373" fit="crop_focal" }}, {{ glide:background_image width="786" height="746" fit="crop_focal" }} 2x" />
-            <img class="-mx-4 aspect-[393/373] w-[calc(100%+2rem)] max-w-none object-cover lg:mx-0 lg:aspect-auto lg:w-full lg:rounded-[6px] lg:max-h-[calc(100svh-var(--header-h,0px))]" src="{{ background_image }}" alt="" />
+            <img class="-mx-4 aspect-[393/373] w-[calc(100%+2rem)] max-w-none object-cover lg:mx-0 lg:aspect-[1511/800] lg:w-full lg:rounded-[6px] lg:max-h-[calc(100svh-var(--header-h,0px))]" src="{{ glide:background_image width="1511" height="800" fit="crop_focal" }}" width="1511" height="800" alt="" />
           </picture>
           {{ if heading || summary }}
             {{# Mobile: heading above the image. Desktop: heading + summary boxes on top of the image. #}}
