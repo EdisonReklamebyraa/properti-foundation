@@ -20,6 +20,7 @@ import ImageSlider from "./modules/ImageSlider";
 import ImageParralax from "./modules/ImageParralax";
 import DialogHandler from "./modules/DialogHandler";
 import ModelViewer from "./modules/ModelViewer";
+import EntranceScroll from "./modules/EntranceScroll";
 
 window.addEventListener("DOMContentLoaded", () => {
   new DialogHandler();
@@ -44,4 +45,5 @@ window.addEventListener("DOMContentLoaded", () => {
   new ImageSlider();
   new ImageParralax();
   new ModelViewer();
+  new EntranceScroll();
 });

@@ -1,51 +1,59 @@
-<section id="{{ type }}-{{ id }}" class="mb-8 px-4 lg:mb-16 lg:px-0">
+<section id="{{ type }}-{{ id }}" class="mb-8 px-4 lg:mb-16 lg:px-0" data-entrances>
   <div class="grid grid-cols-4 gap-x-5 lg:grid-cols-12">
-    <div class="col-start-1 col-end-5 container text-center lg:col-start-3 lg:col-end-11 mb-24 lg:mb-50">
-      <h2 class="mb-6 text-[56px]! font-semibold">{{ heading }}</h2>
-      <div class="text-balance">{{ summary }}</div>
-    </div>
     <div class="col-start-1 col-end-5 lg:col-end-13 lg:-mx-4">
+      {{# Intro: fills the viewport and stays pinned until the first item slides over it. Heading + summary fade in once it covers the screen (EntranceScroll.js) #}}
+      <div data-entrances-intro class="sticky top-(--header-h) flex h-[calc(100svh-var(--header-h,0px))] flex-col items-center justify-center text-center opacity-0 transition-opacity duration-[2000ms] ease-out data-visible:opacity-100 motion-reduce:opacity-100">
+        <div class="lg:w-2/3">
+          <h2 class="mb-6 text-[56px]! font-semibold">{{ heading }}</h2>
+          <div class="text-balance">{{ summary }}</div>
+        </div>
+      </div>
       {{ entrance_items }}
         {{ if link }}
-          <a href="{{ link }}" class="sticky top-[calc(var(--header-h,0px)-116px)] -mx-4 flex flex-col bg-white px-4 pt-[116px] lg:top-(--header-h) lg:mx-0 lg:block lg:bg-transparent lg:px-0 lg:pt-0">
+          <a href="{{ link }}" data-entrance-item class="sticky top-[calc(var(--header-h,0px)-116px)] -mx-4 flex flex-col bg-white px-4 pt-[116px] lg:top-(--header-h) lg:mx-0 lg:block lg:h-[calc(100svh-var(--header-h,0px))] lg:px-0 lg:pt-0">
         {{ else }}
-          <div class="sticky top-[calc(var(--header-h,0px)-116px)] -mx-4 flex flex-col bg-white px-4 pt-[116px] lg:top-(--header-h) lg:mx-0 lg:block lg:bg-transparent lg:px-0 lg:pt-0">
+          <div data-entrance-item class="sticky top-[calc(var(--header-h,0px)-116px)] -mx-4 flex flex-col bg-white px-4 pt-[116px] lg:top-(--header-h) lg:mx-0 lg:block lg:h-[calc(100svh-var(--header-h,0px))] lg:px-0 lg:pt-0">
         {{ /if }}
-          <picture class="contents">
-            <source media="(max-width: 1023px)" srcset="{{ glide:background_image width="393" height="373" fit="crop_focal" }}, {{ glide:background_image width="786" height="746" fit="crop_focal" }} 2x" />
-            <img class="-mx-4 aspect-[393/373] w-[calc(100%+2rem)] max-w-none object-cover lg:mx-0 lg:aspect-[1511/800] lg:w-full lg:rounded-[6px] lg:max-h-[calc(100svh-var(--header-h,0px))]" src="{{ glide:background_image width="1511" height="800" fit="crop_focal" }}" width="1511" height="800" alt="" />
-          </picture>
-          {{ if heading || summary }}
-            {{# Mobile: heading above the image. Desktop: heading + summary boxes on top of the image. #}}
-            <div class="order-first mx-3 border-t py-5 lg:absolute lg:bottom-[55px] lg:left-[55px] lg:mx-0 lg:flex lg:max-w-[800px] lg:flex-col lg:items-start lg:gap-2 lg:border-0 lg:py-0 lg:text-white">
-              {{ if heading }}
-                <h3 class="max-lg:max-w-[75%] max-lg:font-bold! lg:rounded-[6px] lg:bg-[rgba(71,89,140,0.5)] lg:px-5 lg:py-3 lg:backdrop-blur-[7.5px]">{{ heading }}</h3>
-              {{ /if }}
-              {{ if summary }}
-                <div class="hidden rounded-[6px] bg-[rgba(71,89,140,0.5)] px-5 py-4 backdrop-blur-[7.5px] lg:block">{{ summary | nl2br }}</div>
-              {{ /if }}
-            </div>
-          {{ /if }}
-          {{ if link }}
-            {{# Mobile: button under the image #}}
-            <span class="mt-5 inline-flex items-center gap-2 self-center rounded-full border px-4 py-2 lg:hidden">
-              {{ trans:properti.explore }}
-              <svg class="size-4 text-[#BFD1DE]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M4 12h16M13 5l7 7-7 7" />
-              </svg>
-            </span>
-            {{# Desktop: arrow in the bottom right corner of the image #}}
-            <div class="absolute right-[55px] bottom-[55px] hidden size-16 items-center justify-center rounded-full border border-white bg-[rgba(59,89,143,0.55)] text-white backdrop-blur-[7.5px] lg:flex">
-              <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M4 12h16M13 5l7 7-7 7" />
-              </svg>
-            </div>
-          {{ /if }}
+          {{# Desktop: the media box is what expands from container width to full width on the first item #}}
+          <div data-entrance-media class="contents lg:relative lg:mx-auto lg:block lg:h-full lg:w-full lg:overflow-hidden {{ if first }}lg:rounded-[6px]{{ /if }}">
+            <picture class="contents">
+              <source media="(max-width: 1023px)" srcset="{{ glide:background_image width="393" height="373" fit="crop_focal" }}, {{ glide:background_image width="786" height="746" fit="crop_focal" }} 2x" />
+              <img class="-mx-4 aspect-[393/373] w-[calc(100%+2rem)] max-w-none object-cover lg:mx-0 lg:aspect-auto lg:h-full lg:w-full" src="{{ glide:background_image width="1511" height="800" fit="crop_focal" }}" width="1511" height="800" alt="" />
+            </picture>
+            {{ if heading || summary }}
+              {{# Mobile: heading above the image. Desktop: heading + summary boxes on top of the image, fading in from below. #}}
+              <div data-entrance-text class="order-first mx-3 border-t py-5 lg:absolute lg:bottom-[55px] lg:left-[55px] lg:mx-0 lg:flex lg:max-w-[800px] lg:flex-col lg:items-start lg:gap-2 lg:border-0 lg:py-0 lg:text-white lg:opacity-0">
+                {{ if heading }}
+                  <h3 class="max-lg:max-w-[75%] max-lg:font-bold! lg:rounded-[6px] lg:bg-[rgba(71,89,140,0.5)] lg:px-5 lg:py-3 lg:backdrop-blur-[7.5px]">{{ heading }}</h3>
+                {{ /if }}
+                {{ if summary }}
+                  <div class="hidden rounded-[6px] bg-[rgba(71,89,140,0.5)] px-5 py-4 backdrop-blur-[7.5px] lg:block">{{ summary | nl2br }}</div>
+                {{ /if }}
+              </div>
+            {{ /if }}
+            {{ if link }}
+              {{# Mobile: button under the image #}}
+              <span class="mt-5 inline-flex items-center gap-2 self-center rounded-full border px-4 py-2 lg:hidden">
+                {{ trans:properti.explore }}
+                <svg class="size-4 text-[#BFD1DE]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M4 12h16M13 5l7 7-7 7" />
+                </svg>
+              </span>
+              {{# Desktop: arrow in the bottom right corner of the image #}}
+              <div class="absolute right-[55px] bottom-[55px] hidden size-16 items-center justify-center rounded-full border border-white bg-[rgba(59,89,143,0.55)] text-white backdrop-blur-[7.5px] lg:flex">
+                <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M4 12h16M13 5l7 7-7 7" />
+                </svg>
+              </div>
+            {{ /if }}
+          </div>
         {{ if link }}
           </a>
         {{ else }}
           </div>
         {{ /if }}
+        {{# Desktop: scroll distance while the item is pinned (first: expand + text reveal, others: text reveal) #}}
+        <div data-entrance-spacer aria-hidden="true" class="hidden lg:block {{ if first }}lg:h-[170svh]{{ else }}lg:h-[80svh]{{ /if }}"></div>
       {{ /entrance_items }}
     </div>
   </div>
