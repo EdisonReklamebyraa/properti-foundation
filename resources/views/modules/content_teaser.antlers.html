@@ -66,7 +66,7 @@
               {{ /collection:articles }}
             {{ /if }}
           {{ elseif articles }}
-            {{ articles sort="title:asc" }}
+            {{ articles sort="date:desc|title:asc" }}
               {{ if collection:handle != "property_items" || show_sold || !sold }}
                 <div class="{{ item_class }}">
                   {{ if collection:handle == "property_items" }}
@@ -78,7 +78,7 @@
               {{ /if }}
             {{ /articles }}
           {{ else }}
-            {{ collection:articles sort="title:asc" }}
+            {{ collection:articles sort="date:desc|title:asc" }}
               <div class="{{ item_class }}">
                 {{ partial:partials/teaser :tall_image="teaser_tall" }}
               </div>
