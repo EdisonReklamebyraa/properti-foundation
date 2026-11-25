@@ -66,7 +66,8 @@
               {{ /collection:articles }}
             {{ /if }}
           {{ elseif articles }}
-            {{ articles sort="date:desc|title:asc" }}
+            {{# Manual selection keeps the order set in the control panel #}}
+            {{ articles }}
               {{ if collection:handle != "property_items" || show_sold || !sold }}
                 <div class="{{ item_class }}">
                   {{ if collection:handle == "property_items" }}
