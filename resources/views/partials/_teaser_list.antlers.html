@@ -11,12 +11,12 @@
       </a>
     </h3>
     {{ if seo_description || teaser_summary }}
-      <div class="line-clamp-3">{{ seo_description ?? teaser_summary }}</div>
+      <div class="mb-4 line-clamp-3">{{ seo_description ?? teaser_summary }}</div>
     {{ /if }}
     {{# Same hover as the button partial on default background: light background slides up, arrow goes from default-detail to light-detail #}}
-    <span class="relative mt-6 hidden size-12 lg:inline-flex items-center justify-center overflow-hidden rounded-full border border-properti-black" aria-hidden="true">
-      <span class="absolute inset-0 z-0 translate-y-full bg-properti-light-background transition-transform duration-300 group-hover:translate-y-0 motion-reduce:transition-none"></span>
-      <svg class="relative z-10 size-5 text-properti-default-detail transition-colors duration-300 group-hover:text-properti-light-detail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <span class="border-properti-black relative mt-6 hidden size-12 items-center justify-center overflow-hidden rounded-full border lg:inline-flex" aria-hidden="true">
+      <span class="bg-properti-light-background absolute inset-0 z-0 translate-y-full transition-transform duration-300 group-hover:translate-y-0 motion-reduce:transition-none"></span>
+      <svg class="text-properti-default-detail group-hover:text-properti-light-detail relative z-10 size-5 transition-colors duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
         <path d="M4 12h16M13 5l7 7-7 7" />
       </svg>
     </span>
@@ -24,11 +24,9 @@
   {{ if seo_image || (is_article && main_image) }}
     <div class="col-start-1 col-end-5 overflow-hidden rounded-sm lg:col-start-1 lg:col-end-7 lg:row-start-1">
       {{ if seo_image }}
-        <img class="w-full transition-transform duration-500 ease-out group-hover:scale-105 motion-reduce:transition-none" src="{{ glide:seo_image width='840' height='525' fit='crop_focal' }}"
-          width="840" height="525" alt="{{ seo_image.alt }}" loading="lazy" />
+        <img class="w-full transition-transform duration-500 ease-out group-hover:scale-105 motion-reduce:transition-none" src="{{ glide:seo_image width='840' height='525' fit='crop_focal' }}" width="840" height="525" alt="{{ seo_image.alt }}" loading="lazy" />
       {{ else }}
-        <img class="w-full transition-transform duration-500 ease-out group-hover:scale-105 motion-reduce:transition-none" src="{{ glide:main_image width='840' height='525' fit='crop_focal' }}"
-          width="840" height="525" alt="{{ main_image.alt }}" loading="lazy" />
+        <img class="w-full transition-transform duration-500 ease-out group-hover:scale-105 motion-reduce:transition-none" src="{{ glide:main_image width='840' height='525' fit='crop_focal' }}" width="840" height="525" alt="{{ main_image.alt }}" loading="lazy" />
       {{ /if }}
     </div>
   {{ /if }}
