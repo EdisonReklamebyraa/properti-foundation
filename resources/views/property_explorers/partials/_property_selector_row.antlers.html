@@ -1,5 +1,5 @@
 {{ if table_display_mode == 'leisure_property' }}
-  <td class="p-2 whitespace-nowrap">{{ title }}</td>
+  <td class="p-2 whitespace-nowrap">{{ item_title ?? title }}</td>
   {{ if sold }}
     <td class="p-2 whitespace-nowrap font-medium uppercase">{{ trans:properti.sold }}</td>
   {{ elseif reserved }}
@@ -27,7 +27,7 @@
   <td class="p-2">{{ leisure_property.rooms }}</td>
   <td class="p-2">{{ leisure_property.bathrooms }}</td>
 {{ else }}
-  <td class="p-2 whitespace-nowrap">{{ title }}</td>
+  <td class="p-2 whitespace-nowrap">{{ item_title ?? title }}</td>
   {{ if sold }}
     <td class="p-2 whitespace-nowrap font-medium uppercase">{{ trans:properti.sold }}</td>
   {{ elseif reserved }}

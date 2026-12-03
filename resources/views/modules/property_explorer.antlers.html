@@ -41,9 +41,13 @@
                     </tr>
                   </thead>
                   {{ entries }}
-                    {{ collection:property_items :id:is="value" locale="default" status="published" }}
-                      {{ if published }}
+                    {{# Localized entries may be picked on translated explorers; the query below uses the default locale #}}
+                    {{ item_id = value | origin_id }}
+                    {{ collection:property_items :id:is="item_id" locale="default" status="published" }}
+                      {{# Skip entries that are not found, otherwise the explorer's own fields would show #}}
+                      {{ if !no_results && published }}
                         {{ item_slug = slug }}
+                        {{ item_title = title }}
                         {{ item_url = url }}
                         {{ item_is_localized = false }}
                         {{ default_item_id = id }}
@@ -51,6 +55,7 @@
                           {{ collection:property_items :locale="site" }}
                             {{ if origin_id == default_item_id }}
                               {{ item_slug = slug }}
+                              {{ item_title = title }}
                               {{ item_url = url }}
                               {{ item_is_localized = true }}
                             {{ /if }}
@@ -60,7 +65,7 @@
                           data-usable_area="{{ usable_area_sqm }}" data-price="{{ price }}" data-rooms="{{ rooms }}"
                           data-floor="{{ floor }}"
                           class="property_item_row border-b border-gray-200 label-3 font-light transition-colors hover:bg-accent_1 hover:text-white cursor-pointer">
-                          {{ partial:property_explorers/partials/property_selector_row }}
+                          {{ partial:property_explorers/partials/property_selector_row :item_title="item_title" }}
                         </tr>
                       {{ /if }}
                     {{ /collection:property_items }}

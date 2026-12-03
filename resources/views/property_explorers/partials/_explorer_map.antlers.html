@@ -58,21 +58,26 @@
                 </style>
                 {{ items }}
                   {{ if value == assetId }}
+                    {{# Localized entries may be picked on translated explorers; the queries below use the default locale #}}
+                    {{ origin_entry_id = entryId | origin_id }}
                     {{# Check if using explorers or items #}}
                     {{ if using_explorers }}
                       {{# Render Property Explorers #}}
-                      {{ collection:property_explorers :id:is="entryId" locale="default" }}
+                      {{ collection:property_explorers :id:is="origin_entry_id" locale="default" }}
+                        {{ unless no_results }}
                         <g id="{{ label | lower | underscored }}" data-id="{{ entryId }}" data-slug="{{ slug }}"
                           data-objecttype="explorer" data-name="{{ title }}"
                           data-url="{{ if site != 'default' }}/{{ site }}{{ /if }}{{ url }}" data-sold="0"
                           class="property_explorer_svg_item">
                           <polygon class="transition-colors st0" points="{{ polygon }}"></polygon>
                         </g>
+                        {{ /unless }}
                       {{ /collection:property_explorers }}
                     {{ else }}
                       {{# Render Property Items #}}
-                      {{ collection:property_items :id:is="entryId" locale="default" status="published" }}
-                        {{ if published }}
+                      {{ collection:property_items :id:is="origin_entry_id" locale="default" status="published" }}
+                        {{# Skip entries that are not found, otherwise the explorer's own fields would show #}}
+                        {{ if !no_results && published }}
                           {{ item_price = plot_information.standard_plot_price ?? price ?? 0 }}
                           {{ if current_slug && ((page.type == "plot" && type == "leisure_property") || (page.type == "leisure_property" && type == "plot")) }}
                             {{ page_price = page.plot_information.standard_plot_price ?? page.price ?? 0 }}
@@ -81,6 +86,7 @@
                           {{ /if }}
                           {{ display_price = item_price | add:page_price }}
                           {{ item_slug = slug }}
+                          {{ item_title = title }}
                           {{ item_url = url }}
                           {{ item_is_localized = false }}
                           {{ default_item_id = id }}
@@ -88,6 +94,7 @@
                             {{ collection:property_items :locale="site" }}
                               {{ if origin_id == default_item_id }}
                                 {{ item_slug = slug }}
+                                {{ item_title = title }}
                                 {{ item_url = url }}
                                 {{ item_is_localized = true }}
                               {{ /if }}
@@ -98,7 +105,7 @@
                             data-sold="{{ if sold }}1{{ else }}0{{ /if }}"
                             data-reserved="{{ if reserved }}true{{ else }}false{{ /if }}"
                             data-upcoming="{{ if upcoming }}true{{ else }}false{{ /if }}"
-                            data-coming_for_sale="{{ coming_for_sale ? 'true' : 'false' }}" data-name="{{ title }}"
+                            data-coming_for_sale="{{ coming_for_sale ? 'true' : 'false' }}" data-name="{{ item_title }}"
                             data-price="{{ display_price }}" data-rooms="{{ rooms }}" data-type="{{ type }}"
                             data-size="{{ usable_area_sqm | round }} {{ trans:properti.sqm }}"
                             data-plot="{{ tomteareal | round }} {{ trans:properti.sqm }}"
