@@ -29,12 +29,6 @@ fields:
                     display: Caption
                     localizable: true
   -
-    import: image_format
-    config:
-      format:
-        if:
-          media_source.length: '< 2'
-  -
     handle: media_width
     field:
       options:
@@ -50,3 +44,10 @@ fields:
       if:
         media_source.length: '< 2'
       localizable: true
+  -
+    handle: format
+    field: image_format.format
+    config:
+      if:
+        media_width: 'equals text_width'
+        media_source.length: '< 2'

@@ -1,0 +1,34 @@
+title: '3D Model'
+fields:
+  -
+    import: color_theme
+  -
+    handle: model
+    field:
+      max_files: 1
+      container: assets
+      type: assets
+      display: 'Model File'
+      instructions: 'Upload a .glb (recommended), .gltf, .obj or .stl file. .glb keeps textures and materials in one file.'
+      validate:
+        - required
+      width: 50
+      localizable: true
+  -
+    handle: materials
+    field:
+      max_files: 1
+      container: assets
+      type: assets
+      display: 'Material File (.mtl)'
+      instructions: 'Optional, for .obj only. Upload any texture images the .mtl uses to the same folder with the same file names.'
+      width: 50
+      localizable: true
+  -
+    handle: auto_rotate
+    field:
+      type: toggle
+      display: 'Auto Rotate'
+      default: true
+      width: 50
+      localizable: true

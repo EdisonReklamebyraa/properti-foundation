@@ -1,0 +1,18 @@
+{{ color_scheme = switch(
+                   (color_theme == 'dark') => 'dark',
+                   (color_theme == 'light') => 'light',
+                   () => 'default') }}
+{{ if model }}
+<section id="{{ type }}-{{ id }}" data-bg="{{ color_theme }}"
+  class="bg-properti-{{ color_scheme }}-background text-properti-{{ color_scheme }}-text {{ if color_theme != 'default' }} rounded {{ if not first }}pt-8 lg:pt-24{{ /if }} pb-8 lg:pb-24 {{ /if }} mb-8 px-4 lg:mb-16 lg:px-0">
+  <div class="lg:container">
+    <div class="relative h-[60vh] overflow-hidden rounded lg:h-[min(80vh,760px)]"
+      data-model-viewer
+      data-src="{{ model:url }}"
+      {{ if materials }}data-mtl="{{ materials:url }}"{{ /if }}
+      data-auto-rotate="{{ auto_rotate ? 'true' : 'false' }}">
+      <p data-model-viewer-loading class="absolute inset-0 flex items-center justify-center text-sm opacity-60">Laster 3D-modell …</p>
+    </div>
+  </div>
+</section>
+{{ /if }}

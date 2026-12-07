@@ -19,7 +19,10 @@
 {{ /if }}
 <div class="grid grid-cols-4 lg:grid-cols-12 gap-5 lg:container">
   <div class="col-start-1 col-end-5">
-    {{ if settings:address }}
+    {{# Heading set on the module overrides the label/address from Settings #}}
+    {{ if heading }}
+      <h2 class="mb-4 lg:mb-8 text-balance">{{ heading }}</h2>
+    {{ elseif settings:address }}
       <h2 class="mb-4 lg:mb-8 text-balance">{{ settings:label ?? settings:address }}</h2>
     {{ /if }}
     {{ if button_link }}
@@ -35,7 +38,7 @@
     {{ /if }}
   </div>
   <div class="col-start-1 col-end-5 lg:col-start-5 lg:row-start-1 lg:row-span-2 lg:col-end-13">
-    <div id="map{{ index }}" data-address="{{ settings:address }}"
+    <div id="map{{ index }}" data-address="{{ settings:address }}" data-map-zoom="{{ map_zoom ?? 14 }}"
       class="map text-da h-[400px] w-full bg-light_background md:h-[600px]"></div>
   </div>
 </div>

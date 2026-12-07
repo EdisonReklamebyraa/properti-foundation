@@ -1,0 +1,33 @@
+{{# List item for the Article Page (card_layout: list). Mobile: heading, summary, image (no arrow). Desktop: image cols 1-7, empty col 7 as breathing room, text cols 8-13. The whole row is the link; hover zooms the image, draws the heading underline from the left and slides the light background into the arrow button. #}}
+{{# Only use fields the item's own collection has. A missing field would otherwise fall back to the current page's value. #}}
+{{ is_article = collection:handle == 'articles' }}
+{{ teaser_summary = is_article ? summary : null }}
+<article class="group relative grid grid-cols-4 gap-x-5 gap-y-5 py-14 first:pt-0 lg:grid-cols-12 lg:py-12">
+  <div class="col-start-1 col-end-5 lg:col-start-8 lg:col-end-13 lg:row-start-1 lg:self-center">
+    <h3 class="teaser-heading mb-4 text-2xl font-medium lg:text-[28px] lg:leading-[120%]">
+      <a class="before:absolute before:inset-0" href="{{ url }}">
+        {{# Underline grows from the left on hover; a background line so it also works when the heading wraps #}}
+        <span class="bg-linear-to-r from-current to-current bg-[length:0%_1px] bg-[position:0_100%] bg-no-repeat transition-[background-size] duration-500 group-hover:bg-[length:100%_1px] motion-reduce:transition-none">{{ seo_title ?? title }}</span>
+      </a>
+    </h3>
+    {{ if seo_description || teaser_summary }}
+      <div class="mb-4 line-clamp-3">{{ seo_description ?? teaser_summary }}</div>
+    {{ /if }}
+    {{# Same hover as the button partial on default background: light background slides up, arrow goes from default-detail to light-detail #}}
+    <span class="border-properti-black relative mt-6 hidden size-12 items-center justify-center overflow-hidden rounded-full border lg:inline-flex" aria-hidden="true">
+      <span class="bg-properti-light-background absolute inset-0 z-0 translate-y-full transition-transform duration-300 group-hover:translate-y-0 motion-reduce:transition-none"></span>
+      <svg class="text-properti-default-detail group-hover:text-properti-light-detail relative z-10 size-5 transition-colors duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 12h16M13 5l7 7-7 7" />
+      </svg>
+    </span>
+  </div>
+  {{ if seo_image || (is_article && main_image) }}
+    <div class="col-start-1 col-end-5 overflow-hidden rounded-sm lg:col-start-1 lg:col-end-7 lg:row-start-1">
+      {{ if seo_image }}
+        <img class="w-full transition-transform duration-500 ease-out group-hover:scale-105 motion-reduce:transition-none" src="{{ glide:seo_image width='840' height='525' fit='crop_focal' }}" width="840" height="525" alt="{{ seo_image.alt }}" loading="lazy" />
+      {{ else }}
+        <img class="w-full transition-transform duration-500 ease-out group-hover:scale-105 motion-reduce:transition-none" src="{{ glide:main_image width='840' height='525' fit='crop_focal' }}" width="840" height="525" alt="{{ main_image.alt }}" loading="lazy" />
+      {{ /if }}
+    </div>
+  {{ /if }}
+</article>

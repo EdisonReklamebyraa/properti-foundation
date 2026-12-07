@@ -25,6 +25,44 @@ fields:
       display: 'Display Type'
       localizable: true
   -
+    handle: source
+    field:
+      type: button_group
+      display: 'Select Content By'
+      instructions: 'Article category selects articles only'
+      default: manual
+      options:
+        -
+          key: manual
+          value: Manual
+        -
+          key: category
+          value: 'Article Category'
+      localizable: false
+  -
+    handle: categories
+    field:
+      taxonomies:
+        - blogg_kategori
+      type: terms
+      display: 'Blogg Kategori'
+      instructions: 'If none are selected, all articles will be shown'
+      create: false
+      localizable: false
+      width: 66
+      if:
+        source: 'equals category'
+  -
+    handle: limit
+    field:
+      type: integer
+      display: Limit
+      instructions: 'Leave empty to show all'
+      localizable: false
+      width: 33
+      if:
+        source: 'equals category'
+  -
     handle: show_sold
     field:
       type: toggle
@@ -32,6 +70,8 @@ fields:
       localizable: false
       width: 33
       instructions: 'Will show the sold items if on'
+      unless:
+        source: 'equals category'
   -
     handle: articles
     field:
@@ -44,3 +84,5 @@ fields:
       display: Content
       instructions: 'If none are selected, all will be shown'
       localizable: true
+      unless:
+        source: 'equals category'

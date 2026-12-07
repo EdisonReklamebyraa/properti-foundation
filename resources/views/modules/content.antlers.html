@@ -10,7 +10,7 @@
 {{ elseif color_theme == "dark" }}
   {{ detail = "text-properti-dark-detail group-hover:text-properti-light-detail" }}
 {{ /if }}
-<section id="{{ type }}-{{ id }}" data-bg="{{ color_theme }}" class="bg-properti-{{ color_scheme }}-background text-properti-{{ color_scheme }}-text {{ if color_theme != 'default' }} rounded pt-10 {{ if not first }}pt-8 lg:pt-24{{ /if }} pb-8 lg:pb-24 {{ /if }} mb-8 px-4 lg:mb-16 lg:px-0">
+<section id="{{ type }}-{{ id }}" data-bg="{{ color_theme }}" class="bg-properti-{{ color_scheme }}-background text-properti-{{ color_scheme }}-text {{ if color_theme != 'default' }} rounded {{ if blueprint != 'article' }} pt-10 {{ if not first }}pt-8 lg:pt-24{{ /if }} pb-8 lg:pb-24 {{ /if }} {{ /if }} mb-8 px-4 lg:mb-16 lg:px-0">
   <div class="{{ if border_top == true }} border-t pt-8 border-properti-black {{ /if }} grid grid-cols-4 gap-x-5 lg:container lg:grid-cols-12">
     {{ if blueprint != 'article' }}
       {{ content }}
@@ -55,6 +55,18 @@
         <div class="col-start-1 col-end-5 mt-8 lg:col-end-13">
           {{ partial:modules/image_collage padding-x="false" }}
         </div>
+      {{ elseif type == "reusable_module" }}
+        {{ reusable_entry }}
+          {{ modules }}
+            {{ if type == "fact_box" }}
+              {{ partial:fact_box }}
+            {{ elseif type == "image_collage" }}
+              <div class="col-start-1 col-end-5 mt-8 lg:col-end-13">
+                {{ partial:modules/image_collage padding-x="false" }}
+              </div>
+            {{ /if }}
+          {{ /modules }}
+        {{ /reusable_entry }}
       {{ elseif type == "buttons" }}
         <div class="col-start-1 col-end-5 mb-4 lg:col-start-8 lg:col-end-13 lg:mb-16">
           <div class="buttons flex flex-col gap-4">

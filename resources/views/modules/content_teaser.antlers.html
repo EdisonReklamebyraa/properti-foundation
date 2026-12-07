@@ -2,6 +2,10 @@
                    (color_theme == 'dark') => 'dark',
                    (color_theme == 'light') => 'light',
                    () => 'default') }}
+{{ is_swiper = display_type == 'swiper' }}
+{{ item_class = is_swiper ? 'swiper-slide' : 'col-span-1' }}
+{{ teaser_tall = is_swiper ? 'true' : 'false' }}
+{{ category_slugs = categories | pluck('slug') | join('|') }}
 <section id="{{ type }}-{{ id }}" data-bg="{{ color_theme }}" class="js-timeline bg-properti-{{ color_scheme }}-background text-properti-{{ color_scheme }}-text {{ if color_theme != 'default' }} rounded {{ if not first }}pt-8 lg:pt-24{{ /if }} pb-8 lg:pb-24 {{ /if }} mb-8 px-4 lg:mb-16 lg:px-0">
   <div class="px-4 lg:container lg:px-0">
     <div class="grid grid-cols-4 gap-x-5 lg:grid-cols-12">
@@ -41,58 +45,51 @@
         </div>
       {{ /if }}
       <div class="{{ if button_label }}lg:col-start-4{{ else }}lg:col-start-1{{ /if }} col-start-1 col-end-5 lg:col-end-13">
-        {{ if display_type == 'swiper' }}
-          {{ if articles }}
-            <div class="swiper articleSwiper w-full">
-              <div class="swiper-wrapper">
-                {{ articles sort="title:asc" }}
-                  {{ if collection:handle != "property_items" || show_sold || !sold }}
-                    <div class="swiper-slide">
-                      {{ if collection:handle == "property_items" }}
-                        {{ partial:partials/item_teaser_card tall_image="true" }}
-                      {{ else }}
-                        {{ partial:partials/teaser tall_image="true" }}
-                      {{ /if }}
-                    </div>
-                  {{ /if }}
-                {{ /articles }}
-              </div>
-            </div>
-          {{ else }}
-            <div class="swiper articleSwiper w-full">
-              <div class="swiper-wrapper">
-                {{ collection:articles sort="title:asc" }}
-                  <div class="swiper-slide">
-                    {{ partial:partials/teaser tall_image="true" }}
-                  </div>
-                {{ /collection:articles }}
-              </div>
-            </div>
-          {{ /if }}
+        {{ if is_swiper }}
+          <div class="swiper articleSwiper w-full">
+            <div class="swiper-wrapper">
         {{ else }}
-          {{ if articles }}
-            <div class="grid grid-cols-1 gap-5 lg:grid-cols-3">
-              {{ articles sort="title:asc" }}
-                {{ if collection:handle != "property_items" || show_sold || !sold }}
-                  <div class="col-span-1">
-                    {{ if collection:handle == "property_items" }}
-                      {{ partial:partials/item_teaser_card tall_image="false" }}
-                    {{ else }}
-                      {{ partial:partials/teaser tall_image="false" }}
-                    {{ /if }}
-                  </div>
-                {{ /if }}
-              {{ /articles }}
-            </div>
-          {{ else }}
-            <div class="grid grid-cols-1 gap-5 lg:grid-cols-3">
-              {{ collection:articles sort="title:asc" }}
-                <div class="col-span-1">
-                  {{ partial:partials/teaser tall_image="false" }}
+          <div class="grid grid-cols-1 gap-5 lg:grid-cols-3">
+        {{ /if }}
+          {{ if source == 'category' }}
+            {{ if category_slugs }}
+              {{ collection:articles :taxonomy:blogg_kategori:any="category_slugs" :id:not="page:id" :limit="limit" sort="date:desc" }}
+                <div class="{{ item_class }}">
+                  {{ partial:partials/teaser :tall_image="teaser_tall" }}
                 </div>
               {{ /collection:articles }}
-            </div>
+            {{ else }}
+              {{ collection:articles :id:not="page:id" :limit="limit" sort="date:desc" }}
+                <div class="{{ item_class }}">
+                  {{ partial:partials/teaser :tall_image="teaser_tall" }}
+                </div>
+              {{ /collection:articles }}
+            {{ /if }}
+          {{ elseif articles }}
+            {{# Manual selection keeps the order set in the control panel #}}
+            {{ articles }}
+              {{ if collection:handle != "property_items" || show_sold || !sold }}
+                <div class="{{ item_class }}">
+                  {{ if collection:handle == "property_items" }}
+                    {{ partial:partials/item_teaser_card :tall_image="teaser_tall" }}
+                  {{ else }}
+                    {{ partial:partials/teaser :tall_image="teaser_tall" }}
+                  {{ /if }}
+                </div>
+              {{ /if }}
+            {{ /articles }}
+          {{ else }}
+            {{ collection:articles sort="date:desc|title:asc" }}
+              <div class="{{ item_class }}">
+                {{ partial:partials/teaser :tall_image="teaser_tall" }}
+              </div>
+            {{ /collection:articles }}
           {{ /if }}
+        {{ if is_swiper }}
+            </div>
+          </div>
+        {{ else }}
+          </div>
         {{ /if }}
       </div>
     </div>

@@ -210,7 +210,9 @@
     {{ has_community_costs = false }}
     {{ has_parking_spaces = false }}
     {{ entries }}
-      {{ collection:property_items :id:is="value" locale="default" status="published" }}
+      {{ item_id = value | origin_id }}
+      {{ collection:property_items :id:is="item_id" locale="default" status="published" }}
+        {{ unless no_results }}
         {{ if usable_area != '' || usable_area != 0 }}
           {{ has_usable_area = true }}
         {{ /if }}
@@ -223,6 +225,7 @@
         {{ if community_costs && community_costs != 0 }}
           {{ has_community_costs = true }}
         {{ /if }}
+        {{ /unless }}
       {{ /collection:property_items }}
     {{ /entries }}
     <div class="container px-4 bg-white relative z-10">
@@ -252,7 +255,8 @@
             {{ processed = 0 }}
             {{ entries }}
               {{# Loop through every possible floor #}}
-              {{ entryId = value }}
+              {{# Localized entries may be picked on translated explorers; the queries below use the default locale #}}
+              {{ entryId = value | origin_id }}
               {{ loop from="1" to="10" }}
                 {{ if ({collection:count from="property_items" locale="default" :id:is="entryId" :floor:is="value" status="published"}) != 0 }}
                   {{# Show floor heading only once #}}
@@ -265,6 +269,7 @@
                   {{ collection:property_items :id:is="entryId" locale="default" :floor:is="value" sort="slug" status="published" }}
                     {{ if published && floor == value }}
                       {{ item_slug = slug }}
+                      {{ item_title = title }}
                       {{ item_url = url }}
                       {{ item_is_localized = false }}
                       {{ default_item_id = id }}
@@ -272,6 +277,7 @@
                         {{ collection:property_items :locale="site" }}
                           {{ if origin_id == default_item_id }}
                             {{ item_slug = slug }}
+                            {{ item_title = title }}
                             {{ item_url = url }}
                             {{ item_is_localized = true }}
                           {{ /if }}
@@ -281,7 +287,7 @@
                         data-usable_area="{{ usable_area_sqm }}" data-price="{{ price }}" data-rooms="{{ rooms }}"
                         data-floor="{{ floor }}"
                         class="property_item_row border-b border-gray-200 label-3 font-light hover:bg-accent_1 hover:text-white transition-colors cursor-pointer">
-                        {{ partial:property_explorers/partials/property_selector_row }}
+                        {{ partial:property_explorers/partials/property_selector_row :item_title="item_title" }}
                       </tr>
                     {{ /if }}
                   {{ /collection:property_items }}
@@ -290,9 +296,12 @@
             {{ /entries }}
           {{ else }}
             {{ entries }}
-              {{ collection:property_items :id:is="value" locale="default" status="published" }}
-                {{ if published }}
+              {{ item_id = value | origin_id }}
+              {{ collection:property_items :id:is="item_id" locale="default" status="published" }}
+                {{# Skip entries that are not found, otherwise the explorer's own fields would show #}}
+                {{ if !no_results && published }}
                   {{ item_slug = slug }}
+                  {{ item_title = title }}
                   {{ item_url = url }}
                   {{ item_is_localized = false }}
                   {{ default_item_id = id }}
@@ -300,6 +309,7 @@
                     {{ collection:property_items :locale="site" }}
                       {{ if origin_id == default_item_id }}
                         {{ item_slug = slug }}
+                        {{ item_title = title }}
                         {{ item_url = url }}
                         {{ item_is_localized = true }}
                       {{ /if }}
@@ -309,7 +319,7 @@
                     data-usable_area="{{ usable_area_sqm }}" data-price="{{ price }}" data-rooms="{{ rooms }}"
                     data-floor="{{ floor }}"
                     class="property_item_row border-b border-gray-200 label-3 font-light hover:bg-accent_1 hover:text-white transition-colors cursor-pointer">
-                    {{ partial:property_explorers/partials/property_selector_row }}
+                    {{ partial:property_explorers/partials/property_selector_row :item_title="item_title" }}
                   </tr>
                 {{ /if }}
               {{ /collection:property_items }}

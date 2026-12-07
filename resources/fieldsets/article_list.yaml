@@ -1,4 +1,4 @@
-title: 'Article List'
+title: 'Article List (legacy)'
 fields:
   -
     import: color_theme
