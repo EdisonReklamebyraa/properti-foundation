@@ -1,0 +1,60 @@
+tabs:
+  main:
+    display: Main
+    sections:
+      -
+        fields:
+          -
+            handle: layout
+            field:
+              options:
+                -
+                  key: with_image
+                  value: 'With Image'
+                -
+                  key: dark_background
+                  value: 'Dark Background'
+                -
+                  key: gradient_background
+                  value: 'Gradient Background'
+              type: select
+              display: Layout
+              localizable: false
+              default: with_image
+          -
+            handle: error_type
+            field:
+              type: text
+              display: 'Error Type'
+              localizable: false
+          -
+            handle: heading
+            field:
+              type: text
+              display: Heading
+              localizable: false
+          -
+            handle: text_content
+            field:
+              buttons:
+                - bold
+                - italic
+                - unorderedlist
+                - orderedlist
+                - anchor
+              remove_empty_nodes: false
+              type: bard
+              display: 'Text Content'
+              localizable: false
+          -
+            import: foundation::button
+          -
+            handle: wide_image
+            field:
+              container: assets
+              type: assets
+              display: 'Wide Image'
+              localizable: false
+              if:
+                layout: 'equals with_image'
+              max_files: 1

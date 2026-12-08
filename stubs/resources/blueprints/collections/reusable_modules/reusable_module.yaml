@@ -1,0 +1,54 @@
+title: 'Reusable Module'
+tabs:
+  main:
+    display: Main
+    sections:
+      -
+        fields:
+          -
+            handle: title
+            field:
+              type: text
+              required: true
+              localizable: false
+              validate:
+                - required
+          -
+            handle: one_click_content_translation
+            field:
+              display: 'One-click Content Translation'
+              type: one_click_content_translation_inputs
+              listable: hidden
+              visibility: hidden
+              localizable: false
+          -
+            handle: modules
+            field:
+              type: replicator
+              display: Modules
+              localizable: false
+              sets:
+                items:
+                  display: Items
+                  sets:
+                    fact_box:
+                      display: 'Fact Box'
+                      fields:
+                        -
+                          import: foundation::fact_box
+                    image_collage:
+                      display: 'Image Collage'
+                      fields:
+                        -
+                          import: foundation::image_collage
+  sidebar:
+    display: Sidebar
+    sections:
+      -
+        fields:
+          -
+            handle: slug
+            field:
+              type: slug
+              localizable: true
+              validate: 'max:200'

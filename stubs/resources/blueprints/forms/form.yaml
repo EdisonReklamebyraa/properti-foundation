@@ -1,0 +1,44 @@
+tabs:
+  main:
+    display: Main
+    sections:
+      -
+        fields:
+          -
+            handle: first_name
+            field:
+              type: text
+              display: Fornavn
+              width: 50
+              localizable: false
+          -
+            handle: last_name
+            field:
+              type: text
+              display: Etternavn
+              width: 50
+              localizable: false
+          -
+            handle: phone_number
+            field:
+              input_type: tel
+              type: text
+              display: Telefon
+              width: 50
+              localizable: false
+          -
+            handle: email
+            field:
+              input_type: email
+              type: text
+              display: Epost
+              width: 50
+              localizable: false
+              validate:
+                - required
+          -
+            handle: message
+            field:
+              type: textarea
+              display: 'Skriv gjerne hva det gjelder'
+              localizable: false

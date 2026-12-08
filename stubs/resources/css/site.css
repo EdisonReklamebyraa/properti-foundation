@@ -1,0 +1,12 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+@import "../../vendor/properti/foundation/resources/css/foundation.css";
+
+/* Site-level sources: overridden views and editor content. */
+@source "../views";
+@source "../../content";
+
+/* Uploaded assets are tracked in git, but hold no class names. */
+@source not "../../public/assets";
+
+/* Site-specific styles go below. */

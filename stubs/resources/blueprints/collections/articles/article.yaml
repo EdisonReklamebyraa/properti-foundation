@@ -1,0 +1,188 @@
+title: Article
+tabs:
+  main:
+    display: Main
+    sections:
+      -
+        fields:
+          -
+            handle: currently_featured
+            field:
+              type: toggle
+              display: 'Currently Featured'
+              localizable: true
+          -
+            handle: title
+            field:
+              type: text
+              required: true
+              validate:
+                - required
+              localizable: true
+          -
+            handle: main_image
+            field:
+              max_files: 1
+              container: assets
+              type: assets
+              display: 'Main Image'
+              localizable: true
+          -
+            handle: main_image_caption
+            field:
+              type: textarea
+              display: 'Main Image Caption'
+              localizable: true
+          -
+            handle: summary
+            field:
+              buttons:
+                - bold
+                - italic
+                - unorderedlist
+                - orderedlist
+                - anchor
+              remove_empty_nodes: false
+              type: bard
+              display: Summary
+              character_limit: 600
+              localizable: true
+          -
+            handle: color_theme
+            field: foundation::color_theme.color_theme
+            config:
+              default: default
+              width: 33
+          -
+            handle: border_top
+            field:
+              type: toggle
+              display: 'Border Top?'
+              if:
+                color_theme: 'equals default'
+              width: 33
+              localizable: false
+          -
+            import: foundation::toggle_lightbox
+          -
+            handle: content
+            field:
+              buttons:
+                - h3
+                - bold
+                - italic
+                - unorderedlist
+                - orderedlist
+                - removeformat
+                - anchor
+              remove_empty_nodes: false
+              type: bard
+              display: Content
+              localizable: true
+              sets:
+                items:
+                  display: Items
+                  sets:
+                    media:
+                      display: Media
+                      fields:
+                        -
+                          import: foundation::content_media
+                    fact_box:
+                      display: 'Fact Box'
+                      fields:
+                        -
+                          import: foundation::fact_box
+                    quote_block:
+                      display: 'Quote Block'
+                      fields:
+                        -
+                          import: foundation::quote_block
+                    image_collage:
+                      display: 'Image Collage'
+                      fields:
+                        -
+                          import: foundation::image_collage
+                    content_teaser:
+                      display: 'Content Teaser'
+                      fields:
+                        -
+                          import: foundation::content_teaser
+                    reusable_module:
+                      display: 'Reusable Module'
+                      instructions: 'Insert the modules from a Reusable Modules entry. Changes to that entry show up everywhere it is used.'
+                      fields:
+                        -
+                          handle: reusable_entry
+                          field:
+                            type: entries
+                            display: 'Reusable Module'
+                            collections:
+                              - reusable_modules
+                            max_items: 1
+                            mode: select
+                            create: false
+                            localizable: true
+                            validate:
+                              - required
+                    buttons:
+                      display: Buttons
+                      fields:
+                        -
+                          handle: buttons
+                          field:
+                            type: replicator
+                            display: Buttons
+                            collapse: true
+                            sets:
+                              items:
+                                display: Items
+                                sets:
+                                  button:
+                                    display: Button
+                                    fields:
+                                      -
+                                        import: foundation::button
+                                  button_popup:
+                                    display: 'Button Popup'
+                                    fields:
+                                      -
+                                        import: foundation::button_popup
+          -
+            handle: one_click_content_translation
+            field:
+              display: 'One-click Content Translation'
+              type: one_click_content_translation_inputs
+              listable: hidden
+              visibility: hidden
+              localizable: false
+  sidebar:
+    display: Sidebar
+    sections:
+      -
+        fields:
+          -
+            handle: slug
+            field:
+              type: slug
+              localizable: true
+              validate: 'max:200'
+          -
+            handle: blogg_kategori
+            field:
+              taxonomies:
+                - blogg_kategori
+              type: terms
+              display: 'Blogg Kategori'
+              localizable: false
+          -
+            handle: date
+            field:
+              type: date
+              required: true
+              default: now
+              validate:
+                - required
+              localizable: false
+          -
+            import: foundation::seo_fields

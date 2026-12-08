@@ -1,0 +1,310 @@
+tabs:
+  styles:
+    display: Styles
+    sections:
+      -
+        display: 'Color Theme'
+        fields:
+          -
+            handle: default_background
+            field:
+              type: color
+              display: 'Default Background'
+              width: 25
+              localizable: false
+          -
+            handle: default_textcolor
+            field:
+              type: color
+              display: 'Default Textcolor'
+              width: 25
+              localizable: false
+          -
+            handle: default_detail
+            field:
+              type: color
+              display: 'Default Detail'
+              width: 25
+              localizable: false
+          -
+            handle: default_preview
+            field:
+              template: |-
+                <div style="box-shadow: 0 0 16px rgba(0,0,0,0.1); padding: 24px; border-radius: 8px; background: {{ default_background }}; color: {{ default_textcolor }}">
+                  <h2 style="font-size: 28px; line-height: 1.2; font-weight: 700;">Title</h2>
+                  <p style="font-size: 17px; line-height: 1.2; margin-bottom: 4px;">Lorem ipsum dot amet</p>
+
+                  <button style="border: 1px solid {{ default_textcolor }}; border-radius: 99px; padding: 10px 15px; display: flex; column-gap: 8px; align-items: center;">
+                    <span>Click me</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="7" height="8" viewBox="0 0 7 8" fill="none">
+                      <path d="M6.35355 4.03519C6.54882 3.83993 6.54882 3.52335 6.35355 3.32809L3.17157 0.146107C2.97631 -0.0491552 2.65973 -0.0491552 2.46447 0.146107C2.2692 0.341369 2.2692 0.657952 2.46447 0.853214L5.29289 3.68164L2.46447 6.51007C2.2692 6.70533 2.2692 7.02191 2.46447 7.21717C2.65973 7.41244 2.97631 7.41244 3.17157 7.21717L6.35355 4.03519ZM-4.37114e-08 4.18164L6 4.18164L6 3.18164L4.37114e-08 3.18164L-4.37114e-08 4.18164Z" fill="{{ default_detail }}"></path>
+                    </svg>
+                  </button>
+                </div>
+              source_fields: 'default_background,default_textcolor,default_detail'
+              type: style_preview
+              display: 'Default Preview'
+              width: 25
+              localizable: false
+          -
+            handle: light_background
+            field:
+              type: color
+              display: 'Light Background'
+              width: 25
+              localizable: false
+          -
+            handle: light_textcolor
+            field:
+              type: color
+              display: 'Light Textcolor'
+              width: 25
+              localizable: false
+          -
+            handle: light_detail
+            field:
+              type: color
+              display: 'Light Detail'
+              width: 25
+              localizable: false
+          -
+            handle: light_preview
+            field:
+              template: |-
+                <div style="box-shadow: 0 0 16px rgba(0,0,0,0.1); padding: 16px; border-radius: 8px; background: {{ light_background }}; color: {{ light_textcolor }}">
+                  <h2 style="font-size: 28px; line-height: 1.2; font-weight: 700;">Title</h2>
+                  <p style="font-size: 17px; line-height: 1.2; margin-bottom: 8px;">Lorem ipsum dot amet</p>
+
+                  <button style="border: 1px solid {{ light_textcolor }}; border-radius: 99px; padding: 10px 15px; display: flex; column-gap: 8px; align-items: center;">
+                    <span>Click me</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="7" height="8" viewBox="0 0 7 8" fill="none">
+                      <path d="M6.35355 4.03519C6.54882 3.83993 6.54882 3.52335 6.35355 3.32809L3.17157 0.146107C2.97631 -0.0491552 2.65973 -0.0491552 2.46447 0.146107C2.2692 0.341369 2.2692 0.657952 2.46447 0.853214L5.29289 3.68164L2.46447 6.51007C2.2692 6.70533 2.2692 7.02191 2.46447 7.21717C2.65973 7.41244 2.97631 7.41244 3.17157 7.21717L6.35355 4.03519ZM-4.37114e-08 4.18164L6 4.18164L6 3.18164L4.37114e-08 3.18164L-4.37114e-08 4.18164Z" fill="{{ light_detail }}"></path>
+                    </svg>
+                  </button>
+                </div>
+              source_fields: 'light_background,light_textcolor,light_detail'
+              type: style_preview
+              display: 'Light Preview'
+              width: 25
+              localizable: false
+          -
+            handle: dark_background
+            field:
+              type: color
+              display: 'Dark Background'
+              width: 25
+              localizable: false
+          -
+            handle: dark_textcolor
+            field:
+              type: color
+              display: 'Dark Textcolor'
+              width: 25
+              localizable: false
+          -
+            handle: dark_detail
+            field:
+              type: color
+              display: 'Dark Detail'
+              width: 25
+              localizable: false
+          -
+            handle: dark_preview
+            field:
+              template: |-
+                <div style="box-shadow: 0 0 16px rgba(0,0,0,0.1); padding: 24px; border-radius: 8px; background: {{ dark_background }}; color: {{ dark_textcolor }}">
+                  <h2 style="font-size: 28px; line-height: 1.2; font-weight: 700;">Title</h2>
+                  <p style="font-size: 17px; line-height: 1.2; margin-bottom: 4px;">Lorem ipsum dot amet</p>
+
+                  <button style="border: 1px solid {{ dark_textcolor }}; border-radius: 99px; padding: 10px 15px; display: flex; column-gap: 8px; align-items: center;">
+                    <span>Click me</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="7" height="8" viewBox="0 0 7 8" fill="none">
+                      <path d="M6.35355 4.03519C6.54882 3.83993 6.54882 3.52335 6.35355 3.32809L3.17157 0.146107C2.97631 -0.0491552 2.65973 -0.0491552 2.46447 0.146107C2.2692 0.341369 2.2692 0.657952 2.46447 0.853214L5.29289 3.68164L2.46447 6.51007C2.2692 6.70533 2.2692 7.02191 2.46447 7.21717C2.65973 7.41244 2.97631 7.41244 3.17157 7.21717L6.35355 4.03519ZM-4.37114e-08 4.18164L6 4.18164L6 3.18164L4.37114e-08 3.18164L-4.37114e-08 4.18164Z" fill="{{ dark_detail }}"></path>
+                    </svg>
+                  </button>
+                </div>
+              source_fields: 'dark_background,dark_textcolor,dark_detail'
+              type: style_preview
+              display: 'Dark Preview'
+              width: 25
+              localizable: false
+      -
+        display: 'Site Font'
+        fields:
+          -
+            handle: base_text_font
+            field:
+              type: text
+              display: 'Base Text Font'
+              width: 50
+              localizable: false
+          -
+            handle: headlight_font
+            field:
+              type: text
+              display: 'Headlight Font'
+              width: 50
+              localizable: false
+  content:
+    display: Content
+    sections:
+      -
+        display: Header
+        fields:
+          -
+            handle: site_logo
+            field:
+              max_files: 1
+              container: assets
+              type: assets
+              display: 'Site Logo'
+              localizable: false
+              width: 50
+          -
+            handle: logo_link
+            field:
+              collections:
+                - pages
+                - property_explorers
+                - articles
+              type: link
+              display: 'Logo Link'
+              localizable: false
+              width: 50
+          -
+            import: foundation::button
+          -
+            handle: navigation_layout
+            field:
+              options:
+                -
+                  key: logo_left
+                  value: 'Logo Left'
+                -
+                  key: logo_centered
+                  value: 'Logo Centered'
+              type: select
+              display: 'Navigation Layout'
+              default: logo_left
+              localizable: false
+      -
+        display: Global
+        fields:
+          -
+            handle: favicon
+            field:
+              max_files: 1
+              container: assets
+              type: assets
+              display: Favicon
+              localizable: false
+      -
+        display: Map
+        fields:
+          -
+            handle: address
+            field:
+              type: textarea
+              display: Address
+              localizable: false
+          -
+            handle: label
+            field:
+              type: text
+              display: Label
+              localizable: true
+      -
+        display: Footer
+        fields:
+          -
+            import: foundation::color_theme
+          -
+            handle: footer_logo
+            field:
+              max_files: 1
+              container: assets
+              type: assets
+              display: 'Footer Logo'
+              localizable: false
+          -
+            handle: footer_logo_link
+            field:
+              type: link
+              display: 'Footer Logo Link'
+              localizable: false
+          -
+            handle: information
+            field:
+              buttons:
+                - bold
+                - italic
+                - anchor
+              remove_empty_nodes: false
+              type: bard
+              display: Information
+              localizable: true
+          -
+            handle: links
+            field:
+              type: replicator
+              display: Links
+              localizable: true
+              sets:
+                new_set_group:
+                  display: 'New Set Group'
+                  sets:
+                    item:
+                      display: Item
+                      fields:
+                        -
+                          handle: link_label
+                          field:
+                            type: text
+                            display: 'Link Label'
+                        -
+                          handle: link
+                          field:
+                            type: link
+                            display: Link
+          -
+            handle: privacy_policy
+            field:
+              type: group
+              display: 'Privacy Policy'
+              localizable: true
+              fields:
+                -
+                  handle: label
+                  field:
+                    type: text
+                    display: Label
+                -
+                  handle: link
+                  field:
+                    type: link
+                    display: Link
+  properties:
+    display: Properties
+    sections:
+      -
+        display: 'Property Items'
+        fields:
+          -
+            handle: standard_plot_prices
+            field:
+              type: grid
+              display: 'Standard Plot Prices'
+              localizable: true
+              fields:
+                -
+                  handle: label
+                  field:
+                    type: text
+                    display: Label
+                    width: 50
+                -
+                  handle: price
+                  field:
+                    type: text
+                    display: Price
+                    width: 50

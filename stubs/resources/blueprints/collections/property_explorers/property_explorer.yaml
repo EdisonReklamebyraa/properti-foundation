@@ -1,0 +1,178 @@
+title: 'Property Explorer'
+tabs:
+  main:
+    display: Main
+    sections:
+      -
+        fields:
+          -
+            handle: title
+            field:
+              type: text
+              required: true
+              validate:
+                - required
+              localizable: true
+          -
+            handle: explorer_heading
+            field:
+              type: text
+              display: 'Explorer Heading'
+              localizable: true
+          -
+            handle: project_phases
+            field:
+              type: toggle
+              display: 'Project Phases'
+              localizable: true
+          -
+            handle: table_display_mode
+            field:
+              options:
+                -
+                  key: plot
+                  value: Plot
+                -
+                  key: leisure_property
+                  value: 'Leisure Property'
+              default: plot
+              type: select
+              display: 'Table Display Mode'
+              localizable: true
+          -
+            handle: estate_explorer_editor
+            field:
+              type: image_map_editor
+              display: 'Estate Explorer Editor'
+              collections:
+                - property_items
+                - property_explorers
+              container: assets
+              instructions: 'The image needs to be 16:9 format'
+              localizable: true
+          -
+            handle: content
+            field:
+              type: group
+              display: Content
+              if:
+                project_phases: 'equals true'
+              localizable: true
+              fields:
+                -
+                  handle: heading
+                  field:
+                    type: text
+                    display: Heading
+                -
+                  handle: lead_text
+                  field:
+                    type: textarea
+                    display: 'Lead Text'
+                -
+                  handle: text_content
+                  field:
+                    buttons:
+                      - bold
+                      - italic
+                      - unorderedlist
+                      - orderedlist
+                      - anchor
+                    remove_empty_nodes: false
+                    type: bard
+                    display: 'Text Content'
+                    sets:
+                      item:
+                        display: Item
+                        sets:
+                          buttons:
+                            display: Buttons
+                            fields:
+                              -
+                                import: foundation::button
+  sidebar:
+    display: Sidebar
+    sections:
+      -
+        fields:
+          -
+            handle: slug
+            field:
+              type: slug
+              localizable: true
+              validate: 'max:200'
+          -
+            import: foundation::seo_fields
+  details:
+    display: Details
+    sections:
+      -
+        display: 'Link / Attachment'
+        fields:
+          -
+            handle: links
+            field:
+              type: replicator
+              display: Links
+              localizable: true
+              sets:
+                new_set_group:
+                  display: 'New Set Group'
+                  sets:
+                    item:
+                      display: Item
+                      fields:
+                        -
+                          handle: label
+                          field:
+                            type: text
+                            display: Label
+                            width: 50
+                            localizable: false
+                        -
+                          handle: link
+                          field:
+                            container: assets
+                            type: link
+                            display: Link
+                            width: 50
+                            localizable: false
+                    popup_form:
+                      display: 'Popup Form'
+                      fields:
+                        -
+                          import: foundation::button_popup
+      -
+        display: 'Viewing Details'
+        fields:
+          -
+            handle: heading
+            field:
+              type: text
+              display: Heading
+              localizable: true
+          -
+            handle: date
+            field:
+              type: date
+              display: Date
+              localizable: false
+              width: 33
+          -
+            handle: from_time
+            field:
+              input_type: time
+              type: text
+              display: 'From Time'
+              localizable: false
+              width: 33
+          -
+            handle: to_time
+            field:
+              input_type: time
+              type: text
+              display: 'To Time'
+              localizable: false
+              width: 33
+          -
+            import: foundation::button

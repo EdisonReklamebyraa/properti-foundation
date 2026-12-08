@@ -1,0 +1,19 @@
+title: 'Property Explorers'
+sites:
+  - default
+  - en
+  - de
+propagate: false
+template: property_explorers/show
+layout: layout
+revisions: false
+route: '/boligvelger/{slug}'
+sort_dir: asc
+date_behavior:
+  past: public
+  future: private
+preview_targets:
+  -
+    label: Entry
+    url: '{permalink}'
+    refresh: true

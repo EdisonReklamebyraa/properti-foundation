@@ -1,0 +1,57 @@
+title: Contact
+tabs:
+  main:
+    display: Main
+    sections:
+      -
+        fields:
+          -
+            handle: title
+            field:
+              type: text
+              required: true
+              width: 50
+              validate:
+                - required
+              display: Name
+              localizable: true
+          -
+            handle: position
+            field:
+              type: text
+              display: Position
+              width: 50
+              localizable: true
+          -
+            handle: email
+            field:
+              type: text
+              display: Email
+              width: 50
+              localizable: true
+          -
+            handle: phone_number
+            field:
+              type: text
+              display: 'Phone Number'
+              width: 50
+              localizable: true
+          -
+            handle: image
+            field:
+              max_files: 1
+              container: assets
+              type: assets
+              display: Image
+              localizable: true
+  sidebar:
+    display: Sidebar
+    sections:
+      -
+        fields:
+          -
+            handle: slug
+            field:
+              type: slug
+              localizable: true
+              validate: 'max:200'

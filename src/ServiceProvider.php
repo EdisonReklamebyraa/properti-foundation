@@ -4,6 +4,7 @@ namespace Properti\Foundation;
 
 use Illuminate\Support\Facades\View;
 use Statamic\Providers\AddonServiceProvider;
+use Statamic\Statamic;
 
 /**
  * Wires the foundation into a site.
@@ -20,6 +21,11 @@ use Statamic\Providers\AddonServiceProvider;
  *                  resources/lang/vendor/foundation/<locale>/properti.php.
  *                  JSON (CP label) strings: the site's resources/lang/<locale>.json wins.
  *  - SVGs:         resources/svg/<name>.svg in the site wins.
+ *
+ * Blueprints, collections, global sets, navigation, taxonomies, forms and the
+ * site's entry points can't be served from here, because Statamic only reads
+ * them from the site. They ship in stubs/ and `php artisan properti:install`
+ * writes them into the site.
  *
  * Modifiers, dictionaries, tags and commands are autoloaded from src/ by
  * Statamic's AddonServiceProvider.
@@ -40,6 +46,13 @@ class ServiceProvider extends AddonServiceProvider
 
         // The site's own JSON files are loaded after these, so they win.
         $this->loadJsonTranslationsFrom(static::path('lang'));
+
+        // The site builds the CP script (resources/js/cp.js, which imports
+        // the foundation's) with its own Vite config, so it's served from the
+        // site's build directory.
+        Statamic::vite('app', [
+            'resources/js/cp.js',
+        ]);
     }
 
     public static function path(string $path = ''): string

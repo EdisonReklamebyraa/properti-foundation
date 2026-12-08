@@ -1,0 +1,23 @@
+title: Articles
+sites:
+  - default
+  - en
+  - de
+propagate: false
+template: articles/show
+layout: layout
+mount: c209f725-a617-4db7-90fb-a71076fec92c
+revisions: false
+route: '/artikler/{slug}'
+date: true
+sort_dir: desc
+taxonomies:
+  - blogg_kategori
+date_behavior:
+  past: public
+  future: private
+preview_targets:
+  -
+    label: Entry
+    url: '{permalink}'
+    refresh: true

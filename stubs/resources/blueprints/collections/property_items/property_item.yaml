@@ -1,0 +1,730 @@
+title: 'Property Item'
+tabs:
+  main:
+    display: Main
+    sections:
+      -
+        fields:
+          -
+            handle: title
+            field:
+              type: text
+              required: true
+              validate:
+                - required
+              localizable: true
+          -
+            handle: description
+            field:
+              buttons:
+                - bold
+                - italic
+                - unorderedlist
+                - orderedlist
+                - removeformat
+                - quote
+                - anchor
+              remove_empty_nodes: false
+              type: bard
+              display: Description
+              localizable: true
+              instructions: 'Does not display if type is Cabin and Plot'
+          -
+            handle: image_gallery
+            field:
+              container: assets
+              type: assets
+              display: 'Image Gallery'
+              width: 50
+              localizable: true
+          -
+            handle: floor_plans
+            field:
+              container: assets
+              type: assets
+              display: 'Floor Plans'
+              width: 50
+              localizable: true
+          -
+            import: foundation::image_format
+          -
+            handle: content
+            field:
+              type: group
+              display: Content
+              localizable: true
+              fields:
+                -
+                  handle: heading
+                  field:
+                    type: text
+                    display: Heading
+                    localizable: false
+                -
+                  handle: text_content
+                  field:
+                    buttons:
+                      - h3
+                      - bold
+                      - italic
+                      - unorderedlist
+                      - orderedlist
+                      - removeformat
+                      - quote
+                      - anchor
+                    remove_empty_nodes: false
+                    type: bard
+                    display: 'Text Content'
+                    localizable: false
+                    sets:
+                      sets:
+                        display: Sets
+                        sets:
+                          fact_box:
+                            display: 'Fact Box'
+                            fields:
+                              -
+                                import: foundation::fact_box
+                          button:
+                            display: Button
+                            fields:
+                              -
+                                import: foundation::button
+                          button_popup:
+                            display: 'Button Popup'
+                            fields:
+                              -
+                                import: foundation::button_popup
+                -
+                  handle: contacts
+                  field:
+                    max_items: 2
+                    collections:
+                      - contacts
+                    type: entries
+                    display: Contacts
+                    localizable: false
+          -
+            handle: large_image
+            field:
+              max_files: 1
+              container: assets
+              type: assets
+              display: 'Large Image'
+              localizable: true
+          -
+            handle: connected_items
+            field:
+              type: group
+              display: 'Connected Items'
+              localizable: true
+              fields:
+                -
+                  import: foundation::items_teaser
+                -
+                  handle: hide_items
+                  field:
+                    type: toggle
+                    display: 'Hide Items'
+                    instructions: 'Keep the connected items selected but hide this section from this page.'
+          -
+            handle: property_explorer
+            field:
+              type: group
+              display: 'Property Explorer'
+              localizable: true
+              fields:
+                -
+                  handle: heading
+                  field:
+                    type: text
+                    display: Heading
+                -
+                  handle: lead_text
+                  field:
+                    buttons:
+                      - bold
+                      - italic
+                      - unorderedlist
+                      - orderedlist
+                      - removeformat
+                      - anchor
+                    remove_empty_nodes: false
+                    type: bard
+                    display: 'Lead Text'
+                -
+                  handle: explorer
+                  field:
+                    collections:
+                      - property_explorers
+                    type: entries
+                    display: Explorer
+                    max_items: 1
+                -
+                  handle: hide_explorer
+                  field:
+                    type: toggle
+                    display: 'Hide Explorer'
+                    instructions: 'Keep the explorer connected but hide the map and related explorer content from this page.'
+          -
+            handle: one_click_content_translation
+            field:
+              display: 'One-click Content Translation'
+              type: one_click_content_translation_inputs
+              listable: hidden
+              visibility: hidden
+              localizable: false
+  sidebar:
+    display: Sidebar
+    sections:
+      -
+        fields:
+          -
+            handle: slug
+            field:
+              type: slug
+              localizable: true
+              validate: 'max:200'
+          -
+            handle: coming_for_sale
+            field:
+              type: toggle
+              display: 'Coming for sale'
+              localizable: false
+          -
+            handle: sold
+            field:
+              type: toggle
+              display: Sold
+              localizable: false
+          -
+            handle: date_sold
+            field:
+              type: date
+              display: 'Date Sold'
+              if:
+                sold: 'equals true'
+              localizable: false
+          -
+            handle: reserved
+            field:
+              type: toggle
+              display: Reserved
+              localizable: false
+          -
+            handle: parent
+            field:
+              type: entries
+              collections:
+                - property_items
+              max_items: 1
+              listable: false
+              localizable: true
+  item_details:
+    display: 'Item Details'
+    sections:
+      -
+        fields:
+          -
+            handle: type
+            field:
+              options:
+                -
+                  key: plot
+                  value: Plot
+                -
+                  key: apartment
+                  value: Apartment
+                -
+                  key: detached_house
+                  value: 'Detached House'
+                -
+                  key: terraced_house
+                  value: 'Terraced House'
+                -
+                  key: leisure_property
+                  value: 'Leisure Property'
+                -
+                  key: semi_detached_house
+                  value: 'Semi-Detached House'
+                -
+                  key: cabin_and_plot
+                  value: 'Cabin and Plot'
+              type: select
+              display: Type
+              width: 33
+              localizable: false
+          -
+            handle: form_of_ownership
+            field:
+              options:
+                -
+                  key: equity
+                  value: Equity
+                -
+                  key: cooperative
+                  value: Cooperative
+                -
+                  key: bond
+                  value: Bond
+                -
+                  key: rent
+                  value: Rent
+                -
+                  key: rent_to-own
+                  value: Rent-to-Own
+                -
+                  key: rent_to_rent
+                  value: Rent-to-Rent
+                -
+                  key: freehold
+                  value: Freehold
+                -
+                  key: leasehold
+                  value: Leasehold
+                -
+                  key: other
+                  value: Other
+              type: select
+              display: 'Form of Ownership'
+              width: 33
+              localizable: false
+              clearable: true
+          -
+            handle: price
+            field:
+              type: text
+              display: Price
+              width: 33
+              input_type: number
+              localizable: false
+              default: '0'
+          -
+            handle: plot_information
+            field:
+              type: group
+              display: 'Plot Information'
+              localizable: true
+              if:
+                type: 'contains_any plot, cabin_and_plot'
+              fields:
+                -
+                  handle: plot_size
+                  field:
+                    type: text
+                    display: 'Plot Size (m2)'
+                    width: 50
+                    localizable: false
+                -
+                  handle: standard_plot_price
+                  field:
+                    dictionary: standard_plot_prices
+                    type: dictionary
+                    display: 'Standard Plot Price'
+                    instructions: 'Will override price'
+                    width: 50
+                    instructions_position: below
+                    max_items: 1
+                    localizable: false
+                -
+                  handle: elevation_level
+                  field:
+                    input_type: number
+                    type: text
+                    display: 'Elevation Level'
+                    width: 33
+                    instructions_position: below
+                    localizable: false
+                -
+                  handle: max_ridge_height
+                  field:
+                    input_type: number
+                    type: text
+                    display: 'Max Ridge Height'
+                    width: 33
+                    localizable: false
+                -
+                  handle: parking_type
+                  field:
+                    options:
+                      -
+                        key: private
+                        value: Private
+                      -
+                        key: shared
+                        value: Shared
+                    type: select
+                    display: 'Parking Type'
+                    width: 33
+                    localizable: false
+                -
+                  handle: water_sewage
+                  field:
+                    type: toggle
+                    display: 'Water & Sewage'
+                    width: 25
+                    localizable: false
+                -
+                  handle: electricity
+                  field:
+                    type: toggle
+                    display: Electricity
+                    width: 25
+                    localizable: false
+                -
+                  handle: broadband
+                  field:
+                    type: toggle
+                    display: Broadband
+                    width: 25
+                    localizable: false
+                -
+                  handle: move_in_ready
+                  field:
+                    default: true
+                    type: toggle
+                    display: 'Move-in Ready'
+                    localizable: false
+                    width: 25
+                -
+                  handle: road
+                  field:
+                    options:
+                      -
+                        key: public
+                        value: Public
+                      -
+                        key: private
+                        value: Private
+                      -
+                        key: none
+                        value: None
+                    default: public
+                    type: select
+                    display: 'Connection to Road'
+                    localizable: false
+                    width: 25
+          -
+            handle: leisure_property
+            field:
+              type: group
+              display: 'Leisure Property'
+              localizable: true
+              if:
+                type: 'contains_any leisure_property, cabin_and_plot'
+              fields:
+                -
+                  handle: built_up_area
+                  field:
+                    type: text
+                    display: 'Built-up Area (BYA)'
+                    width: 33
+                    localizable: false
+                -
+                  handle: floor_area
+                  field:
+                    type: text
+                    display: 'Floor Area (P-ROM)'
+                    width: 33
+                    localizable: false
+                -
+                  handle: internal_usable_area
+                  field:
+                    type: text
+                    display: 'Internal Usable Area (BRA-i)'
+                    width: 33
+                    localizable: false
+                -
+                  handle: external_usable_area
+                  field:
+                    type: text
+                    display: 'External Usable Area (BRA-e)'
+                    width: 33
+                    localizable: false
+                -
+                  handle: terrace_and_balcony_area
+                  field:
+                    type: text
+                    display: 'Terrace and Balcony Area'
+                    width: 33
+                    localizable: false
+                -
+                  handle: length_m
+                  field:
+                    type: text
+                    display: Length
+                    instructions: 'In meters'
+                    width: 33
+                    instructions_position: below
+                    localizable: false
+                -
+                  handle: width
+                  field:
+                    type: text
+                    display: Width
+                    instructions: 'In meters'
+                    width: 33
+                    instructions_position: below
+                    localizable: false
+                -
+                  handle: height
+                  field:
+                    type: text
+                    display: Height
+                    instructions: 'In meters'
+                    width: 33
+                    instructions_position: below
+                    localizable: false
+                -
+                  handle: roof_angle
+                  field:
+                    type: text
+                    display: 'Roof Angle'
+                    instructions: 'In degrees'
+                    width: 33
+                    instructions_position: below
+                    localizable: false
+                -
+                  handle: eaves_height
+                  field:
+                    type: text
+                    display: 'Eaves Height'
+                    instructions: 'In meters'
+                    width: 33
+                    instructions_position: below
+                    localizable: false
+                -
+                  handle: rooms
+                  field:
+                    input_type: number
+                    type: text
+                    display: Rooms
+                    width: 33
+                    localizable: false
+                -
+                  handle: bathrooms
+                  field:
+                    input_type: number
+                    type: text
+                    display: Bathrooms
+                    width: 33
+                    localizable: false
+                -
+                  handle: bedrooms
+                  field:
+                    input_type: number
+                    type: text
+                    display: Bedrooms
+                    width: 33
+                    localizable: false
+                -
+                  handle: floors
+                  field:
+                    input_type: number
+                    type: text
+                    display: Floors
+                    width: 33
+                    localizable: false
+          -
+            handle: energy_grade
+            field:
+              options:
+                -
+                  key: a
+                  value: A
+                -
+                  key: b
+                  value: B
+                -
+                  key: c
+                  value: C
+                -
+                  key: d
+                  value: D
+                -
+                  key: e
+                  value: E
+                -
+                  key: f
+                  value: F
+                -
+                  key: g
+                  value: G
+              type: select
+              display: 'Energy Grade'
+              width: 25
+              localizable: false
+              clearable: true
+              unless:
+                type: 'contains_any plot, leisure_property, cabin_and_plot'
+          -
+            handle: heating_grade
+            field:
+              options:
+                -
+                  key: red
+                  value: Red
+                -
+                  key: orange
+                  value: Orange
+                -
+                  key: yellow
+                  value: Yellow
+                -
+                  key: green
+                  value: Green
+                -
+                  key: green_light
+                  value: 'Green Light'
+              type: select
+              display: 'Heating Grade'
+              width: 25
+              localizable: false
+              unless:
+                type: 'contains_any plot, leisure_property, cabin_and_plot'
+          -
+            handle: transaction_costs
+            field:
+              type: text
+              display: 'Transaction Costs'
+              width: 25
+              input_type: number
+              localizable: false
+              unless:
+                type: 'contains_any leisure_property'
+          -
+            handle: community_costs
+            field:
+              type: text
+              display: 'Community Costs'
+              width: 25
+              input_type: number
+              localizable: false
+              unless:
+                type: 'contains_any plot, leisure_property, cabin_and_plot'
+          -
+            handle: joint_debt
+            field:
+              type: text
+              display: 'Joint Debt'
+              width: 33
+              input_type: number
+              localizable: false
+              unless:
+                type: 'contains_any plot, leisure_property, cabin_and_plot'
+          -
+            handle: parking_spaces
+            field:
+              type: integer
+              display: 'Parking Spaces'
+              width: 33
+              localizable: false
+              unless:
+                type: 'contains_any plot, leisure_property, cabin_and_plot'
+          -
+            handle: rooms
+            field:
+              type: integer
+              display: Rooms
+              width: 33
+              localizable: false
+              unless:
+                type: 'contains_any plot, leisure_property, cabin_and_plot'
+          -
+            handle: bedrooms
+            field:
+              type: integer
+              display: Bedrooms
+              width: 33
+              localizable: false
+              unless:
+                type: 'contains_any plot, leisure_property, cabin_and_plot'
+          -
+            handle: full_bathrooms
+            field:
+              type: integer
+              display: 'Full Bathrooms'
+              width: 33
+              localizable: false
+              unless:
+                type: 'contains_any plot, leisure_property, cabin_and_plot'
+          -
+            handle: half_bathrooms
+            field:
+              type: integer
+              display: '1/2 Bathrooms'
+              width: 33
+              localizable: false
+              unless:
+                type: 'contains_any plot, leisure_property, cabin_and_plot'
+          -
+            handle: storage_rooms
+            field:
+              type: integer
+              display: 'Storage Rooms'
+              width: 33
+              localizable: false
+              unless:
+                type: 'contains_any plot, leisure_property, cabin_and_plot'
+          -
+            handle: usable_area_sqm
+            field:
+              type: text
+              display: 'Usable Area (sqm)'
+              width: 33
+              localizable: false
+              unless:
+                type: 'contains_any plot, leisure_property, cabin_and_plot'
+          -
+            handle: living_area_sqm
+            field:
+              type: text
+              display: 'Living Area (sqm)'
+              width: 33
+              localizable: false
+              unless:
+                type: 'contains_any plot, leisure_property, cabin_and_plot'
+          -
+            handle: terrace_sqm
+            field:
+              type: text
+              display: 'Terrace (sqm)'
+              width: 33
+              localizable: false
+              unless:
+                type: 'contains_any plot, leisure_property, cabin_and_plot'
+          -
+            handle: number_of_floors
+            field:
+              type: integer
+              display: 'Number of Floors'
+              width: 33
+              localizable: false
+              unless:
+                type: 'contains_any plot, leisure_property, cabin_and_plot'
+          -
+            handle: floor
+            field:
+              type: integer
+              display: Floor
+              width: 33
+              localizable: false
+              unless:
+                type: 'contains_any plot, leisure_property, cabin_and_plot'
+          -
+            handle: elevator
+            field:
+              type: toggle
+              display: Elevator
+              width: 33
+              localizable: false
+              unless:
+                type: 'contains_any plot, leisure_property, cabin_and_plot'
+  seo:
+    display: SEO
+    sections:
+      -
+        display: SEO
+        fields:
+          -
+            import: foundation::seo_fields

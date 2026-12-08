@@ -1,0 +1,97 @@
+title: 'Article Page'
+order: 2
+tabs:
+  main:
+    display: Main
+    sections:
+      -
+        fields:
+          -
+            handle: title
+            field:
+              type: text
+              required: true
+              validate:
+                - required
+              localizable: true
+          -
+            handle: card_layout
+            field:
+              type: select
+              display: 'Card Layout'
+              instructions: 'How the article cards are displayed'
+              options:
+                -
+                  key: default
+                  value: Cards
+                -
+                  key: list
+                  value: Liste
+              default: default
+              width: 50
+              localizable: false
+          -
+            handle: article_sort
+            field:
+              type: select
+              display: 'Sort Order'
+              options:
+                -
+                  key: 'date:desc'
+                  value: 'Newest first'
+                -
+                  key: 'date:asc'
+                  value: 'Oldest first'
+                -
+                  key: 'title:asc'
+                  value: 'Title (A–Z)'
+              default: 'date:desc'
+              width: 50
+              localizable: false
+  sidebar:
+    display: Sidebar
+    sections:
+      -
+        fields:
+          -
+            handle: slug
+            field:
+              type: slug
+              localizable: true
+              validate: 'max:200'
+          -
+            handle: parent
+            field:
+              type: entries
+              collections:
+                - pages
+              max_items: 1
+              listable: false
+              localizable: true
+          -
+            handle: article_categories
+            field:
+              taxonomies:
+                - blogg_kategori
+              type: terms
+              display: 'Blogg Kategori'
+              instructions: 'If none are selected, all articles will be shown'
+              create: false
+              localizable: false
+          -
+            handle: article_limit
+            field:
+              type: integer
+              display: Limit
+              instructions: 'Leave empty to show all'
+              localizable: false
+          -
+            handle: template
+            field:
+              type: template
+              display: Template
+              default: articles/index
+              localizable: false
+              visibility: hidden
+          -
+            import: foundation::seo_fields

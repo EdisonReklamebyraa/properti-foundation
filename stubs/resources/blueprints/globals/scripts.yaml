@@ -1,0 +1,21 @@
+tabs:
+  main:
+    display: Main
+    sections:
+      -
+        fields:
+          -
+            handle: head_scripts
+            field:
+              type: code
+              display: 'Head Scripts'
+          -
+            handle: after_body_start
+            field:
+              type: code
+              display: 'After Body Start'
+          -
+            handle: before_body_end
+            field:
+              type: code
+              display: 'Before Body End'

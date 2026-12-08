@@ -4,8 +4,11 @@
  * so Tailwind scans the package's own views and JS wherever the package is
  * installed. Both must be listed: once installed under vendor/ (gitignored),
  * Tailwind's automatic detection skips them.
+ *
+ * Plugins (@tailwindcss/typography) are loaded by the site's site.css, not
+ * here: Tailwind resolves them from this file's real location, which has no
+ * node_modules when the package is symlinked in for development.
  */
-@plugin "@tailwindcss/typography";
 @source "../views";
 @source "../js";
 @source inline("bg-properti-dark-detail bg-properti-light-detail bg-properti-default-detail bg-properti-dark-detail/20 bg-properti-light-detail/20 bg-properti-default-detail/20 border-properti-dark-detail/20 border-properti-light-detail/20 border-properti-default-detail/20");

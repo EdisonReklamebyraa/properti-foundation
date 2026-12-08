@@ -1,0 +1,8 @@
+title: 'Reusable Modules'
+sites:
+  - default
+propagate: false
+revisions: false
+date_behavior:
+  past: public
+  future: private

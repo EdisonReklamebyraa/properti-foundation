@@ -4,7 +4,32 @@ All notable changes to `properti/foundation`. Versions follow semver:
 a change that needs a site to edit its own files (blueprints, overridden
 views, site.css/site.js) is a **major** version.
 
-## Unreleased
+## v1.1.0
+
+### Added
+- `php artisan properti:install`: installs and updates the site files
+  Statamic only reads from the site (blueprints, collections, global sets,
+  navigation, taxonomies, forms, sites.yaml, Statamic config, entry points,
+  .gitignore) from `stubs/`. Files a site changed are skipped and listed.
+  `--new-site` sets up a fresh Statamic install.
+- Requires the fieldtype addons the fieldsets use:
+  `appswithlove/statamic-one-click-content-translation`,
+  `weareframework/pinpoint-image`.
+- The CP script is registered by the package; sites no longer do it in
+  AppServiceProvider.
+
+### Changed
+- Sites track content, users and assets in git (new `.gitignore` stub), and
+  git automation pushes by default (`STATAMIC_GIT_PUSH`). Form submissions are
+  no longer in the git automation paths.
+- `@tailwindcss/typography` is loaded by the site's `site.css` instead of
+  `foundation.css` (run `properti:install` to update `site.css`).
+
+### Fixed
+- `{{ svg }}` fallback and the Vite build when the package is symlinked in
+  from a local checkout.
+
+## v1.0.0
 
 ### Added
 - Extracted from `properti-master-v3`: module views, partials, layouts and

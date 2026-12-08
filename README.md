@@ -18,47 +18,109 @@ instead of a merge into every site branch.
 | `database/content-migrations` | Content migrations | Run by `php artisan content:migrate` |
 | `src/` | Modifiers, dictionaries, tags, commands | Autoloaded by Statamic |
 
-What stays in the **site** repo: `.env` and `config/`, collection/global/form
-blueprints (kept thin, built from `foundation::` fieldsets via `import`),
-forms, navigation and taxonomy config, `resources/css/site.css` and
-`resources/js/site.js` entry points, and any site-only code.
+Things Statamic only reads from the site itself (blueprints, collection and
+global set definitions, navigation, taxonomies, forms, `sites.yaml`, a few
+`config/statamic` files, the Vite/CSS/JS entry points and `.gitignore`) ship
+in `stubs/` and are written into the site by `php artisan properti:install`.
+See [Site files](#site-files-propertiinstall).
 
-## Installing in a site
+What only the **site** repo holds: `.env`, its content (entries, globals,
+navigation trees, assets, users), any overrides, and site-only code.
 
-```jsonc
-// composer.json
-"require": { "properti/foundation": "^1.0" }
+## Use case 1: cloning a site
+
+A site repo contains everything: code, blueprints, content and assets.
+
+```sh
+git clone https://github.com/EdisonReklamebyraa/<site>.git && cd <site>
+cp .env.example .env && php artisan key:generate   # add STATAMIC_LICENSE_KEY
+composer install
+npm ci && npm run build
 ```
 
-```js
-// vite.config.js
-resolve: {
-  alias: {
-    "@foundation": fileURLToPath(new URL("./vendor/properti/foundation/resources", import.meta.url)),
-  },
-},
-// and refresh: [...refreshPaths, "vendor/properti/foundation/resources/views/**"]
+On the server, editors' CP changes are committed (as `[BOT]`) and pushed back
+to the repo by Statamic's git automation, so `git pull` gets them locally. Set
+in the server's `.env`:
+
+```
+STATAMIC_GIT_ENABLED=true
+STATAMIC_GIT_PUSH=true
 ```
 
-```css
-/* resources/css/site.css */
-@import "tailwindcss";
-@import "../../vendor/properti/foundation/resources/css/foundation.css";
-@source "../views";
-@source "../../content";
+The server must be able to push to the site repo (a deploy key with write
+access), and the deploy script should skip `[BOT]` commits so a pushed CP edit
+doesn't trigger a deploy of itself.
+
+Only form submissions (`storage/forms`, personal data) and the per-environment
+content-migration log stay out of git.
+
+## Use case 2: a new site
+
+```sh
+composer create-project statamic/statamic <site> && cd <site>
+composer config repositories.foundation vcs https://github.com/EdisonReklamebyraa/properti-foundation.git
+composer config repositories.foundation.no-api true
+composer require properti/foundation
+php artisan properti:install --new-site
+npm install && npm run build
 ```
 
-```js
-// resources/js/site.js, resources/js/cp.js, resources/js/fslightbox.js
-import "@foundation/js/site.js";   // or cp.js / fslightbox.js
+Until `edgebranding/style-preview` and `r8edge/imagemap` (fieldtypes the
+fieldsets use) have repositories of their own, copy their folders from an
+existing site's `addons/` and require them as path repositories before
+`properti:install`:
+
+```sh
+composer config repositories.style-preview path addons/edgebranding/style-preview
+composer config repositories.imagemap path addons/r8edge/imagemap
+composer require "edgebranding/style-preview:*@dev" "r8edge/imagemap:*@dev"
 ```
 
-The site also needs the npm packages listed under `peerDependencies` in
-`package.json`.
+`--new-site` removes Statamic's starter views and home page (they would hide
+the foundation's), installs every stub, adds the foundation's Composer scripts
+and npm dependencies, and turns on Statamic Pro (needed for nb/en/de). Then
+`git init`, commit, and push to the site's new repo.
 
-`composer install`/`update` must run `php artisan content:migrate` (already in
-the site's `post-install-cmd`/`post-update-cmd`), so content migrations shipped
-in a release run on deploy.
+## Use case 3: changing the foundation
+
+1. Work in a clone of this repo. To try a change in a site before releasing,
+   point the site at your clone:
+   ```sh
+   composer config repositories.foundation-local '{"type": "path", "url": "../properti-foundation", "options": {"symlink": true}}'
+   composer require properti/foundation:@dev
+   ```
+   (Undo both before committing the site.)
+2. Make the change:
+   - templates, module fieldsets, JS/CSS, icons, translations: edit them here
+   - blueprints, a new global set, collection, navigation, form, config: add
+     or edit the file under `stubs/` (same path as in a site)
+   - content that must be reshaped: add a dated migration in
+     `database/content-migrations/`
+3. Update `CHANGELOG.md`, commit, tag and push:
+   `git tag v1.2.0 && git push && git push --tags`
+4. In each site: `composer update properti/foundation`. This runs
+   `properti:install` (updates site files) and `content:migrate`. Review the
+   diff, commit with `composer.lock`, push. The deploy then runs
+   `composer install`, which installs exactly that version.
+
+Note: `composer install` on its own never upgrades. It installs what
+`composer.lock` says. The upgrade is the `composer update` in step 4.
+
+## Site files (`properti:install`)
+
+For each file in `stubs/`, the command:
+
+- **creates** it if the site doesn't have it
+- **updates** it if the site hasn't changed it since the last install
+- **skips and lists** it if the site has changed it (merge by hand, or
+  `--overwrite=<path>` / `--force`)
+
+It knows which is which from `properti-foundation.json` in the site root, which
+records what it last installed. Commit that file. It never deletes a site
+file; files the foundation stops shipping are listed. It also warns about site
+views that override foundation views.
+
+Options: `--dry-run`, `--force`, `--overwrite=<path>`, `--new-site`.
 
 ## Overriding in a site
 
@@ -86,26 +148,3 @@ content reshaped, add a dated migration to `database/content-migrations/` in
 this package (see `src/ContentMigrations/ContentMigration.php`). Sites keep
 their own migrations in their own `database/content-migrations/`. Both run in
 one filename-ordered sequence and share one log, so filenames must be unique.
-
-## Releasing
-
-1. Update `CHANGELOG.md`.
-2. Tag: `git tag v1.2.0 && git push --tags`.
-3. Bump sites: `composer update properti/foundation`, then build and deploy.
-   This can be automated across the fleet with Renovate or a script that
-   triggers deploys.
-
-Breaking changes, meaning anything that requires a site to edit its own
-blueprints, overrides or entry points, need a major version.
-
-## Current status
-
-The package still lives in `properti-master-v3` as a Composer path repository
-(`addons/properti/foundation`, symlinked into `vendor/`) while existing sites
-move onto it. To move it into its own repository with history:
-
-```sh
-git subtree split -P addons/properti/foundation -b foundation-split
-# push foundation-split to the new repo as main, tag v1.0.0, then in each site
-# replace the path repository with a vcs repository and require ^1.0
-```

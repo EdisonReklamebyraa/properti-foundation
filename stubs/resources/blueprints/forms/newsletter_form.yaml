@@ -1,0 +1,30 @@
+tabs:
+  main:
+    display: Main
+    sections:
+      -
+        fields:
+          -
+            handle: name
+            field:
+              type: text
+              display: Navn
+              placeholder: 'Kari Nordmann'
+          -
+            handle: email
+            field:
+              input_type: email
+              type: text
+              display: E-post
+              placeholder: din@epost.no
+              validate:
+                - required
+          -
+            handle: accept
+            field:
+              options:
+                -
+                  key: accept
+                  value: 'Ja, jeg godtar at opplysningene jeg gir blir lagret og benyttet til å holde dialog på e-post og mobil.'
+              type: checkboxes
+              display: Accept

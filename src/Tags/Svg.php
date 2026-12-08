@@ -30,13 +30,28 @@ class Svg extends BaseSvg
             // The core tag only resolves files inside its own cascade, which
             // includes resource_path() itself. Hand it a path relative to that,
             // so the file goes through exactly the same reading, sanitizing and
-            // attribute handling as a site icon would.
-            if (File::exists("{$directory}/{$name}") && Str::startsWith($directory, base_path().'/')) {
-                $this->params->put('src', '../'.Str::after($directory, base_path().'/').'/'.$name);
+            // attribute handling as a site icon would. Computed generically:
+            // the package may be outside the site when symlinked in for
+            // development.
+            if (File::exists("{$directory}/{$name}")) {
+                $this->params->put('src', $this->relativePath(resource_path(), $directory).'/'.$name);
             }
         }
 
         return parent::index();
+    }
+
+    private function relativePath(string $from, string $to): string
+    {
+        $from = explode('/', trim(realpath($from) ?: $from, '/'));
+        $to = explode('/', trim(realpath($to) ?: $to, '/'));
+
+        while ($from && $to && $from[0] === $to[0]) {
+            array_shift($from);
+            array_shift($to);
+        }
+
+        return implode('/', array_merge(array_fill(0, count($from), '..'), $to));
     }
 
     private function existsInSite(string $src): bool

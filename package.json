@@ -1,11 +1,18 @@
 {
     "name": "@properti/foundation",
     "private": true,
-    "description": "Front-end sources for properti/foundation. Not built on its own: each site's Vite build imports them via the @foundation alias, so these are the packages the site must have installed.",
-    "peerDependencies": {
-        "@tailwindcss/typography": "^0.5.16",
-        "swiper": "^12.0.3",
-        "tailwindcss": "^4.0.6",
-        "three": "^0.170.0"
+    "description": "Front-end sources for properti/foundation. Not built on its own: each site's Vite build imports them via the @foundation alias. `php artisan properti:install` adds siteRequires to the site's package.json.",
+    "siteRequires": {
+        "dependencies": {
+            "swiper": "^12.0.3",
+            "three": "^0.170.0"
+        },
+        "devDependencies": {
+            "@tailwindcss/typography": "^0.5.16",
+            "@tailwindcss/vite": "^4.0.6",
+            "laravel-vite-plugin": "^2.0.0",
+            "tailwindcss": "^4.0.6",
+            "vite": "^7.0.7"
+        }
     }
 }

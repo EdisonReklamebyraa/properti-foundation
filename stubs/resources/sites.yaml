@@ -1,0 +1,12 @@
+default:
+  name: Norsk
+  url: /
+  locale: nb_NO
+en:
+  name: English
+  url: /en
+  locale: en_EN
+de:
+  name: Deutsch
+  url: /de
+  locale: de_DE
