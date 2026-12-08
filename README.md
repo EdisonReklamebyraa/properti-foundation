@@ -33,8 +33,8 @@ A site repo contains everything: code, blueprints, content and assets.
 
 ```sh
 git clone https://github.com/EdisonReklamebyraa/<site>.git && cd <site>
-cp .env.example .env && php artisan key:generate   # add STATAMIC_LICENSE_KEY
 composer install
+cp .env.example .env && php artisan key:generate   # then add STATAMIC_LICENSE_KEY
 npm ci && npm run build
 ```
 
