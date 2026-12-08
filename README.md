@@ -58,23 +58,17 @@ content-migration log stay out of git.
 
 ```sh
 composer create-project statamic/statamic <site> && cd <site>
-composer config repositories.foundation vcs https://github.com/EdisonReklamebyraa/properti-foundation.git
-composer config repositories.foundation.no-api true
+composer config repositories.foundation '{"type": "vcs", "url": "https://github.com/EdisonReklamebyraa/properti-foundation.git", "no-api": true}'
+composer config repositories.style-preview '{"type": "vcs", "url": "https://github.com/EdisonReklamebyraa/style-preview.git", "no-api": true}'
+composer config repositories.imagemap '{"type": "vcs", "url": "https://github.com/EdisonReklamebyraa/properti-imagemap-new.git", "no-api": true}'
 composer require properti/foundation
 php artisan properti:install --new-site
 npm install && npm run build
 ```
 
-Until `edgebranding/style-preview` and `r8edge/imagemap` (fieldtypes the
-fieldsets use) have repositories of their own, copy their folders from an
-existing site's `addons/` and require them as path repositories before
-`properti:install`:
-
-```sh
-composer config repositories.style-preview path addons/edgebranding/style-preview
-composer config repositories.imagemap path addons/r8edge/imagemap
-composer require "edgebranding/style-preview:*@dev" "r8edge/imagemap:*@dev"
-```
+The three repositories are private GitHub repos, so Composer must be told
+where they are; `properti/foundation` then brings in `edgebranding/style-preview`
+and `r8edge/imagemap` (fieldtypes its fieldsets use) by itself.
 
 `--new-site` removes Statamic's starter views and home page (they would hide
 the foundation's), installs every stub, adds the foundation's Composer scripts

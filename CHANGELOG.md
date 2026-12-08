@@ -4,6 +4,15 @@ All notable changes to `properti/foundation`. Versions follow semver:
 a change that needs a site to edit its own files (blueprints, overridden
 views, site.css/site.js) is a **major** version.
 
+## v1.2.0
+
+### Changed
+- Requires `edgebranding/style-preview` and `r8edge/imagemap` ^1.0, now in
+  their own repositories (EdisonReklamebyraa/style-preview and
+  EdisonReklamebyraa/properti-imagemap-new). **Sites must add both as vcs
+  repositories in composer.json** before updating, and can drop their
+  `addons/edgebranding/style-preview` and `addons/r8edge/imagemap` copies.
+
 ## v1.1.0
 
 ### Added
