@@ -1,0 +1,28 @@
+{
+    "name": "properti/foundation",
+    "description": "The shared Properti site foundation: modules, views, fieldsets, front-end assets, translations and content migrations.",
+    "type": "statamic-addon",
+    "license": "proprietary",
+    "autoload": {
+        "psr-4": {
+            "Properti\\Foundation\\": "src"
+        }
+    },
+    "require": {
+        "php": "^8.2",
+        "statamic/cms": "^5.0"
+    },
+    "extra": {
+        "statamic": {
+            "name": "Properti Foundation",
+            "description": "Shared modules, views, fieldsets and assets for Properti sites."
+        },
+        "laravel": {
+            "providers": [
+                "Properti\\Foundation\\ServiceProvider"
+            ]
+        }
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true
+}

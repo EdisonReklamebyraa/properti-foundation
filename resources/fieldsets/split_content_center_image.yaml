@@ -1,7 +1,7 @@
 title: 'Split Content Center Image'
 fields:
   -
-    import: color_theme
+    import: foundation::color_theme
   -
     handle: heading
     field:
@@ -22,7 +22,7 @@ fields:
               display: Item
               fields:
                 -
-                  import: button
+                  import: foundation::button
   -
     handle: image
     field:

@@ -47,9 +47,9 @@ fields:
                             display: Button
                             fields:
                               -
-                                import: button
+                                import: foundation::button
                           button_popup:
                             display: 'Button Popup'
                             fields:
                               -
-                                import: button_popup
+                                import: foundation::button_popup

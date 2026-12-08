@@ -11,4 +11,4 @@ fields:
       width: 75
       localizable: true
   -
-    import: toggle_lightbox
+    import: foundation::toggle_lightbox

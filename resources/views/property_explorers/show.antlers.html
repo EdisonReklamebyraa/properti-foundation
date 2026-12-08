@@ -34,7 +34,7 @@
       <div class="container px-4 flex justify-end gap-14 my-4">
         <div class="flex gap-4 font-normal uppercase pb-2 lg:pb-0">
           <div class="flex gap-2 items-center">
-            <div class="leading-none text-label-1">{{ trans:properti.hide_sold }}</div>
+            <div class="leading-none text-label-1">{{ trans:foundation::properti.hide_sold }}</div>
             <div class="property_items_sold_toggle w-6 h-6 border-2 border-accent_1 transition-colors rounded-sm">
             </div>
           </div>
@@ -68,17 +68,17 @@
         <div class="col-start-1 col-end-5 lg:col-start-7 lg:col-end-11 w-full">
           <details class="w-full border-b accordion-details">
             <summary class="flex items-center gap-4 w-full text-label-1 py-1 cursor-pointer select-none">
-              <span>{{ trans:properti.usable_area }}</span>
+              <span>{{ trans:foundation::properti.usable_area }}</span>
               <span class="accordion-arrow transition-transform duration-300">{{ svg:accordion-arrow }}</span>
             </summary>
 
             <div class="accordion-content">
               <div class="accordion-inner flex flex-col w-full text-label-1 pb-1 lg:pb-4">
                 <div class="flex justify-between">
-                  <span>{{ trans:properti.usable_area }}</span>
+                  <span>{{ trans:foundation::properti.usable_area }}</span>
                   <span class="font-bold">
                     <span id="filter_sqm_current_low"></span> - <span id="filter_sqm_current_high"></span>
-                    {{ trans:properti.sqm }}
+                    {{ trans:foundation::properti.sqm }}
                   </span>
                 </div>
 
@@ -88,8 +88,8 @@
                 </div>
 
                 <div class="flex justify-between text-accent_1">
-                  <span><span id="filter_sqm_low"></span> {{ trans:properti.sqm }}</span>
-                  <span><span id="filter_sqm_high"></span> {{ trans:properti.sqm }}</span>
+                  <span><span id="filter_sqm_low"></span> {{ trans:foundation::properti.sqm }}</span>
+                  <span><span id="filter_sqm_high"></span> {{ trans:foundation::properti.sqm }}</span>
                 </div>
               </div>
             </div>
@@ -100,7 +100,7 @@
         <div class="flex flex-col w-full py-1 col-start-1 col-end-5 lg:col-start-7 lg:col-end-11">
           <details class="w-full border-b accordion-details">
             <summary class="flex items-center gap-4 w-full text-label-1 py-1 cursor-pointer select-none">
-              <span>{{ trans:properti.price_payment }}</span>
+              <span>{{ trans:foundation::properti.price_payment }}</span>
               <span class="accordion-arrow transition-transform duration-300">
                 {{ svg:accordion-arrow }}
               </span>
@@ -109,7 +109,7 @@
             <div class="accordion-content">
               <div class="accordion-inner flex flex-col w-full text-label-1 pb-1 lg:pb-4">
                 <div class="flex justify-between gap-2">
-                  <span>{{ trans:properti.price_payment }}</span>
+                  <span>{{ trans:foundation::properti.price_payment }}</span>
                   <span class="font-bold w-max">
                     <span id="filter_price_current_low"></span> - <span id="filter_price_current_high"></span>
                   </span>
@@ -134,7 +134,7 @@
         <div class="flex flex-col w-full py-1 col-start-1 col-end-5 lg:col-start-7 lg:col-end-11">
           <details class="w-full border-b accordion-details">
             <summary class="flex items-center gap-4 w-full text-label-1 py-1 cursor-pointer select-none">
-              <span>{{ trans:properti.rooms }}</span>
+              <span>{{ trans:foundation::properti.rooms }}</span>
               <span class="accordion-arrow transition-transform duration-300">
                 {{ svg:accordion-arrow }}
               </span>
@@ -143,7 +143,7 @@
             <div class="accordion-content">
               <div class="accordion-inner flex flex-col w-full text-label-1 pb-1 lg:pb-4">
                 <div class="flex justify-between">
-                  <span>{{ trans:properti.rooms }}</span>
+                  <span>{{ trans:foundation::properti.rooms }}</span>
                   <span class="font-bold">
                     <span id="filter_rooms_current_low"></span> - <span id="filter_rooms_current_high"></span>
                   </span>
@@ -168,7 +168,7 @@
         <div class="flex flex-col w-full py-1  col-start-1 col-end-5 lg:col-start-7 lg:col-end-11">
           <details class="w-full border-b accordion-details">
             <summary class="flex items-center gap-4 w-full text-label-1 py-1 cursor-pointer select-none">
-              <span>{{ trans:properti.floor }}</span>
+              <span>{{ trans:foundation::properti.floor }}</span>
               <span class="accordion-arrow transition-transform duration-300">
                 {{ svg:accordion-arrow }}
               </span>
@@ -177,7 +177,7 @@
             <div class="accordion-content">
               <div class="accordion-inner flex flex-col w-full text-label-1 pb-1 lg:pb-4">
                 <div class="flex justify-between">
-                  <span>{{ trans:properti.floor }}</span>
+                  <span>{{ trans:foundation::properti.floor }}</span>
                   <span class="font-bold">
                     <span id="filter_floor_current_low"></span> - <span id="filter_floor_current_high"></span>
                   </span>
@@ -234,19 +234,19 @@
           <thead>
             <tr class="text-label-2 font-medium border-b-2 border-gray-200">
               {{ if table_display_mode == 'leisure_property' }}
-                <td class="p-2">{{ trans:properti.unit }}</td>
-                <td class="p-2 whitespace-nowrap">{{ trans:properti.price }}</td>
-                <td class="p-2">{{ trans:properti.internal_usable_area }}</td>
-                <td class="p-2">{{ trans:properti.terrace_and_balcony }}</td>
-                <td class="p-2">{{ trans:properti.rooms }}</td>
-                <td class="p-2">{{ trans:properti.bathrooms }}</td>
+                <td class="p-2">{{ trans:foundation::properti.unit }}</td>
+                <td class="p-2 whitespace-nowrap">{{ trans:foundation::properti.price }}</td>
+                <td class="p-2">{{ trans:foundation::properti.internal_usable_area }}</td>
+                <td class="p-2">{{ trans:foundation::properti.terrace_and_balcony }}</td>
+                <td class="p-2">{{ trans:foundation::properti.rooms }}</td>
+                <td class="p-2">{{ trans:foundation::properti.bathrooms }}</td>
               {{ else }}
-                <td class="p-2">{{ trans:properti.unit }}</td>
-                <td class="p-2 whitespace-nowrap">{{ trans:properti.price }}</td>
-                <td class="p-2">{{ trans:properti.plot_size }}</td>
-                <td class="p-2">{{ trans:properti.elevation_level }}</td>
-                <td class="p-2">{{ trans:properti.max_ridge_height }}</td>
-                <td class="p-2">{{ trans:properti.parking_spaces }}</td>
+                <td class="p-2">{{ trans:foundation::properti.unit }}</td>
+                <td class="p-2 whitespace-nowrap">{{ trans:foundation::properti.price }}</td>
+                <td class="p-2">{{ trans:foundation::properti.plot_size }}</td>
+                <td class="p-2">{{ trans:foundation::properti.elevation_level }}</td>
+                <td class="p-2">{{ trans:foundation::properti.max_ridge_height }}</td>
+                <td class="p-2">{{ trans:foundation::properti.parking_spaces }}</td>
               {{ /if }}
             </tr>
           </thead>

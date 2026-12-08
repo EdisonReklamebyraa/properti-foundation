@@ -21,9 +21,9 @@
         <div class="col-start-1 col-end-5 lg:col-start-10 lg:col-end-13 flex lg:justify-end items-end justify-start mb-3 lg:mb-6  ">
           <div class="lead-bard gap-5 lg:gap-10 hidden lg:flex ">
       {{if sold}}
-            <p>{{trans:properti.sold}}</p>
+            <p>{{trans:foundation::properti.sold}}</p>
       {{else}}
-            <p>{{ trans:properti.price }}:</p>
+            <p>{{ trans:foundation::properti.price }}:</p>
             {{ if page.plot_information.standard_plot_price }}
               <p>{{ page.plot_information.standard_plot_price.price | format_number(0, ',', ' ') }} NOK</p>
               {{elseif transaction_costs}}
@@ -39,9 +39,9 @@
         <div class="col-start-1 col-end-5 lg:col-start-10 lg:col-end-13 flex mb-3 lg:mb-0 items-end justify-start lg:justify-end  ">
           <div class="lead-bard flex gap-10 mb-6 hidden lg:flex ">
                   {{if sold}}
-            <p>{{trans:properti.sold}}</p>
+            <p>{{trans:foundation::properti.sold}}</p>
       {{else}}
-            <p>{{ trans:properti.price }}:</p>
+            <p>{{ trans:foundation::properti.price }}:</p>
             {{ if page.plot_information.standard_plot_price }}
               <p>{{ page.plot_information.standard_plot_price.price | format_number(0, ',', ' ') }} NOK</p>
               {{elseif transaction_costs}}
@@ -123,11 +123,11 @@
 
                   <button class="image-show-button relative z-10 flex-1 py-1 lg:py-2 px-3 lg:px-6 text-center whitespace-nowrap cursor-pointer"
                     type="button">
-                    {{ trans:properti.images }}
+                    {{ trans:foundation::properti.images }}
                   </button>
                   <button class="floor-plan-show-button relative z-10 flex-1 py-1 lg:py-2 px-3 lg:px-6 text-center whitespace-nowrap cursor-pointer"
                     type="button">
-                    {{ trans:properti.floor_plan }}
+                    {{ trans:foundation::properti.floor_plan }}
                   </button>
                 </div>
               </div>
@@ -151,20 +151,20 @@
       <div class="col-start-1 col-end-5 lg:col-end-4 bard px-8 py-8 bg-properti-lightBlue mb-8 lg:mb-16">
         <div class="flex flex-col gap-2">
           {{ if sold }}
-            <div>{{ trans:properti.sold }}</div>
+            <div>{{ trans:foundation::properti.sold }}</div>
           {{ elseif type == "plot" || type == "cabin_and_plot" }}
             {{ plot_price = plot_information.standard_plot_price ? plot_information.standard_plot_price.price : price }}
             <div class="flex items-start justify-between md:gap-x-4">
-              <div>{{ trans:properti.price }}</div>
+              <div>{{ trans:foundation::properti.price }}</div>
               <div class="text-right ">{{ plot_price | format_number(0, ',', ' ') }} NOK</div>
             </div>
             {{ if transaction_costs }}
               <div class="flex items-start justify-between md:gap-x-4">
-                <div>{{ trans:properti.transaction_costs }}</div>
+                <div>{{ trans:foundation::properti.transaction_costs }}</div>
                 <div class="text-right ">{{ transaction_costs | format_number(0, ',', ' ') }} NOK</div>
               </div>
               <div class="flex items-start justify-between md:gap-x-4">
-                <div class="font-bold">{{ trans:properti.total_price }}</div>
+                <div class="font-bold">{{ trans:foundation::properti.total_price }}</div>
                 <div class="text-right font-bold">{{ plot_price | add:transaction_costs | format_number(0, ',', ' ') }} NOK</div>
               </div>
             {{ /if }}
@@ -179,13 +179,13 @@
               {{ /settings:standard_plot_prices }}
             {{ else }}
               <div class="flex items-start justify-between md:gap-x-4">
-                <div>{{ trans:properti.price }}</div>
+                <div>{{ trans:foundation::properti.price }}</div>
                 <div class="text-right font-semibold">{{ price | format_number(0, ',', ' ') }} NOK</div>
               </div>
             {{ /if }}
           {{ else }}
             <div class="flex items-start justify-between md:gap-x-4">
-              <div>{{ trans:properti.price }}</div>
+              <div>{{ trans:foundation::properti.price }}</div>
               <div class="text-right font-semibold">{{ price | format_number(0, ',', ' ') ?? 0 }} NOK</div>
             </div>
 
@@ -196,11 +196,11 @@
 
             {{ if transaction_costs }}
               <div class="flex items-start justify-between md:gap-x-4">
-                <div>{{ trans:properti.transaction_costs }}</div>
+                <div>{{ trans:foundation::properti.transaction_costs }}</div>
                 <div class="text-right font-semibold">{{ transaction_costs | format_number(0, ',', ' ') }} NOK</div>
               </div>
               <div class="flex items-start justify-between md:gap-x-4">
-                <div class="font-semibold">{{ trans:properti.total_price }}</div>
+                <div class="font-semibold">{{ trans:foundation::properti.total_price }}</div>
                 <div class="text-right font-bold">
                   {{ price | add:joint_debt | add:transaction_costs | format_number(0, ',', ' ') }} NOK
                 </div>
@@ -223,66 +223,66 @@
           <div class="flex flex-col gap-2 lg:pr-5">
             {{if type}}
             <div class="flex items-start justify-between md:gap-x-4">
-              <div>{{ trans:properti.property_type }}</div>
+              <div>{{ trans:foundation::properti.property_type }}</div>
               <div class="text-right">
                 {{if type == "leisure_property"}}
-                  <p>{{trans:properti.leisure_property}}</p>
+                  <p>{{trans:foundation::properti.leisure_property}}</p>
                 {{elseif type == "apartment"}}
-                  <p>{{trans:properti.apartment}}</p>
+                  <p>{{trans:foundation::properti.apartment}}</p>
                 {{elseif type == "detached_house"}}
-                  <p>{{trans:properti.detached_house}}</p>
+                  <p>{{trans:foundation::properti.detached_house}}</p>
                 {{elseif type == "terraced_house"}}
-                  <p>{{trans:properti.terraced_house}}</p>
+                  <p>{{trans:foundation::properti.terraced_house}}</p>
                 {{elseif type == "semi_detached_house"}}
-                  <p>{{trans:properti.semi_detached_house}}</p>
+                  <p>{{trans:foundation::properti.semi_detached_house}}</p>
                 {{elseif type == "cabin_and_plot"}}
-                  <p>{{trans:properti.cabin_and_plot}}</p>
+                  <p>{{trans:foundation::properti.cabin_and_plot}}</p>
                 {{elseif type == "plot"}}
-                  <p>{{trans:properti.plot}}</p>
+                  <p>{{trans:foundation::properti.plot}}</p>
                 {{/if}}
               </div>
             </div>
             {{/if}}
             {{ if plot_information.plot_size }}
             <div class="flex items-start justify-between md:gap-x-4">
-              <div>{{ trans:properti.plot_size }}</div>
+              <div>{{ trans:foundation::properti.plot_size }}</div>
               <div class="text-right">{{ plot_information.plot_size | format_number(0, ',', ' ') }} m²</div>
             </div>
             {{/if}}
             {{if plot_information.elevation_level}}
             <div class="flex items-start justify-between md:gap-x-4">
-              <div>{{ trans:properti.elevation_level }}</div>
+              <div>{{ trans:foundation::properti.elevation_level }}</div>
               <div class="text-right">{{ plot_information.elevation_level | format_number(1, ',', ' ') }} moh</div>
             </div>
             {{/if}}
             {{if plot_information.max_ridge_height}}
             <div class="flex items-start justify-between md:gap-x-4">
-              <div>{{ trans:properti.max_ridge_height }}</div>
+              <div>{{ trans:foundation::properti.max_ridge_height }}</div>
               <div class="text-right">{{ plot_information.max_ridge_height | format_number(1, ',', ' ') }} m</div>
             </div>
             {{/if}}
             {{if form_of_ownership}}
             <div class="flex items-start justify-between md:gap-x-4">
-              <div>{{ trans:properti.form_of_ownership }}</div>
+              <div>{{ trans:foundation::properti.form_of_ownership }}</div>
               <div class="text-right">
                 {{if form_of_ownership == "equity"}}
-                  {{ trans:properti.equity }}
+                  {{ trans:foundation::properti.equity }}
                 {{elseif form_of_ownership == "cooperative"}}
-                  {{ trans:properti.cooperative }}
+                  {{ trans:foundation::properti.cooperative }}
                 {{elseif form_of_ownership == "bond"}}
-                  {{ trans:properti.bond }}
+                  {{ trans:foundation::properti.bond }}
                 {{elseif form_of_ownership == "rent"}}
-                  {{ trans:properti.rent }}
+                  {{ trans:foundation::properti.rent }}
                 {{elseif form_of_ownership == "rent_to-own"}}
-                  {{ trans:properti.rent_to_own }}
+                  {{ trans:foundation::properti.rent_to_own }}
                 {{elseif form_of_ownership == "rent_to_rent"}}
-                  {{ trans:properti.rent_to_rent }}
+                  {{ trans:foundation::properti.rent_to_rent }}
                 {{elseif form_of_ownership == "freehold"}}
-                  {{ trans:properti.freehold }}
+                  {{ trans:foundation::properti.freehold }}
                 {{elseif form_of_ownership == "leasehold"}}
-                  {{ trans:properti.leasehold }}
+                  {{ trans:foundation::properti.leasehold }}
                 {{elseif form_of_ownership == "other"}}
-                  {{ trans:properti.other }}
+                  {{ trans:foundation::properti.other }}
                 {{else}}
                   {{ form_of_ownership }}
                 {{/if}}
@@ -291,60 +291,60 @@
             {{/if}}
             {{if plot_information.parking_type}}
             <div class="flex items-start justify-between md:gap-x-4">
-              <div>{{ trans:properti.parking_spaces }}</div>
+              <div>{{ trans:foundation::properti.parking_spaces }}</div>
               {{if plot_information.parking_type == "private"}}
-              <div class="text-right">{{ trans:properti.private }}</div>
+              <div class="text-right">{{ trans:foundation::properti.private }}</div>
               {{elseif plot_information.parking_type == "shared"}}
-              <div class="text-right">{{ trans:properti.shared }}</div>
+              <div class="text-right">{{ trans:foundation::properti.shared }}</div>
               {{/if}}
             </div>
             {{/if}}
             {{if type == "cabin_and_plot"}}
               {{if leisure_property.internal_usable_area}}
               <div class="flex items-start justify-between md:gap-x-4">
-                <div>{{ trans:properti.internal_usable_area }}</div>
+                <div>{{ trans:foundation::properti.internal_usable_area }}</div>
                 <div class="text-right">{{ leisure_property.internal_usable_area }} m²</div>
               </div>
               {{/if}}
               {{if leisure_property.external_usable_area}}
               <div class="flex items-start justify-between md:gap-x-4">
-                <div>{{ trans:properti.external_usable_area }}</div>
+                <div>{{ trans:foundation::properti.external_usable_area }}</div>
                 <div class="text-right">{{ leisure_property.external_usable_area }} m²</div>
               </div>
               {{/if}}
               {{if leisure_property.built_up_area}}
               <div class="flex items-start justify-between md:gap-x-4">
-                <div>{{ trans:properti.built_up_area }}</div>
+                <div>{{ trans:foundation::properti.built_up_area }}</div>
                 <div class="text-right">{{ leisure_property.built_up_area }} m²</div>
               </div>
               {{/if}}
               {{if leisure_property.floor_area}}
               <div class="flex items-start justify-between md:gap-x-4">
-                <div>{{ trans:properti.floor_area }}</div>
+                <div>{{ trans:foundation::properti.floor_area }}</div>
                 <div class="text-right">{{ leisure_property.floor_area }} m²</div>
               </div>
               {{/if}}
               {{if leisure_property.rooms}}
               <div class="flex items-start justify-between md:gap-x-4">
-                <div>{{ trans:properti.rooms }}</div>
+                <div>{{ trans:foundation::properti.rooms }}</div>
                 <div class="text-right">{{ leisure_property.rooms }}</div>
               </div>
               {{/if}}
               {{if leisure_property.bedrooms}}
               <div class="flex items-start justify-between md:gap-x-4">
-                <div>{{ trans:properti.bedrooms }}</div>
+                <div>{{ trans:foundation::properti.bedrooms }}</div>
                 <div class="text-right">{{ leisure_property.bedrooms }}</div>
               </div>
               {{/if}}
               {{if leisure_property.bathrooms}}
               <div class="flex items-start justify-between md:gap-x-4">
-                <div>{{ trans:properti.bathrooms }}</div>
+                <div>{{ trans:foundation::properti.bathrooms }}</div>
                 <div class="text-right">{{ leisure_property.bathrooms }}</div>
               </div>
               {{/if}}
               {{if leisure_property.floors}}
               <div class="flex items-start justify-between md:gap-x-4">
-                <div>{{ trans:properti.number_of_floors }}</div>
+                <div>{{ trans:foundation::properti.number_of_floors }}</div>
                 <div class="text-right">{{ leisure_property.floors }}</div>
               </div>
               {{/if}}
@@ -354,28 +354,28 @@
           <!-- Column 3: Plot services -->
           <div class="flex flex-col gap-2 lg:pl-5">
             <div class="flex items-start justify-between md:gap-x-4">
-              <div>{{ trans:properti.water_sewage }}</div>
-              <div class="text-right">{{ if plot_information.water_sewage }}{{ trans:properti.yes }}{{ else }}{{ trans:properti.no }}{{ /if }}</div>
+              <div>{{ trans:foundation::properti.water_sewage }}</div>
+              <div class="text-right">{{ if plot_information.water_sewage }}{{ trans:foundation::properti.yes }}{{ else }}{{ trans:foundation::properti.no }}{{ /if }}</div>
             </div>
             <div class="flex items-start justify-between md:gap-x-4">
-              <div>{{ trans:properti.electricity }}</div>
-              <div class="text-right">{{ if plot_information.electricity }}{{ trans:properti.yes }}{{ else }}{{ trans:properti.no }}{{ /if }}</div>
+              <div>{{ trans:foundation::properti.electricity }}</div>
+              <div class="text-right">{{ if plot_information.electricity }}{{ trans:foundation::properti.yes }}{{ else }}{{ trans:foundation::properti.no }}{{ /if }}</div>
             </div>
             <div class="flex items-start justify-between md:gap-x-4">
-              <div>{{ trans:properti.broadband }}</div>
-              <div class="text-right">{{ if plot_information.broadband }}{{ trans:properti.yes }}{{ else }}{{ trans:properti.no }}{{ /if }}</div>
+              <div>{{ trans:foundation::properti.broadband }}</div>
+              <div class="text-right">{{ if plot_information.broadband }}{{ trans:foundation::properti.yes }}{{ else }}{{ trans:foundation::properti.no }}{{ /if }}</div>
             </div>
             <div class="flex items-start justify-between md:gap-x-4">
-              <div>{{ trans:properti.move_in_ready }}</div>
-              <div class="text-right">{{ if plot_information.move_in_ready }}{{ trans:properti.yes }}{{ else }}{{ trans:properti.no }}{{ /if }}</div>
+              <div>{{ trans:foundation::properti.move_in_ready }}</div>
+              <div class="text-right">{{ if plot_information.move_in_ready }}{{ trans:foundation::properti.yes }}{{ else }}{{ trans:foundation::properti.no }}{{ /if }}</div>
             </div>
             {{# {{ if plot_information.road }}
             <div class="flex items-start justify-between md:gap-x-4">
-              <div>{{ trans:properti.road }}</div>
+              <div>{{ trans:foundation::properti.road }}</div>
               <div class="text-right">
-                {{ if plot_information.road == "public" }}{{ trans:properti.road_public }}
-                {{ elseif plot_information.road == "private" }}{{ trans:properti.road_private }}
-                {{ elseif plot_information.road == "none" }}{{ trans:properti.road_none }}
+                {{ if plot_information.road == "public" }}{{ trans:foundation::properti.road_public }}
+                {{ elseif plot_information.road == "private" }}{{ trans:foundation::properti.road_private }}
+                {{ elseif plot_information.road == "none" }}{{ trans:foundation::properti.road_none }}
                 {{ /if }}
               </div>
             </div>
@@ -383,37 +383,37 @@
             {{if type == "cabin_and_plot"}}
               {{if leisure_property.length_m}}
               <div class="flex items-start justify-between md:gap-x-4">
-                <div>{{ trans:properti.length_m }}</div>
+                <div>{{ trans:foundation::properti.length_m }}</div>
                 <div class="text-right">{{ leisure_property.length_m }} m</div>
               </div>
               {{/if}}
               {{if leisure_property.width}}
               <div class="flex items-start justify-between md:gap-x-4">
-                <div>{{ trans:properti.width }}</div>
+                <div>{{ trans:foundation::properti.width }}</div>
                 <div class="text-right">{{ leisure_property.width }} m</div>
               </div>
               {{/if}}
               {{if leisure_property.height}}
               <div class="flex items-start justify-between md:gap-x-4">
-                <div>{{ trans:properti.height }}</div>
+                <div>{{ trans:foundation::properti.height }}</div>
                 <div class="text-right">{{ leisure_property.height }} m</div>
               </div>
               {{/if}}
               {{if leisure_property.roof_angle}}
               <div class="flex items-start justify-between md:gap-x-4">
-                <div>{{ trans:properti.roof_angle }}</div>
+                <div>{{ trans:foundation::properti.roof_angle }}</div>
                 <div class="text-right">{{ leisure_property.roof_angle }}°</div>
               </div>
               {{/if}}
               {{if leisure_property.eaves_height}}
               <div class="flex items-start justify-between md:gap-x-4">
-                <div>{{ trans:properti.eaves_height }}</div>
+                <div>{{ trans:foundation::properti.eaves_height }}</div>
                 <div class="text-right">{{ leisure_property.eaves_height }} m</div>
               </div>
               {{/if}}
               {{if leisure_property.terrace_and_balcony_area}}
               <div class="flex items-start justify-between md:gap-x-4">
-                <div>{{ trans:properti.terrace }}</div>
+                <div>{{ trans:foundation::properti.terrace }}</div>
                 <div class="text-right">{{ leisure_property.terrace_and_balcony_area }} m²</div>
               </div>
               {{/if}}
@@ -423,54 +423,54 @@
           <!-- Column 2: Leisure property details -->
           <div class="flex flex-col gap-2 lg:pr-5">
             <div class="flex items-start justify-between md:gap-x-4">
-              <div>{{ trans:properti.property_type }}</div>
-              <div class="text-right">{{ trans:properti.leisure_property }}</div>
+              <div>{{ trans:foundation::properti.property_type }}</div>
+              <div class="text-right">{{ trans:foundation::properti.leisure_property }}</div>
             </div>
             {{if leisure_property.internal_usable_area}}
             <div class="flex items-start justify-between md:gap-x-4">
-              <div>{{ trans:properti.internal_usable_area }}</div>
+              <div>{{ trans:foundation::properti.internal_usable_area }}</div>
               <div class="text-right">{{ leisure_property.internal_usable_area }} m²</div>
             </div>
             {{/if}}
             {{if leisure_property.external_usable_area}}
             <div class="flex items-start justify-between md:gap-x-4">
-              <div>{{ trans:properti.external_usable_area }}</div>
+              <div>{{ trans:foundation::properti.external_usable_area }}</div>
               <div class="text-right">{{ leisure_property.external_usable_area }} m²</div>
             </div>
             {{/if}}
             {{if leisure_property.built_up_area}}
             <div class="flex items-start justify-between md:gap-x-4">
-              <div>{{ trans:properti.built_up_area }}</div>
+              <div>{{ trans:foundation::properti.built_up_area }}</div>
               <div class="text-right">{{ leisure_property.built_up_area }} m²</div>
             </div>
             {{/if}}
             {{if leisure_property.floor_area}}
             <div class="flex items-start justify-between md:gap-x-4">
-              <div>{{ trans:properti.floor_area }}</div>
+              <div>{{ trans:foundation::properti.floor_area }}</div>
               <div class="text-right">{{ leisure_property.floor_area }} m²</div>
             </div>
             {{/if}}
             {{if leisure_property.rooms}}
             <div class="flex items-start justify-between md:gap-x-4">
-              <div>{{ trans:properti.rooms }}</div>
+              <div>{{ trans:foundation::properti.rooms }}</div>
               <div class="text-right">{{ leisure_property.rooms }}</div>
             </div>
             {{/if}}
             {{if leisure_property.bedrooms}}
             <div class="flex items-start justify-between md:gap-x-4">
-              <div>{{ trans:properti.bedrooms }}</div>
+              <div>{{ trans:foundation::properti.bedrooms }}</div>
               <div class="text-right">{{ leisure_property.bedrooms }}</div>
             </div>
             {{/if}}
             {{if leisure_property.bathrooms}}
             <div class="flex items-start justify-between md:gap-x-4">
-              <div>{{ trans:properti.bathrooms }}</div>
+              <div>{{ trans:foundation::properti.bathrooms }}</div>
               <div class="text-right">{{ leisure_property.bathrooms }}</div>
             </div>
             {{/if}}
             {{if leisure_property.floors}}
             <div class="flex items-start justify-between md:gap-x-4">
-              <div>{{ trans:properti.number_of_floors }}</div>
+              <div>{{ trans:foundation::properti.number_of_floors }}</div>
               <div class="text-right">{{ leisure_property.floors }}</div>
             </div>
             {{/if}}
@@ -480,37 +480,37 @@
           <div class="flex flex-col gap-2 lg:pl-5">
             {{if leisure_property.length_m}}
             <div class="flex items-start justify-between md:gap-x-4">
-              <div>{{ trans:properti.length_m }}</div>
+              <div>{{ trans:foundation::properti.length_m }}</div>
               <div class="text-right">{{ leisure_property.length_m }} m</div>
             </div>
             {{/if}}
             {{if leisure_property.width}}
             <div class="flex items-start justify-between md:gap-x-4">
-              <div>{{ trans:properti.width }}</div>
+              <div>{{ trans:foundation::properti.width }}</div>
               <div class="text-right">{{ leisure_property.width }} m</div>
             </div>
             {{/if}}
             {{if leisure_property.height}}
             <div class="flex items-start justify-between md:gap-x-4">
-              <div>{{ trans:properti.height }}</div>
+              <div>{{ trans:foundation::properti.height }}</div>
               <div class="text-right">{{ leisure_property.height }} m</div>
             </div>
             {{/if}}
             {{if leisure_property.roof_angle}}
             <div class="flex items-start justify-between md:gap-x-4">
-              <div>{{ trans:properti.roof_angle }}</div>
+              <div>{{ trans:foundation::properti.roof_angle }}</div>
               <div class="text-right">{{ leisure_property.roof_angle }}°</div>
             </div>
             {{/if}}
             {{if leisure_property.eaves_height}}
             <div class="flex items-start justify-between md:gap-x-4">
-              <div>{{ trans:properti.eaves_height }}</div>
+              <div>{{ trans:foundation::properti.eaves_height }}</div>
               <div class="text-right">{{ leisure_property.eaves_height }} m</div>
             </div>
             {{/if}}
             {{if leisure_property.terrace_and_balcony_area}}
             <div class="flex items-start justify-between md:gap-x-4">
-              <div>{{ trans:properti.terrace }}</div>
+              <div>{{ trans:foundation::properti.terrace }}</div>
               <div class="text-right">{{ leisure_property.terrace_and_balcony_area }} m²</div>
             </div>
             {{/if}}
@@ -519,18 +519,18 @@
           <!-- Column 2: Default (apartment/house) -->
           <div class="flex flex-col gap-2 lg:pr-5">
             <div class="flex items-start justify-between md:gap-x-4">
-              <div>{{ trans:properti.property_type }}</div>
+              <div>{{ trans:foundation::properti.property_type }}</div>
               <div class="text-right">
                 {{if type == "cabin_and_plot"}}
-                  {{ trans:properti.cabin_and_plot }}
+                  {{ trans:foundation::properti.cabin_and_plot }}
                 {{elseif type == "apartment"}}
-                  {{ trans:properti.apartment }}
+                  {{ trans:foundation::properti.apartment }}
                 {{elseif type == "detached_house"}}
-                  {{ trans:properti.detached_house }}
+                  {{ trans:foundation::properti.detached_house }}
                 {{elseif type == "terraced_house"}}
-                  {{ trans:properti.terraced_house }}
+                  {{ trans:foundation::properti.terraced_house }}
                 {{elseif type == "semi_detached_house"}}
-                  {{ trans:properti.semi_detached_house }}
+                  {{ trans:foundation::properti.semi_detached_house }}
                 {{else}}
                   {{ type }}
                 {{/if}}
@@ -538,25 +538,25 @@
             </div>
             {{if usable_area_sqm}}
             <div class="flex items-start justify-between md:gap-x-4">
-              <div>{{ trans:properti.usable_area_label }}</div>
+              <div>{{ trans:foundation::properti.usable_area_label }}</div>
               <div class="text-right">{{ usable_area_sqm }} m²</div>
             </div>
             {{/if}}
             {{if rooms}}
             <div class="flex items-start justify-between md:gap-x-4">
-              <div>{{ trans:properti.rooms }}</div>
+              <div>{{ trans:foundation::properti.rooms }}</div>
               <div class="text-right">{{ rooms }}</div>
             </div>
             {{/if}}
             {{if bedrooms}}
             <div class="flex items-start justify-between md:gap-x-4">
-              <div>{{ trans:properti.bedrooms }}</div>
+              <div>{{ trans:foundation::properti.bedrooms }}</div>
               <div class="text-right">{{ bedrooms }}</div>
             </div>
             {{/if}}
             {{if full_bathrooms}}
             <div class="flex items-start justify-between md:gap-x-4">
-              <div>{{ trans:properti.bathrooms }}</div>
+              <div>{{ trans:foundation::properti.bathrooms }}</div>
               <div class="text-right">{{ full_bathrooms }}</div>
             </div>
             {{/if}}
@@ -566,31 +566,31 @@
           <div class="flex flex-col gap-2 lg:pl-5">
             {{if floor}}
             <div class="flex items-start justify-between md:gap-x-4">
-              <div>{{ trans:properti.floor }}</div>
+              <div>{{ trans:foundation::properti.floor }}</div>
               <div class="text-right">{{ floor }}</div>
             </div>
             {{/if}}
             {{if number_of_floors}}
             <div class="flex items-start justify-between md:gap-x-4">
-              <div>{{ trans:properti.number_of_floors }}</div>
+              <div>{{ trans:foundation::properti.number_of_floors }}</div>
               <div class="text-right">{{ number_of_floors }}</div>
             </div>
             {{/if}}
             {{if parking_spaces}}
             <div class="flex items-start justify-between md:gap-x-4">
-              <div>{{ trans:properti.parking_spaces }}</div>
+              <div>{{ trans:foundation::properti.parking_spaces }}</div>
               <div class="text-right">{{ parking_spaces }}</div>
             </div>
             {{/if}}
             {{if terrace_sqm}}
             <div class="flex items-start justify-between md:gap-x-4">
-              <div>{{ trans:properti.terrace }}</div>
+              <div>{{ trans:foundation::properti.terrace }}</div>
               <div class="text-right">{{ terrace_sqm }} m²</div>
             </div>
             {{/if}}
             {{if energy_grade}}
             <div class="flex items-start justify-between md:gap-x-4">
-              <div>{{ trans:properti.energy_class }}</div>
+              <div>{{ trans:foundation::properti.energy_class }}</div>
               <div class="text-right">{{ energy_grade }}</div>
             </div>
             {{/if}}
@@ -693,7 +693,7 @@
               {{ /if }}
               {{if property_explorer.explorer:date}}
               <div class="mb-5">
-                <p class="mb-1">{{ trans:properti.add_to_calendar }}</p>
+                <p class="mb-1">{{ trans:foundation::properti.add_to_calendar }}</p>
                 <div class="flex gap-1 text-lg text-properti-dark-background">
                   <div class="w-fit group relative">
                     <a href="https://outlook.live.com/calendar/0/deeplink/compose?path=/calendar/action/compose&rru=addevent&subject={{ heading }}&startdt={{ date format='Y-m-d' }}T{{ from_time format='H:i' }}&enddt={{ date format='Y-m-d' }}T{{ to_time format='H:i' }}"
@@ -708,7 +708,7 @@
                   <div class="w-fit group relative">
                     <a href="https://www.google.com/calendar/render?action=TEMPLATE&text={{ heading }}&dates={{ date format='Ymd' }}T{{ from_time format='His' }}/{{ date format='Ymd' }}T{{ to_time format='His' }}&ctz=Europe/Oslo"
                       target="_blank" rel="noopener">
-                      {{ trans:properti.google_calendar }}
+                      {{ trans:foundation::properti.google_calendar }}
                     </a>
                     <div
                       class=" bg-properti-{{ color_scheme }}-background h-[1px] w-0 group-hover:w-full transition-all duration-500">

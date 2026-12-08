@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Modifiers;
+namespace Properti\Foundation\Modifiers;
 
 use Statamic\Facades\Entry;
 use Statamic\Modifiers\Modifier;

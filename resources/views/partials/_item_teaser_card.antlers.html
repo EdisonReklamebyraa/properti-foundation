@@ -25,7 +25,7 @@
     <div class="flex justify-between">
       <div>
         {{ if sold }}
-          {{ trans:properti.sold }}
+          {{ trans:foundation::properti.sold }}
         {{ else }}
           {{ if type == 'leisure_property' }}
             {{# {{ page:type }} #}}
@@ -37,7 +37,7 @@
               {{ unless min_plot_price | is_numeric }}
                 {{ min_plot_price = 0 }}
               {{ /unless }}
-              {{ trans:properti.from }}
+              {{ trans:foundation::properti.from }}
               NOK {{ price | add(min_plot_price) | format_number(0, ',', ' ') }}
             {{ /if }}
           {{ elseif type == "cabin_and_plot" }}

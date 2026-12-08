@@ -1,7 +1,10 @@
-@import "tailwindcss";
+/*
+ * Properti foundation styles. Imported by each site's resources/css/site.css
+ * after `@import "tailwindcss"`. @source paths here are relative to this file,
+ * so Tailwind scans the package's own views wherever the package is installed.
+ */
 @plugin "@tailwindcss/typography";
 @source "../views";
-@source "../../content";
 @source inline("bg-properti-dark-detail bg-properti-light-detail bg-properti-default-detail bg-properti-dark-detail/20 bg-properti-light-detail/20 bg-properti-default-detail/20 border-properti-dark-detail/20 border-properti-light-detail/20 border-properti-default-detail/20");
 @source inline("bg-properti-dark-text bg-properti-light-text bg-properti-default-text text-properti-dark-background text-properti-light-background text-properti-default-background from-properti-dark-background from-properti-light-background from-properti-default-background");
 @source inline("bg-properti-dark-detail bg-properti-light-detail bg-properti-default-detail bg-properti-dark-detail/80 bg-properti-light-detail/80 bg-properti-default-detail/80 border-properti-dark-detail/80 border-properti-light-detail/80 border-properti-default-detail/80");

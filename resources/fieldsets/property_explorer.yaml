@@ -1,7 +1,7 @@
 title: 'Property Explorer'
 fields:
   -
-    import: color_theme
+    import: foundation::color_theme
   -
     handle: heading
     field:

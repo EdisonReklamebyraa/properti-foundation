@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Dictionaries;
+namespace Properti\Foundation\Dictionaries;
 
 use Illuminate\Support\Facades\Log;
 use Statamic\Dictionaries\BasicDictionary;

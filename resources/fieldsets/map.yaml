@@ -1,7 +1,7 @@
 title: Map
 fields:
   -
-    import: color_theme
+    import: foundation::color_theme
   -
     handle: heading
     field:
@@ -44,4 +44,4 @@ fields:
       default: color_top
       localizable: true
   -
-    import: button
+    import: foundation::button

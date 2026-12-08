@@ -46,7 +46,7 @@ fields:
       localizable: true
   -
     handle: format
-    field: image_format.format
+    field: foundation::image_format.format
     config:
       if:
         media_width: 'equals text_width'

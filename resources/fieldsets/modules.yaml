@@ -15,129 +15,129 @@ fields:
               display: Hero
               fields:
                 -
-                  import: hero
+                  import: foundation::hero
             content:
               display: Content
               fields:
                 -
-                  import: content
+                  import: foundation::content
             split_content:
               display: 'Split Content'
               fields:
                 -
-                  import: split_content
+                  import: foundation::split_content
             content_teaser:
               display: 'Content Teaser'
               fields:
                 -
-                  import: content_teaser
+                  import: foundation::content_teaser
             image_slider:
               display: 'Image Slider'
               fields:
                 -
-                  import: image_slider
+                  import: foundation::image_slider
             accordion:
               display: Accordion
               fields:
                 -
-                  import: accordion
+                  import: foundation::accordion
             contact_block:
               display: 'Contact Block'
               fields:
                 -
-                  import: contact_block
+                  import: foundation::contact_block
             usp_icons:
               display: 'USP Icons'
               fields:
                 -
-                  import: usp_icons
+                  import: foundation::usp_icons
             logo_list:
               display: 'Logo List'
               fields:
                 -
-                  import: logo_list
+                  import: foundation::logo_list
             image_gallery:
               display: 'Image Gallery'
               fields:
                 -
-                  import: image_gallery
+                  import: foundation::image_gallery
             timeline:
               display: Timeline
               fields:
                 -
-                  import: timeline
+                  import: foundation::timeline
             form:
               display: Form
               fields:
                 -
-                  import: form
+                  import: foundation::form
             sun_path:
               display: 'Sun Path'
               fields:
                 -
-                  import: sun_path
+                  import: foundation::sun_path
             map:
               display: Map
               fields:
                 -
-                  import: map
+                  import: foundation::map
             map_with_destinations:
               display: 'Map With Destinations'
               fields:
                 -
-                  import: map_with_destinations
+                  import: foundation::map_with_destinations
             quote:
               display: Quote
               fields:
                 -
-                  import: quote
+                  import: foundation::quote
             large_image:
               display: 'Large Image'
               fields:
                 -
-                  import: large_image
+                  import: foundation::large_image
             image_collage:
               display: 'Image Collage'
               fields:
                 -
-                  import: image_collage
+                  import: foundation::image_collage
             interior:
               display: Interior
               fields:
                 -
-                  import: interior
+                  import: foundation::interior
             cta_box:
               display: 'CTA Box'
               fields:
                 -
-                  import: cta_box
+                  import: foundation::cta_box
             items_teaser:
               display: 'Items Teaser'
               fields:
                 -
-                  import: items_teaser
+                  import: foundation::items_teaser
             article_list:
               display: 'Article List (legacy)'
               fields:
                 -
-                  import: article_list
+                  import: foundation::article_list
             split_content_center_image:
               display: 'Split Content Center Image'
               fields:
                 -
-                  import: split_content_center_image
+                  import: foundation::split_content_center_image
             property_explorer:
               display: 'Property Explorer'
               fields:
                 -
-                  import: property_explorer
+                  import: foundation::property_explorer
             model_viewer:
               display: '3D Model'
               fields:
                 -
-                  import: model_viewer
+                  import: foundation::model_viewer
             entrances:
               display: Entrances
               fields:
                 -
-                  import: entrances
+                  import: foundation::entrances

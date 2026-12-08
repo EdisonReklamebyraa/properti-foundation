@@ -29,7 +29,7 @@
 }
 
 .pinpoint-image__annotationKeyInner::before {
-  content: url("/resources/svg/plus-interior.svg");
+  content: url("../../svg/plus-interior.svg");
   font-size: 16px;
   line-height: 30px;
   display: block;

@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Support;
+namespace Properti\Foundation\ContentMigrations;
 
 /**
  * Per-environment record of which content migrations have already run, so a

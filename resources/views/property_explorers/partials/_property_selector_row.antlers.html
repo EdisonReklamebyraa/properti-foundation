@@ -1,11 +1,11 @@
 {{ if table_display_mode == 'leisure_property' }}
   <td class="p-2 whitespace-nowrap">{{ item_title ?? title }}</td>
   {{ if sold }}
-    <td class="p-2 whitespace-nowrap font-medium uppercase">{{ trans:properti.sold }}</td>
+    <td class="p-2 whitespace-nowrap font-medium uppercase">{{ trans:foundation::properti.sold }}</td>
   {{ elseif reserved }}
-    <td class="p-2 whitespace-nowrap font-medium uppercase">{{ trans:properti.reserve }}</td>
+    <td class="p-2 whitespace-nowrap font-medium uppercase">{{ trans:foundation::properti.reserve }}</td>
   {{ elseif coming_for_sale }}
-    <td class="p-2 whitespace-nowrap font-medium uppercase">{{ trans:properti.coming_for_sale }}</td>
+    <td class="p-2 whitespace-nowrap font-medium uppercase">{{ trans:foundation::properti.coming_for_sale }}</td>
   {{ else }}
     {{ if plot_information.standard_plot_price }}
       <td class="p-2 whitespace-nowrap">
@@ -16,12 +16,12 @@
   {{ /if }}
   <td class="p-2 whitespace-nowrap">{{ leisure_property.internal_usable_area }}
     {{ if leisure_property.internal_usable_area }}
-      {{ trans:properti.sqm }}
+      {{ trans:foundation::properti.sqm }}
     {{ /if }}
   </td>
   <td class="p-2 whitespace-nowrap">{{ leisure_property.terrace_and_balcony_area }}
     {{ if leisure_property.terrace_and_balcony_area }}
-      {{ trans:properti.sqm }}
+      {{ trans:foundation::properti.sqm }}
     {{ /if }}
   </td>
   <td class="p-2">{{ leisure_property.rooms }}</td>
@@ -29,11 +29,11 @@
 {{ else }}
   <td class="p-2 whitespace-nowrap">{{ item_title ?? title }}</td>
   {{ if sold }}
-    <td class="p-2 whitespace-nowrap font-medium uppercase">{{ trans:properti.sold }}</td>
+    <td class="p-2 whitespace-nowrap font-medium uppercase">{{ trans:foundation::properti.sold }}</td>
   {{ elseif reserved }}
-    <td class="p-2 whitespace-nowrap font-medium uppercase">{{ trans:properti.reserve }}</td>
+    <td class="p-2 whitespace-nowrap font-medium uppercase">{{ trans:foundation::properti.reserve }}</td>
   {{ elseif coming_for_sale }}
-    <td class="p-2 whitespace-nowrap font-medium uppercase">{{ trans:properti.coming_for_sale }}</td>
+    <td class="p-2 whitespace-nowrap font-medium uppercase">{{ trans:foundation::properti.coming_for_sale }}</td>
   {{ else }}
     {{ if plot_information.standard_plot_price }}
       <td class="p-2 whitespace-nowrap">
@@ -44,7 +44,7 @@
   {{ /if }}
   <td class="p-2">{{ plot_information.plot_size }}
     {{ if plot_information.plot_size }}
-      {{ trans:properti.sqm }}
+      {{ trans:foundation::properti.sqm }}
     {{ /if }}
   </td>
   <td class="p-2 whitespace-nowrap">{{ plot_information.elevation_level }}</td>
@@ -54,8 +54,8 @@
     {{ /if }}
   </td>
   <td class="p-2 whitespace-nowrap">
-    {{ if plot_information.parking_type == "private" }}{{ trans:properti.private }}
-    {{ elseif plot_information.parking_type == "shared" }}{{ trans:properti.shared }}
+    {{ if plot_information.parking_type == "private" }}{{ trans:foundation::properti.private }}
+    {{ elseif plot_information.parking_type == "shared" }}{{ trans:foundation::properti.shared }}
     {{ /if }}
   </td>
 {{ /if }}

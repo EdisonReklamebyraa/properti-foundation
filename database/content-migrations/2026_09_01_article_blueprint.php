@@ -1,6 +1,6 @@
 <?php
 
-use App\Support\ContentMigration;
+use Properti\Foundation\ContentMigrations\ContentMigration;
 use Illuminate\Support\Str;
 use Statamic\Contracts\Entries\Entry;
 

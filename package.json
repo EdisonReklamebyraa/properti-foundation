@@ -1,0 +1,11 @@
+{
+    "name": "@properti/foundation",
+    "private": true,
+    "description": "Front-end sources for properti/foundation. Not built on its own: each site's Vite build imports them via the @foundation alias, so these are the packages the site must have installed.",
+    "peerDependencies": {
+        "@tailwindcss/typography": "^0.5.16",
+        "swiper": "^12.0.3",
+        "tailwindcss": "^4.0.6",
+        "three": "^0.170.0"
+    }
+}

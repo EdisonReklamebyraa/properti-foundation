@@ -1,7 +1,7 @@
 title: Hero
 fields:
   -
-    import: color_theme
+    import: foundation::color_theme
   -
     handle: layout
     field:
@@ -88,4 +88,4 @@ fields:
               display: Button
               fields:
                 -
-                  import: button
+                  import: foundation::button

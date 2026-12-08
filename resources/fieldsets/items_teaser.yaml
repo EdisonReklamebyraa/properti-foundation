@@ -1,7 +1,7 @@
 title: 'Items Teaser'
 fields:
   -
-    import: color_theme
+    import: foundation::color_theme
   -
     handle: heading
     field:
@@ -43,7 +43,7 @@ fields:
         display_type: 'equals list'
       localizable: true
   -
-    import: button
+    import: foundation::button
   -
     handle: item_type
     field:

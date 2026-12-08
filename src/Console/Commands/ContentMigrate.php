@@ -1,16 +1,17 @@
 <?php
 
-namespace App\Console\Commands;
+namespace Properti\Foundation\Console\Commands;
 
-use App\Support\ContentMigration;
-use App\Support\ContentMigrationLog;
+use Properti\Foundation\ContentMigrations\ContentMigration;
+use Properti\Foundation\ContentMigrations\ContentMigrationLog;
 use Illuminate\Console\Command;
 use Illuminate\Support\Collection;
 use RuntimeException;
 use Throwable;
 
 /**
- * Runs the pending content migrations in database/content-migrations/.
+ * Runs the pending content migrations shipped by the foundation package and
+ * by the site itself (both in database/content-migrations/).
  *
  * The flat-file counterpart to `artisan migrate`: content isn't version
  * controlled, so blueprint changes that need existing content reshaped have
@@ -18,6 +19,12 @@ use Throwable;
  * post-install-cmd and post-update-cmd, so a deploy picks up new migrations
  * without anyone editing composer.json again — adding one means dropping a
  * dated file in database/content-migrations/, nothing else.
+ *
+ * Migrations that reshape content for a foundation blueprint/fieldset change
+ * belong in the package, so every site gets them with `composer update`.
+ * Migrations for a site's own blueprints belong in that site's repo. Both run
+ * in one filename-ordered sequence and share the same per-environment log,
+ * keyed by filename — so filenames must be unique across the two.
  */
 class ContentMigrate extends Command
 {
@@ -30,6 +37,13 @@ class ContentMigrate extends Command
     protected $description = 'Runs pending content migrations against this environment\'s content files';
 
     private const DIRECTORY = 'content-migrations';
+
+    /**
+     * Filename => absolute path, for every migration discovered.
+     *
+     * @var array<string, string>
+     */
+    private array $paths = [];
 
     public function handle(): int
     {
@@ -76,13 +90,45 @@ class ContentMigrate extends Command
      */
     private function discover(): Collection
     {
-        $files = glob(database_path(self::DIRECTORY.'/*.php')) ?: [];
+        $this->paths = [];
 
-        // Sorted by filename so the date prefixes give a deterministic order,
-        // the same way Laravel orders database migrations.
+        foreach (static::directories() as $directory) {
+            foreach (glob($directory.'/*.php') ?: [] as $path) {
+                $file = basename($path);
+
+                // The log is keyed by filename, so two migrations with the same
+                // name would be indistinguishable. Fail loudly instead of
+                // silently running only one of them.
+                if (isset($this->paths[$file])) {
+                    throw new RuntimeException(
+                        "Content migration [{$file}] exists in both {$this->paths[$file]} and {$path}. Rename the site's copy."
+                    );
+                }
+
+                $this->paths[$file] = $path;
+            }
+        }
+
+        // Sorted by filename so the date prefixes give a deterministic order
+        // across package and site, the same way Laravel orders database
+        // migrations.
+        $files = array_keys($this->paths);
         sort($files);
 
-        return collect($files)->map(fn (string $path) => basename($path));
+        return collect($files);
+    }
+
+    /**
+     * Package migrations first, then the site's own.
+     *
+     * @return array<int, string>
+     */
+    public static function directories(): array
+    {
+        return [
+            dirname(__DIR__, 3).'/database/'.self::DIRECTORY,
+            database_path(self::DIRECTORY),
+        ];
     }
 
     private function shouldRun(string $file): bool
@@ -107,7 +153,7 @@ class ContentMigrate extends Command
         $start = microtime(true);
 
         try {
-            $migration = require database_path(self::DIRECTORY."/{$file}");
+            $migration = require $this->paths[$file];
 
             if (! $migration instanceof ContentMigration) {
                 throw new RuntimeException(

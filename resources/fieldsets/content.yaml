@@ -2,7 +2,7 @@ title: Content
 fields:
   -
     handle: color_theme
-    field: color_theme.color_theme
+    field: foundation::color_theme.color_theme
     config:
       default: default
       width: 33
@@ -16,7 +16,7 @@ fields:
       width: 33
       localizable: false
   -
-    import: toggle_lightbox
+    import: foundation::toggle_lightbox
   -
     handle: content
     field:
@@ -32,34 +32,34 @@ fields:
               display: Header
               fields:
                 -
-                  import: content_header
+                  import: foundation::content_header
             text_content:
               display: 'Text Content'
               fields:
                 -
-                  import: content_text
+                  import: foundation::content_text
             media:
               display: Media
               fields:
                 -
-                  import: content_media
+                  import: foundation::content_media
             fact_box:
               display: 'Fact Box'
               fields:
                 -
-                  import: fact_box
+                  import: foundation::fact_box
             quote_block:
               display: 'Quote Block'
               fields:
                 -
-                  import: quote_block
+                  import: foundation::quote_block
             image_collage:
               display: 'Image Collage'
               fields:
                 -
-                  import: image_collage
+                  import: foundation::image_collage
             content_teaser:
               display: 'Content Teaser'
               fields:
                 -
-                  import: content_teaser
+                  import: foundation::content_teaser

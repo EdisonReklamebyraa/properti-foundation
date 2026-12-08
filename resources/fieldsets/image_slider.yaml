@@ -1,7 +1,7 @@
 title: 'Image Slider'
 fields:
   -
-    import: color_theme
+    import: foundation::color_theme
   -
     handle: heading
     field:
@@ -9,7 +9,7 @@ fields:
       display: Heading
       localizable: true
   -
-    import: button
+    import: foundation::button
   -
     handle: summary
     field:
@@ -26,7 +26,7 @@ fields:
       width: 75
       localizable: true
   -
-    import: toggle_lightbox
+    import: foundation::toggle_lightbox
   -
     handle: caption
     field:

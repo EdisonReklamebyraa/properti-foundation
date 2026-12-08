@@ -2,7 +2,7 @@ title: 'Content Teaser'
 fields:
   -
     handle: color_theme
-    field: color_theme.color_theme
+    field: foundation::color_theme.color_theme
   -
     handle: heading
     field:
@@ -10,7 +10,7 @@ fields:
       display: Heading
       localizable: true
   -
-    import: button
+    import: foundation::button
   -
     handle: display_type
     field:

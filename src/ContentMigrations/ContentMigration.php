@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Support;
+namespace Properti\Foundation\ContentMigrations;
 
 use Closure;
 use Illuminate\Console\OutputStyle;
@@ -35,7 +35,7 @@ use Throwable;
  * old shape. The log keeps a normal deploy from re-scanning, but --force or
  * a half-failed run can both mean a second pass.
  *
- * @see \App\Console\Commands\ContentMigrate
+ * @see \Properti\Foundation\Console\Commands\ContentMigrate
  */
 abstract class ContentMigration
 {

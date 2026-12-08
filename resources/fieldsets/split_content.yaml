@@ -2,7 +2,7 @@ title: 'Split Content'
 fields:
   -
     handle: color_theme
-    field: color_theme.color_theme
+    field: foundation::color_theme.color_theme
   -
     handle: flip_content
     field:
@@ -44,12 +44,12 @@ fields:
               display: Item
               fields:
                 -
-                  import: button
+                  import: foundation::button
             button_popup:
               display: 'Button Popup'
               fields:
                 -
-                  import: button_popup
+                  import: foundation::button_popup
   -
     handle: asset
     field:
@@ -60,4 +60,4 @@ fields:
       width: 75
       localizable: true
   -
-    import: toggle_lightbox
+    import: foundation::toggle_lightbox

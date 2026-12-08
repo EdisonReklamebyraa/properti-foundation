@@ -14,11 +14,11 @@ fields:
               display: Item
               fields:
                 -
-                  import: color_theme
+                  import: foundation::color_theme
                 -
                   handle: heading
                   field:
                     type: textarea
                     display: Heading
                 -
-                  import: button
+                  import: foundation::button

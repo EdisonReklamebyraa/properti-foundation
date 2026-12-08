@@ -2,7 +2,7 @@ title: Accordion
 fields:
   -
     handle: color_theme
-    field: color_theme.color_theme
+    field: foundation::color_theme.color_theme
   -
     handle: heading
     field:

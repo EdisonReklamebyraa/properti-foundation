@@ -1,7 +1,7 @@
 title: 'Large Image'
 fields:
   -
-    import: color_theme
+    import: foundation::color_theme
   -
     handle: split_color
     field:
