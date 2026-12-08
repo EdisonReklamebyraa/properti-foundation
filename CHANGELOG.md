@@ -4,6 +4,14 @@ All notable changes to `properti/foundation`. Versions follow semver:
 a change that needs a site to edit its own files (blueprints, overridden
 views, site.css/site.js) is a **major** version.
 
+## v1.2.1
+
+### Fixed
+- Icons in the USP icons and map destination modules now load from the
+  package (`vendor/properti/foundation/resources/svg/icons`). They pointed at
+  the site's `resources/svg`, which no longer holds them, so the icons were
+  missing on the page and in the CP icon picker.
+
 ## v1.2.0
 
 ### Changed

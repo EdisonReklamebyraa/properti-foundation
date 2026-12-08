@@ -38,7 +38,7 @@ fields:
                 -
                   handle: icon
                   field:
-                    directory: resources/svg
+                    directory: vendor/properti/foundation/resources/svg
                     folder: /icons
                     type: icon
                     display: Icon
