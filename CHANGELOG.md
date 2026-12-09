@@ -4,6 +4,12 @@ All notable changes to `properti/foundation`. Versions follow semver:
 a change that needs a site to edit its own files (blueprints, overridden
 views, site.css/site.js) is a **major** version.
 
+## v2.0.1
+
+### Fixed
+- Property explorer pages no longer show the leftover debug text
+  "Antall: …" under "Finn din nye bolig".
+
 ## v2.0.0
 
 Statamic 6. Needs PHP 8.3+ and Laravel 12.
