@@ -59,16 +59,18 @@ content-migration log stay out of git.
 ```sh
 composer create-project statamic/statamic <site> && cd <site>
 composer config repositories.foundation '{"type": "vcs", "url": "https://github.com/EdisonReklamebyraa/properti-foundation.git", "no-api": true}'
-composer config repositories.style-preview '{"type": "vcs", "url": "https://github.com/EdisonReklamebyraa/style-preview.git", "no-api": true}'
-composer config repositories.imagemap '{"type": "vcs", "url": "https://github.com/EdisonReklamebyraa/properti-imagemap-new.git", "no-api": true}'
+composer config repositories.style-preview '{"type": "vcs", "url": "https://github.com/EdisonReklamebyraa/properti-style-preview.git", "no-api": true}'
+composer config repositories.imagemap '{"type": "vcs", "url": "https://github.com/EdisonReklamebyraa/properti-imagemap.git", "no-api": true}'
+composer config repositories.pinpoint '{"type": "vcs", "url": "https://github.com/EdisonReklamebyraa/properti-pinpoint.git", "no-api": true}'
 composer require properti/foundation
 php artisan properti:install --new-site
 npm install && npm run build
 ```
 
-The three repositories are private GitHub repos, so Composer must be told
-where they are; `properti/foundation` then brings in `edgebranding/style-preview`
-and `r8edge/imagemap` (fieldtypes its fieldsets use) by itself.
+The four repositories aren't on Packagist, so Composer must be told where
+they are; `properti/foundation` then brings in `properti/style-preview`,
+`properti/imagemap` and `properti/pinpoint` (fieldtypes its fieldsets use) by
+itself.
 
 `--new-site` removes Statamic's starter views and home page (they would hide
 the foundation's), installs every stub, adds the foundation's Composer scripts
@@ -91,7 +93,7 @@ and npm dependencies, and turns on Statamic Pro (needed for nb/en/de). Then
    - content that must be reshaped: add a dated migration in
      `database/content-migrations/`
 3. Update `CHANGELOG.md`, commit, tag and push:
-   `git tag v1.2.0 && git push && git push --tags`
+   `git tag v2.0.1 && git push && git push --tags`
 4. In each site: `composer update properti/foundation`. This runs
    `properti:install` (updates site files) and `content:migrate`. Review the
    diff, commit with `composer.lock`, push. The deploy then runs

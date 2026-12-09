@@ -9,12 +9,12 @@
         }
     },
     "require": {
-        "php": "^8.2",
-        "statamic/cms": "^5.0",
-        "appswithlove/statamic-one-click-content-translation": "^5.2",
-        "weareframework/pinpoint-image": "^0.0.17",
-        "edgebranding/style-preview": "^1.0",
-        "r8edge/imagemap": "^1.0"
+        "php": "^8.3",
+        "statamic/cms": "^6.0",
+        "appswithlove/statamic-one-click-content-translation": "^6.0",
+        "properti/imagemap": "^2.0",
+        "properti/pinpoint": "^1.0",
+        "properti/style-preview": "^2.0"
     },
     "extra": {
         "statamic": {

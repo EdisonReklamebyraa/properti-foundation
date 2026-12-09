@@ -55,8 +55,7 @@ fields:
                 -
                   handle: icon
                   field:
-                    directory: vendor/properti/foundation/resources/svg
-                    folder: /icons
+                    set: properti
                     type: icon
                     display: Icon
                     localizable: false

@@ -4,6 +4,41 @@ All notable changes to `properti/foundation`. Versions follow semver:
 a change that needs a site to edit its own files (blueprints, overridden
 views, site.css/site.js) is a **major** version.
 
+## v2.0.0
+
+Statamic 6. Needs PHP 8.3+ and Laravel 12.
+
+### Changed
+- Requires `statamic/cms` ^6.0 and
+  `appswithlove/statamic-one-click-content-translation` ^6.0.
+- The fieldtype addons are renamed and moved to the `properti` vendor, each in
+  its own repository, rebuilt for Statamic 6 (Vue 3):
+  `properti/style-preview` ^2.0 (was `edgebranding/style-preview`,
+  EdisonReklamebyraa/properti-style-preview), `properti/imagemap` ^2.0 (was
+  `r8edge/imagemap`, EdisonReklamebyraa/properti-imagemap) and the new
+  `properti/pinpoint` ^1.0 (EdisonReklamebyraa/properti-pinpoint). **Sites
+  must replace the style-preview and imagemap vcs repositories in
+  composer.json with these three** before updating.
+- The interior module's image uses the `pinpoint` fieldtype and tag from
+  `properti/pinpoint` instead of `weareframework/pinpoint-image`, which has no
+  Statamic 6 release. Saved pins keep working: the fieldtype reads the old
+  format and saves the new one the next time the entry is saved. Extra fields
+  on a pin (link, code, bard, markdown) are not carried over; a pin now has a
+  heading and a text.
+- Icon fields use a `properti` icon set the package registers, instead of the
+  `directory` option Statamic 6 removed.
+- Stubs follow Statamic 6: global set configs list their sites, the `parent`
+  field is gone from structured collections' blueprints, `system.php` has the
+  timezone options, `git.php` commits `resources/addons`, and the removed
+  `assets.v6_permissions` and `static_caching.nocache_js_position` options
+  are gone. `.gitignore` ignores all of `public/vendor` (published on
+  `composer install`).
+- The `cp.js` stub no longer carries the commented-out example fieldtype.
+
+### Removed
+- A leftover `Log::info()` in the standard plot prices dictionary that wrote
+  the plot prices to the log on every request.
+
 ## v1.2.1
 
 ### Fixed

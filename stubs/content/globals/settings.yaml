@@ -1,1 +1,5 @@
 title: Settings
+sites:
+  default: null
+  en: default
+  de: default

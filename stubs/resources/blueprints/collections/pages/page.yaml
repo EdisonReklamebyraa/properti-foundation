@@ -1,5 +1,5 @@
-title: Page
 order: 1
+title: Page
 tabs:
   main:
     display: Main
@@ -15,7 +15,7 @@ tabs:
                 - required
               localizable: true
           -
-            import: foundation::modules
+            import: 'foundation::modules'
   sidebar:
     display: Sidebar
     sections:
@@ -28,15 +28,6 @@ tabs:
               localizable: true
               validate: 'max:200'
           -
-            handle: parent
-            field:
-              type: entries
-              collections:
-                - pages
-              max_items: 1
-              listable: false
-              localizable: true
-          -
             handle: template
             field:
               type: template
@@ -44,4 +35,4 @@ tabs:
               localizable: false
               visibility: hidden
           -
-            import: foundation::seo_fields
+            import: 'foundation::seo_fields'

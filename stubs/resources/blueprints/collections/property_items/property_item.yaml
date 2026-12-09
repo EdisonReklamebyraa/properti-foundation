@@ -46,7 +46,7 @@ tabs:
               width: 50
               localizable: true
           -
-            import: foundation::image_format
+            import: 'foundation::image_format'
           -
             handle: content
             field:
@@ -84,17 +84,17 @@ tabs:
                             display: 'Fact Box'
                             fields:
                               -
-                                import: foundation::fact_box
+                                import: 'foundation::fact_box'
                           button:
                             display: Button
                             fields:
                               -
-                                import: foundation::button
+                                import: 'foundation::button'
                           button_popup:
                             display: 'Button Popup'
                             fields:
                               -
-                                import: foundation::button_popup
+                                import: 'foundation::button_popup'
                 -
                   handle: contacts
                   field:
@@ -120,7 +120,7 @@ tabs:
               localizable: true
               fields:
                 -
-                  import: foundation::items_teaser
+                  import: 'foundation::items_teaser'
                 -
                   handle: hide_items
                   field:
@@ -211,15 +211,6 @@ tabs:
               type: toggle
               display: Reserved
               localizable: false
-          -
-            handle: parent
-            field:
-              type: entries
-              collections:
-                - property_items
-              max_items: 1
-              listable: false
-              localizable: true
   item_details:
     display: 'Item Details'
     sections:
@@ -727,4 +718,4 @@ tabs:
         display: SEO
         fields:
           -
-            import: foundation::seo_fields
+            import: 'foundation::seo_fields'

@@ -1,5 +1,5 @@
-title: 'Article Page'
 order: 2
+title: 'Article Page'
 tabs:
   main:
     display: Main
@@ -60,15 +60,6 @@ tabs:
               localizable: true
               validate: 'max:200'
           -
-            handle: parent
-            field:
-              type: entries
-              collections:
-                - pages
-              max_items: 1
-              listable: false
-              localizable: true
-          -
             handle: article_categories
             field:
               taxonomies:
@@ -94,4 +85,4 @@ tabs:
               localizable: false
               visibility: hidden
           -
-            import: foundation::seo_fields
+            import: 'foundation::seo_fields'

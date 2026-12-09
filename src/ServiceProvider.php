@@ -3,6 +3,7 @@
 namespace Properti\Foundation;
 
 use Illuminate\Support\Facades\View;
+use Statamic\Facades\Icon;
 use Statamic\Providers\AddonServiceProvider;
 use Statamic\Statamic;
 
@@ -43,6 +44,9 @@ class ServiceProvider extends AddonServiceProvider
         // unnamespaced, and lets a site override any of them by dropping a file
         // at the same relative path.
         View::addLocation(static::path('resources/views'));
+
+        // Icons for the `icon` fields in the foundation's fieldsets (`set: properti`).
+        Icon::register('properti', static::path('resources/svg/icons'));
 
         // The site's own JSON files are loaded after these, so they win.
         $this->loadJsonTranslationsFrom(static::path('lang'));
