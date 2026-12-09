@@ -22,6 +22,8 @@ fields:
       max_items: 1
       type: form
       display: Form
+      validate:
+        - required
       localizable: false
   -
     handle: thank_you_message

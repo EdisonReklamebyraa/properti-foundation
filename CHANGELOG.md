@@ -4,6 +4,13 @@ All notable changes to `properti/foundation`. Versions follow semver:
 a change that needs a site to edit its own files (blueprints, overridden
 views, site.css/site.js) is a **major** version.
 
+## v2.0.2
+
+### Fixed
+- The form module and the popup button now require a form. Without one the
+  page failed to render ("Form with handle [index] cannot be found"); the CP
+  now refuses to save the entry instead.
+
 ## v2.0.1
 
 ### Fixed
