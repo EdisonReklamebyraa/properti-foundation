@@ -1,0 +1,17 @@
+{{#
+  "Back to explorer" link. Expects `explorer_url`, or `button="true"` for a
+  button that is handled in JS (see ExplorerPhases.js).
+  Optional `detail` is the arrow colour class.
+#}}
+{{ if button }}
+<button type="button" data-explorer-back class="group inline-flex items-center gap-3 py-1 text-[0.9375rem] cursor-pointer">
+{{ else }}
+<a href="{{ explorer_url }}" class="group inline-flex items-center gap-3 py-1 text-[0.9375rem]">
+{{ /if }}
+  <span class="{{ detail ?? 'text-properti-default-detail' }} transition-transform group-hover:-translate-x-1" aria-hidden="true">{{ svg:arrow-left class="w-2 h-auto" }}</span>
+  <span class="underline underline-offset-4">{{ trans:foundation::properti.back_to_explorer }}</span>
+{{ if button }}
+</button>
+{{ else }}
+</a>
+{{ /if }}

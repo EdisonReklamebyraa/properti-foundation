@@ -27,6 +27,7 @@ return [
     "add_to_calendar" => "Legg til i kalender",
     "google_calendar" => "Google kalender",
     "back_to" => "Tilbake til ",
+    "back_to_explorer" => "Gå tilbake til boligvelger",
     "contact_us" => "Kontakt oss",
     "available" => "Ledige",
     "elevator" => "Heis",

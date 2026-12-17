@@ -27,6 +27,7 @@ return [
   "add_to_calendar" => "Add to calendar",
   "google_calendar" => "Google calendar",
   "back_to" => "Back to ",
+  "back_to_explorer" => "Back to property finder",
   "contact_us" => "Get in touch",
   "available" => "Available",
   "elevator" => "Elevator",

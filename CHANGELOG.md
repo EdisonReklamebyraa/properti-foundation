@@ -4,6 +4,28 @@ All notable changes to `properti/foundation`. Versions follow semver:
 a change that needs a site to edit its own files (blueprints, overridden
 views, site.css/site.js) is a **major** version.
 
+## v2.1.0
+
+### Added
+- "Back to property finder" link at the top of property item and property
+  explorer pages, to the explorer one level up. New `{{ property_explorer_url }}`
+  tag: on an item, the explorer picked on it, else the largest published
+  explorer whose map contains it; on an explorer, the project phases explorer
+  that contains it.
+- Project phases on a property item's page: clicking a phase in the overview
+  map opens that phase's map in place, with a button back to the overview
+  (`ExplorerPhases.js`).
+- Translation key `foundation::properti.back_to_explorer` (nb, en, de).
+
+### Changed
+- An explorer's map can mix property items and links to other explorers.
+- Several explorer maps on one page each get their own preview box and touch
+  zoom.
+- Property item blueprint: "Connected Items" moved below "Property Explorer".
+  Updated automatically by `properti:install` on sites that haven't changed
+  their `property_item.yaml`; sites that have must move it themselves if they
+  want the new order.
+
 ## v2.0.2
 
 ### Fixed
