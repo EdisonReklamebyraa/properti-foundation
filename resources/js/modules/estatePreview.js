@@ -218,7 +218,8 @@ class estatePreview {
       popBox.style.right = ev.clientX + "px";
       popBox.style.left = ev.clientX + margin + "px";
       // console.log(popBox);
-      if (ev.target.parentElement.classList.contains("property_item_svg")) {
+      // Property items, and links to other explorers (which only have a name to show)
+      if (ev.target.parentElement.matches(".property_item_svg, .property_explorer_svg_item")) {
         if (ev.target.parentElement.dataset.localized == "false") {
           popBox.style.display = "none";
           return;

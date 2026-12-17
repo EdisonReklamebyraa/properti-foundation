@@ -4,6 +4,12 @@ All notable changes to `properti/foundation`. Versions follow semver:
 a change that needs a site to edit its own files (blueprints, overridden
 views, site.css/site.js) is a **major** version.
 
+## v2.1.2
+
+### Fixed
+- Hovering a link to another explorer in an explorer's map now shows the
+  preview box with that explorer's name, like it does for property items.
+
 ## v2.1.1
 
 ### Fixed
