@@ -146,11 +146,11 @@
           </div>
           {{ if (image_gallery | count > 1) || (floor_plans | count > 1) }}
             <div
-              class="property-button-prev opacity-0 pointer-events-none bg-properti-white-opacity absolute p-6 rounded-full -left-8 bottom-10 lg:bottom-52 text-properti-dark-detail z-100 cursor-pointer">
+              class="property-button-prev opacity-0 pointer-events-none bg-properti-white-opacity absolute top-1/2 left-2.5 lg:left-5 flex size-10 lg:size-14 -translate-y-1/2 items-center justify-center rounded-full shadow text-properti-dark-detail z-100 cursor-pointer">
               {{ svg:lightbox-arrow-left }}
             </div>
             <div
-              class="property-button-next opacity-0 pointer-events-none bg-properti-white-opacity absolute p-6 rounded-full -right-8 bottom-10 lg:bottom-52 text-properti-dark-detail z-100 cursor-pointer">
+              class="property-button-next opacity-0 pointer-events-none bg-properti-white-opacity absolute top-1/2 right-2.5 lg:right-5 flex size-10 lg:size-14 -translate-y-1/2 items-center justify-center rounded-full shadow text-properti-dark-detail z-100 cursor-pointer">
               {{ svg:lightbox-arrow-right }}
             </div>
           {{ /if }}

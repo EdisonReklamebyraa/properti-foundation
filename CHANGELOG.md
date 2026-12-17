@@ -4,6 +4,13 @@ All notable changes to `properti/foundation`. Versions follow semver:
 a change that needs a site to edit its own files (blueprints, overridden
 views, site.css/site.js) is a **major** version.
 
+## v2.2.3
+
+### Changed
+- The image and floor plan arrows on property item pages are round, vertically
+  centred and fully inside the image, with a light shadow so they show on white
+  floor plans.
+
 ## v2.2.2
 
 ### Changed
