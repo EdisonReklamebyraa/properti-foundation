@@ -4,6 +4,21 @@ All notable changes to `properti/foundation`. Versions follow semver:
 a change that needs a site to edit its own files (blueprints, overridden
 views, site.css/site.js) is a **major** version.
 
+## v2.2.0
+
+### Added
+- Review links for drafts: requires `transformstudios/review` ^6.0 (on
+  Packagist), and the page, article page, article and property item
+  blueprints get a "Review" field at the top of the sidebar. It copies a
+  public link to an unpublished entry or its working copy, for people without
+  a CP user. The link lasts 6 months; anyone who has it can see the draft.
+  The button only works over HTTPS.
+- Updated automatically by `properti:install` on sites that haven't changed
+  those blueprints; sites that have can add the field themselves
+  (`type: review`, in a blueprint, not a fieldset).
+- The addon uses `pixelfear/composer-dist-plugin`, which a site must allow
+  in its `config.allow-plugins` (Properti sites already do, for the imagemap).
+
 ## v2.1.5
 
 ### Changed

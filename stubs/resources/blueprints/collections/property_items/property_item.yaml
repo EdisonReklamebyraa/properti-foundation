@@ -180,6 +180,12 @@ tabs:
       -
         fields:
           -
+            handle: review
+            field:
+              type: review
+              display: Review
+              instructions: 'A link to share this draft or working copy with people who have no CP user. Anyone with the link can see it.'
+          -
             handle: slug
             field:
               type: slug

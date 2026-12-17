@@ -14,7 +14,8 @@
         "appswithlove/statamic-one-click-content-translation": "^6.0",
         "properti/imagemap": "^2.0",
         "properti/pinpoint": "^1.0",
-        "properti/style-preview": "^2.0"
+        "properti/style-preview": "^2.0",
+        "transformstudios/review": "^6.0"
     },
     "extra": {
         "statamic": {
