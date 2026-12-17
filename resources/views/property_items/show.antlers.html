@@ -145,12 +145,13 @@
             {{ /if }}
           </div>
           {{ if (image_gallery | count > 1) || (floor_plans | count > 1) }}
+            {{# Centred on the image's edges. Just above lg the image is as wide as the section, which would cut the arrows in half, so they move in a little there #}}
             <div
-              class="property-button-prev opacity-0 pointer-events-none bg-properti-white-opacity absolute top-1/2 left-2.5 lg:left-5 flex size-10 lg:size-14 -translate-y-1/2 items-center justify-center rounded-full shadow text-properti-dark-detail z-100 cursor-pointer">
+              class="property-button-prev opacity-0 pointer-events-none bg-properti-white-opacity absolute top-1/2 left-0 lg:max-[1050px]:left-2 flex size-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full text-properti-dark-detail z-100 cursor-pointer">
               {{ svg:lightbox-arrow-left }}
             </div>
             <div
-              class="property-button-next opacity-0 pointer-events-none bg-properti-white-opacity absolute top-1/2 right-2.5 lg:right-5 flex size-10 lg:size-14 -translate-y-1/2 items-center justify-center rounded-full shadow text-properti-dark-detail z-100 cursor-pointer">
+              class="property-button-next opacity-0 pointer-events-none bg-properti-white-opacity absolute top-1/2 right-0 lg:max-[1050px]:right-2 flex size-14 translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full text-properti-dark-detail z-100 cursor-pointer">
               {{ svg:lightbox-arrow-right }}
             </div>
           {{ /if }}
