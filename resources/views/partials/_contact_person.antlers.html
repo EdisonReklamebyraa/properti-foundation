@@ -1,3 +1,8 @@
+{{# Set here: a fact box earlier on the page leaves its own color_scheme behind, which made the arrows white on white #}}
+{{ color_scheme = switch(
+                   (color_theme == 'dark') => 'dark',
+                   (color_theme == 'light') => 'light',
+                   () => 'default') }}
 {{ if layout == "single" || layout == "single-contact-property" }}
   {{ if layout == "single-contact-property" }}
     {{ image_cols = "col-start-1 col-end-5 sm:col-start-1 lg:col-end-4" }}

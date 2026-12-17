@@ -192,3 +192,42 @@
 .bg-properti-dark-background .bard ul li::marker {
   color: var(--color-properti-dark-detail);
 }
+
+/*
+ * Text content on property item pages: one rhythm for fact boxes, headings and
+ * buttons. :not(:first-child) also lifts these above the pairwise rules in .bard.
+ */
+.bard.item-content {
+  --block-space: 2rem;
+  @media (min-width: 64rem) {
+    --block-space: 3rem;
+  }
+
+  > .fact-box {
+    margin-bottom: 0;
+  }
+  > .fact-box:not(:first-child),
+  > :is(h2, h3, h4):not(:first-child) {
+    margin-top: var(--block-space);
+  }
+  > :is(h2, h3, h4) + :is(p, ul, ol) {
+    margin-top: 0.75rem;
+  }
+
+  > :is(.button-partial, .button-popup) {
+    display: flex;
+  }
+  > :is(.button-partial, .button-popup):not(:first-child) {
+    margin-top: 1.5rem;
+  }
+  > :is(.button-partial, .button-popup, .button-popup + dialog) + :is(.button-partial, .button-popup) {
+    margin-top: 1rem;
+  }
+
+  > .fact-box + :not(:first-child) {
+    margin-top: var(--block-space);
+  }
+  > :is(h2, h3, h4) + .fact-box:not(:first-child) {
+    margin-top: 1.5rem;
+  }
+}

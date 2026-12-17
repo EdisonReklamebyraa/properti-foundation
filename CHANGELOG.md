@@ -4,6 +4,17 @@ All notable changes to `properti/foundation`. Versions follow semver:
 a change that needs a site to edit its own files (blueprints, overridden
 views, site.css/site.js) is a **major** version.
 
+## v2.2.2
+
+### Changed
+- Even spacing on property item pages: the same distance between all modules
+  (as on regular pages), and one rhythm for fact boxes, headings and buttons in
+  the text content. Buttons that follow each other now have space between them.
+
+### Fixed
+- The arrows by a contact person's email and phone number were white on white
+  when a dark fact box came earlier on the page.
+
 ## v2.2.1
 
 ### Changed
