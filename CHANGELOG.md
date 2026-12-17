@@ -4,6 +4,24 @@ All notable changes to `properti/foundation`. Versions follow semver:
 a change that needs a site to edit its own files (blueprints, overridden
 views, site.css/site.js) is a **major** version.
 
+## v2.3.0
+
+### Added
+- Template strings can be edited in the Translation Manager
+  (`ryanmitchell/statamic-translation-manager`, installed per site).
+  `properti:install` copies the foundation's `lang/<locale>/properti.php`
+  into the site's `resources/lang/<locale>/properti.php` (nb, en, de), and on
+  later runs appends keys the foundation has added without changing strings
+  already in the site. Values from an existing
+  `resources/lang/vendor/foundation/<locale>/properti.php` are carried over.
+- The site's `resources/lang/<locale>/properti.php` wins over the
+  foundation's strings key by key; a key missing or empty there falls back to
+  the foundation's. Templates keep using `foundation::properti.<key>`.
+
+### Upgrading
+- Commit the new `resources/lang/<locale>/properti.php` files. From then on
+  they're the site's own: change strings there or in the Translation Manager.
+
 ## v2.2.6
 
 ### Fixed

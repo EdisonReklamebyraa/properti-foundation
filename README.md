@@ -128,8 +128,12 @@ Never edit files in `vendor/`. Use the extension points instead:
 - **A fieldset**: edit it in the CP. Statamic saves the change to
   `resources/fieldsets/vendor/foundation/<handle>.yaml` in the site and uses
   that instead. Use "Reset" in the CP to go back to the package's version.
-- **A translation**: `resources/lang/vendor/foundation/<locale>/properti.php`
-  with only the keys you change. CP labels: the site's `resources/lang/<locale>.json`.
+- **A translation**: edit it in the Translation Manager (Tools), or by hand in
+  the site's `resources/lang/<locale>/properti.php`. `properti:install` copies
+  the foundation's strings there and appends keys added later; a key that is
+  missing or empty there falls back to the foundation's. (The Laravel way,
+  `resources/lang/vendor/foundation/<locale>/properti.php`, still works, under
+  it.) CP labels: the site's `resources/lang/<locale>.json`.
 - **An icon**: `resources/svg/<name>.svg` in the site.
 - **Styles/JS**: add them after the foundation import in `site.css`/`site.js`.
 
