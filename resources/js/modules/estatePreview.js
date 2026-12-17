@@ -50,8 +50,8 @@ class estatePreview {
     }
   }
 
-  initTouchZoom() {
-    const container = document.querySelector(".properti-explorer .bg-cover");
+  initTouchZoom(explorer) {
+    const container = explorer.querySelector(".bg-cover");
     if (!container) return;
 
     let scale = 1, tx = 0, ty = 0;
@@ -171,17 +171,40 @@ class estatePreview {
   }
 
   init() {
-    const container = document.querySelector(".properti-explorer");
-    const popBox = document.createElement("div");
-    popBox.classList.add("preview-box");
-    container.append(popBox);
-
-    this.initTouchZoom();
+    // A page can have several maps (e.g. one per project phase)
+    this.property_items.forEach((container) => this.initExplorer(container));
 
     // Highlight the current property item on load
     document.querySelectorAll('[data-current="true"]').forEach((el) => {
       el.classList.add("current");
     });
+
+    var x = document.querySelector(".property_explorer_svg");
+    if (x) {
+      x.addEventListener(
+        "click",
+        (ev) => {
+          const ele = ev.target;
+          if (ele.classList.contains("st0")) {
+            const item = ele.parentElement;
+            estate_items.forEach((estate) => {
+              if (estate.id == item.dataset.id) {
+                location.href = estate.url;
+              }
+            });
+          }
+        },
+        { passive: true },
+      );
+    }
+  }
+
+  initExplorer(container) {
+    const popBox = document.createElement("div");
+    popBox.classList.add("preview-box");
+    container.append(popBox);
+
+    this.initTouchZoom(container);
 
     let margin = 50;
 
@@ -208,25 +231,6 @@ class estatePreview {
       }
       popBox.style.display = "none";
     });
-
-    var x = document.querySelector(".property_explorer_svg");
-    if (x) {
-      x.addEventListener(
-        "click",
-        (ev) => {
-          const ele = ev.target;
-          if (ele.classList.contains("st0")) {
-            const item = ele.parentElement;
-            estate_items.forEach((estate) => {
-              if (estate.id == item.dataset.id) {
-                location.href = estate.url;
-              }
-            });
-          }
-        },
-        { passive: true },
-      );
-    }
   }
 
   setContent(target, popBox) {

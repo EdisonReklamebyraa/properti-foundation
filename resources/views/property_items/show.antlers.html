@@ -11,6 +11,12 @@
                    () => 'default') }}
   <section data-bg="{{ color_theme }}" class="overflow-x-hidden">
     <div class=" grid grid-cols-4 lg:grid-cols-12 gap-x-5 px-4 lg:px-0 lg:container">
+      {{ explorer_url = {property_explorer_url} }}
+      {{ if explorer_url }}
+        <div class="col-start-1 col-end-5 lg:col-end-13 mb-4 lg:mb-8">
+          {{ partial:property_explorers/partials/back_link :explorer_url="explorer_url" :detail="detail" }}
+        </div>
+      {{ /if }}
       {{ if type == "plot" }}
         <hr class="col-start-1 col-end-5 lg:col-end-13 ">
       {{ /if }}
@@ -809,9 +815,38 @@
           {{ /if }}
         </div>
           {{ explorer }}
-            {{ estate_explorer_editor }}
-              {{ partial:property_explorers/partials/explorer_map :current_slug="item_slug" }}
-            {{ /estate_explorer_editor }}
+            {{ if project_phases }}
+              {{# Project phases: the phases' own maps are on the page too, and open in place when a phase is clicked (ExplorerPhases.js) #}}
+              <div data-explorer-phases>
+                <div data-explorer-overview>
+                  {{ estate_explorer_editor }}
+                    {{ partial:property_explorers/partials/explorer_map :current_slug="item_slug" }}
+                  {{ /estate_explorer_editor }}
+                </div>
+                {{ estate_explorer_editor }}
+                  {{ entries }}
+                    {{ phase_id = value | origin_id }}
+                    {{ collection:property_explorers :id:is="phase_id" locale="default" }}
+                      {{ unless no_results }}
+                        <div data-explorer-phase="{{ id }}" hidden>
+                          <div class="mb-4">
+                            {{ partial:property_explorers/partials/back_link button="true" :detail="detail" }}
+                          </div>
+                          <h3 class="mb-6" tabindex="-1">{{ title }}</h3>
+                          {{ estate_explorer_editor }}
+                            {{ partial:property_explorers/partials/explorer_map :current_slug="item_slug" }}
+                          {{ /estate_explorer_editor }}
+                        </div>
+                      {{ /unless }}
+                    {{ /collection:property_explorers }}
+                  {{ /entries }}
+                {{ /estate_explorer_editor }}
+              </div>
+            {{ else }}
+              {{ estate_explorer_editor }}
+                {{ partial:property_explorers/partials/explorer_map :current_slug="item_slug" }}
+              {{ /estate_explorer_editor }}
+            {{ /if }}
           {{ /explorer }}
         {{ /property_explorer }}
       </div>

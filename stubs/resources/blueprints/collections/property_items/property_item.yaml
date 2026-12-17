@@ -113,21 +113,6 @@ tabs:
               display: 'Large Image'
               localizable: true
           -
-            handle: connected_items
-            field:
-              type: group
-              display: 'Connected Items'
-              localizable: true
-              fields:
-                -
-                  import: 'foundation::items_teaser'
-                -
-                  handle: hide_items
-                  field:
-                    type: toggle
-                    display: 'Hide Items'
-                    instructions: 'Keep the connected items selected but hide this section from this page.'
-          -
             handle: property_explorer
             field:
               type: group
@@ -166,6 +151,21 @@ tabs:
                     type: toggle
                     display: 'Hide Explorer'
                     instructions: 'Keep the explorer connected but hide the map and related explorer content from this page.'
+          -
+            handle: connected_items
+            field:
+              type: group
+              display: 'Connected Items'
+              localizable: true
+              fields:
+                -
+                  import: 'foundation::items_teaser'
+                -
+                  handle: hide_items
+                  field:
+                    type: toggle
+                    display: 'Hide Items'
+                    instructions: 'Keep the connected items selected but hide this section from this page.'
           -
             handle: one_click_content_translation
             field:

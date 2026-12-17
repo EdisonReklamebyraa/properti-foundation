@@ -12,6 +12,7 @@ import PropertySwiper from "./modules/PropertySwiper";
 import ImageToggleProperty from "./modules/ImageToggleProperty";
 import estatePreview from "./modules/estatePreview";
 import propertyExplorer from "./modules/propertyExplorer";
+import ExplorerPhases from "./modules/ExplorerPhases";
 import propertyFilter from "./modules/propertyFilter";
 import propertyItem from "./modules/propertyItem";
 import PinPointInterior from "./modules/PinPointInterior";
@@ -39,6 +40,7 @@ window.addEventListener("DOMContentLoaded", () => {
   new estatePreview();
   new propertyItem();
   new propertyExplorer();
+  new ExplorerPhases();
   new propertyFilter();
   new PinPointInterior();
   new Nav();

@@ -27,6 +27,7 @@ return [
   "add_to_calendar" => "Zum Kalender hinzufügen",
   "google_calendar" => "Google Kalender",
   "back_to" => "Zurück zu ",
+  "back_to_explorer" => "Zurück zur Wohnungssuche",
   "contact_us" => "Kontakt aufnehmen",
   "available" => "Verfügbar",
   "elevator" => "Aufzug",
