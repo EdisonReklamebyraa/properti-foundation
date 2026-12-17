@@ -4,6 +4,18 @@ All notable changes to `properti/foundation`. Versions follow semver:
 a change that needs a site to edit its own files (blueprints, overridden
 views, site.css/site.js) is a **major** version.
 
+## v2.1.5
+
+### Changed
+- The back link on property item and property explorer pages now reads "Back"
+  and goes to the previous page when that is on the site (`BackLink.js`).
+  Otherwise it goes where it did before: the property explorer one level up,
+  or the "Leisure Property Overview" page for leisure properties.
+- The `property_explorers/partials/back_link` partial takes `fallback_url`
+  instead of `explorer_url`, and no longer takes `link_label`.
+- Translation key `foundation::properti.back` (nb, en, de) replaces
+  `back_to_leisure_properties`.
+
 ## v2.1.4
 
 ### Added

@@ -6,7 +6,7 @@
   {{ explorer_url = {property_explorer_url} }}
   {{ if explorer_url }}
     <div class="container px-4 mb-4 lg:mb-8">
-      {{ partial:property_explorers/partials/back_link :explorer_url="explorer_url" }}
+      {{ partial:property_explorers/partials/back_link :fallback_url="explorer_url" }}
     </div>
   {{ /if }}
   {{ if explorer_heading }}

@@ -13,6 +13,7 @@ import ImageToggleProperty from "./modules/ImageToggleProperty";
 import estatePreview from "./modules/estatePreview";
 import propertyExplorer from "./modules/propertyExplorer";
 import ExplorerPhases from "./modules/ExplorerPhases";
+import BackLink from "./modules/BackLink";
 import propertyFilter from "./modules/propertyFilter";
 import propertyItem from "./modules/propertyItem";
 import PinPointInterior from "./modules/PinPointInterior";
@@ -41,6 +42,7 @@ window.addEventListener("DOMContentLoaded", () => {
   new propertyItem();
   new propertyExplorer();
   new ExplorerPhases();
+  new BackLink();
   new propertyFilter();
   new PinPointInterior();
   new Nav();

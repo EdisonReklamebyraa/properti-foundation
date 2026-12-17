@@ -1,15 +1,19 @@
 {{#
-  "Back to explorer" link. Expects `explorer_url`, or `button="true"` for a
-  button that is handled in JS (see ExplorerPhases.js).
-  Optional `link_label` replaces the text; `detail` is the arrow colour class.
+  Back link. Goes to the previous page on this site (BackLink.js), or to
+  `fallback_url` when there is none, e.g. for visitors from a search engine.
+
+  With `button="true"` it is instead the button that leads from a project
+  phase's map back to the overview map on the same page (ExplorerPhases.js).
+
+  Optional `detail` is the arrow colour class.
 #}}
 {{ if button }}
 <button type="button" data-explorer-back class="group inline-flex items-center gap-3 py-1 text-[0.9375rem] cursor-pointer">
 {{ else }}
-<a href="{{ explorer_url }}" class="group inline-flex items-center gap-3 py-1 text-[0.9375rem]">
+<a href="{{ fallback_url }}" data-back-link class="group inline-flex items-center gap-3 py-1 text-[0.9375rem]">
 {{ /if }}
   <span class="{{ detail ?? 'text-properti-default-detail' }} transition-transform group-hover:-translate-x-1" aria-hidden="true">{{ svg:arrow-left class="w-2 h-auto" }}</span>
-  <span class="underline underline-offset-4">{{ if link_label }}{{ link_label }}{{ else }}{{ trans:foundation::properti.back_to_explorer }}{{ /if }}</span>
+  <span class="underline underline-offset-4">{{ if button }}{{ trans:foundation::properti.back_to_explorer }}{{ else }}{{ trans:foundation::properti.back }}{{ /if }}</span>
 {{ if button }}
 </button>
 {{ else }}
