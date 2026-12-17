@@ -55,7 +55,7 @@
           </div>
         {{ /if }}
         {{ if information }}
-          <div class="col-start-1 col-end-5 lg:col-start-8 lg:col-end-13 mb-8 lg:mb-12 bard">
+          <div class="col-start-1 col-end-5 lg:col-start-8 lg:col-end-13 mb-8 lg:mb-12 bard {{ if align_information == 'right' }} lg:text-right {{ /if }}">
             {{ information }}
           </div>
         {{ /if }}

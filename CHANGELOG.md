@@ -4,6 +4,13 @@ All notable changes to `properti/foundation`. Versions follow semver:
 a change that needs a site to edit its own files (blueprints, overridden
 views, site.css/site.js) is a **major** version.
 
+## v2.1.3
+
+### Changed
+- The information text in "Connected Items" on property item pages is
+  right-aligned on desktop. The items teaser module on other pages is unchanged
+  (it takes an optional `align_information="right"`).
+
 ## v2.1.2
 
 ### Fixed
