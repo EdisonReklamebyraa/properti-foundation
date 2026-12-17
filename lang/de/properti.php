@@ -28,6 +28,7 @@ return [
   "google_calendar" => "Google Kalender",
   "back_to" => "Zurück zu ",
   "back_to_explorer" => "Zurück zur Wohnungssuche",
+  "back_to_leisure_properties" => "Zurück zur Hüttenübersicht",
   "contact_us" => "Kontakt aufnehmen",
   "available" => "Verfügbar",
   "elevator" => "Aufzug",

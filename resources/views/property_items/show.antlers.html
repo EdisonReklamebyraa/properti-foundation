@@ -11,10 +11,17 @@
                    () => 'default') }}
   <section data-bg="{{ color_theme }}" class="overflow-x-hidden">
     <div class=" grid grid-cols-4 lg:grid-cols-12 gap-x-5 px-4 lg:px-0 lg:container">
-      {{ explorer_url = {property_explorer_url} }}
-      {{ if explorer_url }}
+      {{# Leisure properties are models, not units in a property finder, so they link back to the page that lists them #}}
+      {{ if type == "leisure_property" }}
+        {{ back_url = settings:leisure_property_overview:url }}
+        {{ back_label = {trans:foundation::properti.back_to_leisure_properties} }}
+      {{ else }}
+        {{ back_url = {property_explorer_url} }}
+        {{ back_label = {trans:foundation::properti.back_to_explorer} }}
+      {{ /if }}
+      {{ if back_url }}
         <div class="col-start-1 col-end-5 lg:col-end-13 mb-4 lg:mb-8">
-          {{ partial:property_explorers/partials/back_link :explorer_url="explorer_url" :detail="detail" }}
+          {{ partial:property_explorers/partials/back_link :explorer_url="back_url" :link_label="back_label" :detail="detail" }}
         </div>
       {{ /if }}
       {{ if type == "plot" }}

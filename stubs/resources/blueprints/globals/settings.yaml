@@ -290,6 +290,16 @@ tabs:
         display: 'Property Items'
         fields:
           -
+            handle: leisure_property_overview
+            field:
+              type: entries
+              display: 'Leisure Property Overview'
+              instructions: 'The page that lists the leisure properties. Their pages link back to it.'
+              collections:
+                - pages
+              max_items: 1
+              localizable: false
+          -
             handle: standard_plot_prices
             field:
               type: grid

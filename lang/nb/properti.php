@@ -28,6 +28,7 @@ return [
     "google_calendar" => "Google kalender",
     "back_to" => "Tilbake til ",
     "back_to_explorer" => "Gå tilbake til boligvelger",
+    "back_to_leisure_properties" => "Gå tilbake til hytteoversikten",
     "contact_us" => "Kontakt oss",
     "available" => "Ledige",
     "elevator" => "Heis",

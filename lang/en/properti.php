@@ -28,6 +28,7 @@ return [
   "google_calendar" => "Google calendar",
   "back_to" => "Back to ",
   "back_to_explorer" => "Back to property finder",
+  "back_to_leisure_properties" => "Back to all cabins",
   "contact_us" => "Get in touch",
   "available" => "Available",
   "elevator" => "Elevator",

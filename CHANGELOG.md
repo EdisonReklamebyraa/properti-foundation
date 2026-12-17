@@ -4,6 +4,23 @@ All notable changes to `properti/foundation`. Versions follow semver:
 a change that needs a site to edit its own files (blueprints, overridden
 views, site.css/site.js) is a **major** version.
 
+## v2.1.4
+
+### Added
+- Setting "Leisure Property Overview" (Settings > Properties): the page that
+  lists the leisure properties.
+- Translation key `foundation::properti.back_to_leisure_properties` (nb, en, de).
+
+### Changed
+- Leisure property pages link back to the page chosen in "Leisure Property
+  Overview" instead of to a property explorer. Until a page is chosen they
+  have no back link, so choose one after updating.
+- "Standard Plot Price" on property items can be cleared. The item then uses
+  its own price.
+
+Both blueprints are updated automatically by `properti:install` on sites that
+haven't changed them.
+
 ## v2.1.3
 
 ### Changed

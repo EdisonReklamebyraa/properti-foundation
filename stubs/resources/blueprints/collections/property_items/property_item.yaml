@@ -311,6 +311,7 @@ tabs:
                   field:
                     dictionary: standard_plot_prices
                     type: dictionary
+                    clearable: true
                     display: 'Standard Plot Price'
                     instructions: 'Will override price'
                     width: 50
