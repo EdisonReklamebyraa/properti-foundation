@@ -122,6 +122,7 @@ class Install extends Command
             }
         }
 
+        $this->syncTranslations($dryRun);
         $changed = $this->mergeJsonFiles($dryRun);
 
         if ($this->updateEnvFile('.env.example', $this->exampleEnv(), $dryRun)) {
@@ -478,6 +479,61 @@ class Install extends Command
     /**
      * @return array<string, string>
      */
+    /**
+     * Copies the foundation's lang/<locale>/properti.php into the site's
+     * lang path, where the Translation Manager can edit it and where it wins
+     * over the foundation's (see ServiceProvider::loadSiteTranslations).
+     *
+     * The site owns these files, so they aren't in the manifest: a missing
+     * file is created and keys the foundation added since are appended, but a
+     * string already in the site is never changed. A site that overrode
+     * strings the Laravel way (lang/vendor/foundation/<locale>/properti.php)
+     * gets those values in the new file, so nothing on the page changes.
+     */
+    private function syncTranslations(bool $dryRun): void
+    {
+        foreach (glob(ServiceProvider::path('lang/*/properti.php')) ?: [] as $source) {
+            $locale = basename(dirname($source));
+            $strings = require $source;
+
+            if (! is_array($strings)) {
+                continue;
+            }
+
+            if (File::exists($override = lang_path("vendor/foundation/{$locale}/properti.php"))) {
+                $strings = array_replace($strings, (array) require $override);
+            }
+
+            $target = lang_path("{$locale}/properti.php");
+            $site = File::exists($target) ? require $target : [];
+
+            if (! is_array($site)) {
+                continue;
+            }
+
+            $missing = array_diff_key($strings, $site);
+
+            if (File::exists($target) && ! $missing) {
+                continue;
+            }
+
+            $this->report[File::exists($target) ? 'updated' : 'created'][] = ltrim(str_replace(base_path(), '', $target), '/');
+            $this->write($target, $this->exportTranslations($site + $missing), $dryRun);
+        }
+    }
+
+    /**
+     * @param  array<string, mixed>  $strings
+     */
+    private function exportTranslations(array $strings): string
+    {
+        $lines = collect($strings)
+            ->map(fn ($value, $key) => '    '.var_export((string) $key, true).' => '.var_export($value, true).',')
+            ->implode("\n");
+
+        return "<?php\n\n// Edited in the Translation Manager (Tools) or by hand. Wins over the\n// Properti foundation's strings; keys missing here fall back to them.\n// `php artisan properti:install` appends keys the foundation adds.\n\nreturn [\n{$lines}\n];\n";
+    }
+
     private function readManifest(): array
     {
         $path = base_path(self::MANIFEST);

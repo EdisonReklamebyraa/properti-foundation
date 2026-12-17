@@ -2,6 +2,7 @@
 
 namespace Properti\Foundation;
 
+use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\View;
 use Statamic\Facades\Icon;
 use Statamic\Providers\AddonServiceProvider;
@@ -18,8 +19,12 @@ use Statamic\Statamic;
  *                  stay reachable as foundation::<path>.
  *  - Fieldsets:    foundation::<handle>. Editing one in the CP saves an override
  *                  to resources/fieldsets/vendor/foundation/<handle>.yaml.
- *  - Translations: foundation::properti.<key>; override per key in
- *                  resources/lang/vendor/foundation/<locale>/properti.php.
+ *  - Translations: foundation::properti.<key>. The site's
+ *                  resources/lang/<locale>/properti.php wins per key (that's the
+ *                  file the Translation Manager edits; `properti:install` copies
+ *                  the foundation's strings into it). Laravel's
+ *                  resources/lang/vendor/foundation/<locale>/properti.php still
+ *                  works too, under it.
  *                  JSON (CP label) strings: the site's resources/lang/<locale>.json wins.
  *  - SVGs:         resources/svg/<name>.svg in the site wins.
  *
@@ -51,12 +56,47 @@ class ServiceProvider extends AddonServiceProvider
         // The site's own JSON files are loaded after these, so they win.
         $this->loadJsonTranslationsFrom(static::path('lang'));
 
+        $this->app->booted(fn () => $this->loadSiteTranslations());
+
         // The site builds the CP script (resources/js/cp.js, which imports
         // the foundation's) with its own Vite config, so it's served from the
         // site's build directory.
         Statamic::vite('app', [
             'resources/js/cp.js',
         ]);
+    }
+
+    /**
+     * Lays the site's resources/lang/<locale>/properti.php over
+     * foundation::properti, key by key, so a string edited in the site (or in
+     * the Translation Manager) wins and anything missing or left empty there
+     * falls back to the foundation's.
+     */
+    private function loadSiteTranslations(): void
+    {
+        $translator = $this->app['translator'];
+
+        foreach (glob(lang_path('*/properti.php')) ?: [] as $file) {
+            $locale = basename(dirname($file));
+            $lines = require $file;
+
+            if (! is_array($lines)) {
+                continue;
+            }
+
+            // Load the foundation's (and any vendor/ override) first: once a
+            // group is marked as loaded, the translator won't read it again.
+            $translator->load('foundation', 'properti', $locale);
+
+            $translator->addLines(
+                collect(Arr::dot($lines))
+                    ->filter(fn ($line) => is_string($line) && $line !== '')
+                    ->mapWithKeys(fn ($line, $key) => ["properti.{$key}" => $line])
+                    ->all(),
+                $locale,
+                'foundation',
+            );
+        }
     }
 
     public static function path(string $path = ''): string
