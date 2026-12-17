@@ -83,6 +83,7 @@ fields:
         - property_explorers
       type: entries
       display: Explorer
+      instructions: 'Shows the items from this property explorer as cards (not the map). Only used when no items are selected under Items.'
       localizable: false
       width: 33
   -

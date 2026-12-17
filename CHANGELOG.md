@@ -4,6 +4,13 @@ All notable changes to `properti/foundation`. Versions follow semver:
 a change that needs a site to edit its own files (blueprints, overridden
 views, site.css/site.js) is a **major** version.
 
+## v2.2.1
+
+### Changed
+- The "Explorer" field in "Connected Items" and the Items Teaser module has an
+  instruction text explaining what it does: it shows the explorer's items as
+  cards, and only when no items are selected.
+
 ## v2.2.0
 
 ### Added
