@@ -4,6 +4,13 @@ All notable changes to `properti/foundation`. Versions follow semver:
 a change that needs a site to edit its own files (blueprints, overridden
 views, site.css/site.js) is a **major** version.
 
+## v2.1.1
+
+### Fixed
+- Project phases on a property item's page: the phase title no longer gets a
+  blue focus outline when a phase is opened, and sits to the right of the back
+  button instead of below it.
+
 ## v2.1.0
 
 ### Added
