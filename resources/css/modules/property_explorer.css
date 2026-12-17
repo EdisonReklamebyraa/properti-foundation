@@ -229,8 +229,8 @@
 
 .preview-box {
   pointer-events: none;
-  position: fixed;
-  z-index: 99999;
+  position: fixed; /* absolute when it scrolls with the map, see estatePreview.js */
+  z-index: 998; /* below the fixed header */
   border-radius: 5px;
   box-shadow: 0 0 15px rgba(0, 0, 0, 0.5);
   font-size: 1rem;

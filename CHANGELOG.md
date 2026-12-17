@@ -4,6 +4,13 @@ All notable changes to `properti/foundation`. Versions follow semver:
 a change that needs a site to edit its own files (blueprints, overridden
 views, site.css/site.js) is a **major** version.
 
+## v2.2.6
+
+### Fixed
+- The hover box on property explorer maps followed the screen when the page was
+  scrolled, and covered the content below. It now stays where it was on the
+  map, goes under the fixed header, and closes when the mouse leaves the map.
+
 ## v2.2.5
 
 ### Fixed

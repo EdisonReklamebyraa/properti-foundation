@@ -212,26 +212,48 @@ class estatePreview {
       margin = 0;
     }
 
-    // console.log(popBox);
-    container.addEventListener("mousemove", (ev) => {
-      popBox.style.top = ev.clientY + margin + "px";
-      popBox.style.right = ev.clientX + "px";
-      popBox.style.left = ev.clientX + margin + "px";
-      // console.log(popBox);
-      // Property items, and links to other explorers (which only have a name to show)
-      if (ev.target.parentElement.matches(".property_item_svg, .property_explorer_svg_item")) {
-        if (ev.target.parentElement.dataset.localized == "false") {
-          popBox.style.display = "none";
-          return;
-        }
-        if (ev.target.parentElement.dataset.slug) {
-          this.setContent(ev.target.parentElement, popBox);
-        }
-        popBox.style.display = "block";
-        return;
-      }
+    const hide = () => {
       popBox.style.display = "none";
+    };
+    let lastX, lastY;
+
+    // On the document, so the box also closes when the mouse has left the map
+    document.addEventListener("mousemove", (ev) => {
+      // The box scrolls along with the map. A sticky map (small screens) stays
+      // on the screen instead, so there the box does too.
+      const scrollsWithMap = getComputedStyle(container).position === "static";
+
+      // Browsers also send mousemove when the page scrolls under a mouse that
+      // hasn't moved. The box stays where it was until the mouse really moves.
+      const moved = ev.clientX !== lastX || ev.clientY !== lastY;
+      lastX = ev.clientX;
+      lastY = ev.clientY;
+      if (scrollsWithMap && !moved) return;
+
+      // Property items, and links to other explorers (which only have a name to show)
+      const area = ev.target.parentElement;
+      if (!container.contains(ev.target) || !area.matches(".property_item_svg, .property_explorer_svg_item")) return hide();
+      if (area.dataset.localized == "false") return hide();
+
+      if (area.dataset.slug) {
+        this.setContent(area, popBox);
+      }
+      popBox.style.display = "block";
+      popBox.style.position = scrollsWithMap ? "absolute" : "fixed";
+      const origin = scrollsWithMap ? this.originOf(popBox) : { left: 0, top: 0 };
+      popBox.style.top = ev.clientY - origin.top + margin + "px";
+      popBox.style.left = ev.clientX - origin.left + margin + "px";
     });
+  }
+
+  // Where an absolutely positioned element's 0,0 is in the window
+  originOf(el) {
+    const parent = el.offsetParent;
+    if (!parent || parent === document.body) {
+      return { left: -window.scrollX, top: -window.scrollY };
+    }
+    const rect = parent.getBoundingClientRect();
+    return { left: rect.left + parent.clientLeft, top: rect.top + parent.clientTop };
   }
 
   setContent(target, popBox) {
