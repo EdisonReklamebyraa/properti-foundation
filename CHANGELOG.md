@@ -4,6 +4,12 @@ All notable changes to `properti/foundation`. Versions follow semver:
 a change that needs a site to edit its own files (blueprints, overridden
 views, site.css/site.js) is a **major** version.
 
+## v2.2.5
+
+### Fixed
+- The heading in "Connected Items" was empty on property item pages when an
+  explorer was picked in that section.
+
 ## v2.2.4
 
 ### Changed
