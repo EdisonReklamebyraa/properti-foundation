@@ -19,27 +19,29 @@
         {{ estate_explorer_editor }}
           {{ if table_on_right }}
             {{# Table to the right of the map: unit, price and area, expandable to the full width with every field #}}
-            <div class="explorer-table-layout-right relative mb-12 lg:mb-20" data-explorer-table>
-              <div class="explorer-table-map">
+            <div class="explorer-table-layout-right mb-12 lg:mb-20 lg:grid lg:grid-cols-12 lg:gap-x-8" data-explorer-table>
+              <div class="explorer-table-map lg:col-span-8 lg:col-start-1 lg:row-start-1">
                 {{ partial:property_explorers/partials/explorer_map :no_bottom_margin="true" }}
               </div>
-              <div class="explorer-table-panel bg-properti-{{ color_scheme }}-background mt-8 flex flex-col lg:absolute lg:inset-y-0 lg:right-0 lg:z-30 lg:mt-0">
-                <div class="flex justify-end pb-2">
-                  <button type="button" class="explorer-table-toggle flex cursor-pointer items-center gap-2 text-label-2 font-medium"
-                    aria-expanded="false"
-                    data-label-expand="{{ trans:foundation::properti.show_all_fields }}"
-                    data-label-collapse="{{ trans:foundation::properti.show_fewer_fields }}">
-                    <span class="explorer-table-toggle-label">{{ trans:foundation::properti.show_all_fields }}</span>
-                    <svg class="explorer-table-icon-expand h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line>
-                    </svg>
-                    <svg class="explorer-table-icon-collapse hidden h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <polyline points="4 14 10 14 10 20"></polyline><polyline points="20 10 14 10 14 4"></polyline><line x1="14" y1="10" x2="21" y2="3"></line><line x1="3" y1="21" x2="10" y2="14"></line>
-                    </svg>
-                  </button>
-                </div>
-                <div class="explorer-table-scroll min-h-0 flex-1 overflow-auto">
-                  {{ partial:property_explorers/partials/module_table }}
+              {{# The panel takes the row's height from the map; expanded, its box slides left over the map to the full width #}}
+              <div class="explorer-table-panel relative mt-8 lg:col-span-4 lg:col-start-9 lg:row-start-1 lg:z-30 lg:mt-0">
+                <div class="explorer-table-box bg-properti-{{ color_scheme }}-background flex flex-col lg:absolute lg:inset-0">
+                  <div class="flex justify-end pb-2">
+                    <button type="button" class="explorer-table-toggle flex cursor-pointer items-center p-1"
+                      aria-expanded="false"
+                      aria-label="{{ trans:foundation::properti.show_all_fields }}"
+                      title="{{ trans:foundation::properti.show_all_fields }}"
+                      data-label-expand="{{ trans:foundation::properti.show_all_fields }}"
+                      data-label-collapse="{{ trans:foundation::properti.show_fewer_fields }}">
+                      {{# Panel icon, as in Figma: the same for expanding and collapsing #}}
+                      <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="2.75" y="5.25" width="18.5" height="13.5" rx="3"></rect><line x1="9" y1="5.25" x2="9" y2="18.75"></line>
+                      </svg>
+                    </button>
+                  </div>
+                  <div class="explorer-table-scroll min-h-0 flex-1 overflow-auto">
+                    {{ partial:property_explorers/partials/module_table }}
+                  </div>
                 </div>
               </div>
             </div>

@@ -4,6 +4,18 @@ All notable changes to `properti/foundation`. Versions follow semver:
 a change that needs a site to edit its own files (blueprints, overridden
 views, site.css/site.js) is a **major** version.
 
+## v2.4.1
+
+### Changed
+- The table to the right of the explorer: the map spans columns 1–8 of a
+  12-column grid and the table 9–12. The expand button is an icon only (the
+  panel icon from the design), with its label for screen readers and as a
+  tooltip.
+- Expanding slides the table over the map to the full width and back again.
+  Every field is there from the start and is revealed as the table widens;
+  unit, price and area keep their width, so nothing jumps. No animation on
+  small screens or with reduced motion.
+
 ## v2.4.0
 
 ### Added

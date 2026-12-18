@@ -249,8 +249,11 @@
 }
 
 /* Property Explorer module: table to the right of the map (table_layout: right).
-   Collapsed it shows the first three columns (unit, price, area); expanded it
-   covers the map and shows every column. */
+   Collapsed it shows the first three columns (unit, price, area). Expanding
+   (.is-expanded) slides the box left over the map. Every column is there from
+   the start (.is-showing-all) and the box reveals them as it widens: the JS
+   locks the column widths while it moves (.is-animating), so nothing reflows.
+   See ExplorerTableExpand.js. */
 .explorer-table-layout-right {
   & .explorer-table-head {
     position: sticky;
@@ -258,17 +261,12 @@
     z-index: 1;
   }
 
-  &:not(.is-expanded) .property_explorer_table :is(td, th):nth-child(n + 4) {
+  &:not(.is-showing-all) .property_explorer_table :is(td, th):nth-child(n + 4) {
     display: none;
   }
 
-  &.is-expanded {
-    & .explorer-table-icon-expand {
-      display: none;
-    }
-    & .explorer-table-icon-collapse {
-      display: block;
-    }
+  &.is-animating .explorer-table-scroll {
+    overflow: hidden;
   }
 }
 
@@ -285,16 +283,19 @@
 }
 
 @media (width >= 64rem) {
-  .explorer-table-layout-right .explorer-table-map {
-    width: calc(66.666% - 1rem);
-  }
-
-  .explorer-table-layout-right .explorer-table-panel {
-    left: calc(66.666% + 1rem);
-    transition: left 300ms ease-in-out;
-  }
-
-  .explorer-table-layout-right.is-expanded .explorer-table-panel {
+  /* --explorer-table-offset: the panel's distance from the layout's left edge, set by JS */
+  .explorer-table-layout-right .explorer-table-box {
     left: 0;
+    transition: left 400ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .explorer-table-layout-right.is-expanded .explorer-table-box {
+    left: calc(var(--explorer-table-offset, 0px) * -1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .explorer-table-layout-right .explorer-table-box {
+    transition: none;
   }
 }
