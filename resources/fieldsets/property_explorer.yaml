@@ -50,3 +50,12 @@ fields:
       localizable: false
       if:
         show_table: 'equals true'
+  -
+    handle: sortable
+    field:
+      type: toggle
+      display: 'Sortable?'
+      instructions: 'Let visitors sort the table by clicking a column heading.'
+      localizable: false
+      if:
+        show_table: 'equals true'

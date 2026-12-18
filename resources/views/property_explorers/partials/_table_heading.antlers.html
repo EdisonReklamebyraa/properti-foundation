@@ -1,0 +1,17 @@
+{{#
+  A heading cell of the Property Explorer module's table.
+  Params: `heading_label`, optional `heading_class`, and `sortable`: a button
+  that sorts the table by this column (see ExplorerTableSort.js).
+#}}
+{{ if sortable }}
+  <td class="p-2 {{ heading_class }}" role="columnheader" aria-sort="none">
+    <button type="button" class="explorer-table-sort inline-flex cursor-pointer items-center gap-1.5 whitespace-nowrap font-medium">
+      <span>{{ heading_label }}</span>
+      <svg class="explorer-table-sort-icon h-3 w-3 shrink-0" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="2.5 4.25 6 7.75 9.5 4.25"></polyline>
+      </svg>
+    </button>
+  </td>
+{{ else }}
+  <td class="p-2 {{ heading_class }}">{{ heading_label }}</td>
+{{ /if }}

@@ -1,6 +1,7 @@
 {{#
   The property table of the Property Explorer module.
-  Used inside an explorer's estate_explorer_editor. Accepts optional `table_class`.
+  Used inside an explorer's estate_explorer_editor. Accepts optional `table_class`,
+  and `sortable` for column headings that sort the table.
   The first three columns are unit, price and area: the table to the right of
   the explorer shows only those until it is expanded (see property_explorer.css).
 #}}
@@ -8,19 +9,19 @@
   <thead class="explorer-table-head">
     <tr class="text-label-2 border-b-2 border-gray-200 font-medium">
       {{ if table_display_mode == 'leisure_property' }}
-        <td class="p-2">{{ trans:foundation::properti.unit }}</td>
-        <td class="p-2 whitespace-nowrap">{{ trans:foundation::properti.price }}</td>
-        <td class="p-2">{{ trans:foundation::properti.internal_usable_area }}</td>
-        <td class="p-2">{{ trans:foundation::properti.terrace_and_balcony }}</td>
-        <td class="p-2">{{ trans:foundation::properti.rooms }}</td>
-        <td class="p-2">{{ trans:foundation::properti.bathrooms }}</td>
+        {{ partial:property_explorers/partials/table_heading :sortable="sortable" heading_label="{trans:foundation::properti.unit}" }}
+        {{ partial:property_explorers/partials/table_heading :sortable="sortable" heading_label="{trans:foundation::properti.price}" heading_class="whitespace-nowrap" }}
+        {{ partial:property_explorers/partials/table_heading :sortable="sortable" heading_label="{trans:foundation::properti.internal_usable_area}" }}
+        {{ partial:property_explorers/partials/table_heading :sortable="sortable" heading_label="{trans:foundation::properti.terrace_and_balcony}" }}
+        {{ partial:property_explorers/partials/table_heading :sortable="sortable" heading_label="{trans:foundation::properti.rooms}" }}
+        {{ partial:property_explorers/partials/table_heading :sortable="sortable" heading_label="{trans:foundation::properti.bathrooms}" }}
       {{ else }}
-        <td class="p-2">{{ trans:foundation::properti.unit }}</td>
-        <td class="p-2 whitespace-nowrap">{{ trans:foundation::properti.price }}</td>
-        <td class="p-2">{{ trans:foundation::properti.plot_size }}</td>
-        <td class="p-2">{{ trans:foundation::properti.elevation_level }}</td>
-        <td class="p-2">{{ trans:foundation::properti.max_ridge_height }}</td>
-        <td class="p-2">{{ trans:foundation::properti.parking_spaces }}</td>
+        {{ partial:property_explorers/partials/table_heading :sortable="sortable" heading_label="{trans:foundation::properti.unit}" }}
+        {{ partial:property_explorers/partials/table_heading :sortable="sortable" heading_label="{trans:foundation::properti.price}" heading_class="whitespace-nowrap" }}
+        {{ partial:property_explorers/partials/table_heading :sortable="sortable" heading_label="{trans:foundation::properti.plot_size}" }}
+        {{ partial:property_explorers/partials/table_heading :sortable="sortable" heading_label="{trans:foundation::properti.elevation_level}" }}
+        {{ partial:property_explorers/partials/table_heading :sortable="sortable" heading_label="{trans:foundation::properti.max_ridge_height}" }}
+        {{ partial:property_explorers/partials/table_heading :sortable="sortable" heading_label="{trans:foundation::properti.parking_spaces}" }}
       {{ /if }}
     </tr>
   </thead>

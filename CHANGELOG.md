@@ -4,6 +4,26 @@ All notable changes to `properti/foundation`. Versions follow semver:
 a change that needs a site to edit its own files (blueprints, overridden
 views, site.css/site.js) is a **major** version.
 
+## v2.5.0
+
+### Added
+- "Sortable?" toggle on the Property Explorer module (shown when "Show Table"
+  is on). Each column heading gets a chevron and sorts the table when clicked;
+  a second click reverses it. Numbers (price, area, heights, unit numbers)
+  sort as numbers, text such as "Solgt" after them and empty cells last.
+  Works in both table layouts, collapsed and expanded.
+
+### Changed
+- The table to the right of the explorer: the expand button sits in its own
+  row above the map, so the table lines up with the map's top and bottom.
+- Collapsed, that table fits its panel without scrolling sideways: unit names
+  wrap, the columns are a little tighter, and between 1024 and 1279 px wide
+  the text is 14 px.
+
+### Fixed
+- The map kept a bottom margin in the table-to-the-right layout, which made the
+  table 80 px taller than the map.
+
 ## v2.4.1
 
 ### Changed

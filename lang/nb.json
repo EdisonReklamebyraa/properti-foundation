@@ -294,5 +294,7 @@
   "Table Layout": "Tabelloppsett",
   "Where the table goes. To the right it shows unit, price and area, and can be expanded to show every field.": "Hvor tabellen vises. Til høyre viser den enhet, pris og areal, og kan utvides til å vise alle feltene.",
   "Below the explorer": "Under boligvelgeren",
-  "Right of the explorer": "Til høyre for boligvelgeren"
+  "Right of the explorer": "Til høyre for boligvelgeren",
+  "Sortable?": "Sorterbar?",
+  "Let visitors sort the table by clicking a column heading.": "La besøkende sortere tabellen ved å klikke på en kolonneoverskrift."
 }
