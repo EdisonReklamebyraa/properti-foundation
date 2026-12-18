@@ -117,4 +117,7 @@ return [
     "show_more" => "Vis mer",
     "show_less" => "Vis mindre",
     "explore" => "Utforsk",
+
+  "show_all_fields" => "Vis alle feltene",
+  "show_fewer_fields" => "Vis færre felt",
 ];

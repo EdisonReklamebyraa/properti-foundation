@@ -13,66 +13,45 @@
       </div>
     {{ /if }}
     {{ show_table = show_table }}
+    {{ table_on_right = show_table && table_layout:value == 'right' }}
     {{ explorer }}
       {{ explorer }}
         {{ estate_explorer_editor }}
-          {{ partial:property_explorers/partials/explorer_map }}
-          {{ if show_table }}
-            <div class="container px-4 mt-8">
-              <div class="overflow-x-auto">
-                <table class="property_explorer_table mb-12 mt-8 w-full min-w-max">
-                  <thead>
-                    <tr class="text-label-2 border-b-2 border-gray-200 font-medium">
-                      {{ if table_display_mode == 'leisure_property' }}
-                        <td class="p-2">{{ trans:foundation::properti.unit }}</td>
-                        <td class="p-2 whitespace-nowrap">{{ trans:foundation::properti.price }}</td>
-                        <td class="p-2">{{ trans:foundation::properti.internal_usable_area }}</td>
-                        <td class="p-2">{{ trans:foundation::properti.terrace_and_balcony }}</td>
-                        <td class="p-2">{{ trans:foundation::properti.rooms }}</td>
-                        <td class="p-2">{{ trans:foundation::properti.bathrooms }}</td>
-                      {{ else }}
-                        <td class="p-2">{{ trans:foundation::properti.unit }}</td>
-                        <td class="p-2 whitespace-nowrap">{{ trans:foundation::properti.price }}</td>
-                        <td class="p-2">{{ trans:foundation::properti.plot_size }}</td>
-                        <td class="p-2">{{ trans:foundation::properti.elevation_level }}</td>
-                        <td class="p-2">{{ trans:foundation::properti.max_ridge_height }}</td>
-                        <td class="p-2">{{ trans:foundation::properti.parking_spaces }}</td>
-                      {{ /if }}
-                    </tr>
-                  </thead>
-                  {{ entries }}
-                    {{# Localized entries may be picked on translated explorers; the query below uses the default locale #}}
-                    {{ item_id = value | origin_id }}
-                    {{ collection:property_items :id:is="item_id" locale="default" status="published" }}
-                      {{# Skip entries that are not found, otherwise the explorer's own fields would show #}}
-                      {{ if !no_results && published }}
-                        {{ item_slug = slug }}
-                        {{ item_title = title }}
-                        {{ item_url = url }}
-                        {{ item_is_localized = false }}
-                        {{ default_item_id = id }}
-                        {{ if site != 'default' }}
-                          {{ collection:property_items :locale="site" }}
-                            {{ if origin_id == default_item_id }}
-                              {{ item_slug = slug }}
-                              {{ item_title = title }}
-                              {{ item_url = url }}
-                              {{ item_is_localized = true }}
-                            {{ /if }}
-                          {{ /collection:property_items }}
-                        {{ /if }}
-                        <tr data-slug="{{ item_slug }}" data-url="{{ if !item_is_localized && site != 'default' }}/{{ site }}{{ /if }}{{ item_url }}" data-sold="{{ sold ?? '0' }}"
-                          data-usable_area="{{ usable_area_sqm }}" data-price="{{ price }}" data-rooms="{{ rooms }}"
-                          data-floor="{{ floor }}"
-                          class="property_item_row border-b border-gray-200 label-3 font-light transition-colors hover:bg-accent_1 hover:text-white cursor-pointer">
-                          {{ partial:property_explorers/partials/property_selector_row :item_title="item_title" }}
-                        </tr>
-                      {{ /if }}
-                    {{ /collection:property_items }}
-                  {{ /entries }}
-                </table>
+          {{ if table_on_right }}
+            {{# Table to the right of the map: unit, price and area, expandable to the full width with every field #}}
+            <div class="explorer-table-layout-right relative mb-12 lg:mb-20" data-explorer-table>
+              <div class="explorer-table-map">
+                {{ partial:property_explorers/partials/explorer_map :no_bottom_margin="true" }}
+              </div>
+              <div class="explorer-table-panel bg-properti-{{ color_scheme }}-background mt-8 flex flex-col lg:absolute lg:inset-y-0 lg:right-0 lg:z-30 lg:mt-0">
+                <div class="flex justify-end pb-2">
+                  <button type="button" class="explorer-table-toggle flex cursor-pointer items-center gap-2 text-label-2 font-medium"
+                    aria-expanded="false"
+                    data-label-expand="{{ trans:foundation::properti.show_all_fields }}"
+                    data-label-collapse="{{ trans:foundation::properti.show_fewer_fields }}">
+                    <span class="explorer-table-toggle-label">{{ trans:foundation::properti.show_all_fields }}</span>
+                    <svg class="explorer-table-icon-expand h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line>
+                    </svg>
+                    <svg class="explorer-table-icon-collapse hidden h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polyline points="4 14 10 14 10 20"></polyline><polyline points="20 10 14 10 14 4"></polyline><line x1="14" y1="10" x2="21" y2="3"></line><line x1="3" y1="21" x2="10" y2="14"></line>
+                    </svg>
+                  </button>
+                </div>
+                <div class="explorer-table-scroll min-h-0 flex-1 overflow-auto">
+                  {{ partial:property_explorers/partials/module_table }}
+                </div>
               </div>
             </div>
+          {{ else }}
+            {{ partial:property_explorers/partials/explorer_map }}
+            {{ if show_table }}
+              <div class="container px-4 mt-8">
+                <div class="overflow-x-auto">
+                  {{ partial:property_explorers/partials/module_table table_class="mb-12 mt-8" }}
+                </div>
+              </div>
+            {{ /if }}
           {{ /if }}
         {{ /estate_explorer_editor }}
       {{ /explorer }}

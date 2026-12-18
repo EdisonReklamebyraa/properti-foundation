@@ -1,9 +1,10 @@
 {{#
   Property Explorer Map Partial
   Accepts optional `current_slug` variable to highlight the current property item
+  and optional `no_bottom_margin` to leave out the bottom margin on large screens
 #}}
 <div
-  class="container lg:px-0 overflow-hidden properti-explorer max-h-[45vh] mb-0 sticky top-(--header-h) z-20 bg-white pt-0 pb-2 lg:static lg:max-h-none {{ if !current_slug }}lg:mb-20{{ /if }} lg:z-auto lg:bg-transparent lg:pt-0 lg:pb-0 {{ if current_slug }}explorer-embedded{{ /if }}">
+  class="container lg:px-0 overflow-hidden properti-explorer max-h-[45vh] mb-0 sticky top-(--header-h) z-20 bg-white pt-0 pb-2 lg:static lg:max-h-none {{ if !current_slug && !no_bottom_margin }}lg:mb-20{{ /if }} lg:z-auto lg:bg-transparent lg:pt-0 lg:pb-0 {{ if current_slug }}explorer-embedded{{ /if }}">
   {{ if qispace_building_id }}
     {{ push:scripts }}
       <script src="https://flow.qispace.com/iframeLoader.js"></script>

@@ -37,3 +37,16 @@ fields:
       display: 'Show Table'
       instructions: 'Show the property selector table below the map.'
       localizable: false
+  -
+    handle: table_layout
+    field:
+      type: button_group
+      display: 'Table Layout'
+      instructions: 'Where the table goes. To the right it shows unit, price and area, and can be expanded to show every field.'
+      options:
+        below: 'Below the explorer'
+        right: 'Right of the explorer'
+      default: below
+      localizable: false
+      if:
+        show_table: 'equals true'

@@ -247,3 +247,54 @@
 .preview-box p {
   margin: 0;
 }
+
+/* Property Explorer module: table to the right of the map (table_layout: right).
+   Collapsed it shows the first three columns (unit, price, area); expanded it
+   covers the map and shows every column. */
+.explorer-table-layout-right {
+  & .explorer-table-head {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+  }
+
+  &:not(.is-expanded) .property_explorer_table :is(td, th):nth-child(n + 4) {
+    display: none;
+  }
+
+  &.is-expanded {
+    & .explorer-table-icon-expand {
+      display: none;
+    }
+    & .explorer-table-icon-collapse {
+      display: block;
+    }
+  }
+}
+
+.bg-properti-default-background .explorer-table-layout-right .explorer-table-head {
+  background-color: var(--color-properti-default-background);
+}
+
+.bg-properti-light-background .explorer-table-layout-right .explorer-table-head {
+  background-color: var(--color-properti-light-background);
+}
+
+.bg-properti-dark-background .explorer-table-layout-right .explorer-table-head {
+  background-color: var(--color-properti-dark-background);
+}
+
+@media (width >= 64rem) {
+  .explorer-table-layout-right .explorer-table-map {
+    width: calc(66.666% - 1rem);
+  }
+
+  .explorer-table-layout-right .explorer-table-panel {
+    left: calc(66.666% + 1rem);
+    transition: left 300ms ease-in-out;
+  }
+
+  .explorer-table-layout-right.is-expanded .explorer-table-panel {
+    left: 0;
+  }
+}

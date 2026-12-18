@@ -4,6 +4,18 @@ All notable changes to `properti/foundation`. Versions follow semver:
 a change that needs a site to edit its own files (blueprints, overridden
 views, site.css/site.js) is a **major** version.
 
+## v2.4.0
+
+### Added
+- The Property Explorer module has a "Table Layout" choice when "Show Table" is
+  on: below the explorer (as before, and the default) or to the right of it.
+  To the right, the table is as tall as the map and shows unit, price and
+  area. A button at the top expands it over the map to the full width with
+  every field, and collapses it again (Escape works too). On small screens the
+  table sits below the map.
+- New template strings `show_all_fields` and `show_fewer_fields` (nb, en, de).
+  `properti:install` adds them to the site's `resources/lang/<locale>/properti.php`.
+
 ## v2.3.0
 
 ### Added

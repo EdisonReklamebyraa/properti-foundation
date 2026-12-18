@@ -1,0 +1,57 @@
+{{#
+  The property table of the Property Explorer module.
+  Used inside an explorer's estate_explorer_editor. Accepts optional `table_class`.
+  The first three columns are unit, price and area: the table to the right of
+  the explorer shows only those until it is expanded (see property_explorer.css).
+#}}
+<table class="property_explorer_table w-full min-w-max {{ table_class }}">
+  <thead class="explorer-table-head">
+    <tr class="text-label-2 border-b-2 border-gray-200 font-medium">
+      {{ if table_display_mode == 'leisure_property' }}
+        <td class="p-2">{{ trans:foundation::properti.unit }}</td>
+        <td class="p-2 whitespace-nowrap">{{ trans:foundation::properti.price }}</td>
+        <td class="p-2">{{ trans:foundation::properti.internal_usable_area }}</td>
+        <td class="p-2">{{ trans:foundation::properti.terrace_and_balcony }}</td>
+        <td class="p-2">{{ trans:foundation::properti.rooms }}</td>
+        <td class="p-2">{{ trans:foundation::properti.bathrooms }}</td>
+      {{ else }}
+        <td class="p-2">{{ trans:foundation::properti.unit }}</td>
+        <td class="p-2 whitespace-nowrap">{{ trans:foundation::properti.price }}</td>
+        <td class="p-2">{{ trans:foundation::properti.plot_size }}</td>
+        <td class="p-2">{{ trans:foundation::properti.elevation_level }}</td>
+        <td class="p-2">{{ trans:foundation::properti.max_ridge_height }}</td>
+        <td class="p-2">{{ trans:foundation::properti.parking_spaces }}</td>
+      {{ /if }}
+    </tr>
+  </thead>
+  {{ entries }}
+    {{# Localized entries may be picked on translated explorers; the query below uses the default locale #}}
+    {{ item_id = value | origin_id }}
+    {{ collection:property_items :id:is="item_id" locale="default" status="published" }}
+      {{# Skip entries that are not found, otherwise the explorer's own fields would show #}}
+      {{ if !no_results && published }}
+        {{ item_slug = slug }}
+        {{ item_title = title }}
+        {{ item_url = url }}
+        {{ item_is_localized = false }}
+        {{ default_item_id = id }}
+        {{ if site != 'default' }}
+          {{ collection:property_items :locale="site" }}
+            {{ if origin_id == default_item_id }}
+              {{ item_slug = slug }}
+              {{ item_title = title }}
+              {{ item_url = url }}
+              {{ item_is_localized = true }}
+            {{ /if }}
+          {{ /collection:property_items }}
+        {{ /if }}
+        <tr data-slug="{{ item_slug }}" data-url="{{ if !item_is_localized && site != 'default' }}/{{ site }}{{ /if }}{{ item_url }}" data-sold="{{ sold ?? '0' }}"
+          data-usable_area="{{ usable_area_sqm }}" data-price="{{ price }}" data-rooms="{{ rooms }}"
+          data-floor="{{ floor }}"
+          class="property_item_row border-b border-gray-200 label-3 font-light transition-colors hover:bg-accent_1 hover:text-white cursor-pointer">
+          {{ partial:property_explorers/partials/property_selector_row :item_title="item_title" }}
+        </tr>
+      {{ /if }}
+    {{ /collection:property_items }}
+  {{ /entries }}
+</table>

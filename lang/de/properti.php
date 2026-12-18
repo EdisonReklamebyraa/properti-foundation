@@ -117,4 +117,7 @@ return [
   "show_more" => "Mehr anzeigen",
   "show_less" => "Weniger anzeigen",
   "explore" => "Entdecken",
+
+  "show_all_fields" => "Alle Felder anzeigen",
+  "show_fewer_fields" => "Weniger Felder anzeigen",
 ];
